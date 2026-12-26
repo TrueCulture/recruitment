@@ -1,0 +1,227 @@
+{
+  "round": 3,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:li-pagina-profiel",
+      "content_hash": "fc0463ba4fa1cd604765fa2c323e9b41",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: feitelijk, eerlijk over nee horen en verdienen per resultaat, alle tekstpunten uit ronde 2 verwerkt; alleen de aanwijzing voor het websiteveld wijkt af van het advies.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "posting_notes (websiteveld)",
+          "problem": "Anders overgenomen dan ronde 2 vroeg. Er staat: \"Websiteveld: het adres van de vacaturesite met de code van dit profiel erachter (link_path)\". Dan toont de bedrijfspagina als website van het bedrijf een adres op vercel.app met meetcodes erachter. Dat lezen ook opdrachtgevers, en een kandidaat die nagaat of het bedrijf echt is, verwacht daar trueculture.nl. Voor zover ik weet heeft de knop op een LinkedIn-pagina een eigen adresveld.",
+          "fix": "\"Websiteveld: https://trueculture.nl. Aangepaste knop 'Website bezoeken': het adres van de vacaturesite met de code van dit profiel erachter (link_path).\" Controleer bij het aanmaken of de knop in LinkedIn zo heet; heet hij anders, dan verandert de slotzin van about en is dat een nieuwe tekst."
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes (delen)",
+          "problem": "\"Vraag collega's om de pagina te volgen en de eerste posts te delen\" zegt niet hoe. Elke post en elk beeld zegt \"Link in de eerste reactie\". Deelt een collega een post met eigen tekst erbij, dan is dat voor zover ik weet een nieuwe post met eigen reacties: de link staat er dan niet onder, en juist via collega's moet een pagina zonder volgers haar lezers krijgen.",
+          "fix": "Toevoegen: \"Deel met 'Opnieuw posten' zonder eigen tekst, dan blijft de reactie met de link eronder staan. Schrijf je er zelf iets bij, zet de link dan in je eigen eerste reactie.\" Kijk bij de eerste post of dit klopt."
+        },
+        {
+          "severity": "minor",
+          "where": "ontbreekt: adres van de pagina",
+          "problem": "LinkedIn vraagt bij het aanmaken ook het adres van de pagina (linkedin.com/company/...). Dat staat niet in het onderdeel; wie de pagina aanmaakt, moet het nu zelf bedenken.",
+          "fix": "Toevoegen aan posting_notes: \"Adres van de pagina: true-culture-marketing (is dat bezet: trueculturemarketing).\""
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-01-start",
+      "content_hash": "fa87c7068c95a08eeb4e14b25d0dadee",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: eerste regel en beeld zeggen functie, regio en de lage drempel, de tekst is eerlijk over nee en per resultaat, en alle punten uit ronde 2 zijn verwerkt.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text (regel 1), planning",
+          "problem": "De post opent met een belofte: \"Wel binnen 24 uur een belletje.\" Die staat op de website, maar of het team hem rond oud en nieuw haalt, is niet bevestigd (vraag uit ronde 1 en 2, nog open). De eerstvolgende plaatsdagen zijn 29 tot en met 31 december; wie dan solliciteert en twee dagen niets hoort, begint met een gebroken belofte. Het beeld zegt bovendien iets anders dan de eerste regel: \"Wel een training.\"",
+          "fix": "Plaats deze post in een week waarin het team elke dag belt, en vraag het bedrijf of de 24 uur ook rond feestdagen geldt. Zegt het bedrijf dat niet toe, open dan zoals het beeld: \"Geen cv. Geen ervaring. Wel een training vanaf je eerste dag.\" Dat is een nieuwe tekst en dus een nieuwe beoordeling."
+        },
+        {
+          "severity": "minor",
+          "where": "visual.sub",
+          "problem": "Op een telefoon staan alleen de eerste regel en het beeld in beeld; de uitleg van het werk staat achter \"meer weergeven\". Het beeld zegt niet wat een promotor doet: \"Promotors gezocht in Groningen, Friesland en Drenthe\".",
+          "fix": "\"Promotors gezocht: aan de deur, op straat en op events in Groningen, Friesland en Drenthe\". Past op twee regels en de kop blijft even groot (getest met scripts/visuals.mjs in een kopie)."
+        },
+        {
+          "severity": "minor",
+          "where": "plaatsen (geldt voor alle vier de posts)",
+          "problem": "Nergens staat wie vragen onder de post beantwoordt en waarmee. Vragen als \"wat verdien je?\" en \"voor welk bedrijf?\" komen ook daar, en kritiek op werving aan de deur ook. De beelden hebben verder geen alt-tekst voor wie het beeld niet kan zien.",
+          "fix": "Gebruik onder posts de vaste antwoorden uit wa-antwoord-eerste-vraag, laat kritische reacties staan en antwoord kort en eerlijk. Vul bij het plaatsen als alt-tekst de tekst van het beeld in: kop, accent en de regel eronder."
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-02-werkdag",
+      "content_hash": "86ebf6290f13ef17d17b9cf7174e198c",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: helder, eerlijk en alle punten uit ronde 2 verwerkt; het beeld is het zwakste van de vier, omdat de regel onder de kop niets zegt over het werk of de regio.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "visual.sub",
+          "problem": "\"Samen van start. In gesprek. Samen afsluiten.\" zegt niet wat het werk is en niet waar. Op een telefoon ziet iemand alleen de eerste regel en het beeld, en in geen van beide staat de regio. Het woord \"afsluiten.\" staat ook los op een tweede regel.",
+          "fix": "\"Aan de deur, op straat of op events in Groningen, Friesland en Drenthe\". Past op twee regels en de kop blijft even groot (getest)."
+        },
+        {
+          "severity": "minor",
+          "where": "text (verdienen)",
+          "problem": "\"Je verdient per resultaat.\" staat hier zonder de uitleg die de andere drie posts wel hebben. Wie alleen deze post leest, moet zelf bedenken dat een dag met weinig resultaat weinig oplevert.",
+          "fix": "\"Je verdient per resultaat: wat je op een dag verdient, hangt af van je resultaat. Ervaring heb je niet nodig: je krijgt een training en onderweg tips van ervaren collega's.\""
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-03-nee",
+      "content_hash": "c496170a44b492ae1dd356669de5c158",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: de eerlijkste post van de vier, alle punten uit ronde 2 verwerkt; het beeld noemt alleen geen functie en regio en het slot mist de 2 minuten.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "visual.sub",
+          "problem": "Het beeld noemt geen functie en geen regio: \"Dat hoort erbij. Je staat er niet alleen voor.\" Wie in zijn tijdlijn alleen het beeld leest, ziet een vraag en een antwoord, maar niet dat hier werk in zijn regio wordt aangeboden.",
+          "fix": "\"Dat hoort erbij. Je staat er niet alleen voor. Promotors gezocht in Groningen, Friesland en Drenthe\". Drie regels, de kop blijft even groot (getest)."
+        },
+        {
+          "severity": "minor",
+          "where": "text (slot)",
+          "problem": "\"De vacatures staan in de eerste reactie.\" mist de lage drempel die post 1, 2 en 4 wel noemen.",
+          "fix": "\"Solliciteren duurt 2 minuten. De link staat in de eerste reactie.\""
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-04-bijbaan",
+      "content_hash": "b1996a330a5dc1ef596a4971117f6631",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: van afgekeurd naar een duidelijke, eerlijke post; de drie grote punten uit ronde 2 zijn opgelost en het bedrag staat er alleen als mogelijkheid, met de keerzijde.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text (Hoe het werkt)",
+          "problem": "De post zegt nergens dat ervaring niet nodig is, terwijl dat voor iemand die een bijbaan zoekt de eerste drempel is. Het rijtje \"Hoe het werkt:\" heeft maar twee punten.",
+          "fix": "\"→ Ervaring heb je niet nodig: je krijgt een training vanaf je eerste dag\""
+        }
+      ]
+    },
+    {
+      "item": "post:li-bericht-uitnodiging",
+      "content_hash": "f53af438a3591a548c7fd12a29f85910",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: zegt in 193 tekens wie zoekt, wat het werk is en dat je per resultaat verdient, één keer en zonder druk; één klein punt uit ronde 2 staat nog open.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "when_to_use_na_reactie",
+          "problem": "Open uit ronde 2, alleen anders opgeschreven: \"Alleen bij mensen die zelf op een van onze posts reageerden.\" Dat omvat nog steeds wie alleen een duimpje gaf. \"Dank voor je reactie\" klopt dan niet, en een uitnodiging voelt opdringerig.",
+          "fix": "\"Alleen bij wie onder een van onze posts een reactie schreef waaruit belangstelling blijkt, niet bij alleen een like. Antwoord eerst onder de post zelf. Ook één keer.\""
+        },
+        {
+          "severity": "minor",
+          "where": "lengte, controle en pakket (resten)",
+          "problem": "Resten van de overstap van plaatsen naar provincies. scripts/check-content.mjs (regel 144) vult nog \"[plaats van de vacature]\" in en niet \"[regio]\": de controle telt 194 tekens, terwijl het bericht met \"Maximiliaan\" en \"Groningen\" 196 tekens is. Het past, maar niet meer bij een voornaam van 16 letters of langer (202 tekens met \"Pieter-Christiaan\"). En de kop van elk pakket (scripts/content.mjs, regel 172-173) zegt nog dat de site \"Leeuwarden/Friesland, Assen/Drenthe\" invult; dat klopt niet meer, en de map review staat openbaar.",
+          "fix": "Laat de controle \"[regio]\" vervangen door \"Groningen\" en haal de twee plaatsnamen uit de kop van het pakket. Zet in posting_notes: \"LinkedIn telt mee terwijl je typt. Past het bericht niet door een lange voornaam, schrijf dan 'aan de deur of op straat' in plaats van 'aan de deur, op straat of op events'.\""
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes (wie je kiest)",
+          "problem": "\"Kies op regio en op het signaal dat iemand openstaat voor werk\" zegt niets over het soort werk dat iemand zoekt. Wie op zijn profiel een vaste baan in zijn eigen vak zoekt, ervaart dit bericht als reclame, en een gratis account mag maar een paar uitnodigingen met tekst per maand sturen.",
+          "fix": "Toevoegen: \"Kijk ook welk werk iemand zelf zoekt. Zoekt iemand duidelijk iets anders dan een bijbaan of werk met klantcontact, stuur dan niets.\""
+        }
+      ]
+    },
+    {
+      "item": "post:li-bericht-vacature",
+      "content_hash": "818928a2f997fd9ded332357f26a72fc",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: kort, eerlijk over nee en verdienen per resultaat, één stap en geen druk; alle punten uit ronde 2 zijn verwerkt en het bericht past op één telefoonscherm.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text ([link])",
+          "problem": "In het bericht staat straks een adres van 111 tekens met codes erin (\"...vercel.app/werk?utm_source=linkedin&utm_medium=bericht&utm_content=li-bericht-vacature\"): drie regels op een telefoon, en aan de code is te zien dat het een standaardbericht is. Wachten op een eigen adres van het bedrijf is terecht; een korter pad kan de agent zelf maken.",
+          "fix": "Maak op de vacaturesite een korte doorverwijzing die de codes zelf toevoegt, bijvoorbeeld /werk/li-bericht, en gebruik die in berichten. Geen reden om nu niet te versturen."
+        },
+        {
+          "severity": "minor",
+          "where": "text (slot)",
+          "problem": "Van de drie dingen die de drempel laag maken (2 minuten, geen cv, binnen 24 uur gebeld) ontbreekt de laatste: \"Solliciteren duurt 2 minuten en een cv is niet nodig.\"",
+          "fix": "\"Solliciteren duurt 2 minuten en een cv is niet nodig. Binnen 24 uur bellen we je. Heb je eerst een vraag? Stel hem gerust hier.\""
+        }
+      ]
+    },
+    {
+      "item": "post:wa-antwoord-eerste-vraag",
+      "content_hash": "9e2f8f83de325ad7a8e1da49a83dfcdf",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: er is nu een kant-en-klare link per vacature (alle tien lokaal getest), de antwoorden zijn eerlijk en het bericht past op één telefoonscherm; vier kleine punten.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "links, posting_notes",
+          "problem": "De links staan als pad (\"/werk/promotor-...\") en posting_notes zegt \"Zet het adres van de vacaturesite voor de link\". Het draaiboek zet bij het plaatsen het adres voor elke link; hier is plaatsen het moment dat het team de teksten krijgt. Krijgt het team de paden zoals ze in het onderdeel staan, dan moet een collega het adres er zelf voor zetten en is de tikfout uit ronde 2 terug. Er is geen opdracht die de volledige links maakt.",
+          "fix": "Lever het team de tien links volledig aan, elk beginnend met https://. De pagina's voor Friesland en Drenthe zijn nieuw: open elke link één keer op een telefoon op de echte site voordat het team ze krijgt (die site kon ik vanuit deze sessie niet bereiken). posting_notes: \"Het team krijgt de tien links met het adres van de vacaturesite ervoor, klaar om te kopiëren. Typ een adres nooit zelf over: één tikfout geeft een foutpagina.\""
+        },
+        {
+          "severity": "minor",
+          "where": "answers (haken)",
+          "problem": "\"[Zeg erbij of er een vast deel is.]\" staat midden in het antwoord over verdienen. De aanwijzing is terecht, want alleen het team weet het antwoord. Maar wie het antwoord kopieert en de haken over het hoofd ziet, stuurt een interne aanwijzing naar een kandidaat.",
+          "fix": "Zet de aanwijzing aan het eind van het antwoord, waar hij opvalt, en voeg toe aan posting_notes: \"Staan er nog vierkante haken in je bericht, dan is het niet af: vul ze in of haal ze weg.\""
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes, answers (open uit ronde 2)",
+          "problem": "Niet overgenomen en niet toegelicht: wat er met het nummer van de vraagsteller gebeurt, dat dezelfde antwoorden gelden voor vragen onder een LinkedIn-post, en dat vragen buiten de lijst worden doorgegeven. Bij \"Voor wie werk ik?\" houdt \"vertel ik je graag in het eerste gesprek\" nog steeds af, terwijl de collega het antwoord kent.",
+          "fix": "posting_notes: \"Gebruik het nummer van de vraagsteller alleen voor dit gesprek: niet in een lijst zetten, niet later opnieuw benaderen. Dezelfde antwoorden gelden voor vragen onder een LinkedIn-post. Geef vragen die niet in de lijst staan door, zonder naam of nummer.\" Antwoord: \"We werken voor verschillende opdrachtgevers. [Mag je het soort product of dienst noemen? Doe dat hier.] Welke projecten er nu lopen, vertel ik je graag in het eerste gesprek.\""
+        },
+        {
+          "severity": "minor",
+          "where": "text ([link]) op een telefoon",
+          "problem": "Het adres in het bericht is tot 154 tekens lang en vult vijf regels van het scherm. Het eindigt op \"utm_content=wa-antwoord-eerste-vraag\": daaraan ziet een kandidaat dat hij een standaardantwoord krijgt.",
+          "fix": "Een korte doorverwijzing per vacature op de eigen site die de codes zelf toevoegt (zie li-bericht-vacature). Tot die er is, kan het bericht zo worden verstuurd."
+        }
+      ]
+    },
+    {
+      "item": "post:wa-geen-gehoor",
+      "content_hash": "e17adfd23a5550e2412457bea96fac0b",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: kort, persoonlijk, één vraag en geen druk; alle punten uit ronde 2 zijn verwerkt, en één bericht na een gemiste oproep past bij waarvoor het nummer is gegeven.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "when_to_use, posting_notes",
+          "problem": "\"Komt er geen reactie, stuur dan geen tweede bericht.\" zegt niet wat er dan wel gebeurt. Veel mensen nemen een onbekend nummer niet op; na één belpoging en één bericht is de sollicitant nu kwijt.",
+          "fix": "Toevoegen aan posting_notes (when_to_use zit bijna aan de 300 tekens): \"Komt er geen reactie op het bericht, bel dan de volgende werkdag nog één keer op een ander tijdstip. Daarna niet meer.\""
+        }
+      ]
+    }
+  ],
+  "overall": "Alle negen onderdelen zijn goedgekeurd zoals ze er staan: elke bewering staat in feiten.md en op trueculture.nl, de teksten zijn eerlijk over nee horen en verdienen per resultaat, en alle links werken lokaal met de code van het onderdeel erin (de echte site en de actuele regels van LinkedIn en WhatsApp kon ik vanuit deze sessie niet nalezen). Het grootste risico zit nu in de uitvoering en niet in de tekst: de belofte van bellen binnen 24 uur rond oud en nieuw, links die het team als los pad in plaats van als volledig adres krijgt, haken die in een WhatsApp-antwoord blijven staan, en een nieuwe LinkedIn-pagina zonder volgers waar niemand de eerste reactie met de link plaatst of vragen beantwoordt. De grootste kans: collega's die de posts delen, een echte teamfoto in plaats van tekst op zwart, en antwoorden van het bedrijf op de vragen die kandidaten als eerste stellen (vast deel, product, verzamelplaats).",
+  "questions_for_company": [
+    "Nog open uit ronde 1 en 2: is er naast de beloning per resultaat een vast deel, wat telt als een resultaat en wat verdien je op een dag zonder resultaat? Het team zegt dit straks al in WhatsApp; wat het daar antwoordt, hoort in feiten.md.",
+    "Nog open: voor welk soort product of dienst werf je, en mag het team dat in WhatsApp en onder LinkedIn-posts noemen?",
+    "Nog open: waar verzamelen de teams in Groningen, Friesland en Drenthe, en staat elke functie in elke provincie open?",
+    "Nog open, en nu dringend: halen jullie \"binnen 24 uur gebeld\" ook rond oud en nieuw, in het weekend en op feestdagen? De eerste LinkedIn-post opent met die belofte.",
+    "Wie maakt de LinkedIn-pagina aan, wie plaatst de posts met direct de eerste reactie eronder, en wie beantwoordt vragen onder de posts? Vanaf welk profiel (gratis of Premium) worden uitnodigingen verstuurd?",
+    "Nog open: kan de vacaturesite een adres onder trueculture.nl krijgen, bijvoorbeeld werk.trueculture.nl? Dat vraagt toegang tot de domeininstellingen.",
+    "Nog open: mag op het sollicitatieformulier komen te staan dat jullie bellen of appen?",
+    "Nog open: is er een echte teamfoto (met toestemming van wie erop staat)? Een foto van mensen houdt in een tijdlijn meer mensen vast dan tekst op zwart.",
+    "Nog open: vanaf welke leeftijd mag je beginnen, welke werktijden gelden, heb je eigen vervoer nodig, in welke vorm werk je en wordt de training betaald? Dit zijn de vragen die via WhatsApp binnenkomen en waar nu geen vast antwoord op is.",
+    "Nog open: wat verdient een beginner gemiddeld op een dag in de eerste weken, en mogen we schrijven dat je vaker nee hoort dan ja?",
+    "Nog open: laat nagaan of de Nederlandse regels voor loontransparantie per 1 januari 2027 gelden en wat dat betekent voor \"in het eerste gesprek rekenen we samen uit wat realistisch is\". De stand van die wet heb ik niet kunnen nalezen."
+  ]
+}
