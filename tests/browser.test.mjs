@@ -53,17 +53,22 @@ async function open(viewport, userAgent, path = PATH) {
   return { context, page, errors };
 }
 
-test('on a small phone the apply button is visible without scrolling', { skip: !chromium }, async () => {
-  const { context, page, errors } = await open({ width: 375, height: 667 }, PHONE);
-  const button = await page.locator('[data-first-cta]').boundingBox();
-  assert.ok(button.y + button.height <= 667, `the apply button ends at ${Math.round(button.y + button.height)}px on a 667px screen`);
-  assert.ok(button.height >= 44, 'large enough to tap');
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-  assert.ok(overflow <= 0, `the page is ${overflow}px wider than the screen`);
-  assert.equal(await page.locator('h1').count(), 1);
-  assert.equal(await page.evaluate(() => document.fonts.check('900 40px Archivo')), true, 'the heading font is loaded');
-  assert.deepEqual(errors, []);
-  await context.close();
+test('on a phone the apply button is visible without scrolling, for every vacancy', { skip: !chromium }, async () => {
+  // 390x664 is what the browser of a common phone shows; 360x560 is a small phone with the browser bars in place.
+  for (const viewport of [{ width: 390, height: 664 }, { width: 360, height: 560 }]) {
+    for (const path of ['/werk/promotor-deur-aan-deur-groningen', '/werk/promotor-straatwerving-leeuwarden', '/werk/promotor-events-en-in-store-leeuwarden']) {
+      const { context, page, errors } = await open(viewport, PHONE, path);
+      const button = await page.locator('[data-first-cta]').boundingBox();
+      assert.ok(button.y + button.height <= viewport.height, `${path} at ${viewport.width}x${viewport.height}: the apply button ends at ${Math.round(button.y + button.height)}px`);
+      assert.ok(button.height >= 44, 'large enough to tap');
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      assert.ok(overflow <= 0, `the page is ${overflow}px wider than the screen`);
+      assert.equal(await page.locator('h1').count(), 1);
+      assert.equal(await page.evaluate(() => document.fonts.check('900 40px Archivo')), true, 'the heading font is loaded');
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+  }
 });
 
 test('the visit is measured: view, reading half, opening a question and clicking apply', { skip: !chromium }, async () => {

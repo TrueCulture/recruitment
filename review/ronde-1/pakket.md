@@ -18,7 +18,7 @@ Omschrijving in Google: Bijbaan of fulltime als promotor in Noord-Nederland. Kie
 ---
 
 # item: variant:deur-aan-deur:A
-content_hash: ff8db140b53925a43af9d10ea3692c0d
+content_hash: a522fb1b5b99c9ac08bdaf692e0e97c6
 Hypothese van deze variant: Controle: openen met verdienen per resultaat (de invalshoek van trueculture.nl).
 
 Titel in Google: Vacature promotor deur-aan-deur in Groningen | True Culture
@@ -27,7 +27,7 @@ Tekst op de overzichtspagina: Je belt aan bij mensen thuis en vertelt over het a
 
 [boven de kop] Promotor deur-aan-deur · Groningen
 [kop] Jij bepaalt *wat je verdient*
-[intro] Als promotor deur-aan-deur ga je met je team op pad en voer je gesprekken bij mensen thuis. Je verdient per resultaat, zonder plafond. Bijbaan of fulltime, voor wie in of rond Groningen woont.
+[intro] Als promotor deur-aan-deur voer je met je team gesprekken bij mensen thuis. Je verdient per resultaat, zonder plafond. Bijbaan of fulltime in en rond Groningen.
 [knop] Solliciteer in 2 minuten   [tweede knop] Eerst een vraag? App ons
 [onder de knop] Geen cv nodig. We bellen je binnen 24 uur.
 [vinkjes] Geen cv nodig | Geen ervaring nodig | Binnen 24 uur een belletje
@@ -90,17 +90,17 @@ A: Binnen 24 uur bellen we je op het nummer dat je hebt opgegeven.
 ---
 
 # item: variant:deur-aan-deur:B
-content_hash: 5e2b460a003ffa4a2a82bd87df43610a
+content_hash: 9547302493c2929b6f8f576159db0879
 Hypothese van deze variant: Openen met "geen ervaring nodig, je krijgt een training" verlaagt de drempel en geeft meer doorkliks naar het sollicitatieformulier dan openen met verdienen.
 
 Gelijk aan variant A van deze functie, behalve:
 - hero.h1: "Geen ervaring? *Wij leren je het vak*"
-- hero.intro: "Je krijgt vanaf je eerste dag een training en gaat altijd met je team op pad. Als promotor deur-aan-deur voer je gesprekken bij mensen thuis en verdien je per resultaat. Bijbaan of fulltime, voor wie in of rond Groningen woont."
+- hero.intro: "Je krijgt een training vanaf je eerste dag en gaat altijd met je team op pad. Je voert gesprekken bij mensen thuis en verdient per resultaat. Bijbaan of fulltime in en rond Groningen."
 
 ---
 
 # item: variant:straatwerving:A
-content_hash: 7c8ef1034ab940d1c566c0ef2c2db32b
+content_hash: 803224c4a5cacd813b1a5719788c51b0
 Hypothese van deze variant: Controle: openen met verdienen per resultaat (de invalshoek van trueculture.nl).
 
 Titel in Google: Vacature promotor straatwerving in Groningen | True Culture
@@ -109,7 +109,7 @@ Tekst op de overzichtspagina: In winkelstraten, winkelcentra en op stations spre
 
 [boven de kop] Promotor straatwerving · Groningen
 [kop] Jij bepaalt *wat je verdient*
-[intro] Als promotor straatwerving ga je met je team op pad en spreek je voorbijgangers aan in winkelstraten, winkelcentra en op stations. Je verdient per resultaat, zonder plafond. Bijbaan of fulltime, voor wie in of rond Groningen woont.
+[intro] Als promotor straatwerving spreek je met je team voorbijgangers aan op drukke plekken. Je verdient per resultaat, zonder plafond. Bijbaan of fulltime in en rond Groningen.
 [knop] Solliciteer in 2 minuten   [tweede knop] Eerst een vraag? App ons
 [onder de knop] Geen cv nodig. We bellen je binnen 24 uur.
 [vinkjes] Geen cv nodig | Geen ervaring nodig | Binnen 24 uur een belletje
@@ -172,17 +172,17 @@ A: Binnen 24 uur bellen we je op het nummer dat je hebt opgegeven.
 ---
 
 # item: variant:straatwerving:B
-content_hash: 40a6c1ecac9841e3d0edf6f5dcb94a61
+content_hash: a09e2781b89bad07cfaa3448c4f19bc7
 Hypothese van deze variant: Openen met "geen ervaring nodig, je krijgt een training" verlaagt de drempel en geeft meer doorkliks naar het sollicitatieformulier dan openen met verdienen.
 
 Gelijk aan variant A van deze functie, behalve:
 - hero.h1: "Geen ervaring? *Wij leren je het vak*"
-- hero.intro: "Je krijgt vanaf je eerste dag een training en gaat altijd met je team op pad. Als promotor straatwerving spreek je voorbijgangers aan in winkelstraten, winkelcentra en op stations en verdien je per resultaat. Bijbaan of fulltime, voor wie in of rond Groningen woont."
+- hero.intro: "Je krijgt een training vanaf je eerste dag en gaat altijd met je team op pad. Je spreekt voorbijgangers aan op drukke plekken en verdient per resultaat. Bijbaan of fulltime in en rond Groningen."
 
 ---
 
 # item: variant:events-en-in-store:A
-content_hash: 1dcec3001ce988fde03eb6aaffd283f2
+content_hash: a863ba774417db25817c3e849c71c9a3
 Hypothese van deze variant: Controle: openen met verdienen per resultaat (de invalshoek van trueculture.nl).
 
 Titel in Google: Vacature promotor events en in-store in Groningen | True Culture
@@ -191,7 +191,7 @@ Tekst op de overzichtspagina: Op evenementen, beurzen en in winkels sta je met e
 
 [boven de kop] Promotor events en in-store · Groningen
 [kop] Jij bepaalt *wat je verdient*
-[intro] Als promotor events en in-store ga je met je team op pad en sta je met een stand op evenementen, beurzen en in winkels. Je verdient per resultaat, zonder plafond. Bijbaan of fulltime, voor wie in of rond Groningen woont.
+[intro] Als promotor events en in-store sta je met je team bij een stand op evenementen en in winkels. Je verdient per resultaat, zonder plafond. Bijbaan of fulltime in en rond Groningen.
 [knop] Solliciteer in 2 minuten   [tweede knop] Eerst een vraag? App ons
 [onder de knop] Geen cv nodig. We bellen je binnen 24 uur.
 [vinkjes] Geen cv nodig | Geen ervaring nodig | Binnen 24 uur een belletje
@@ -254,12 +254,12 @@ A: Binnen 24 uur bellen we je op het nummer dat je hebt opgegeven.
 ---
 
 # item: variant:events-en-in-store:B
-content_hash: 599ba127a4d7f7cb2a7743ffcec12132
+content_hash: 1f40a54139d5b1529b1c8b68284d4b85
 Hypothese van deze variant: Openen met "geen ervaring nodig, je krijgt een training" verlaagt de drempel en geeft meer doorkliks naar het sollicitatieformulier dan openen met verdienen.
 
 Gelijk aan variant A van deze functie, behalve:
 - hero.h1: "Geen ervaring? *Wij leren je het vak*"
-- hero.intro: "Je krijgt vanaf je eerste dag een training en gaat altijd met je team op pad. Als promotor events en in-store sta je met een stand op evenementen, beurzen en in winkels en verdien je per resultaat. Bijbaan of fulltime, voor wie in of rond Groningen woont."
+- hero.intro: "Je krijgt een training vanaf je eerste dag en gaat altijd met je team op pad. Je staat bij een stand op evenementen en in winkels en verdient per resultaat. Bijbaan of fulltime in en rond Groningen."
 
 ---
 

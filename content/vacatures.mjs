@@ -94,7 +94,8 @@ export const roles = [
     landing_prefix: 'promotor-deur-aan-deur',
     sort_order: 1,
     card: 'Je belt aan bij mensen thuis en vertelt over het aanbod van onze opdrachtgever. Persoonlijk en één op één.',
-    doing: 'voer je gesprekken bij mensen thuis',
+    introA: 'voer je met je team gesprekken bij mensen thuis',
+    introB: 'voert gesprekken bij mensen thuis',
     about: [
       'Als promotor deur-aan-deur ga je met je team naar een woonwijk. Je belt aan, maakt een praatje en vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Je informeert mensen eerlijk, zodat ze zelf een goede keuze maken.',
       'Je werkt nooit alleen. Je gaat met je team op pad, je krijgt coaching en samen vieren jullie de successen. Wat je verdient, bepaal je met je eigen inzet.',
@@ -113,7 +114,8 @@ export const roles = [
     landing_prefix: 'promotor-straatwerving',
     sort_order: 2,
     card: 'In winkelstraten, winkelcentra en op stations spreek je voorbijgangers aan. Elke dag een andere plek.',
-    doing: 'spreek je voorbijgangers aan in winkelstraten, winkelcentra en op stations',
+    introA: 'spreek je met je team voorbijgangers aan op drukke plekken',
+    introB: 'spreekt voorbijgangers aan op drukke plekken',
     about: [
       'Bij straatwerving sta je op drukke plekken: in winkelstraten, in winkelcentra of op stations. Je spreekt voorbijgangers aan, maakt ze nieuwsgierig en vertelt over het aanbod van onze opdrachtgever.',
       'Je werkt met een team om je heen en elke dag ziet er weer anders uit. Je krijgt coaching, samen vieren jullie de successen en wat je verdient, bepaal je met je eigen inzet.',
@@ -132,7 +134,8 @@ export const roles = [
     landing_prefix: 'promotor-events-en-in-store',
     sort_order: 3,
     card: 'Op evenementen, beurzen en in winkels sta je met een stand en vertel je bezoekers over het aanbod.',
-    doing: 'sta je met een stand op evenementen, beurzen en in winkels',
+    introA: 'sta je met je team bij een stand op evenementen en in winkels',
+    introB: 'staat bij een stand op evenementen en in winkels',
     about: [
       'Op evenementen, beurzen en in winkels sta je met een stand van een van onze opdrachtgevers. Bezoekers komen naar je toe of jij stapt op ze af. Je geeft uitleg, beantwoordt vragen en helpt mensen om klant te worden.',
       'Ideaal als je houdt van drukte en afwisseling. Je staat er niet alleen voor: je werkt met je team, krijgt coaching en verdient per resultaat.',
@@ -157,7 +160,7 @@ function basePage(role) {
     hero: {
       eyebrow: `${role.job_title} · {stad}`,
       h1: 'Jij bepaalt *wat je verdient*',
-      intro: `Als ${role.job_title.toLowerCase()} ga je met je team op pad en ${role.doing}. Je verdient per resultaat, zonder plafond. Bijbaan of fulltime, voor wie in of rond {stad} woont.`,
+      intro: `Als ${role.job_title.toLowerCase()} ${role.introA}. Je verdient per resultaat, zonder plafond. Bijbaan of fulltime in en rond {stad}.`,
       cta: 'Solliciteer in 2 minuten',
       cta_note: 'Geen cv nodig. We bellen je binnen 24 uur.',
       whatsapp: 'Eerst een vraag? App ons',
@@ -204,7 +207,7 @@ export const variants = {
     hypothesis: 'Openen met "geen ervaring nodig, je krijgt een training" verlaagt de drempel en geeft meer doorkliks naar het sollicitatieformulier dan openen met verdienen.',
     changes: (role) => ({
       'hero.h1': 'Geen ervaring? *Wij leren je het vak*',
-      'hero.intro': `Je krijgt vanaf je eerste dag een training en gaat altijd met je team op pad. Als ${role.job_title.toLowerCase()} ${role.doing} en verdien je per resultaat. Bijbaan of fulltime, voor wie in of rond {stad} woont.`,
+      'hero.intro': `Je krijgt een training vanaf je eerste dag en gaat altijd met je team op pad. Je ${role.introB} en verdient per resultaat. Bijbaan of fulltime in en rond {stad}.`,
     }),
   },
 };

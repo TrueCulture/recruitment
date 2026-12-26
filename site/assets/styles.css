@@ -37,18 +37,18 @@ em{font-style:normal;color:var(--accent)}
 .logo img{height:2.5rem;width:auto;display:block}
 
 /* Hero */
-.hero{padding:1.5rem 0 3rem;background:radial-gradient(120% 90% at 100% 0,#1b1a12 0,var(--ink) 55%)}
-.crumbs{font-size:.875rem;color:var(--muted);margin-bottom:1.25rem}
+.hero{padding:1.25rem 0 3rem;background:radial-gradient(120% 90% at 100% 0,#1b1a12 0,var(--ink) 55%)}
+.crumbs{display:none;font-size:.875rem;color:var(--muted);margin-bottom:1.25rem}
 .crumbs a{text-decoration:none}
 .crumbs a:hover{text-decoration:underline}
 .eyebrow{display:inline-flex;align-items:center;gap:.5rem;margin-bottom:1rem;padding:.35rem .8rem;border:1px solid var(--line);border-radius:999px;background:var(--ink2);font-size:.8125rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
-.lead{margin-top:1rem;max-width:40rem;font-size:1.125rem;color:#e6e6e2}
+.lead{margin-top:.9rem;max-width:40rem;font-size:1.0625rem;line-height:1.5;color:#e6e6e2}
 .facts{margin:2rem 0 0;padding:0;border:1px solid var(--line);border-radius:1.25rem;background:var(--ink2);overflow:hidden}
 .facts div{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.85rem 1.1rem}
 .facts div+div{border-top:1px solid var(--line)}
 .facts dt{flex:none;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .facts dd{margin:0;font-weight:600;text-align:right}
-.actions{display:flex;flex-direction:column;gap:.75rem;margin-top:1.5rem}
+.actions{display:flex;flex-direction:column;gap:.75rem;margin-top:1.25rem}
 .actions .btn{width:100%}
 .note{margin-top:.85rem;font-size:.9375rem;color:var(--muted)}
 .trust{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:1.5rem 0 0;padding:0;list-style:none;font-size:.9375rem;font-weight:500}
@@ -116,6 +116,8 @@ footer strong{color:var(--paper)}
 @media (min-width:48rem){
   :root{--pad:2rem}
   .hero{padding:4rem 0 5rem}
+  .crumbs{display:block}
+  .lead{font-size:1.125rem;line-height:1.6}
   section{padding:5.5rem 0}
   .actions{flex-direction:row;flex-wrap:wrap}
   .actions .btn{width:auto}
