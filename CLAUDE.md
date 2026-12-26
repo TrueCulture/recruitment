@@ -104,7 +104,8 @@ teksten hoort bij de wekelijkse run. Houd het kort; lees geen hele pagina's als 
 1. **Site.** Haal `https://trueculture-werk.vercel.app/werk/gezondheid?diep=1` op. Verwacht `"ok":true`,
    `"tracker":true`, geen `problems`, en evenveel `pages` als er live horen te staan. De site bouwt daarbij
    zelf elke live pagina in elke variant op en controleert kop, plaats, sollicitatielink en vacaturegegevens.
-2. **Cijfers en signalen.** `select recruitment.daily_check();` geeft gisteren, de laatste 7 en 28 dagen, de
+2. **Cijfers en signalen.** Ruim eerst op: `select recruitment.cleanup();` verwijdert metingen ouder dan 12
+   maanden (die termijn staat in de voettekst van de site). `select recruitment.daily_check();` geeft gisteren, de laatste 7 en 28 dagen, de
    bronnen, het experiment, de doelen, de posts die uit staan en een lijst `signals`. Bezoekers en kliks gaan
    over de vacaturepagina's; het overzicht `/werk` staat er apart bij (`overview_visitors`,
    `overview_to_vacancy`, `overview_apply_clicks`).
@@ -137,7 +138,10 @@ Doel: elke week iets aantoonbaar beter maken. Werk in deze volgorde.
    half gelezen → klik), welke pagina's en bronnen presteren onder het gemiddelde, welke knop wordt gebruikt,
    welke vragen worden geopend (een veel geopende vraag hoort hoger op de pagina of in de intro), telefoon
    tegenover desktop. Trek alleen conclusies uit genoeg bezoekers; bij minder dan 100 per vergelijking is het
-   een vermoeden, geen bevinding.
+   een vermoeden, geen bevinding. De test meet kliks naar het formulier, geen sollicitaties: noem een uitslag
+   in het rapport ook zo, en leg sollicitaties per variant vast zodra het postvak leesbaar is. Vergelijk posts
+   niet één op één: de vier posts verschillen in alles tegelijk. Trek pas een conclusie over een invalshoek
+   als die minstens drie keer is geplaatst.
 3. **Experiment.** Volg "Experimenten". Is er een beslissing, voer hem uit en start de volgende test. Loopt
    er geen test, start er dan een.
 4. **Kies de verbeteringen van deze week** uit `recruitment.backlog` (hoogste prioriteit eerst) en uit je
@@ -208,6 +212,11 @@ hypothese zegt.
    rondes ontbreken. Start daarna het experiment.
 6. Bekijk het resultaat op de site: de zelfcontrole moet de nieuwe letter bij elke pagina tonen.
 
+De pagina's zijn per functie en provincie (Groningen, Friesland, Drenthe): dat is het werkgebied dat het
+bedrijf publiceert. Leeuwarden en Assen staan op trueculture.nl alleen als voorlopige invulling in de
+vacaturegegevens en zijn niet bevestigd. Een pagina voor een plaats maak je pas als het bedrijf heeft
+bevestigd dat het team daar op pad gaat (vraag in de backlog); zet de plaats dan eerst in `content/feiten.md`.
+
 Een pagina voor een nieuwe plaats of functie: alleen plaatsen en functies die het bedrijf zelf noemt. Voeg de
 plaats of functie toe in `content/vacatures.mjs`, zet de pagina met `insert into recruitment.landings ...` op
 `concept` en na goedkeuring van de tekst op `live`.
@@ -262,8 +271,8 @@ wijzigt. `tests/fixture.json` zijn de huidige teksten en wordt door `npm test` z
 | Kanaal | Wat er klaarstaat | Wat nodig is om zelf te plaatsen |
 | --- | --- | --- |
 | Eigen vacaturepagina's | Staan live; Google kan ze vinden via de sitemap en de vacaturegegevens op elke pagina. | Niets. |
-| Indeed | Drie vacatureteksten (`indeed-*`) als concept, plus een feed op `/werk/feed/indeed.xml`. | Een werkgeversaccount, én drie gegevens die Indeed bij werk op provisie vraagt en die niet op de website staan: of er een vast deel is naast de beloning per resultaat, loondienst of zelfstandig, en om welk product of welke dienst het gaat (vragen in de backlog). Zodra het bedrijf ze geeft: in `content/feiten.md` en de vacaturetekst zetten, opnieuw laten beoordelen, dan plaatsen. Indeed heeft geen koppeling om gratis vacatures te plaatsen: plaatsen gaat in het account zelf, via een browser op de computer van het bedrijf als de sessie die heeft; anders staan de teksten klaar om te plakken. |
-| LinkedIn | Bedrijfsprofiel, vier posts en berichtsjablonen; één gratis vacature als concept (zelfde drie gegevens nodig als bij Indeed). | Een bedrijfspagina (aangemaakt vanaf een persoonlijk profiel) en een koppeling of browser om te plaatsen. |
+| Indeed | Drie vacatureteksten (`indeed-*`) als concept, plus een feed op `/werk/feed/indeed.xml` die uit staat (aanzetten: instelling `site.feeds` op `{"indeed": true}` in `recruitment.settings`, pas als de vacatures geplaatst mogen worden). | Een werkgeversaccount, én drie gegevens die Indeed bij werk op provisie vraagt en die niet op de website staan: of er een vast deel is naast de beloning per resultaat, loondienst of zelfstandig, en om welk product of welke dienst het gaat (vragen in de backlog). Zodra het bedrijf ze geeft: in `content/feiten.md` en de vacaturetekst zetten, opnieuw laten beoordelen, dan plaatsen. Indeed heeft geen koppeling om gratis vacatures te plaatsen: plaatsen gaat in het account zelf, via een browser op de computer van het bedrijf als de sessie die heeft; anders staan de teksten klaar om te plakken. |
+| LinkedIn | Bedrijfsprofiel, vier posts met beeld (`node scripts/visuals.mjs` maakt de beelden in `content/beelden/`) en berichtsjablonen; één gratis vacature als concept (zelfde drie gegevens nodig als bij Indeed). | Een bedrijfspagina (aangemaakt vanaf een persoonlijk profiel) en een koppeling of browser om te plaatsen. Berichten en uitnodigingen aan personen verstuurt een collega zelf, met de hand, vanaf het eigen profiel: LinkedIn staat geautomatiseerd versturen niet toe. Jij levert de tekst en zegt wie in aanmerking komt (regio en het signaal dat iemand openstaat voor werk; nooit foto, naam of leeftijd). |
 | WhatsApp | Antwoordsjablonen voor het team. | Niets: het team antwoordt zelf. |
 | E-mail aan het team | Het slotbericht van elke run wordt gemaild. | Voor losse e-mails en het tellen van sollicitaties: de Gmail-koppeling. |
 
