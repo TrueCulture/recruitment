@@ -119,6 +119,27 @@ test('on a phone the top bar scrolls away and the apply bar takes over', { skip:
   await context.close();
 });
 
+test('the apply bar keeps its text on one line on narrow phones and makes way for an apply button in view', { skip: !chromium }, async () => {
+  for (const width of [320, 360, 375, 390]) {
+    const { context, page } = await open({ width, height: 640 }, PHONE);
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight * 0.22));
+    await page.waitForSelector('.sticky.show');
+    const bar = await page.evaluate(() => {
+      const box = (el) => el.getBoundingClientRect();
+      const apply = box(document.querySelector('.sticky .btn-primary'));
+      const chat = box(document.querySelector('.sticky .btn-wa'));
+      return { apply: Math.round(apply.height), chat: [Math.round(chat.width), Math.round(chat.height)], right: Math.round(chat.right), wide: document.documentElement.scrollWidth };
+    });
+    assert.equal(bar.apply, 56, `${width}px wide: the apply button in the bar is one line high`);
+    assert.deepEqual(bar.chat, [56, 56], `${width}px wide: the WhatsApp button stays round`);
+    assert.ok(bar.right <= width && bar.wide <= width, `${width}px wide: nothing runs off the screen`);
+    // With another apply button in view the bar steps aside: one apply button at a time.
+    await page.locator('a[data-pos="mid"]').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => !document.querySelector('.sticky').classList.contains('show'));
+    await context.close();
+  }
+});
+
 test('the overview lets a visitor pick a vacancy, apply right away or ask a question', { skip: !chromium }, async () => {
   await fetch(`${base}/__events`, { method: 'DELETE' });
   const { context, page, errors } = await open({ width: 390, height: 664 }, PHONE, '/werk?utm_source=linkedin&utm_medium=social&utm_content=li-post-01-start');

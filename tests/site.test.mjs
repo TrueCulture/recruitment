@@ -50,11 +50,11 @@ test('a vacancy page shows the vacancy for that city', async () => {
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /<title>Vacature promotor deur-aan-deur in Groningen \| True Culture<\/title>/);
-  assert.match(html, /<h1><span class="eyebrow">Promotor <span class="nb">deur-aan-deur<\/span> · <span class="nb">Groningen<\/span><\/span> [^<]+<em>[^<]+<\/em><\/h1>/, 'the main heading names the job and the city');
+  assert.match(html, /<h1><span class="eyebrow">Promotor <span class="nb">deur-aan-deur<\/span>&nbsp;· <span class="nb">Groningen<\/span><\/span> [^<]+<em>[^<]+<\/em><\/h1>/, 'the main heading names the job and the city');
   assert.ok(['A', 'B'].some((key) => html.includes(introOf(key))), 'the intro, with the city filled in');
   assert.doesNotMatch(html, /\{(stad|provincie|functie)\}/, 'every placeholder is filled in');
   assert.match(html, /<link rel="canonical" href="http:\/\/127\.0\.0\.1:\d+\/werk\/promotor-deur-aan-deur-groningen">/);
-  assert.equal((html.match(/data-t="cta_click"/g) ?? []).length, 5, 'apply button in the top bar, hero, middle, bottom and sticky bar');
+  assert.equal((html.match(/<a [^>]*data-t="cta_click"/g) ?? []).length, 5, 'apply button in the top bar, hero, middle, bottom and sticky bar');
 });
 
 test('the apply button opens the form on trueculture.nl for this vacancy, with where the visitor came from', async () => {

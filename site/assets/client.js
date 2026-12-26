@@ -41,12 +41,20 @@
     });
   }
 
-  // The apply bar slides in once the first apply button has scrolled out of view.
+  // The apply bar is there whenever no other apply button is in view, so there is always exactly one.
   var bar = document.querySelector('.sticky');
-  var first = document.querySelector('[data-first-cta]');
-  if (bar && first && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      bar.classList.toggle('show', !entries[0].isIntersecting);
-    }).observe(first);
+  var buttons = document.querySelectorAll('[data-t="cta_click"]');
+  if (bar && buttons.length && 'IntersectionObserver' in window) {
+    var inView = 0;
+    var watcher = new IntersectionObserver(function (entries) {
+      for (var n = 0; n < entries.length; n++) {
+        var button = entries[n].target;
+        if (entries[n].isIntersecting && !button.tcwInView) inView++;
+        if (!entries[n].isIntersecting && button.tcwInView) inView--;
+        button.tcwInView = entries[n].isIntersecting;
+      }
+      bar.classList.toggle('show', inView === 0);
+    });
+    for (var b = 0; b < buttons.length; b++) if (!bar.contains(buttons[b])) watcher.observe(buttons[b]);
   }
 })();

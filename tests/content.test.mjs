@@ -1,7 +1,8 @@
 // Checks the texts themselves and the helpers the agent relies on when it compares local texts with the database.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pathOf, roles, variantContent, variantKeys, variants } from '../content/vacatures.mjs';
+import { pathOf, roles, settings, variantContent, variantKeys, variants } from '../content/vacatures.mjs';
+import { DEFAULTS } from '../site/lib/render.js';
 import { checkPost, checkVariant } from '../scripts/check-content.mjs';
 import { contentHash, pgJsonbText } from '../scripts/pgjson.mjs';
 
@@ -68,4 +69,9 @@ test('the local content hash equals the one the database computes', () => {
   const value = { b: 1, aa: [1, 'é\n"q"', { z: true, y: null }], a: null, 'Zo ga je': 'Promotor · {stad} €300+ – “x”', n: 1.5, t: 'tab\there' };
   assert.equal(pgJsonbText(value), '{"a": null, "b": 1, "n": 1.5, "t": "tab\\there", "aa": [1, "é\\n\\"q\\"", {"y": null, "z": true}], "Zo ga je": "Promotor · {stad} €300+ – “x”"}');
   assert.equal(contentHash(value), '2d89bfad9615cdf333c79c22f1e58264');
+});
+
+test('the texts the site falls back on when a setting is missing are the current ones', () => {
+  // If the database ever misses a setting, the site must not show an older text (such as towns that are not confirmed).
+  assert.deepEqual(DEFAULTS, { company: settings['site.company'], apply: settings['site.apply'], index: settings['site.index'] });
 });

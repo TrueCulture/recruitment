@@ -33,7 +33,7 @@ em{font-style:normal;color:var(--accent)}
 /* Top bar */
 .top{position:static;z-index:20;background:rgba(5,5,5,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4rem}
-.logo{display:inline-flex;align-items:center}
+.logo{display:inline-flex;align-items:center;min-height:2.75rem}
 .logo img{height:2.5rem;width:auto;display:block}
 
 /* Hero */
@@ -51,11 +51,11 @@ h1 .eyebrow{display:block;width:fit-content;font:600 .8125rem/1.6 Inter,system-u
 .facts dd{margin:0;font-weight:600;text-align:right}
 .actions{display:flex;flex-direction:column;gap:.75rem;margin-top:1.25rem}
 .actions .btn{width:100%}
-.note{margin-top:.85rem;font-size:.9375rem;color:var(--muted)}
+.note{margin-top:.85rem;font-size:.9375rem;color:var(--muted);text-wrap:balance}
 .actions .note{margin:0}
 .nb{white-space:nowrap}
-.jump{margin-top:1rem}
-.jump a{color:var(--accent);font-weight:600}
+.jump{margin-top:.25rem}
+.jump a{display:inline-block;padding:.75rem 0;color:var(--accent);font-weight:600}
 .faq-note{margin-top:1.5rem;max-width:42rem;color:#33332f}
 .trust{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:1.5rem 0 0;padding:0;list-style:none;font-size:.9375rem;font-weight:500}
 .trust li{display:inline-flex;align-items:center;gap:.45rem}
@@ -78,6 +78,7 @@ section{padding:3.5rem 0}
 .card li{position:relative;padding:.45rem 0 .45rem 1.9rem}
 .card li svg{position:absolute;left:0;top:.6rem;color:#0c7a3a}
 .mid-cta{margin-top:2rem;display:flex;flex-direction:column;gap:.75rem;align-items:flex-start}
+.mid-cta .sub{text-wrap:balance}
 .steps{display:grid;gap:1rem;margin:2rem 0 0;padding:0;list-style:none;counter-reset:step}
 .steps li{position:relative;padding:1.25rem 1.25rem 1.25rem 4.5rem;border:1px solid var(--line);border-radius:1.5rem;background:var(--ink3);counter-increment:step}
 .steps li::before{content:counter(step,decimal-leading-zero);position:absolute;left:1.25rem;top:1.15rem;font:900 2rem/1 Archivo,"Arial Narrow",sans-serif;font-stretch:62%;color:var(--accent)}
@@ -114,6 +115,7 @@ section{padding:3.5rem 0}
 /* Footer */
 footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line);font-size:.9375rem;color:var(--muted)}
 footer a{text-decoration:underline;text-underline-offset:2px}
+footer .cols a{display:inline-block;padding:.4rem 0}
 footer .cols{display:grid;gap:1.25rem}
 footer strong{color:var(--paper)}
 .fine{margin-top:1.5rem;font-size:.8125rem}
@@ -122,7 +124,7 @@ footer strong{color:var(--paper)}
 /* Sticky apply bar on phones */
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;visibility:hidden;display:flex;gap:.6rem;padding:.75rem var(--pad) calc(.75rem + env(safe-area-inset-bottom));background:rgba(5,5,5,.96);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .2s}
 .sticky.show{transform:none;visibility:visible}
-.sticky .btn-primary{flex:1}
+.sticky .btn-primary{flex:1;padding-left:1rem;padding-right:1rem;white-space:nowrap}
 .sticky .btn-wa{flex:none;width:3.5rem;padding:0;background:var(--wa);color:#fff}
 .sticky .btn-wa:hover{background:var(--wa-h)}
 .preview{background:#7a1f1f;color:#fff;text-align:center;padding:.5rem 1rem;font-size:.875rem;font-weight:600}
@@ -136,6 +138,19 @@ footer strong{color:var(--paper)}
   .lead{margin-top:.7rem;font-size:1rem;line-height:1.45}
   .actions{margin-top:1rem}
   .actions .btn{padding-left:1rem;padding-right:1rem}
+  .actions .note{font-size:.8125rem}
+  .sticky .btn-primary{font-size:.9375rem;padding-left:.75rem;padding-right:.75rem}
+}
+/* Narrow phones: the apply bar keeps its text on one line. */
+@media (max-width:23.5rem){
+  .sticky .btn-primary svg{display:none}
+}
+/* Phones: the overview shows the first regions without scrolling. */
+@media (max-width:47.99rem){
+  .roles{margin-top:.5rem}
+  .role{padding:1.25rem}
+  .role p{margin-top:.5rem}
+  .cities{margin-top:1rem}
 }
 @media (min-width:48rem){
   :root{--pad:2rem}

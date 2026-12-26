@@ -138,14 +138,14 @@ export function checkPost(post) {
     need('tagline', 120);
     need('about', 2000, 300);
   } else if (post?.kind === 'message_template') {
-    // A note with an invitation: 200 characters on a free LinkedIn account, counted with the longest
-    // first name and place we expect.
+    // A note with an invitation: 200 characters on a free LinkedIn account, counted with a long first name
+    // and the longest region filled in.
     const note = post.channel === 'linkedin_personal' && c.type === 'connection_note';
-    const filled = (text) => String(text ?? '').replace('[voornaam]', 'Maximiliaan').replace('[plaats van de vacature]', 'Leeuwarden');
+    const filled = (text) => String(text ?? '').replace('[voornaam]', 'Maximiliaan').replace('[regio]', 'Groningen');
     need('text', note ? 200 : 900, 80);
     if (note) {
       for (const field of ['text', 'text_na_reactie']) {
-        if (c[field] && filled(c[field]).length > 200) problems.push(`${field}: ${filled(c[field]).length} tekens met een lange naam en plaats ingevuld, maximaal 200`);
+        if (c[field] && filled(c[field]).length > 200) problems.push(`${field}: ${filled(c[field]).length} tekens met een lange naam en de langste regio ingevuld, maximaal 200`);
       }
     }
     need('when_to_use', 300);

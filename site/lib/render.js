@@ -26,6 +26,9 @@ const ICON = {
 /** Escaped text in which *stars* mark the words to highlight. */
 const rich = (text) => esc(text).replace(/\*([^*]+)\*/g, '<em>$1</em>');
 
+/** Running text: a word with a short part before the hyphen ("e-mailadres", "in-store") is never broken in two. */
+const body = (text) => esc(text).replace(/(^|[\s(])([\p{L}\d]{1,2}-[\p{L}\d]+)/gu, '$1<span class="nb">$2</span>');
+
 export const DEFAULTS = {
   company: {
     name: 'True Culture Marketing',
@@ -36,17 +39,28 @@ export const DEFAULTS = {
     phone_display: '+31 6 42787443',
     whatsapp: '31642787443',
     privacy_url: 'https://trueculture.nl/privacy',
-    tagline: 'Face-to-face field marketing in Groningen, Friesland en Drenthe. We werven klanten voor verschillende opdrachtgevers.',
+    tagline: 'We werven klanten voor verschillende opdrachtgevers in Groningen, Friesland en Drenthe.',
   },
-  apply: { url: 'https://trueculture.nl/solliciteren', whatsapp_text: 'Hoi! Ik zag de vacature {functie} in {stad} en heb een vraag.' },
+  apply: {
+    url: 'https://trueculture.nl/solliciteren',
+    whatsapp_text: 'Hoi! Ik zag de vacature {functie} in {stad} en heb een vraag.',
+  },
   index: {
     seo: {
-      title: 'Vacatures promotor in Groningen, Leeuwarden en Assen | True Culture',
-      description: 'Bijbaan of fulltime als promotor in Noord-Nederland. Kies je stad, bekijk de vacature en solliciteer in 2 minuten. Geen cv nodig.',
+      title: 'Vacatures promotor in Groningen, Friesland en Drenthe | True Culture',
+      description: 'Bijbaan of fulltime als promotor in Noord-Nederland. Kies je regio, bekijk de vacature en solliciteer in 2 minuten. Geen cv nodig.',
     },
     eyebrow: 'Vacatures in Noord-Nederland',
-    h1: 'Kies je werk en *je stad*',
-    intro: 'Je gaat met je team op pad en voert gesprekken aan de deur, op straat of op events. Geen ervaring nodig: je krijgt een training en verdient per resultaat.',
+    h1: 'Kies je werk en *je regio*',
+    intro: 'Je gaat met je team op pad, voert gesprekken aan de deur, op straat of op evenementen en helpt mensen om klant te worden. Geen ervaring nodig: je krijgt een training. Je verdient per resultaat.',
+    jump: 'Weet je het nog niet? Solliciteer direct',
+    apply_heading: 'Twijfel je nog over de functie?',
+    apply_text: 'Solliciteer in 2 minuten en geef aan hoeveel dagen per week je beschikbaar bent. In het eerste gesprek kijken we samen wat past.',
+    cta: 'Solliciteer in 2 minuten',
+    cta_note: 'Geen cv nodig. We bellen je binnen 24 uur.',
+    whatsapp: 'Eerst een vraag? App ons',
+    whatsapp_short: 'App ons',
+    whatsapp_text: 'Hoi! Ik zag jullie vacatures en heb een vraag.',
   },
 };
 
@@ -172,11 +186,11 @@ ${cta ?? ''}
  * VISITOR_COOKIE and SOURCE_COOKIE in api/app.js), nothing stored that names a person, and no measuring at
  * all for browsers that ask not to be followed.
  */
-/** The line above the headline: a word with a hyphen ("in-store") and the place never break in two. */
+/** The line above the headline: a word with a hyphen ("in-store") and the place never break in two, and the dot never starts a line. */
 const eyebrowHtml = (text) => {
   const [job, place] = String(text).split(' · ');
   const keep = (part) => esc(part).replace(/\S*-\S*/g, (word) => `<span class="nb">${word}</span>`);
-  return place ? `${keep(job)} · <span class="nb">${esc(place)}</span>` : keep(job);
+  return place ? `${keep(job)}&nbsp;· <span class="nb">${esc(place)}</span>` : keep(job);
 };
 
 export const measureNotice = (company) =>
@@ -204,7 +218,7 @@ function listCards(sections) {
   return `<div class="cards">${sections
     .map(
       (s) => `<div class="card"><h3>${esc(s.heading)}</h3><ul>${(s.items ?? [])
-        .map((item) => `<li>${ICON.check}${esc(item)}</li>`)
+        .map((item) => `<li>${ICON.check}${body(item)}</li>`)
         .join('')}</ul></div>`,
     )
     .join('')}</div>`;
@@ -248,21 +262,21 @@ ${listCards(group)}
       const box = section.style === 'box';
       blocks.push(`<section class="${[afterLists ? 'dark2' : '', box ? 'boxed' : ''].filter(Boolean).join(' ')}"><div class="wrap">${box ? '<div class="box">' : ''}
 <h2>${esc(section.heading)}</h2>
-<div class="prose sub">${(section.body ?? []).map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+<div class="prose sub">${(section.body ?? []).map((p) => `<p>${body(p)}</p>`).join('')}</div>
 ${box ? '</div>' : ''}</div></section>`);
     } else if (section.type === 'steps') {
       blocks.push(`<section${steps++ % 2 ? ' class="dark2"' : ''}><div class="wrap">
 <p class="kicker">${esc(section.kicker || 'Solliciteren')}</p>
 <h2>${esc(section.heading)}</h2>
 ${section.intro ? `<p class="sub">${esc(section.intro)}</p>` : ''}
-<ol class="steps">${(section.items ?? []).map((s) => `<li><strong>${esc(s.title)}</strong><span>${esc(s.text)}</span></li>`).join('')}</ol>
+<ol class="steps">${(section.items ?? []).map((s) => `<li><strong>${esc(s.title)}</strong><span>${body(s.text)}</span></li>`).join('')}</ol>
 </div></section>`);
     } else if (section.type === 'faq') {
       blocks.push(`<section class="light"><div class="wrap">
 <p class="kicker">Veelgestelde vragen</p>
 <h2>${esc(section.heading)}</h2>
 <div class="faq">${(section.items ?? [])
-        .map((f, n) => `<details data-q="${n + 1}"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`)
+        .map((f, n) => `<details data-q="${n + 1}"><summary>${esc(f.q)}</summary><p>${body(f.a)}</p></details>`)
         .join('')}</div>
 ${section.note ? `<p class="faq-note">${esc(section.note)}</p>` : ''}
 </div></section>`);

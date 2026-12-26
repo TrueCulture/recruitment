@@ -8,6 +8,10 @@ import { cities, roles, offer } from './vacatures.mjs';
 
 const role = Object.fromEntries(roles.map((r) => [r.slug, r]));
 
+// What whoever places a LinkedIn post needs to know. Part of the post, so the critic reads it too.
+const postNotes =
+  'Zet de link direct na het plaatsen in de eerste reactie. Vul als alt-tekst van het beeld de tekst in die erop staat. Vragen onder de post beantwoord je met de vaste antwoorden uit wa-antwoord-eerste-vraag. Laat kritische reacties staan en antwoord kort en eerlijk.';
+
 // The fixed lines on the image of a LinkedIn post. They are part of the post, so the critic reads them too.
 const visualFooter = { footer: 'Link in de eerste reactie', tag: 'Bijbaan of fulltime' };
 
@@ -145,7 +149,7 @@ Solliciteren duurt 2 minuten via de knop 'Website bezoeken' bovenaan deze pagina
       button: 'Website bezoeken',
       link_path: '/werk?utm_source=linkedin&utm_medium=social&utm_content=li-pagina-profiel',
       posting_notes:
-        'Websiteveld: het adres van de vacaturesite met de code van dit profiel erachter (link_path). Bedrijfsgrootte, bedrijfstype en vestigingsplaats vult het bedrijf zelf in: die staan niet op de website. Logo: het beeldmerk op zwart. Omslag: een teamfoto zodra die er is, anders de gele woordmerkbanner. Vraag collega\'s om de pagina te volgen en de eerste posts te delen: een nieuwe pagina heeft nog geen bereik.',
+        "Adres van de pagina: true-culture-marketing (is dat bezet: trueculturemarketing). Websiteveld: https://trueculture.nl. Aangepaste knop 'Website bezoeken': het adres van de vacaturesite met de code van dit profiel erachter (link_path). Heet de knop in LinkedIn anders, pas dan de slotzin van de tekst aan en laat hem opnieuw beoordelen. Bedrijfsgrootte, bedrijfstype en vestigingsplaats vult het bedrijf zelf in: die staan niet op de website. Logo: het beeldmerk op zwart. Omslag: een teamfoto zodra die er is, anders de gele woordmerkbanner. Vraag collega's om de pagina te volgen en de eerste posts te delen: een nieuwe pagina heeft nog geen bereik. Delen doe je met 'Opnieuw posten' zonder eigen tekst: dan blijft het de oorspronkelijke post, met de link in de eerste reactie. Schrijf je er zelf iets bij, zet de link dan ook in je eigen eerste reactie.",
     },
   },
 
@@ -177,7 +181,8 @@ Solliciteren duurt 2 minuten. De link staat in de eerste reactie.
 #vacature #bijbaan #Groningen`,
       first_comment: 'Bekijk de vacatures en solliciteer in 2 minuten: [link]',
       link_path: '/werk?utm_source=linkedin&utm_medium=social&utm_content=li-post-01-start',
-      visual: { headline: 'Geen cv. Geen ervaring.', accent: 'Wel een training.', sub: 'Promotors gezocht in Groningen, Friesland en Drenthe', ...visualFooter },
+      visual: { headline: 'Geen cv. Geen ervaring.', accent: 'Wel een training.', sub: 'Promotors gezocht: aan de deur, op straat en op events in Groningen, Friesland en Drenthe', ...visualFooter },
+      posting_notes: `Plaats deze post in een week waarin het team elke dag terugbelt: de eerste regel belooft een belletje binnen 24 uur. ${postNotes}`,
     },
   },
   {
@@ -198,14 +203,15 @@ Aan de deur, op straat of op een event. Niet iedereen zegt ja, en dat is normaal
 3. Samen afsluiten
 Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?
 
-Je verdient per resultaat. Ervaring heb je niet nodig: je krijgt een training en onderweg tips van ervaren collega's.
+Je verdient per resultaat: wat je op een dag verdient, hangt af van je resultaat. Ervaring heb je niet nodig: je krijgt een training en onderweg tips van ervaren collega's.
 
 We zoeken promotors in Groningen, Friesland en Drenthe. Solliciteren duurt 2 minuten, zonder cv. De link staat in de eerste reactie.
 
 #vacature #bijbaan #NoordNederland`,
       first_comment: 'Bekijk de vacatures en solliciteer in 2 minuten: [link]',
       link_path: '/werk?utm_source=linkedin&utm_medium=social&utm_content=li-post-02-werkdag',
-      visual: { headline: 'Een werkdag', accent: 'als promotor', sub: 'Samen van start. In gesprek. Samen afsluiten.', ...visualFooter },
+      visual: { headline: 'Een werkdag', accent: 'als promotor', sub: 'Aan de deur, op straat of op events in Groningen, Friesland en Drenthe', ...visualFooter },
+      posting_notes: postNotes,
     },
   },
   {
@@ -227,12 +233,13 @@ Je verdient per resultaat: wat je op een dag verdient, hangt af van je resultaat
 
 Past dat bij je? We zoeken promotors in Groningen, Friesland en Drenthe: voor deur-aan-deur, straatwerving en events. Geen ervaring of cv nodig.
 
-De vacatures staan in de eerste reactie.
+Solliciteren duurt 2 minuten. De link staat in de eerste reactie.
 
 #vacature #bijbaan #Groningen`,
       first_comment: 'Bekijk de vacatures en solliciteer in 2 minuten: [link]',
       link_path: '/werk?utm_source=linkedin&utm_medium=social&utm_content=li-post-03-nee',
-      visual: { headline: 'Wat als mensen', accent: 'nee zeggen?', sub: 'Dat hoort erbij. Je staat er niet alleen voor.', ...visualFooter },
+      visual: { headline: 'Wat als mensen', accent: 'nee zeggen?', sub: 'Dat hoort erbij. Je staat er niet alleen voor. Promotors gezocht in Groningen, Friesland en Drenthe', ...visualFooter },
+      posting_notes: postNotes,
     },
   },
   {
@@ -247,7 +254,7 @@ Bij je sollicitatie geef je aan hoeveel dagen per week je beschikbaar bent: 1 à
 Wat het werk is: je voert gesprekken aan de deur, op straat of op events en helpt mensen om klant te worden bij een van onze opdrachtgevers. Niet iedereen zegt ja, en dat is normaal.
 
 Hoe het werkt:
-→ Je krijgt een training vanaf je eerste dag
+→ Ervaring heb je niet nodig: je krijgt een training vanaf je eerste dag
 → Je gaat altijd met je team op pad
 
 Je verdient per resultaat: wat je op een dag verdient, hangt af van je resultaat. €300+ per dag is mogelijk. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.
@@ -258,6 +265,7 @@ We zoeken promotors in Groningen, Friesland en Drenthe. Solliciteren duurt 2 min
       first_comment: 'Kies je regio en solliciteer in 2 minuten: [link]',
       link_path: '/werk?utm_source=linkedin&utm_medium=social&utm_content=li-post-04-bijbaan',
       visual: { headline: 'Bijbaan naast', accent: 'studie of baan?', sub: 'Promotor in Groningen, Friesland en Drenthe', ...visualFooter },
+      posting_notes: postNotes,
     },
   },
 
@@ -272,8 +280,8 @@ We zoeken promotors in Groningen, Friesland en Drenthe. Solliciteren duurt 2 min
       text: 'Hoi [voornaam], ik zag dat je openstaat voor werk. True Culture zoekt promotors in [regio]: gesprekken aan de deur, op straat of op events, betaald per resultaat. Mag ik je de vacatures sturen?',
       when_to_use: 'Bij mensen in Groningen, Friesland of Drenthe die op hun profiel aangeven dat ze openstaan voor werk. Vul bij [regio] Groningen, Friesland of Drenthe in; een plaats pas als het bedrijf die heeft bevestigd. Eén keer; geen reactie is ook een antwoord.',
       text_na_reactie: 'Hoi [voornaam], dank voor je reactie op onze post. True Culture zoekt promotors in Groningen, Friesland en Drenthe, als bijbaan of fulltime. Mag ik je de vacatures sturen?',
-      when_to_use_na_reactie: 'Alleen bij mensen die zelf op een van onze posts reageerden. Ook één keer.',
-      posting_notes: "Een collega verstuurt elke uitnodiging zelf, met de hand, vanaf het eigen profiel. Geen hulpprogramma's en niet door de agent: LinkedIn staat geautomatiseerd uitnodigen niet toe. Bewaar niets over de ontvanger buiten LinkedIn. Een bericht bij een uitnodiging mag bij een gratis LinkedIn-account hooguit 200 tekens zijn, en LinkedIn beperkt hoeveel uitnodigingen met een bericht je per maand verstuurt. Kies op regio en op het signaal dat iemand openstaat voor werk; nooit op foto, naam of leeftijd.",
+      when_to_use_na_reactie: 'Alleen bij wie onder een van onze posts een reactie schreef waaruit belangstelling blijkt, niet bij alleen een like. Antwoord eerst onder de post zelf. Ook één keer.',
+      posting_notes: "Een collega verstuurt elke uitnodiging zelf, met de hand, vanaf het eigen profiel. Geen hulpprogramma's en niet door de agent: LinkedIn staat geautomatiseerd uitnodigen niet toe. Bewaar niets over de ontvanger buiten LinkedIn. Een bericht bij een uitnodiging mag bij een gratis LinkedIn-account hooguit 200 tekens zijn, en LinkedIn beperkt hoeveel uitnodigingen met een bericht je per maand verstuurt. Kies op regio en op het signaal dat iemand openstaat voor werk; nooit op foto, naam of leeftijd. Kijk ook welk werk iemand zelf zoekt: zoekt iemand duidelijk iets anders dan een bijbaan of werk met klantcontact, stuur dan niets. LinkedIn telt mee terwijl je typt. Past het bericht niet door een lange voornaam, schrijf dan 'aan de deur of op straat' in plaats van 'aan de deur, op straat of op events'.",
     },
   },
   {
@@ -290,7 +298,7 @@ Het kan als bijbaan of fulltime, en ervaring heb je niet nodig.
 
 Hier staan de vacatures per regio: [link]
 
-Solliciteren duurt 2 minuten en een cv is niet nodig. Heb je eerst een vraag? Stel hem gerust hier.`,
+Solliciteren duurt 2 minuten en een cv is niet nodig. Binnen 24 uur bellen we je. Heb je eerst een vraag? Stel hem gerust hier.`,
       opening_als_iemand_zelf_vroeg: 'Hoi [voornaam], leuk dat je meer wilt weten!',
       link_path: '/werk?utm_source=linkedin&utm_medium=bericht&utm_content=li-bericht-vacature',
       when_to_use: 'Een collega verstuurt dit zelf, vanaf het eigen profiel. Nadat iemand de uitnodiging heeft geaccepteerd. Vroeg iemand zelf om informatie, gebruik dan de andere openingszin. Daarna alleen nog antwoorden op vragen, niet blijven aandringen.',
@@ -310,17 +318,17 @@ Solliciteren duurt 2 minuten en kan hier: [link]
 
 Liever eerst even bellen? Zeg het gerust, dan bel ik je.`,
       answers: {
-        'Wat verdien ik?': 'Je verdient per resultaat: wat je op een dag verdient, hangt af van je resultaat. [Zeg erbij of er een vast deel is.] €300+ per dag is mogelijk. Wat realistisch is voor jou, rekenen we samen uit in het eerste gesprek.',
+        'Wat verdien ik?': 'Je verdient per resultaat: wat je op een dag verdient, hangt af van je resultaat. €300+ per dag is mogelijk. Wat realistisch is voor jou, rekenen we samen uit in het eerste gesprek. [Zeg erbij of er een vast deel is.]',
         'Heb ik ervaring nodig?': 'Nee. Je krijgt een training over gesprekken voeren en over het project waar je aan werkt, en je gaat altijd met je team op pad.',
         'Kan het als bijbaan?': 'Ja, ook naast je studie of een andere baan. Bij je sollicitatie geef je aan hoeveel dagen per week je beschikbaar bent, en dan kijken we samen wat past.',
-        'Voor wie werk ik?': 'We werken voor verschillende opdrachtgevers. Welke projecten er nu lopen, vertel ik je graag in het eerste gesprek.',
+        'Voor wie werk ik?': 'We werken voor verschillende opdrachtgevers. Welke projecten er nu lopen, vertel ik je graag in het eerste gesprek. [Mag je het soort product of dienst noemen? Zet dat erbij.]',
         'Waar werk ik?': 'In Groningen, Friesland en Drenthe. Je werkt met je team op wisselende locaties. [Zeg waar het team in die regio verzamelt.]',
         'Een andere vraag': 'Beantwoord hem zelf, kort en eerlijk. Weet je het antwoord niet zeker, zeg dat dan en stel voor om te bellen.',
       },
       link_path: '/werk?utm_source=whatsapp&utm_medium=bericht&utm_content=wa-antwoord-eerste-vraag',
       links: waLinks('wa-antwoord-eerste-vraag'),
       when_to_use: 'Als iemand via de WhatsApp-knop een vraag stelt. Antwoord vanaf het WhatsApp-nummer van het bedrijf, binnen een paar uur. Kopieer de link van de vacature waar de vraag over gaat (veld links); weet je die niet, gebruik dan het overzicht. Reageert iemand niet meer, stuur dan geen herinnering.',
-      posting_notes: 'Zet het adres van de vacaturesite voor de link en typ een adres nooit zelf over: één tikfout geeft een foutpagina. Wie via deze link solliciteert, telt als bron "whatsapp". Waar iemand de eerste keer vandaan kwam, staat dan niet meer bij de sollicitatie.',
+      posting_notes: 'Het team krijgt de links volledig, met het adres van de vacaturesite ervoor, klaar om te kopiëren (node scripts/content.mjs links wa-antwoord-eerste-vraag). Typ een adres nooit zelf over: één tikfout geeft een foutpagina. Staan er nog vierkante haken in je bericht, dan is het niet af: vul ze in of haal ze weg. Gebruik het nummer van de vraagsteller alleen voor dit gesprek: niet in een lijst zetten, niet later opnieuw benaderen. Dezelfde antwoorden gelden voor vragen onder een LinkedIn-post. Noteer vragen die niet in de lijst staan, zonder naam of nummer: daarmee worden de vacaturepagina\'s beter. Wie via deze link solliciteert, telt als bron "whatsapp". Waar iemand de eerste keer vandaan kwam, staat dan niet meer bij de sollicitatie.',
     },
   },
   {
@@ -334,7 +342,7 @@ Liever eerst even bellen? Zeg het gerust, dan bel ik je.`,
 Ik heb je net gebeld, maar kreeg je niet te pakken. Wanneer kan ik je het beste bellen? Dan vertel ik je hoe het werk eruitziet en hoe je verdient, en kun je al je vragen stellen.`,
       opening_zonder_functie: 'Hoi [voornaam], [naam] van True Culture hier. Je hebt bij ons gesolliciteerd, leuk!',
       when_to_use: 'Direct na een gemiste belpoging, binnen de 24 uur die we beloven, vanaf het WhatsApp-nummer van het bedrijf. Koos iemand geen functie, gebruik dan de andere openingszin. Bel nog één keer op het moment dat de sollicitant noemt. Komt er geen reactie, stuur dan geen tweede bericht.',
-      posting_notes: 'Schrijf de functie met kleine letters (promotor deur-aan-deur).',
+      posting_notes: 'Schrijf de functie met kleine letters (promotor deur-aan-deur). Komt er geen reactie op het bericht, bel dan de volgende werkdag nog één keer op een ander tijdstip. Daarna niet meer.',
     },
   },
 ];

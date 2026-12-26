@@ -6,6 +6,9 @@
 // scripts/content.mjs turns this file into the statements that put it there and into the content hashes
 // that prove both are the same. {stad}, {provincie} and {functie} are filled in per page.
 
+/** Where the vacancy site lives. Links in posts are stored as a path; this goes in front when a text goes out. */
+export const siteUrl = 'https://trueculture-werk.vercel.app';
+
 export const settings = {
   'site.company': {
     name: 'True Culture Marketing',
@@ -29,7 +32,7 @@ export const settings = {
     },
     eyebrow: 'Vacatures in Noord-Nederland',
     h1: 'Kies je werk en *je regio*',
-    intro: 'Je gaat met je team op pad, voert gesprekken aan de deur, op straat of op evenementen en helpt mensen om klant te worden bij een van onze opdrachtgevers. Geen ervaring nodig: je krijgt een training. Je verdient per resultaat.',
+    intro: 'Je gaat met je team op pad, voert gesprekken aan de deur, op straat of op evenementen en helpt mensen om klant te worden. Geen ervaring nodig: je krijgt een training. Je verdient per resultaat.',
     jump: 'Weet je het nog niet? Solliciteer direct',
     apply_heading: 'Twijfel je nog over de functie?',
     apply_text: 'Solliciteer in 2 minuten en geef aan hoeveel dagen per week je beschikbaar bent. In het eerste gesprek kijken we samen wat past.',

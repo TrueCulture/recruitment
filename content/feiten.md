@@ -22,6 +22,7 @@ nooit sterker gemaakt.
   - Eerlijk: "We zijn eerlijk tegen de mensen die we spreken en tegen elkaar. Geen mooie praatjes, wel
     duidelijke afspraken."
   - Samen: "Je staat er nooit alleen voor. We gaan samen op pad, helpen elkaar en vieren samen de successen."
+    In de vraag over ervaring staat ook: "Je krijgt een training en je team helpt je op weg."
   - Groei: "Iedereen begint ergens. Met training en coaching word je elke week beter, en wie wil, kan
     doorgroeien."
   - Plezier: "Hard werken mag leuk zijn. Een goede sfeer in het team is de basis van alles wat we doen."

@@ -32,12 +32,17 @@ const server = await startDevServer(0);
 const base = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch();
 
-async function shot(name, path, viewport, fullPage) {
+async function shot(name, path, viewport, fullPage, scrollTo = 0) {
   const context = await browser.newContext({ viewport, userAgent: PHONE, deviceScaleFactor: 1 });
   const page = await context.newPage();
   await page.goto(base + path, { waitUntil: 'networkidle' });
   // In a picture of the whole page the apply bar would be frozen halfway down; on a phone it sticks to the bottom.
   if (fullPage) await page.addStyleTag({ content: '.sticky{display:none!important}' });
+  // Part of the way down, the apply bar is on screen: this is what a reader sees most of the time.
+  if (scrollTo) {
+    await page.evaluate((part) => window.scrollTo(0, document.documentElement.scrollHeight * part), scrollTo);
+    await page.waitForTimeout(500);
+  }
   await page.screenshot({ path: join(out, `${name}.png`), fullPage });
   await context.close();
   console.log(`${name}.png`);
@@ -56,7 +61,11 @@ for (const key of keys) {
 only(keys[0]);
 await shot(`${rolesOf[2]}-${keys[0]}-telefoon-hele-pagina`, `/werk/${landing(rolesOf[2])}`, COMMON, true);
 await shot(`${rolesOf[0]}-${keys[0]}-desktop-hele-pagina`, `/werk/${landing(rolesOf[0])}`, DESKTOP, true);
+await shot(`${rolesOf[0]}-${keys[0]}-telefoon-onderweg-met-plakbalk`, `/werk/${landing(rolesOf[0])}`, COMMON, false, 0.22);
+await shot(`${rolesOf[1]}-${keys[0]}-kleine-telefoon-onderweg-met-plakbalk`, `/werk/${landing(rolesOf[1])}`, SMALL, false, 0.22);
+await shot(`${rolesOf[2]}-${keys[0]}-kleinste-telefoon-onderweg-met-plakbalk`, `/werk/${landing(rolesOf[2])}`, SMALLEST, false, 0.22);
 await shot('overzicht-telefoon-eerste-scherm', '/werk', COMMON, false);
+await shot('overzicht-kleine-telefoon-eerste-scherm', '/werk', SMALL, false);
 await shot('overzicht-telefoon', '/werk', COMMON, true);
 await shot('overzicht-desktop', '/werk', DESKTOP, false);
 
