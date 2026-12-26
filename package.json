@@ -1,0 +1,12 @@
+{
+  "name": "tc-recruitment-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Recruitment agent van True Culture Marketing: vacaturepagina's, posts, meting en verbeterlus.",
+  "scripts": {
+    "seed": "node scripts/build-seed.mjs",
+    "dev": "node scripts/dev.mjs",
+    "test": "node scripts/build-seed.mjs && node --test tests/"
+  }
+}

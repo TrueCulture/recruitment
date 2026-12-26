@@ -1,0 +1,8 @@
+{
+  "name": "tc-werk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Vacaturepagina's van True Culture Marketing, beheerd door de recruitment agent.",
+  "engines": { "node": "22.x" }
+}

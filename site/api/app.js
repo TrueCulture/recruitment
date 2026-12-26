@@ -1,0 +1,200 @@
+// The whole vacancy site in one function: overview, vacancy pages, anonymous event tracking and feeds.
+import { randomBytes } from 'node:crypto';
+import { getPreview, getSite, track } from '../lib/data.js';
+import { indeedFeed, liveJobs, robots, sitemap } from '../lib/feed.js';
+import { renderIndex, renderLanding, renderMessage } from '../lib/render.js';
+import { cleanTag, deviceOf, isBot, isUuid, isVisitorId, newVisitorId, parseCookies, pickVariant, sourceFromReferrer } from '../lib/util.js';
+
+const VISITOR_COOKIE = 'tcw';
+const SOURCE_COOKIE = 'tcw_src';
+const NINETY_DAYS = 60 * 60 * 24 * 90;
+const EVENTS = new Set(['view', 'scroll50', 'cta_click', 'wa_click', 'faq_open', 'nav_click']);
+const SEARCH_ENGINES = new Set(['google', 'bing', 'duckduckgo']);
+const AD_CLICKS = { gclid: 'google', fbclid: 'meta', ttclid: 'tiktok', li_fat_id: 'linkedin' };
+
+function originOf(req) {
+  if (process.env.SITE_ORIGIN) return process.env.SITE_ORIGIN.replace(/\/$/, '');
+  const host = String(req.headers['x-forwarded-host'] ?? req.headers.host ?? 'localhost').split(',')[0].trim();
+  const proto = String(req.headers['x-forwarded-proto'] ?? (host.startsWith('localhost') || host.startsWith('127.') ? 'http' : 'https')).split(',')[0].trim();
+  return `${proto}://${host}`;
+}
+
+function send(res, status, body, headers = {}) {
+  res.statusCode = status;
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  for (const [name, value] of Object.entries(headers)) res.setHeader(name, value);
+  res.end(body);
+}
+
+function html(res, status, body, nonce, extra = {}) {
+  send(res, status, body, {
+    'Content-Type': 'text/html; charset=utf-8',
+    'Cache-Control': 'private, no-cache',
+    'Content-Security-Policy': `default-src 'self'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
+    ...extra,
+  });
+}
+
+function cookie(name, value, secure, maxAge) {
+  return `${name}=${encodeURIComponent(value)}; Path=/; SameSite=Lax${secure ? '; Secure' : ''}${maxAge ? `; Max-Age=${maxAge}` : ''}`;
+}
+
+/** Where this visitor came from: campaign tags win, then what we remembered this visit, then the referring site. */
+function attributionOf(url, cookies, req, ownHost) {
+  const q = url.searchParams;
+  if (q.get('utm_source')) {
+    return {
+      fresh: true,
+      source: cleanTag(q.get('utm_source')),
+      medium: cleanTag(q.get('utm_medium')),
+      campaign: cleanTag(q.get('utm_campaign')),
+      content: cleanTag(q.get('utm_content')),
+    };
+  }
+  for (const [param, network] of Object.entries(AD_CLICKS)) {
+    if (q.has(param)) return { fresh: true, source: network, medium: 'paid', campaign: '', content: '' };
+  }
+  if (cookies[SOURCE_COOKIE]) {
+    const [source, medium, campaign, content] = cookies[SOURCE_COOKIE].split('|').map((part) => cleanTag(part));
+    if (source) return { fresh: false, source, medium, campaign, content };
+  }
+  const referrer = sourceFromReferrer(req.headers.referer, ownHost);
+  if (referrer) {
+    return { fresh: true, source: referrer.source, medium: SEARCH_ENGINES.has(referrer.source) ? 'organic' : 'referral', campaign: '', content: '' };
+  }
+  return { fresh: true, source: 'direct', medium: '', campaign: '', content: '' };
+}
+
+function controlByRole(site) {
+  const map = {};
+  for (const { role, control } of liveJobs(site)) map[role.slug] = control;
+  return map;
+}
+
+async function readBody(req, limit = 2048) {
+  if (typeof req.body === 'string') return req.body.slice(0, limit);
+  if (req.body && typeof req.body === 'object' && !Buffer.isBuffer(req.body)) return JSON.stringify(req.body).slice(0, limit);
+  if (Buffer.isBuffer(req.body)) return req.body.toString('utf8', 0, limit);
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size > limit) return '';
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks).toString('utf8');
+}
+
+async function handleTrack(req, res, cookies) {
+  const userAgent = req.headers['user-agent'];
+  if (req.method !== 'POST') return send(res, 405, '', { Allow: 'POST' });
+  // Only count real browsers that we gave a visitor id on a page view.
+  if (isBot(userAgent) || !isVisitorId(cookies[VISITOR_COOKIE])) return send(res, 204, '');
+  let data;
+  try {
+    data = JSON.parse(await readBody(req));
+  } catch {
+    return send(res, 204, '');
+  }
+  if (!data || !EVENTS.has(data.e)) return send(res, 204, '');
+  const [source, medium, campaign, content] = String(cookies[SOURCE_COOKIE] ?? '').split('|').map((part) => cleanTag(part));
+  await track({
+    e: data.e,
+    visitor: cookies[VISITOR_COOKIE],
+    l: typeof data.l === 'string' ? data.l.slice(0, 80) : null,
+    r: typeof data.r === 'string' ? data.r.slice(0, 60) : null,
+    v: isUuid(data.v) ? data.v : null,
+    source: source || 'direct',
+    medium: medium || '',
+    campaign: campaign || '',
+    content: content || '',
+    device: deviceOf(userAgent),
+    m: data.m && typeof data.m === 'object' ? { pos: cleanTag(data.m.pos, 12) || undefined, q: Number(data.m.q) || undefined } : null,
+  });
+  return send(res, 204, '');
+}
+
+export default async function handler(req, res) {
+  const origin = originOf(req);
+  const url = new URL(req.url, origin);
+  const path = url.pathname.replace(/\/+$/, '') || '/';
+  const cookies = parseCookies(req.headers.cookie);
+  const nonce = randomBytes(16).toString('base64');
+  const secure = origin.startsWith('https://');
+
+  try {
+    if (path === '/werk/t') return await handleTrack(req, res, cookies);
+    if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, '', { Allow: 'GET, HEAD' });
+    if (path === '/') return send(res, 302, '', { Location: '/werk' });
+    if (path === '/robots.txt') return send(res, 200, robots(origin), { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
+
+    const previewId = isUuid(url.searchParams.get('v')) ? url.searchParams.get('v') : null;
+    const site = previewId ? await getPreview(previewId) : await getSite();
+
+    if (path === '/sitemap.xml' || path === '/werk/sitemap.xml') {
+      return send(res, 200, sitemap(site, origin), { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=600' });
+    }
+    if (path === '/werk/feed/indeed.xml') {
+      return send(res, 200, indeedFeed(site, origin), { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=600' });
+    }
+    if (path === '/werk/gezondheid') {
+      const jobs = liveJobs(site);
+      return send(res, 200, JSON.stringify({ ok: true, live_pages: jobs.length, live_variants: site.variants.filter((v) => v.status === 'live').length, at: new Date().toISOString() }), {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
+      });
+    }
+
+    const userAgent = req.headers['user-agent'];
+    const bot = isBot(userAgent);
+    const setCookies = [];
+    let visitor = cookies[VISITOR_COOKIE];
+    if (!bot && !isVisitorId(visitor)) {
+      visitor = newVisitorId();
+      setCookies.push(cookie(VISITOR_COOKIE, visitor, secure, NINETY_DAYS));
+    }
+    const attribution = attributionOf(url, cookies, req, url.host);
+    if (!bot && attribution.fresh) {
+      setCookies.push(cookie(SOURCE_COOKIE, [attribution.source, attribution.medium, attribution.campaign, attribution.content].join('|'), secure));
+    }
+    const headers = setCookies.length ? { 'Set-Cookie': setCookies } : {};
+
+    if (path === '/werk') {
+      return html(res, 200, renderIndex({ site, origin, controlByRole: controlByRole(site), track: !bot, nonce }), nonce, headers);
+    }
+
+    const match = /^\/werk\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(path);
+    const landing = match ? site.landings.find((l) => l.slug === match[1]) : null;
+    const role = landing ? site.roles.find((r) => r.slug === landing.role_slug) : null;
+    if (!landing || !role) {
+      return html(res, 404, renderMessage({ site, origin, status: 404, title: 'Deze pagina bestaat niet', text: 'De vacature die je zoekt is er niet (meer). Bekijk de vacatures die nu openstaan.' }), nonce);
+    }
+
+    const preview = previewId ? site.variants.find((v) => v.id === previewId && v.role_slug === role.slug) : null;
+    const live = site.variants.filter((v) => v.role_slug === role.slug && v.status === 'live');
+    const control = live.find((v) => v.is_control) ?? live.sort((a, b) => a.key.localeCompare(b.key))[0];
+    const variant = preview ?? (bot ? control : pickVariant(live, visitor, role.slug)) ?? control;
+    // A page without a live variant is not published; it can only be opened as a preview.
+    if (!variant || (!preview && landing.status !== 'live')) {
+      return html(res, 404, renderMessage({ site, origin, status: 404, title: 'Deze pagina bestaat niet', text: 'De vacature die je zoekt is er niet (meer). Bekijk de vacatures die nu openstaan.' }), nonce);
+    }
+
+    return html(
+      res,
+      200,
+      renderLanding({ site, landing, role, variant, attribution, origin, preview: Boolean(preview), track: !bot && !preview, nonce }),
+      nonce,
+      headers,
+    );
+  } catch (error) {
+    console.error('[app] request failed:', path, error);
+    return html(
+      res,
+      503,
+      renderMessage({ site: null, origin, status: 503, title: 'Even geduld', text: 'De vacatures zijn tijdelijk niet bereikbaar. Probeer het over een paar minuten opnieuw, of ga naar onze website.' }),
+      nonce,
+      { 'Retry-After': '120' },
+    );
+  }
+}
