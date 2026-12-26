@@ -1,0 +1,175 @@
+-- Proves that the critic gate and the experiment rules work, on the real database, without leaving a trace:
+-- everything happens in one block that ends with an exception, so the database rolls all of it back.
+-- Run it with execute_sql after any change to db/002_functions.sql or db/005_reports.sql.
+-- The "error" it returns is the result: TESTRESULT {...}. Every step named "blocked"/"allowed" in lower case
+-- is as it should be; a value in CAPITALS is a failure.
+do $$
+declare
+  res jsonb := '{}'::jsonb;
+  v_a uuid := gen_random_uuid();
+  v_b uuid := gen_random_uuid();
+  v_p uuid := gen_random_uuid();
+  v_ex uuid;
+  c jsonb := '{"hero":{"h1":"Test","intro":"Test"},"sections":[],"facts":[],"seo":{}}'::jsonb;
+  c2 jsonb := '{"hero":{"h1":"Test twee","intro":"Test"},"sections":[],"facts":[],"seo":{}}'::jsonb;
+  pc jsonb := '{"title":"Test"}'::jsonb;
+  d jsonb;
+  page text := (select l.slug from recruitment.landings l where l.role_slug = 'deur-aan-deur' order by l.slug limit 1);
+begin
+  update recruitment.experiments set status = 'stopped' where status = 'running';
+  update recruitment.variants set status = 'retired' where role_slug = 'deur-aan-deur' and status in ('live', 'paused');
+  update recruitment.landings set status = 'concept' where slug = page;
+  insert into recruitment.experiments (slug, name, hypothesis, metric) values ('zz-test', 'Test', 'Test', 'cta_click') returning id into v_ex;
+  insert into recruitment.variants (id, role_slug, key, experiment_id, hypothesis, content, is_control) values
+    (v_a, 'deur-aan-deur', 'T1', v_ex, 'test', c, true), (v_b, 'deur-aan-deur', 'T2', v_ex, 'test', c2, false);
+
+  begin
+    insert into recruitment.variants (role_slug, key, hypothesis, content, is_control) values ('deur-aan-deur', 'T3', 'test', '{"hero":{"h1":""}}'::jsonb, false);
+    res := res || jsonb_build_object('01_broken_shape', 'ALLOWED');
+  exception when others then res := res || jsonb_build_object('01_broken_shape', 'blocked');
+  end;
+  begin
+    update recruitment.landings set status = 'live' where slug = page;
+    res := res || jsonb_build_object('02_page_live_without_text', 'ALLOWED');
+  exception when others then res := res || jsonb_build_object('02_page_live_without_text', 'blocked');
+  end;
+  begin
+    update recruitment.variants set status = 'live' where id = v_a;
+    res := res || jsonb_build_object('03_live_without_reviews', 'ALLOWED');
+  exception when others then res := res || jsonb_build_object('03_live_without_reviews', 'blocked');
+  end;
+  begin
+    insert into recruitment.variants (role_slug, key, hypothesis, content, is_control, status) values ('deur-aan-deur', 'T4', 'test', c, false, 'live');
+    res := res || jsonb_build_object('04_insert_as_live', 'ALLOWED');
+  exception when others then res := res || jsonb_build_object('04_insert_as_live', 'blocked');
+  end;
+
+  insert into recruitment.critic_reviews (item_type, item_id, round, content_hash, score, verdict, summary, findings, reviewer) values
+    ('variant', v_a, 1, md5(c::text), 6, 'revise', 't', '[]', 'test'), ('variant', v_a, 2, md5(c::text), 9, 'approve', 't', '[]', 'test');
+  begin
+    update recruitment.variants set status = 'live' where id = v_a;
+    res := res || jsonb_build_object('05_live_after_two_rounds', 'ALLOWED');
+  exception when others then res := res || jsonb_build_object('05_live_after_two_rounds', 'blocked');
+  end;
+  insert into recruitment.critic_reviews (item_type, item_id, round, content_hash, score, verdict, summary, findings, reviewer) values
+    ('variant', v_a, 3, md5(c::text), 7, 'revise', 't', '[]', 'test');
+  begin
+    update recruitment.variants set status = 'live' where id = v_a;
+    res := res || jsonb_build_object('06_live_when_third_round_says_revise', 'ALLOWED');
+  exception when others then res := res || jsonb_build_object('06_live_when_third_round_says_revise', 'blocked');
+  end;
+  insert into recruitment.critic_reviews (item_type, item_id, round, content_hash, score, verdict, summary, findings, reviewer) values
+    ('variant', v_a, 4, md5('other text'), 9, 'approve', 't', '[]', 'test');
+  begin
+    update recruitment.variants set status = 'live' where id = v_a;
+    res := res || jsonb_build_object('07_live_when_approval_is_for_other_text', 'ALLOWED');
+  exception when others then res := res || jsonb_build_object('07_live_when_approval_is_for_other_text', 'blocked');
+  end;
+  begin
+    insert into recruitment.critic_reviews (item_type, item_id, round, content_hash, score, verdict, summary, findings, reviewer) values
+      ('variant', v_a, 4, md5(c::text), 9, 'approve', 't', '[]', 'test');
+    res := res || jsonb_build_object('08_same_round_twice', 'ALLOWED');
+  exception when others then res := res || jsonb_build_object('08_same_round_twice', 'blocked');
+  end;
+  insert into recruitment.critic_reviews (item_type, item_id, round, content_hash, score, verdict, summary, findings, reviewer) values
+    ('variant', v_a, 5, md5(c::text), 9, 'approve', 't', '[]', 'test');
+  begin
+    update recruitment.variants set status = 'live' where id = v_a;
+    res := res || jsonb_build_object('09_live_after_approval_of_this_text', 'allowed');
+  exception when others then res := res || jsonb_build_object('09_live_after_approval_of_this_text', 'BLOCKED ' || sqlerrm);
+  end;
+  begin
+    update recruitment.variants set content = c2 where id = v_a;
+    res := res || jsonb_build_object('10_change_live_text', 'ALLOWED');
+  exception when others then res := res || jsonb_build_object('10_change_live_text', 'blocked');
+  end;
+  begin
+    update recruitment.critic_reviews set verdict = 'approve' where item_id = v_a and round = 1;
+    res := res || jsonb_build_object('11_edit_review', 'ALLOWED');
+  exception when others then res := res || jsonb_build_object('11_edit_review', 'blocked');
+  end;
+  begin
+    delete from recruitment.critic_reviews where item_id = v_a;
+    res := res || jsonb_build_object('12_delete_review', 'ALLOWED');
+  exception when others then res := res || jsonb_build_object('12_delete_review', 'blocked');
+  end;
+  begin
+    update recruitment.landings set status = 'live' where slug = page;
+    res := res || jsonb_build_object('13_page_live_with_approved_text', 'allowed');
+  exception when others then res := res || jsonb_build_object('13_page_live_with_approved_text', 'BLOCKED ' || sqlerrm);
+  end;
+
+  insert into recruitment.posts (id, code, channel, kind, content) values (v_p, 'zz-test-post', 'indeed', 'job_listing', pc);
+  begin
+    update recruitment.posts set status = 'published' where id = v_p;
+    res := res || jsonb_build_object('14_post_published_directly', 'ALLOWED');
+  exception when others then res := res || jsonb_build_object('14_post_published_directly', 'blocked');
+  end;
+  begin
+    update recruitment.posts set status = 'ready' where id = v_p;
+    res := res || jsonb_build_object('15_post_ready_without_reviews', 'ALLOWED');
+  exception when others then res := res || jsonb_build_object('15_post_ready_without_reviews', 'blocked');
+  end;
+  insert into recruitment.critic_reviews (item_type, item_id, round, content_hash, score, verdict, summary, findings, reviewer)
+  select 'post', v_p, g, md5(pc::text), 9, 'approve', 't', '[]', 'test' from generate_series(1, 3) g;
+  begin
+    update recruitment.posts set status = 'ready' where id = v_p;
+    update recruitment.posts set status = 'published' where id = v_p;
+    res := res || jsonb_build_object('16_post_ready_then_published', 'allowed');
+  exception when others then res := res || jsonb_build_object('16_post_ready_then_published', 'BLOCKED ' || sqlerrm);
+  end;
+
+  begin
+    perform recruitment.start_experiment('zz-test');
+    res := res || jsonb_build_object('17_start_without_live_challenger', 'ALLOWED');
+  exception when others then res := res || jsonb_build_object('17_start_without_live_challenger', 'blocked');
+  end;
+  insert into recruitment.critic_reviews (item_type, item_id, round, content_hash, score, verdict, summary, findings, reviewer)
+  select 'variant', v_b, g, md5(c2::text), 9, 'approve', 't', '[]', 'test' from generate_series(1, 3) g;
+  update recruitment.variants set status = 'live' where id = v_b;
+  d := recruitment.start_experiment('zz-test');
+  res := res || jsonb_build_object('18_started', d ->> 'decision');
+
+  -- Control: 40 of 400 visitors click (10%). Challenger: 72 of 400 (18%).
+  insert into recruitment.events (ts, event, visitor, landing_slug, role_slug, variant_id, source)
+  select now() - interval '1 day', 'view', 'a' || g, page, 'deur-aan-deur', v_a, 'zz-test' from generate_series(1, 400) g;
+  insert into recruitment.events (ts, event, visitor, landing_slug, role_slug, variant_id, source)
+  select now() - interval '1 day', 'cta_click', 'a' || g, page, 'deur-aan-deur', v_a, 'zz-test' from generate_series(1, 40) g;
+  insert into recruitment.events (ts, event, visitor, landing_slug, role_slug, variant_id, source)
+  select now() - interval '1 day', 'view', 'b' || g, page, 'deur-aan-deur', v_b, 'zz-test' from generate_series(1, 400) g;
+  insert into recruitment.events (ts, event, visitor, landing_slug, role_slug, variant_id, source)
+  select now() - interval '1 day', 'cta_click', 'b' || g, page, 'deur-aan-deur', v_b, 'zz-test' from generate_series(1, 72) g;
+
+  update recruitment.experiments set started_at = now() - interval '2 days' where id = v_ex;
+  res := res || jsonb_build_object('19_big_difference_day_2', recruitment.experiment_decision('zz-test') ->> 'decision');
+  update recruitment.experiments set started_at = now() - interval '20 days' where id = v_ex;
+  res := res || jsonb_build_object('20_big_difference_day_20', recruitment.experiment_decision('zz-test') ->> 'decision');
+
+  delete from recruitment.events where source = 'zz-test' and event = 'cta_click' and variant_id = v_b and visitor not in (select 'b' || g from generate_series(1, 15) g);
+  res := res || jsonb_build_object('21_challenger_much_worse', recruitment.experiment_decision('zz-test') ->> 'decision');
+  insert into recruitment.events (ts, event, visitor, landing_slug, role_slug, variant_id, source)
+  select now() - interval '1 day', 'cta_click', 'b' || g, page, 'deur-aan-deur', v_b, 'zz-test' from generate_series(16, 42) g;
+  res := res || jsonb_build_object('22_about_equal_day_20', recruitment.experiment_decision('zz-test') ->> 'decision');
+  update recruitment.experiments set started_at = now() - interval '60 days' where id = v_ex;
+  res := res || jsonb_build_object('23_about_equal_day_60', recruitment.experiment_decision('zz-test') ->> 'decision');
+
+  update recruitment.experiments set started_at = now() - interval '20 days' where id = v_ex;
+  insert into recruitment.events (ts, event, visitor, landing_slug, role_slug, variant_id, source)
+  select now() - interval '1 day', 'cta_click', 'b' || g, page, 'deur-aan-deur', v_b, 'zz-test' from generate_series(43, 72) g;
+  d := recruitment.close_experiment('zz-test', 'T2', 'test');
+  res := res || jsonb_build_object('24_closed', jsonb_build_object('kept', d -> 'kept', 'rule_said', d -> 'rule_said', 'followed_rule', d -> 'followed_rule',
+    'variants', (select jsonb_agg(jsonb_build_object('key', v.key, 'status', v.status, 'control', v.is_control) order by v.key) from recruitment.variants v where v.id in (v_a, v_b)),
+    'experiment', (select x.status from recruitment.experiments x where x.id = v_ex)));
+
+  res := res || jsonb_build_object('25_application_first', recruitment.record_application('zz-msg-1', now() - interval '1 hour', 'indeed', 'werk', page, 'T2-zz-test-post'));
+  res := res || jsonb_build_object('26_application_again', recruitment.record_application('zz-msg-1', now() - interval '1 hour', 'indeed', 'werk', page, 'T2-zz-test-post'));
+  res := res || jsonb_build_object('27_application_row', (select jsonb_build_object('counted_for_t2', e.variant_id = v_b, 'page', e.landing_slug = page, 'no_visitor_id', e.visitor is null) from recruitment.events e where e.meta ->> 'ref' = 'zz-msg-1'));
+
+  d := recruitment.daily_check();
+  res := res || jsonb_build_object('28_daily_signals', (select jsonb_agg(s ->> 'code') from jsonb_array_elements(d -> 'signals') s),
+    '29_goals', (select jsonb_object_agg(g ->> 'key', g -> 'value') from jsonb_array_elements(d -> 'goals') g));
+  d := recruitment.week_report(((now() at time zone 'Europe/Amsterdam')::date + 1));
+  res := res || jsonb_build_object('30_week', d -> 'this_week');
+
+  raise exception 'TESTRESULT %', res;
+end $$;
