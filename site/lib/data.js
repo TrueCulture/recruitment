@@ -69,3 +69,18 @@ export async function track(event) {
     console.error('[data] rec_track failed:', error.message);
   }
 }
+
+/**
+ * Checks that the tracker can reach the database, without storing anything: the database ignores events
+ * it does not know. Used by the self-check of the site.
+ */
+export async function trackerReachable() {
+  if (FIXTURE) return true;
+  try {
+    await rpc('rec_track', { p: { e: 'probe' } });
+    return true;
+  } catch (error) {
+    console.error('[data] tracker probe failed:', error.message);
+    return false;
+  }
+}

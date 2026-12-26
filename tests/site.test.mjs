@@ -289,3 +289,32 @@ test('when the public address is set, links and feeds use it', async () => {
     delete process.env.SITE_ORIGIN;
   }
 });
+
+test('the site can check all of its own pages', async () => {
+  const good = await (await get('/werk/gezondheid?diep=1')).json();
+  assert.equal(good.ok, true);
+  assert.equal(good.tracker, true);
+  assert.deepEqual(good.problems, []);
+  assert.equal(good.pages.length, 9);
+  assert.deepEqual(good.pages[0], { slug: 'promotor-deur-aan-deur-groningen', variants: 'AB' });
+
+  const broken = JSON.parse(original);
+  broken.variants.find((v) => v.role_slug === 'straatwerving' && v.key === 'B').content.hero.h1 = '';
+  broken.variants.find((v) => v.role_slug === 'deur-aan-deur' && v.key === 'A').content.hero.intro = 'Werk in {stad} en {onbekend}';
+  broken.roles.find((r) => r.slug === 'events-en-in-store').apply_slug = '';
+  broken.variants.find((v) => v.role_slug === 'events-en-in-store' && v.key === 'A').is_control = false;
+  writeFileSync(fixturePath, JSON.stringify(broken));
+  try {
+    const bad = await (await get('/werk/gezondheid?diep=1')).json();
+    assert.equal(bad.ok, false);
+    const problems = bad.problems.join('\n');
+    assert.match(problems, /promotor-events-en-in-store-assen: er hoort precies één controlevariant live te staan/);
+    assert.match(problems, /promotor-events-en-in-store-groningen A: de sollicitatieknop opent de verkeerde vacature/);
+    assert.doesNotMatch(problems, /promotor-deur-aan-deur-groningen/, 'an unknown placeholder is left as text; the content check catches it before publication');
+    // With an empty headline the page falls back to the job title, so visitors still see a headline.
+    assert.doesNotMatch(problems, /promotor-straatwerving-assen B: kop ontbreekt/);
+    assert.equal((await get('/werk/gezondheid')).status, 200);
+  } finally {
+    writeFileSync(fixturePath, original);
+  }
+});

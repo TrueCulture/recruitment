@@ -1,8 +1,8 @@
 // The whole vacancy site in one function: overview, vacancy pages, anonymous event tracking and feeds.
 import { randomBytes } from 'node:crypto';
-import { getPreview, getSite, track } from '../lib/data.js';
+import { getPreview, getSite, track, trackerReachable } from '../lib/data.js';
 import { indeedFeed, liveJobs, robots, sitemap } from '../lib/feed.js';
-import { renderIndex, renderLanding, renderMessage } from '../lib/render.js';
+import { renderIndex, renderLanding, renderMessage, selfCheck } from '../lib/render.js';
 import { cleanTag, deviceOf, isBot, isUuid, isVisitorId, newVisitorId, parseCookies, pickVariant, sourceFromReferrer } from '../lib/util.js';
 
 const VISITOR_COOKIE = 'tcw';
@@ -140,10 +140,14 @@ export default async function handler(req, res) {
     }
     if (path === '/werk/gezondheid') {
       const jobs = liveJobs(site);
-      return send(res, 200, JSON.stringify({ ok: true, live_pages: jobs.length, live_variants: site.variants.filter((v) => v.status === 'live').length, at: new Date().toISOString() }), {
-        'Content-Type': 'application/json; charset=utf-8',
-        'Cache-Control': 'no-store',
-      });
+      const health = { ok: true, live_pages: jobs.length, live_variants: site.variants.filter((v) => v.status === 'live').length, at: new Date().toISOString() };
+      // ?diep=1: the site also builds every live page in every variant and checks that the tracker can store events.
+      if (url.searchParams.has('diep')) {
+        const check = selfCheck({ site, origin });
+        const tracker = await trackerReachable();
+        Object.assign(health, { ok: check.problems.length === 0 && tracker, tracker, pages: check.pages, problems: check.problems });
+      }
+      return send(res, 200, JSON.stringify(health), { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
     }
 
     const userAgent = req.headers['user-agent'];

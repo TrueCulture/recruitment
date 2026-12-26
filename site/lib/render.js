@@ -330,3 +330,52 @@ ${topBar(settings, '')}
 ${footer(settings)}
 </body></html>`;
 }
+
+/**
+ * Renders every live vacancy page in every live variant and reports what is wrong with it. This is the
+ * site checking itself: the daily run reads the short result instead of downloading every page.
+ */
+export function selfCheck({ site, origin }) {
+  const settings = settingsOf(site);
+  const problems = [];
+  const pages = [];
+  for (const landing of site.landings.filter((l) => l.status === 'live')) {
+    const role = site.roles.find((r) => r.slug === landing.role_slug);
+    const variants = site.variants.filter((v) => v.role_slug === landing.role_slug && v.status === 'live');
+    const fail = (key, text) => problems.push(`${landing.slug} ${key}: ${text}`);
+    if (!role) problems.push(`${landing.slug}: functie ${landing.role_slug} ontbreekt`);
+    if (!variants.length) problems.push(`${landing.slug}: geen live variant`);
+    if (variants.filter((v) => v.is_control).length !== 1) problems.push(`${landing.slug}: er hoort precies één controlevariant live te staan`);
+    for (const variant of role ? variants : []) {
+      let html;
+      try {
+        html = renderLanding({ site, landing, role, variant, attribution: { source: 'direct', medium: '', campaign: '', content: '' }, origin, preview: false, track: false, nonce: 'check' });
+      } catch (error) {
+        fail(variant.key, `pagina kan niet worden opgebouwd (${error.message})`);
+        continue;
+      }
+      const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
+      if (!/<h1>[^<]*\S[^<]*(<em>[^<]*<\/em>)?[^<]*<\/h1>/.test(text)) fail(variant.key, 'kop ontbreekt');
+      if (/\{(stad|provincie|functie)\}/.test(text)) fail(variant.key, 'een invulplek is niet ingevuld');
+      if (!text.includes(landing.city)) fail(variant.key, 'de plaats staat niet op de pagina');
+      const apply = /href="([^"]+)" data-t="cta_click" data-pos="hero"/.exec(text)?.[1]?.replaceAll('&amp;', '&');
+      try {
+        const url = new URL(apply);
+        if (url.origin + url.pathname !== settings.apply.url) fail(variant.key, 'de sollicitatieknop wijst niet naar het formulier');
+        if (!role.apply_slug || url.searchParams.get('vacature') !== role.apply_slug) fail(variant.key, 'de sollicitatieknop opent de verkeerde vacature');
+        if (url.searchParams.get('utm_campaign') !== landing.slug || !url.searchParams.get('utm_content')?.startsWith(variant.key)) fail(variant.key, 'pagina of variant ontbreekt in de sollicitatielink');
+      } catch {
+        fail(variant.key, 'de sollicitatieknop ontbreekt');
+      }
+      try {
+        const job = JSON.parse(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/.exec(html)[1]);
+        for (const field of ['title', 'description', 'datePosted', 'hiringOrganization', 'jobLocation']) if (!job[field]) fail(variant.key, `vacaturegegevens voor zoekmachines missen ${field}`);
+        if (job.jobLocation?.address?.addressLocality !== landing.city) fail(variant.key, 'vacaturegegevens voor zoekmachines noemen een andere plaats');
+      } catch {
+        fail(variant.key, 'vacaturegegevens voor zoekmachines ontbreken of zijn ongeldig');
+      }
+    }
+    pages.push({ slug: landing.slug, variants: variants.map((v) => v.key).sort().join('') });
+  }
+  return { pages, problems };
+}
