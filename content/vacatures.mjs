@@ -35,6 +35,7 @@ export const settings = {
     cta: 'Solliciteer in 2 minuten',
     cta_note: 'Geen cv nodig. We bellen je binnen 24 uur.',
     whatsapp: 'Eerst een vraag? App ons',
+    whatsapp_short: 'App ons',
     whatsapp_text: 'Hoi! Ik zag jullie vacatures en heb een vraag.',
   },
 };
@@ -90,7 +91,7 @@ const faq = (role) => ({
   },
   no: {
     q: 'Wat als mensen nee zeggen?',
-    a: 'Dat hoort erbij: niet iedereen zegt ja, en dat is normaal. Je leert om een nee niet persoonlijk op te vatten en je team houdt je scherp en gemotiveerd.',
+    a: 'Dat hoort erbij. Je leert om een nee niet persoonlijk op te vatten en je team houdt je scherp en gemotiveerd.',
   },
   cv: { q: 'Heb ik een cv nodig?', a: 'Nee. Je vult je naam, telefoonnummer, e-mailadres en woonplaats in en kiest hoeveel dagen je wilt werken. De rest bespreken we in het eerste gesprek.' },
   speed: { q: 'Hoe snel hoor ik iets?', a: 'Binnen 24 uur bellen we je op het nummer dat je hebt opgegeven.' },

@@ -184,7 +184,7 @@ export function packet(selection = []) {
     `[intro] ${settings['site.index'].intro}`,
     '[daaronder] per functie een kaart met de tekst van de overzichtspagina en een knop per plaats',
     `[blok onder de kaarten] ${settings['site.index'].apply_heading} ${settings['site.index'].apply_text}`,
-    `[knop] ${settings['site.index'].cta}   [tweede knop, ook rechtsboven] ${settings['site.index'].whatsapp}`,
+    `[knop] ${settings['site.index'].cta}   [tweede knop] ${settings['site.index'].whatsapp}   [rechtsboven, WhatsApp] ${settings['site.index'].whatsapp_short}`,
     `[onder de knop] ${settings['site.index'].cta_note}`,
     '',
     '## Voettekst op elke pagina (geen eigen item; meld problemen bij de vacaturepagina\'s)',

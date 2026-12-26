@@ -323,7 +323,7 @@ export function renderIndex({ site, origin, controlByRole, attribution, track, n
   return `${head({ title: index.seo.title, description: index.seo.description, canonical: `${origin}/werk`, origin })}
 <body>
 <a class="skip" href="#inhoud">Naar inhoud</a>
-${topBar(settings, `<a class="btn btn-ghost btn-sm" href="${esc(whatsapp)}" target="_blank" rel="noopener" data-t="wa_click" data-pos="index-top">${ICON.whatsapp} ${esc(index.whatsapp || 'Eerst een vraag? App ons')}</a>`)}
+${topBar(settings, `<a class="btn btn-ghost btn-sm" href="${esc(whatsapp)}" target="_blank" rel="noopener" data-t="wa_click" data-pos="index-top" aria-label="Stel je vraag via WhatsApp">${ICON.whatsapp} ${esc(index.whatsapp_short || 'App ons')}</a>`)}
 <main id="inhoud">
 <section class="hero"><div class="wrap">
 <p class="eyebrow">${esc(index.eyebrow)}</p>
