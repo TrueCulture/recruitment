@@ -31,7 +31,7 @@ try {
 // A normal phone browser: the site treats "headless" browsers as crawlers and would not count them.
 const PHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
 const DESKTOP = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
-const PATH = '/werk/promotor-straatwerving-leeuwarden';
+const PATH = '/werk/promotor-straatwerving-friesland';
 
 let server;
 let browser;
@@ -73,7 +73,7 @@ test('on a phone the apply button is visible without scrolling, in every variant
   // What the browser of a common phone shows (390x664), an older iPhone (375x548), a small Android phone
   // (360x560) and the smallest screen still in use (320x480), each with the browser's own bars in place.
   const screens = [{ width: 390, height: 664 }, { width: 375, height: 548 }, { width: 360, height: 560 }, { width: 320, height: 480 }];
-  const paths = ['/werk/promotor-deur-aan-deur-leeuwarden', '/werk/promotor-straatwerving-groningen', '/werk/promotor-events-en-in-store-leeuwarden'];
+  const paths = ['/werk/promotor-deur-aan-deur-friesland', '/werk/promotor-straatwerving-groningen', '/werk/promotor-events-en-in-store-drenthe'];
   const ends = {};
   try {
     for (const key of variantKeys) {
@@ -142,13 +142,13 @@ test('the overview lets a visitor pick a vacancy, apply right away or ask a ques
 
 test('the visit is measured: view, reading half, opening a question and clicking apply', { skip: !chromium }, async () => {
   await fetch(`${base}/__events`, { method: 'DELETE' });
-  const { context, page } = await open({ width: 390, height: 844 }, PHONE, `${PATH}?utm_source=indeed&utm_medium=jobboard&utm_content=indeed-straatwerving-leeuwarden`);
+  const { context, page } = await open({ width: 390, height: 844 }, PHONE, `${PATH}?utm_source=indeed&utm_medium=jobboard&utm_content=indeed-straatwerving-friesland`);
 
   const [view] = await waitForEvent('view');
-  assert.equal(view.l, 'promotor-straatwerving-leeuwarden');
+  assert.equal(view.l, 'promotor-straatwerving-friesland');
   assert.equal(view.r, 'straatwerving');
   assert.equal(view.source, 'indeed');
-  assert.equal(view.content, 'indeed-straatwerving-leeuwarden');
+  assert.equal(view.content, 'indeed-straatwerving-friesland');
   assert.equal(view.device, 'mobile');
   assert.match(view.v, /^[0-9a-f-]{36}$/);
 
@@ -166,7 +166,7 @@ test('the visit is measured: view, reading half, opening a question and clicking
   const stickyApply = page.locator('.sticky a[data-t="cta_click"]');
   const target = new URL(await stickyApply.getAttribute('href'));
   assert.equal(target.searchParams.get('utm_source'), 'indeed');
-  assert.match(target.searchParams.get('utm_content'), new RegExp(`^(${variantKeys.join('|')})-indeed-straatwerving-leeuwarden$`));
+  assert.match(target.searchParams.get('utm_content'), new RegExp(`^(${variantKeys.join('|')})-indeed-straatwerving-friesland$`));
   await stickyApply.click();
   await page.waitForURL(/trueculture\.nl\/solliciteren/);
   const [click] = await waitForEvent('cta_click');
@@ -181,7 +181,7 @@ test('the WhatsApp button opens a chat with a question about this vacancy', { sk
   const link = page.locator('.hero a[data-t="wa_click"]');
   const href = new URL(await link.getAttribute('href'));
   assert.equal(href.origin + href.pathname, 'https://wa.me/31642787443');
-  assert.equal(href.searchParams.get('text'), 'Hoi! Ik zag de vacature Promotor straatwerving in Leeuwarden en heb een vraag.');
+  assert.equal(href.searchParams.get('text'), 'Hoi! Ik zag de vacature Promotor straatwerving in Friesland en heb een vraag.');
   const [popup] = await Promise.all([context.waitForEvent('page'), link.click()]);
   await popup.close();
   const [click] = await waitForEvent('wa_click');

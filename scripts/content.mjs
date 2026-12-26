@@ -147,7 +147,7 @@ function pageAsText(content) {
     if (s.type === 'text') out.push(...(s.style === 'box' ? ['(opvallend blok met een gele rand)'] : []), ...s.body);
     if (s.type === 'list') out.push(...s.items.map((i) => `- ${i}`));
     if (s.type === 'steps') out.push(...s.items.map((i, n) => `${n + 1}. ${i.title}: ${i.text}`));
-    if (s.type === 'faq') out.push(...s.items.map((i) => `V: ${i.q}\nA: ${i.a}`));
+    if (s.type === 'faq') out.push(...s.items.map((i) => `V: ${i.q}\nA: ${i.a}`), ...(s.note ? [`[onder de vragen] ${s.note}`] : []));
   }
   out.push('', `[slotblok] ${content.closing.heading} ${content.closing.text}`);
   return out.join('\n');
@@ -182,13 +182,24 @@ export function packet(selection = []) {
     `[boven de kop] ${settings['site.index'].eyebrow}`,
     `[kop] ${settings['site.index'].h1}`,
     `[intro] ${settings['site.index'].intro}`,
-    '[daaronder] per functie een kaart met de tekst van de overzichtspagina en een knop per plaats',
+    `[link onder de intro, naar het blok onderaan] ${settings['site.index'].jump}`,
+    '[daaronder] per functie een kaart met de tekst van de overzichtspagina en een knop per regio',
     `[blok onder de kaarten] ${settings['site.index'].apply_heading} ${settings['site.index'].apply_text}`,
-    `[knop] ${settings['site.index'].cta}   [tweede knop] ${settings['site.index'].whatsapp}   [rechtsboven, WhatsApp] ${settings['site.index'].whatsapp_short}`,
-    `[onder de knop] ${settings['site.index'].cta_note}`,
+    `[knop] ${settings['site.index'].cta}   [direct onder de knop] ${settings['site.index'].cta_note}   [tweede knop] ${settings['site.index'].whatsapp}   [rechtsboven, WhatsApp] ${settings['site.index'].whatsapp_short}`,
     '',
     '## Voettekst op elke pagina (geen eigen item; meld problemen bij de vacaturepagina\'s)',
+    `[kolom 1] ${settings['site.company'].name}: ${settings['site.company'].tagline}`,
+    '[kolom 3] Alle vacatures / trueculture.nl / Privacyverklaring van trueculture.nl',
     measureNotice(settings['site.company']),
+    '',
+    '## Vaste teksten van de site (staan in site/lib/render.js, niet in de hash; meld problemen bij de vacaturepagina\'s)',
+    '[bovenbalk] knop "Solliciteer"   [kruimelpad] Vacatures / functie / regio',
+    '[regel boven "Goed om te weten"] Veelgestelde vragen',
+    '[eerste scherm, volgorde op een telefoon] sollicitatieknop, direct daaronder de regel "Geen cv nodig. We bellen je binnen 24 uur.", daaronder de WhatsApp-knop',
+    '[plakbalk onderaan op een telefoon] sollicitatieknop en een WhatsApp-knop (voorgelezen als "Stel je vraag via WhatsApp")',
+    `[vooringevuld WhatsApp-bericht] ${settings['site.apply'].whatsapp_text} / ${settings['site.index'].whatsapp_text}`,
+    '[pagina bestaat niet] Deze pagina bestaat niet. De vacature die je zoekt is er niet (meer). Bekijk de vacatures die nu openstaan.',
+    '[geen vacatures] Er staan op dit moment geen vacatures open. Kijk binnenkort nog eens.',
     '',
   ];
   for (const r of roles) {

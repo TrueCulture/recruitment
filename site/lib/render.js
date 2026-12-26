@@ -124,7 +124,8 @@ export function jobPostingJsonLd({ settings, role, landing, content, pageUrl, or
     },
     jobLocation: {
       '@type': 'Place',
-      address: { '@type': 'PostalAddress', addressLocality: landing.city, addressRegion: landing.region, addressCountry: 'NL' },
+      // A page for a province names no town: where the teams go within it is not published.
+      address: { '@type': 'PostalAddress', ...(landing.city !== landing.region ? { addressLocality: landing.city } : {}), addressRegion: landing.region, addressCountry: 'NL' },
     },
     // Only claim "apply on this site" when the form really is on the same site as the page.
     ...(applyHost === new URL(pageUrl).host ? { directApply: true } : {}),
@@ -171,8 +172,15 @@ ${cta ?? ''}
  * VISITOR_COOKIE and SOURCE_COOKIE in api/app.js), nothing stored that names a person, and no measuring at
  * all for browsers that ask not to be followed.
  */
+/** The line above the headline: a word with a hyphen ("in-store") and the place never break in two. */
+const eyebrowHtml = (text) => {
+  const [job, place] = String(text).split(' · ');
+  const keep = (part) => esc(part).replace(/\S*-\S*/g, (word) => `<span class="nb">${word}</span>`);
+  return place ? `${keep(job)} · <span class="nb">${esc(place)}</span>` : keep(job);
+};
+
 export const measureNotice = (company) =>
-  `We meten hoe deze pagina's worden gebruikt, zodat we ze kunnen verbeteren: welke pagina je bekijkt, hoe ver je leest, op welke knoppen en vragen je klikt, of je een telefoon of computer gebruikt en via welke link je kwam. Je ziet één van de versies van een pagina die we met elkaar vergelijken. Daarvoor plaatsen we twee cookies: één met een willekeurig nummer (90 dagen) en één die onthoudt via welke link je kwam (tot je de browser sluit). In die meting staat geen naam, e-mailadres of IP-adres, en er zijn geen advertentie- of volgcookies van andere partijen. Vraagt je browser om niet gevolgd te worden, dan meten we niets en plaatsen we geen cookies. Je gegevens vul je pas in op het sollicitatieformulier van ${company.short || company.name}.`;
+  `We meten hoe deze pagina's worden gebruikt, zodat we ze kunnen verbeteren: welke pagina je bekijkt, hoe ver je leest, op welke knoppen en vragen je klikt, of je een telefoon of computer gebruikt en via welke link je kwam. Je ziet één van de versies van een pagina die we met elkaar vergelijken. Daarvoor plaatsen we twee cookies: één met een willekeurig nummer (90 dagen) en één die onthoudt via welke link je kwam (tot je de browser sluit). In die meting staat geen naam, e-mailadres of IP-adres, en er zijn geen advertentie- of volgcookies van andere partijen. Vraagt je browser om niet gevolgd te worden, dan meten we niets en plaatsen we geen cookies. We bewaren deze metingen 12 maanden. Solliciteer je, dan geven we aan het sollicitatieformulier door via welke pagina, versie en link je kwam. Je gegevens vul je pas in op het sollicitatieformulier van ${company.short || company.name}. Vragen over deze meting? Mail of app ons.`;
 
 function footer(settings) {
   const c = settings.company;
@@ -180,7 +188,7 @@ function footer(settings) {
 <div class="cols">
 <div><strong>${esc(c.name)}</strong><p>${esc(c.tagline)}</p></div>
 <div><strong>Contact</strong><p><a href="mailto:${esc(c.email)}">${esc(c.email)}</a><br><a href="tel:${esc(c.phone)}">${esc(c.phone_display)}</a></p></div>
-<div><strong>Meer weten</strong><p><a href="/werk">Alle vacatures</a><br><a href="${esc(c.url)}">${esc(c.url.replace(/^https?:\/\//, ''))}</a><br><a href="${esc(c.privacy_url)}">Privacyverklaring</a></p></div>
+<div><strong>Meer weten</strong><p><a href="/werk">Alle vacatures</a><br><a href="${esc(c.url)}">${esc(c.url.replace(/^https?:\/\//, ''))}</a><br><a href="${esc(c.privacy_url)}">Privacyverklaring van trueculture.nl</a></p></div>
 </div>
 <p class="fine">${esc(measureNotice(c))}</p>
 <p class="fine">© ${new Date().getFullYear()} ${esc(c.name)}</p>
@@ -256,6 +264,7 @@ ${section.intro ? `<p class="sub">${esc(section.intro)}</p>` : ''}
 <div class="faq">${(section.items ?? [])
         .map((f, n) => `<details data-q="${n + 1}"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`)
         .join('')}</div>
+${section.note ? `<p class="faq-note">${esc(section.note)}</p>` : ''}
 </div></section>`);
     }
   }
@@ -277,10 +286,9 @@ ${topBar(settings, `<a class="btn btn-primary btn-sm" href="${esc(apply)}" data-
 <section class="hero"><div class="wrap hero-grid">
 <div>
 <nav class="crumbs" aria-label="Kruimelpad"><a href="/werk">Vacatures</a> / ${esc(role.name)} / ${esc(landing.city)}</nav>
-<h1><span class="eyebrow">${esc(hero.eyebrow || `${role.job_title} · ${landing.city}`)}</span> ${rich(hero.h1 || role.job_title)}</h1>
+<h1><span class="eyebrow">${eyebrowHtml(hero.eyebrow || `${role.job_title} · ${landing.city}`)}</span> ${rich(hero.h1 || role.job_title)}</h1>
 <p class="lead">${rich(hero.intro || '')}</p>
-<div class="actions">${applyButton('hero', 'btn btn-primary', ' data-first-cta')}${whatsappButton('hero')}</div>
-${hero.cta_note ? `<p class="note">${esc(hero.cta_note)}</p>` : ''}
+<div class="actions">${applyButton('hero', 'btn btn-primary', ' data-first-cta')}${hero.cta_note ? `<p class="note">${esc(hero.cta_note)}</p>` : ''}${whatsappButton('hero')}</div>
 <ul class="trust">${(content.trust ?? []).map((t) => `<li>${ICON.check}${esc(t)}</li>`).join('')}</ul>
 </div>
 <dl class="facts" aria-label="De vacature in het kort">${(content.facts ?? []).map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join('')}</dl>
@@ -315,7 +323,7 @@ export function renderIndex({ site, origin, controlByRole, attribution, track, n
       return `<article class="role"><h2 style="font-size:2rem">${esc(role.name)}</h2>
 <p>${esc(card.text || '')}</p>
 <ul class="cities">${landings
-        .map((l) => `<li><a class="btn btn-ghost btn-sm" href="/werk/${esc(l.slug)}" data-t="nav_click" data-pos="index">${esc(l.city)} ${ICON.arrow}</a></li>`)
+        .map((l) => `<li><a class="btn btn-ghost btn-sm" href="/werk/${esc(l.slug)}" data-t="nav_click" data-pos="index" aria-label="${esc(role.name)} in ${esc(l.city)}">${esc(l.city)} ${ICON.arrow}</a></li>`)
         .join('')}</ul></article>`;
     })
     .join('');
@@ -323,17 +331,17 @@ export function renderIndex({ site, origin, controlByRole, attribution, track, n
   return `${head({ title: index.seo.title, description: index.seo.description, canonical: `${origin}/werk`, origin })}
 <body>
 <a class="skip" href="#inhoud">Naar inhoud</a>
-${topBar(settings, `<a class="btn btn-ghost btn-sm" href="${esc(whatsapp)}" target="_blank" rel="noopener" data-t="wa_click" data-pos="index-top" aria-label="Stel je vraag via WhatsApp">${ICON.whatsapp} ${esc(index.whatsapp_short || 'App ons')}</a>`)}
+${topBar(settings, `<a class="btn btn-ghost btn-sm" href="${esc(whatsapp)}" target="_blank" rel="noopener" data-t="wa_click" data-pos="index-top" aria-label="App ons: stel je vraag via WhatsApp">${ICON.whatsapp} ${esc(index.whatsapp_short || 'App ons')}</a>`)}
 <main id="inhoud">
 <section class="hero"><div class="wrap">
 <p class="eyebrow">${esc(index.eyebrow)}</p>
 <h1>${rich(index.h1)}</h1>
 <p class="lead">${rich(index.intro)}</p>
+${cards && index.jump ? `<p class="jump"><a href="#solliciteer">${esc(index.jump)}</a></p>` : ''}
 ${cards ? `<div class="roles">${cards}</div>` : '<p class="lead">Er staan op dit moment geen vacatures open. Kijk binnenkort nog eens.</p>'}
-${cards ? `<div class="undecided"><h2>${esc(index.apply_heading || 'Weet je nog niet welke functie?')}</h2>
+${cards ? `<div class="undecided" id="solliciteer"><h2>${esc(index.apply_heading || 'Twijfel je nog over de functie?')}</h2>
 <p class="sub">${esc(index.apply_text || 'Solliciteer in 2 minuten. In het eerste gesprek kijken we samen wat bij je past.')}</p>
-<div class="actions"><a class="btn btn-primary" href="${esc(apply)}" data-t="cta_click" data-pos="index">${esc(index.cta || 'Solliciteer in 2 minuten')} ${ICON.arrow}</a><a class="btn btn-ghost" href="${esc(whatsapp)}" target="_blank" rel="noopener" data-t="wa_click" data-pos="index">${ICON.whatsapp} ${esc(index.whatsapp || 'Eerst een vraag? App ons')}</a></div>
-<p class="note">${esc(index.cta_note || 'Geen cv nodig. We bellen je binnen 24 uur.')}</p></div>` : ''}
+<div class="actions"><a class="btn btn-primary" href="${esc(apply)}" data-t="cta_click" data-pos="index">${esc(index.cta || 'Solliciteer in 2 minuten')} ${ICON.arrow}</a><p class="note">${esc(index.cta_note || 'Geen cv nodig. We bellen je binnen 24 uur.')}</p><a class="btn btn-ghost" href="${esc(whatsapp)}" target="_blank" rel="noopener" data-t="wa_click" data-pos="index">${ICON.whatsapp} ${esc(index.whatsapp || 'Eerst een vraag? App ons')}</a></div></div>` : ''}
 </div></section>
 </main>
 ${footer(settings)}
@@ -380,7 +388,7 @@ export function selfCheck({ site, origin }) {
         continue;
       }
       const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
-      if (!/<h1><span class="eyebrow">[^<]*\S[^<]*<\/span>\s*[^<\s]/.test(text)) fail(variant.key, 'kop ontbreekt');
+      if (!/<h1><span class="eyebrow">(?:[^<]+|<span class="nb">[^<]+<\/span>)+<\/span>\s*[^<\s]/.test(text)) fail(variant.key, 'kop ontbreekt');
       if (/\{(stad|provincie|functie)\}/.test(text)) fail(variant.key, 'een invulplek is niet ingevuld');
       if (!text.includes(landing.city)) fail(variant.key, 'de plaats staat niet op de pagina');
       const apply = /href="([^"]+)" data-t="cta_click" data-pos="hero"/.exec(text)?.[1]?.replaceAll('&amp;', '&');
@@ -395,7 +403,7 @@ export function selfCheck({ site, origin }) {
       try {
         const job = JSON.parse(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/.exec(html)[1]);
         for (const field of ['title', 'description', 'datePosted', 'hiringOrganization', 'jobLocation']) if (!job[field]) fail(variant.key, `vacaturegegevens voor zoekmachines missen ${field}`);
-        if (job.jobLocation?.address?.addressLocality !== landing.city) fail(variant.key, 'vacaturegegevens voor zoekmachines noemen een andere plaats');
+        if (job.jobLocation?.address?.addressRegion !== landing.region) fail(variant.key, 'vacaturegegevens voor zoekmachines noemen een andere regio');
       } catch {
         fail(variant.key, 'vacaturegegevens voor zoekmachines ontbreken of zijn ongeldig');
       }

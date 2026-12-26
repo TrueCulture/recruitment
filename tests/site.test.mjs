@@ -50,7 +50,7 @@ test('a vacancy page shows the vacancy for that city', async () => {
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /<title>Vacature promotor deur-aan-deur in Groningen \| True Culture<\/title>/);
-  assert.match(html, /<h1><span class="eyebrow">Promotor deur-aan-deur · Groningen<\/span> [^<]+<em>[^<]+<\/em><\/h1>/, 'the main heading names the job and the city');
+  assert.match(html, /<h1><span class="eyebrow">Promotor <span class="nb">deur-aan-deur<\/span> · <span class="nb">Groningen<\/span><\/span> [^<]+<em>[^<]+<\/em><\/h1>/, 'the main heading names the job and the city');
   assert.ok(['A', 'B'].some((key) => html.includes(introOf(key))), 'the intro, with the city filled in');
   assert.doesNotMatch(html, /\{(stad|provincie|functie)\}/, 'every placeholder is filled in');
   assert.match(html, /<link rel="canonical" href="http:\/\/127\.0\.0\.1:\d+\/werk\/promotor-deur-aan-deur-groningen">/);
@@ -121,7 +121,7 @@ test('visitors are split evenly over the variants', () => {
   assert.equal(pickVariant(variants.map((v) => ({ ...v, weight: v.key === 'A' ? 0 : 1 })), 'x', 'werk').key, 'B', 'weight 0 gets no visitors');
 });
 
-test('crawlers get the control variant, no cookies and are not counted', async () => {
+test('crawlers get a variant by chance like a new visitor, no cookies, and are not counted', async () => {
   const crawlers = [
     'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
     'Mozilla/5.0 (compatible; IndeedBot 1.1)',
@@ -134,7 +134,7 @@ test('crawlers get the control variant, no cookies and are not counted', async (
     const response = await get(PAGE, { 'user-agent': agent });
     const html = await response.text();
     assert.equal(response.headers.getSetCookie().length, 0, agent);
-    assert.ok(html.includes(headline('A')), `${agent} sees variant A`);
+    assert.ok(['A', 'B'].some((key) => html.includes(headline(key))), `${agent} sees one of the live variants`);
     assert.match(html, /"track":false/);
   }
 });
@@ -179,14 +179,16 @@ test('the footer says what is measured, and matches the cookies the site sets', 
 });
 
 test('the page describes one vacancy in one city to search engines', async () => {
-  const html = await (await get(PAGE, { 'user-agent': 'Googlebot' })).text();
+  const html = await (await get(PAGE, { dnt: '1' })).text();
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/gs)].map((m) => JSON.parse(m[1]));
   assert.equal(blocks.length, 1);
   const job = blocks[0];
   assert.equal(job['@type'], 'JobPosting');
   assert.equal(job.title, 'Promotor deur-aan-deur', 'the plain job title, without city, pay or slogans');
   assert.equal(job.hiringOrganization.name, 'True Culture Marketing');
-  assert.deepEqual(job.jobLocation.address, { '@type': 'PostalAddress', addressLocality: 'Groningen', addressRegion: 'Groningen', addressCountry: 'NL' });
+  assert.deepEqual(job.jobLocation.address, { '@type': 'PostalAddress', addressRegion: 'Groningen', addressCountry: 'NL' }, 'a page for a province names no town');
+  const town = await (await get('/werk/promotor-deur-aan-deur-leeuwarden', { dnt: '1' })).text();
+  assert.deepEqual(JSON.parse(/<script type="application\/ld\+json">(.+?)<\/script>/s.exec(town)[1]).jobLocation.address, { '@type': 'PostalAddress', addressLocality: 'Leeuwarden', addressRegion: 'Friesland', addressCountry: 'NL' }, 'a page for a town names it');
   assert.deepEqual(job.employmentType, ['PART_TIME', 'FULL_TIME']);
   assert.equal(job.datePosted, '2026-12-26');
   assert.equal(job.identifier.value, 'promotor-deur-aan-deur-groningen');
@@ -238,7 +240,7 @@ test('what you earn is shown as a block of its own, above the lists', async () =
     assert.ok(box > 0, 'the block is there');
     assert.ok(box < html.indexOf('<div class="cards">'), 'above the lists');
     assert.match(html.slice(box, box + 400), /<h2>Wat je verdient<\/h2>\s*<div class="prose sub"><p>Je verdient per resultaat\.<\/p>/);
-    const job = JSON.parse(/<script type="application\/ld\+json">(.+?)<\/script>/s.exec(await (await get(PAGE, { 'user-agent': 'Googlebot' })).text())[1]);
+    const job = JSON.parse(/<script type="application\/ld\+json">(.+?)<\/script>/s.exec(await (await get(PAGE, { dnt: '1' })).text())[1]);
     assert.ok(job.description.includes('rekenen we samen uit wat realistisch is'), 'search engines get the same explanation');
   } finally {
     writeFileSync(fixturePath, original);
@@ -275,7 +277,7 @@ test('text from the database cannot inject markup', async () => {
   variant.content.seo.title = '</title><script>alert(2)</script>';
   writeFileSync(fixturePath, JSON.stringify(hostile));
   try {
-    const html = await (await get(PAGE, { 'user-agent': 'Googlebot' })).text();
+    const html = await (await get(PAGE, { dnt: '1' })).text();
     assert.doesNotMatch(html, /<img src=x|<svg onload|<script>alert/);
     assert.match(html, /&lt;img src=x onerror=alert\(1\)&gt; <em>veilig<\/em>/);
     const jsonLd = /<script type="application\/ld\+json">(.+?)<\/script>/s.exec(html)[1];
@@ -348,10 +350,19 @@ test('the tracker stores page events of real visitors only', async () => {
   assert.equal((await fetch(`${base}/werk/t`)).status, 405);
 });
 
-test('the job feed lists every live vacancy once, in the format job boards read', async () => {
-  const response = await get('/werk/feed/indeed.xml', { 'user-agent': 'Indeed' });
-  assert.match(response.headers.get('content-type'), /application\/xml/);
-  const xml = await response.text();
+test('the job feed is off until it is switched on, and then lists every live vacancy once', async () => {
+  assert.equal((await get('/werk/feed/indeed.xml', { 'user-agent': 'Indeed' })).status, 404, 'off: job boards need facts the company has not given yet');
+  const withFeed = JSON.parse(original);
+  withFeed.settings['site.feeds'] = { indeed: true };
+  writeFileSync(fixturePath, JSON.stringify(withFeed));
+  let xml;
+  try {
+    const response = await get('/werk/feed/indeed.xml', { 'user-agent': 'Indeed' });
+    assert.match(response.headers.get('content-type'), /application\/xml/);
+    xml = await response.text();
+  } finally {
+    writeFileSync(fixturePath, original);
+  }
   const jobs = xml.split('<job>').slice(1);
   assert.equal(jobs.length, 9);
   const references = new Set();

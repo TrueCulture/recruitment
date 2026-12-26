@@ -133,7 +133,7 @@ export function checkPost(post) {
     if (!String(c.link_path ?? '').includes(`utm_content=${post.code}`)) problems.push('link_path: de code van de post ontbreekt in utm_content, dan is het resultaat niet te meten');
     const hook = String(c.text ?? '').split('\n')[0];
     if (hook.length > 140) problems.push(`text: de eerste regel is ${hook.length} tekens; boven de 140 valt hij weg achter "meer weergeven"`);
-    if ((String(c.text ?? '').match(/#/g) ?? []).length > 4) problems.push('text: maximaal 4 hashtags');
+    if ((String(c.text ?? '').match(/#/g) ?? []).length > 3) problems.push('text: maximaal 3 hashtags');
   } else if (post?.kind === 'profile') {
     need('tagline', 120);
     need('about', 2000, 300);

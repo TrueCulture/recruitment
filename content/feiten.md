@@ -41,9 +41,15 @@ van onze opdrachtgevers en je helpt mensen om klant te worden."
 Teamleider is geen vacature voor buitenstaanders: het is een doorgroeistap voor wie al een tijd bij het
 bedrijf werkt en goede resultaten haalt.
 
-Vacatureplaatsen op de site: Groningen (Groningen), Leeuwarden (Friesland), Assen (Drenthe). Over het
-werkgebied zegt de site: "In Groningen, Friesland en Drenthe. Je werkt met je team op wisselende locaties:
-in woonwijken, in winkelstraten en op evenementen." Hoe ver je van de vacatureplaats werkt, staat er niet.
+Werkgebied: "In Groningen, Friesland en Drenthe. Je werkt met je team op wisselende locaties: in woonwijken,
+in winkelstraten en op evenementen." Dat zijn de drie provincies; daarom staat er één vacaturepagina per
+functie en provincie.
+
+Plaatsen: in de vacaturegegevens voor Google noemt de site Groningen, Leeuwarden en Assen, maar in de
+broncode staat dat dit een voorlopige invulling is ("Placeholder work areas, one per province; adjust them
+in the dashboard to where the teams actually go"). Leeuwarden en Assen zijn dus NIET bevestigd: noem ze
+nergens als plaats waar gewerkt wordt, en maak pas een pagina voor een plaats als het bedrijf heeft
+bevestigd waar de teams op pad gaan (vraag in de backlog).
 
 ## Wat het bedrijf vraagt
 
@@ -75,7 +81,8 @@ in woonwijken, in winkelstraten en op evenementen." Hoe ver je van de vacaturepl
 ## Solliciteren
 
 1. Formulier van 2 minuten: naam, telefoonnummer, e-mailadres, woonplaats, aantal dagen per week. Geen cv
-   of motivatiebrief. "Het duurt maar 2 minuten en je zit nergens aan vast."
+   of motivatiebrief. "Het duurt maar 2 minuten en je zit nergens aan vast." Onder de vragen op de site:
+   "Staat je vraag er niet tussen? Stel hem gerust in het eerste belletje."
 2. Binnen 24 uur belt het bedrijf: "We vertellen je hoe het werk eruitziet, hoe je verdient en welke
    projecten er lopen. Je kunt al je vragen stellen."
 3. Kennismaking: "We spreken af om kennis te maken en kijken samen of het werk en het team bij je passen."

@@ -42,7 +42,7 @@ em{font-style:normal;color:var(--accent)}
 .crumbs a{text-decoration:none}
 .crumbs a:hover{text-decoration:underline}
 .eyebrow{display:inline-flex;align-items:center;gap:.5rem;margin-bottom:1rem;padding:.35rem .8rem;border:1px solid var(--line);border-radius:999px;background:var(--ink2);font-size:.8125rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
-h1 .eyebrow{display:flex;width:fit-content;font:600 .8125rem/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-stretch:normal;font-variation-settings:normal;letter-spacing:.04em}
+h1 .eyebrow{display:block;width:fit-content;font:600 .8125rem/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-stretch:normal;font-variation-settings:normal;letter-spacing:.04em}
 .lead{margin-top:.9rem;max-width:40rem;font-size:1.0625rem;line-height:1.5;color:#e6e6e2}
 .facts{margin:2rem 0 0;padding:0;border:1px solid var(--line);border-radius:1.25rem;background:var(--ink2);overflow:hidden}
 .facts div{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.85rem 1.1rem}
@@ -52,6 +52,11 @@ h1 .eyebrow{display:flex;width:fit-content;font:600 .8125rem/1.6 Inter,system-ui
 .actions{display:flex;flex-direction:column;gap:.75rem;margin-top:1.25rem}
 .actions .btn{width:100%}
 .note{margin-top:.85rem;font-size:.9375rem;color:var(--muted)}
+.actions .note{margin:0}
+.nb{white-space:nowrap}
+.jump{margin-top:1rem}
+.jump a{color:var(--accent);font-weight:600}
+.faq-note{margin-top:1.5rem;max-width:42rem;color:#33332f}
 .trust{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:1.5rem 0 0;padding:0;list-style:none;font-size:.9375rem;font-weight:500}
 .trust li{display:inline-flex;align-items:center;gap:.45rem}
 .trust svg{color:var(--accent);flex:none}
@@ -62,7 +67,7 @@ section{padding:3.5rem 0}
 .light .sub{color:var(--muted-dark)}
 .dark2{background:var(--ink2)}
 .kicker{margin-bottom:.6rem;font-size:.8125rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.light .kicker{color:#8a6f00}
+.light .kicker{color:#7a6200}
 .sub{margin-top:1rem;max-width:42rem;color:var(--muted)}
 .prose{max-width:42rem}
 .prose p+p{margin-top:1rem}
@@ -115,8 +120,8 @@ footer strong{color:var(--paper)}
 .has-sticky footer{padding-bottom:7rem}
 
 /* Sticky apply bar on phones */
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:.6rem;padding:.75rem var(--pad) calc(.75rem + env(safe-area-inset-bottom));background:rgba(5,5,5,.96);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .2s}
-.sticky.show{transform:none}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;visibility:hidden;display:flex;gap:.6rem;padding:.75rem var(--pad) calc(.75rem + env(safe-area-inset-bottom));background:rgba(5,5,5,.96);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .2s}
+.sticky.show{transform:none;visibility:visible}
 .sticky .btn-primary{flex:1}
 .sticky .btn-wa{flex:none;width:3.5rem;padding:0;background:var(--wa);color:#fff}
 .sticky .btn-wa:hover{background:var(--wa-h)}
@@ -141,6 +146,7 @@ footer strong{color:var(--paper)}
   .lead{font-size:1.125rem;line-height:1.6}
   section{padding:5.5rem 0}
   .actions{flex-direction:row;flex-wrap:wrap}
+.actions .note{order:3;flex-basis:100%}
   .actions .btn{width:auto}
   .cards{grid-template-columns:repeat(3,1fr)}
   .steps{grid-template-columns:repeat(2,1fr)}

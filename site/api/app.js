@@ -142,6 +142,8 @@ export default async function handler(req, res) {
       return send(res, 200, sitemap(site, origin), { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=600' });
     }
     if (path === '/werk/feed/indeed.xml') {
+      // Off until the company has given what Indeed asks for work on commission (setting 'site.feeds').
+      if (site.settings?.['site.feeds']?.indeed !== true) return send(res, 404, 'Not found', { 'Content-Type': 'text/plain; charset=utf-8' });
       return send(res, 200, indeedFeed(site, origin), { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=600' });
     }
     if (path === '/werk/gezondheid') {
@@ -157,6 +159,7 @@ export default async function handler(req, res) {
     }
 
     const bot = untracked(req);
+    const robot = isBot(req.headers['user-agent']);
     const setCookies = [];
     let visitor = cookies[VISITOR_COOKIE];
     if (!bot && !isVisitorId(visitor)) {
@@ -184,7 +187,10 @@ export default async function handler(req, res) {
     const live = site.variants.filter((v) => v.role_slug === role.slug && v.status === 'live');
     const control = live.find((v) => v.is_control) ?? live.sort((a, b) => a.key.localeCompare(b.key))[0];
     // One salt for all roles: a visitor who looks at several vacancies keeps seeing the same variant letter.
-    const variant = preview ?? (bot ? control : pickVariant(live, visitor, 'werk')) ?? control;
+    // A search robot gets a variant by chance, like a first-time visitor: always showing robots one version
+    // while visitors may see another is what search engines call cloaking. A browser that asks not to be
+    // followed has no visitor number, so it gets the control.
+    const variant = preview ?? (robot ? pickVariant(live, newVisitorId(), 'werk') : bot ? control : pickVariant(live, visitor, 'werk')) ?? control;
     // A page without a live variant is not published; it can only be opened as a preview.
     if (!variant || (!preview && landing.status !== 'live')) {
       return html(res, 404, renderMessage({ site, origin, status: 404, title: 'Deze pagina bestaat niet', text: 'De vacature die je zoekt is er niet (meer). Bekijk de vacatures die nu openstaan.' }), nonce);
