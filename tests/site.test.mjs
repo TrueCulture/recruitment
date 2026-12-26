@@ -1,0 +1,291 @@
+// Checks the vacancy site through its real request handler, with the content of tests/fixture.json.
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const root = new URL('..', import.meta.url).pathname;
+const fixturePath = join(mkdtempSync(join(tmpdir(), 'tcw-')), 'fixture.json');
+const original = readFileSync(join(root, 'tests/fixture.json'), 'utf8');
+writeFileSync(fixturePath, original);
+process.env.TCW_FIXTURE = fixturePath;
+delete process.env.SITE_ORIGIN;
+
+const { default: handler } = await import('../site/api/app.js');
+const { fixtureEvents } = await import('../site/lib/data.js');
+const { pickVariant } = await import('../site/lib/util.js');
+
+const BROWSER = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
+const fixture = JSON.parse(original);
+const PAGE = '/werk/promotor-deur-aan-deur-groningen';
+
+let server;
+let base;
+before(async () => {
+  server = createServer((req, res) => handler(req, res));
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  base = `http://127.0.0.1:${server.address().port}`;
+});
+after(() => server.close());
+
+const get = (path, headers = {}) => fetch(base + path, { redirect: 'manual', headers: { 'user-agent': BROWSER, ...headers } });
+const visitorOf = (response) => /tcw=([0-9a-f]{18})/.exec(response.headers.getSetCookie().join(';'))?.[1];
+const applyLink = (html) => new URL(/<a class="btn btn-primary" href="([^"]+)" data-t="cta_click" data-pos="hero"/.exec(html)[1].replaceAll('&amp;', '&'));
+
+test('a vacancy page shows the vacancy for that city', async () => {
+  const response = await get(PAGE);
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /<title>Vacature promotor deur-aan-deur in Groningen \| True Culture<\/title>/);
+  assert.match(html, /<h1>.+<\/h1>/);
+  assert.match(html, /in of rond Groningen woont/);
+  assert.doesNotMatch(html, /\{(stad|provincie|functie)\}/, 'every placeholder is filled in');
+  assert.match(html, /<link rel="canonical" href="http:\/\/127\.0\.0\.1:\d+\/werk\/promotor-deur-aan-deur-groningen">/);
+  assert.equal((html.match(/data-t="cta_click"/g) ?? []).length, 5, 'apply button in the top bar, hero, middle, bottom and sticky bar');
+});
+
+test('the apply button opens the form on trueculture.nl for this vacancy, with where the visitor came from', async () => {
+  const direct = applyLink(await (await get(PAGE)).text());
+  assert.equal(direct.origin + direct.pathname, 'https://trueculture.nl/solliciteren');
+  assert.equal(direct.searchParams.get('vacature'), 'deur-aan-deur');
+  assert.equal(direct.searchParams.get('utm_source'), 'direct');
+  assert.equal(direct.searchParams.get('utm_medium'), 'werk');
+  assert.equal(direct.searchParams.get('utm_campaign'), 'promotor-deur-aan-deur-groningen');
+  assert.match(direct.searchParams.get('utm_content'), /^[AB]$/);
+
+  const tagged = await get(`${PAGE}?utm_source=LinkedIn&utm_medium=social&utm_content=li-post-01`);
+  const link = applyLink(await tagged.text());
+  assert.equal(link.searchParams.get('utm_source'), 'linkedin');
+  assert.equal(link.searchParams.get('utm_medium'), 'social');
+  assert.match(link.searchParams.get('utm_content'), /^[AB]-li-post-01$/);
+  assert.match(tagged.headers.getSetCookie().join(';'), /tcw_src=linkedin%7Csocial%7C%7Cli-post-01/);
+  for (const [name, value] of link.searchParams) assert.ok(value.length <= 60, `${name} fits the 60 characters the form keeps`);
+});
+
+test('the source is remembered for the rest of the visit', async () => {
+  const response = await get('/werk/promotor-straatwerving-assen', { cookie: 'tcw=0123456789abcdef01; tcw_src=indeed%7Cjobboard%7C%7Cfeed' });
+  const link = applyLink(await response.text());
+  assert.equal(link.searchParams.get('utm_source'), 'indeed');
+  assert.equal(link.searchParams.get('utm_medium'), 'jobboard');
+  assert.match(link.searchParams.get('utm_content'), /^[AB]-feed$/);
+});
+
+test('a visitor who arrives from a search engine or another site is labelled by that site', async () => {
+  const google = applyLink(await (await get(PAGE, { referer: 'https://www.google.com/search?q=bijbaan+groningen' })).text());
+  assert.equal(google.searchParams.get('utm_source'), 'google');
+  assert.equal(google.searchParams.get('utm_medium'), 'organic');
+  const indeed = applyLink(await (await get(PAGE, { referer: 'https://nl.indeed.com/viewjob?jk=1' })).text());
+  assert.equal(indeed.searchParams.get('utm_source'), 'indeed');
+  assert.equal(indeed.searchParams.get('utm_medium'), 'referral');
+});
+
+test('a visitor keeps the same variant, on every vacancy', async () => {
+  const seen = new Set();
+  for (let i = 0; i < 12; i++) {
+    const first = await get(PAGE);
+    const visitor = visitorOf(first);
+    assert.ok(visitor, 'a new visitor gets an id');
+    const key = applyLink(await first.text()).searchParams.get('utm_content');
+    seen.add(key);
+    for (const path of [PAGE, '/werk/promotor-straatwerving-leeuwarden', '/werk/promotor-events-en-in-store-assen']) {
+      const again = await get(path, { cookie: `tcw=${visitor}` });
+      assert.equal(again.headers.getSetCookie().filter((c) => c.startsWith('tcw=')).length, 0, 'the id is not replaced');
+      assert.equal(applyLink(await again.text()).searchParams.get('utm_content'), key);
+    }
+  }
+  assert.deepEqual([...seen].sort(), ['A', 'B'], 'both variants are shown');
+});
+
+test('visitors are split evenly over the variants', () => {
+  const variants = fixture.variants.filter((v) => v.role_slug === 'deur-aan-deur');
+  let a = 0;
+  for (let i = 0; i < 4000; i++) if (pickVariant(variants, `visitor-${i}`, 'werk').key === 'A') a++;
+  assert.ok(a > 1850 && a < 2150, `A was chosen ${a} of 4000 times`);
+  const weighted = variants.map((v) => ({ ...v, weight: v.key === 'A' ? 3 : 1 }));
+  let heavy = 0;
+  for (let i = 0; i < 4000; i++) if (pickVariant(weighted, `visitor-${i}`, 'werk').key === 'A') heavy++;
+  assert.ok(heavy > 2850 && heavy < 3150, `with weight 3:1, A was chosen ${heavy} of 4000 times`);
+  assert.equal(pickVariant(variants.map((v) => ({ ...v, weight: v.key === 'A' ? 0 : 1 })), 'x', 'werk').key, 'B', 'weight 0 gets no visitors');
+});
+
+test('crawlers get the control variant, no cookies and are not counted', async () => {
+  for (const agent of ['Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)', 'Mozilla/5.0 (compatible; Indeed/1.0)', 'curl/8.5.0']) {
+    const response = await get(PAGE, { 'user-agent': agent });
+    const html = await response.text();
+    assert.equal(response.headers.getSetCookie().length, 0, agent);
+    assert.match(html, /Jij bepaalt <em>wat je verdient<\/em>/, `${agent} sees variant A`);
+    assert.match(html, /"track":false/);
+  }
+});
+
+test('the page describes one vacancy in one city to search engines', async () => {
+  const html = await (await get(PAGE, { 'user-agent': 'Googlebot' })).text();
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/gs)].map((m) => JSON.parse(m[1]));
+  assert.equal(blocks.length, 1);
+  const job = blocks[0];
+  assert.equal(job['@type'], 'JobPosting');
+  assert.equal(job.title, 'Promotor deur-aan-deur', 'the plain job title, without city, pay or slogans');
+  assert.equal(job.hiringOrganization.name, 'True Culture Marketing');
+  assert.deepEqual(job.jobLocation.address, { '@type': 'PostalAddress', addressLocality: 'Groningen', addressRegion: 'Groningen', addressCountry: 'NL' });
+  assert.deepEqual(job.employmentType, ['PART_TIME', 'FULL_TIME']);
+  assert.equal(job.datePosted, '2026-12-26');
+  assert.equal(job.identifier.value, 'promotor-deur-aan-deur-groningen');
+  assert.equal(job.directApply, undefined, 'the form is on another site, so this is not claimed');
+  assert.equal(job.baseSalary, undefined, 'no pay amount is published, so none is stated');
+  // What search engines read must be on the page too.
+  for (const sentence of ['Aanbellen en gesprekken voeren bij mensen thuis', 'Je spreekt goed Nederlands', 'Per resultaat, zonder plafond']) {
+    assert.ok(job.description.includes(sentence) && html.replace(/<script.+?<\/script>/gs, '').includes(sentence), sentence);
+  }
+});
+
+test('the overview lists every role with its cities', async () => {
+  const response = await get('/werk');
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  for (const landing of fixture.landings) assert.ok(html.includes(`href="/werk/${landing.slug}"`), landing.slug);
+  assert.doesNotMatch(html, /application\/ld\+json/, 'an overview is not a single vacancy');
+  assert.equal((await get('/')).headers.get('location'), '/werk');
+});
+
+test('pages that do not exist say so', async () => {
+  const response = await get('/werk/promotor-onbekend-utrecht');
+  assert.equal(response.status, 404);
+  assert.match(await response.text(), /noindex/);
+  assert.equal((await get('/werk/../../etc/passwd')).status, 404);
+  assert.equal((await fetch(base + PAGE, { method: 'POST' })).status, 405);
+});
+
+test('pages are locked down: scripts only run with the page nonce', async () => {
+  const response = await get(PAGE);
+  const csp = response.headers.get('content-security-policy');
+  const nonce = /script-src 'nonce-([^']+)'/.exec(csp)[1];
+  const html = await response.text();
+  const inline = [...html.matchAll(/<script(?![^>]*ld\+json)([^>]*)>/g)];
+  assert.ok(inline.length >= 2);
+  for (const [, attributes] of inline) assert.ok(attributes.includes(`nonce="${nonce}"`));
+  assert.match(csp, /frame-ancestors 'none'/);
+  assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
+  assert.notEqual(nonce, /script-src 'nonce-([^']+)'/.exec((await get(PAGE)).headers.get('content-security-policy'))[1], 'a new nonce for every page view');
+});
+
+test('text from the database cannot inject markup', async () => {
+  const hostile = JSON.parse(original);
+  const variant = hostile.variants.find((v) => v.role_slug === 'deur-aan-deur' && v.key === 'A');
+  variant.content.hero.h1 = '<img src=x onerror=alert(1)> *veilig*';
+  variant.content.hero.intro = '</p><script>alert(1)</script>';
+  variant.content.sections[1].items[0] = '"><svg onload=alert(1)>';
+  variant.content.seo.title = '</title><script>alert(2)</script>';
+  writeFileSync(fixturePath, JSON.stringify(hostile));
+  try {
+    const html = await (await get(PAGE, { 'user-agent': 'Googlebot' })).text();
+    assert.doesNotMatch(html, /<img src=x|<svg onload|<script>alert/);
+    assert.match(html, /&lt;img src=x onerror=alert\(1\)&gt; <em>veilig<\/em>/);
+    const jsonLd = /<script type="application\/ld\+json">(.+?)<\/script>/s.exec(html)[1];
+    assert.doesNotMatch(jsonLd, /<\/script|<script/i);
+    assert.ok(JSON.parse(jsonLd).description.includes('&lt;/p&gt;&lt;script&gt;'));
+  } finally {
+    writeFileSync(fixturePath, original);
+  }
+});
+
+test('a variant that is not live can be previewed, without being indexed or counted', async () => {
+  const concept = JSON.parse(original);
+  for (const landing of concept.landings) landing.status = 'concept';
+  for (const variant of concept.variants) variant.status = 'concept';
+  writeFileSync(fixturePath, JSON.stringify(concept));
+  try {
+    assert.equal((await get(PAGE)).status, 404, 'a concept page is not public');
+    assert.match(await (await get('/werk')).text(), /geen vacatures open/);
+    const id = concept.variants.find((v) => v.role_slug === 'deur-aan-deur' && v.key === 'B').id;
+    const response = await get(`${PAGE}?v=${id}`);
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.match(html, /Geen ervaring\? <em>Wij leren je het vak<\/em>/);
+    assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
+    assert.match(html, /"preview":true,"track":false/);
+    assert.doesNotMatch(html, /application\/ld\+json/);
+    const health = await (await get('/werk/gezondheid')).json();
+    assert.deepEqual([health.ok, health.live_pages, health.live_variants], [true, 0, 0]);
+    assert.doesNotMatch(await (await get('/werk/feed/indeed.xml')).text(), /<job>/);
+  } finally {
+    writeFileSync(fixturePath, original);
+  }
+});
+
+test('the tracker stores page events of real visitors only', async () => {
+  const post = (body, headers = {}) =>
+    fetch(`${base}/werk/t`, { method: 'POST', body: typeof body === 'string' ? body : JSON.stringify(body), headers: { 'user-agent': BROWSER, 'content-type': 'text/plain', ...headers } });
+  const visitor = 'tcw=0123456789abcdef01; tcw_src=linkedin%7Csocial%7C%7Cli-post-01';
+  const variant = fixture.variants[0].id;
+  fixtureEvents.length = 0;
+
+  assert.equal((await post({ e: 'view', l: 'promotor-deur-aan-deur-groningen', r: 'deur-aan-deur', v: variant })).status, 204);
+  assert.equal(fixtureEvents.length, 0, 'no visitor id, no event');
+  await post({ e: 'view' }, { cookie: visitor, 'user-agent': 'Googlebot' });
+  assert.equal(fixtureEvents.length, 0, 'crawlers are not counted');
+  await post({ e: 'apply' }, { cookie: visitor });
+  await post({ e: 'drop table' }, { cookie: visitor });
+  await post('not json', { cookie: visitor });
+  await post({ e: 'view', l: 'x'.repeat(5000) }, { cookie: visitor });
+  assert.equal(fixtureEvents.length, 0, 'unknown events, applications and oversized bodies are refused');
+
+  await post({ e: 'cta_click', l: 'promotor-deur-aan-deur-groningen', r: 'deur-aan-deur', v: variant, m: { pos: 'hero', extra: 'x' } }, { cookie: visitor });
+  await post({ e: 'faq_open', l: 'promotor-deur-aan-deur-groningen', r: 'deur-aan-deur', v: 'not-a-uuid', m: { q: '3' } }, { cookie: visitor });
+  assert.equal(fixtureEvents.length, 2);
+  assert.deepEqual(fixtureEvents[0], {
+    e: 'cta_click',
+    visitor: '0123456789abcdef01',
+    l: 'promotor-deur-aan-deur-groningen',
+    r: 'deur-aan-deur',
+    v: variant,
+    source: 'linkedin',
+    medium: 'social',
+    campaign: '',
+    content: 'li-post-01',
+    device: 'mobile',
+    m: { pos: 'hero', q: undefined },
+  });
+  assert.equal(fixtureEvents[1].v, null);
+  assert.equal(fixtureEvents[1].m.q, 3);
+  assert.equal((await fetch(`${base}/werk/t`)).status, 405);
+});
+
+test('the job feed lists every live vacancy once, in the format job boards read', async () => {
+  const response = await get('/werk/feed/indeed.xml', { 'user-agent': 'Indeed' });
+  assert.match(response.headers.get('content-type'), /application\/xml/);
+  const xml = await response.text();
+  const jobs = xml.split('<job>').slice(1);
+  assert.equal(jobs.length, 9);
+  const references = new Set();
+  for (const job of jobs) {
+    for (const field of ['title', 'date', 'referencenumber', 'url', 'company', 'city', 'state', 'country', 'description', 'jobtype']) {
+      assert.match(job, new RegExp(`<${field}><!\\[CDATA\\[.+?\\]\\]></${field}>`, 's'), field);
+    }
+    references.add(/<referencenumber><!\[CDATA\[(.+?)\]\]>/.exec(job)[1]);
+    assert.match(job, /<url><!\[CDATA\[http:\/\/127\.0\.0\.1:\d+\/werk\/[a-z-]+\?utm_source=indeed&utm_medium=jobboard&utm_content=feed\]\]><\/url>/);
+    assert.doesNotMatch(job, /\{stad\}/);
+  }
+  assert.equal(references.size, 9, 'every vacancy has its own reference');
+  assert.equal(xml.split('<![CDATA[').length, xml.split(']]>').length, 'every text block is closed');
+});
+
+test('sitemap and robots point search engines to the vacancy pages', async () => {
+  const sitemap = await (await get('/sitemap.xml')).text();
+  assert.equal((sitemap.match(/<loc>/g) ?? []).length, 10);
+  assert.match(sitemap, /<loc>http:\/\/127\.0\.0\.1:\d+\/werk\/promotor-straatwerving-assen<\/loc><lastmod>2026-12-26<\/lastmod>/);
+  const robots = await (await get('/robots.txt')).text();
+  assert.match(robots, /Sitemap: http:\/\/127\.0\.0\.1:\d+\/sitemap\.xml/);
+  assert.match(robots, /Disallow: \/werk\/t/);
+});
+
+test('when the public address is set, links and feeds use it', async () => {
+  process.env.SITE_ORIGIN = 'https://trueculture.nl/';
+  try {
+    assert.match(await (await get(PAGE)).text(), /<link rel="canonical" href="https:\/\/trueculture\.nl\/werk\/promotor-deur-aan-deur-groningen">/);
+    assert.match(await (await get('/sitemap.xml')).text(), /<loc>https:\/\/trueculture\.nl\/werk<\/loc>/);
+  } finally {
+    delete process.env.SITE_ORIGIN;
+  }
+});

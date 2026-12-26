@@ -1,0 +1,253 @@
+// Turns the working copy of the texts (content/vacatures.mjs, content/posts.mjs) into what the other parts need.
+//
+//   node scripts/content.mjs fixture               tests/fixture.json: the site's content for local runs and tests
+//   node scripts/content.mjs hashes                the content hash of every variant and post, to compare with the database
+//   node scripts/content.mjs sql                   db/003_seed.sql: first load of the database, everything as concept
+//   node scripts/content.mjs variant-sql B         statements that put variant B (of every role) in the database
+//   node scripts/content.mjs post-sql [code...]    statements that put posts in the database
+//   node scripts/content.mjs packet review/ronde-1 everything the critic has to judge, in one readable file
+//   node scripts/content.mjs review-sql review/ronde-1/oordeel.json
+//                                                  statements that record a critic round in the database
+import { createHash } from 'node:crypto';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { cities, experiment, goals, hypothesisOf, needs, pathOf, roles, settings, variantContent, variantKeys, variants } from '../content/vacatures.mjs';
+import { posts } from '../content/posts.mjs';
+import { contentHash } from './pgjson.mjs';
+
+const root = new URL('..', import.meta.url).pathname;
+
+/** A stable id from a name, so the local copy and the database use the same ids. */
+function stableId(name) {
+  const h = createHash('md5').update(name).digest('hex');
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-8${h.slice(17, 20)}-${h.slice(20, 32)}`;
+}
+export const variantId = (roleSlug, key) => stableId(`tc-variant:${roleSlug}:${key}`);
+export const postId = (code) => stableId(`tc-post:${code}`);
+const isControl = (key) => Boolean(variants[key].control);
+
+export function buildSite({ status = 'live' } = {}) {
+  const now = '2026-12-26T12:00:00.000Z';
+  return {
+    settings,
+    roles: roles.map((r) => ({ slug: r.slug, name: r.name, job_title: r.job_title, apply_slug: r.apply_slug, employment_types: ['PART_TIME', 'FULL_TIME'], sort_order: r.sort_order })),
+    landings: roles.flatMap((r) =>
+      cities.map((c, i) => ({
+        slug: `${r.landing_prefix}-${c.slug}`,
+        role_slug: r.slug,
+        city: c.city,
+        region: c.region,
+        status,
+        indexable: true,
+        in_feed: true,
+        sort_order: i + 1,
+        published_at: now,
+        updated_at: now,
+      })),
+    ),
+    variants: roles.flatMap((r) =>
+      variantKeys.map((key) => ({ id: variantId(r.slug, key), role_slug: r.slug, key, is_control: isControl(key), weight: 1, status, content: variantContent(r, key) })),
+    ),
+  };
+}
+
+const q = (text) => (text == null ? 'null' : `'${String(text).replace(/'/g, "''")}'`);
+const j = (value) => `$j$${JSON.stringify(value)}$j$::jsonb`;
+
+/**
+ * Statements that put one variant key in the database, for every role. The control is written in full;
+ * every other variant is written as the control plus its changes, which keeps the statement short and
+ * makes it impossible to change more than the hypothesis says. Only concepts are overwritten.
+ */
+export function variantSql(key) {
+  const control = variantKeys.find(isControl);
+  return roles.map((r) => {
+    const head = `insert into recruitment.variants (id, role_slug, key, experiment_id, hypothesis, content, is_control)`;
+    const meta = `${q(variantId(r.slug, key))}, ${q(r.slug)}, ${q(key)}, (select id from recruitment.experiments where slug = ${q(variants[key].experiment)}), ${q(hypothesisOf(key))}`;
+    const tail = `on conflict (role_slug, key) do update set content = excluded.content, hypothesis = excluded.hypothesis where recruitment.variants.status = 'concept';`;
+    const changes = Object.entries(variants[key].changes(r));
+    if (!changes.length) return `${head}\nvalues (${meta}, ${j(variantContent(r, key))}, ${isControl(key)})\n${tail}`;
+    const content = changes.reduce((sql, [place, value]) => `jsonb_set(${sql}, ${q(`{${pathOf(place).join(',')}}`)}, ${j(value)})`, 'c.content');
+    return `${head}\nselect ${meta}, ${content}, ${isControl(key)}\nfrom recruitment.variants c where c.role_slug = ${q(r.slug)} and c.key = ${q(control)}\n${tail}`;
+  });
+}
+
+export function postSql(codes = []) {
+  return posts
+    .filter((p) => !codes.length || codes.includes(p.code))
+    .map(
+      (p) => `insert into recruitment.posts (id, code, channel, kind, role_slug, landing_slug, content)
+values (${q(postId(p.code))}, ${q(p.code)}, ${q(p.channel)}, ${q(p.kind)}, ${q(p.role_slug)}, ${q(p.landing_slug)}, ${j(p.content)})
+on conflict (code) do update set content = excluded.content where recruitment.posts.status = 'concept';`,
+    );
+}
+
+export function seedSql() {
+  const lines = ['-- First load of the recruitment data layer. Generated by scripts/content.mjs from content/.', '-- Safe to run again: existing rows are kept, concept texts are refreshed.', ''];
+  for (const [key, value] of Object.entries(settings)) {
+    lines.push(`insert into recruitment.settings (key, value) values (${q(key)}, ${j(value)}) on conflict (key) do update set value = excluded.value, updated_at = now();`);
+  }
+  for (const r of roles) {
+    lines.push(
+      `insert into recruitment.roles (slug, name, job_title, apply_slug, sort_order) values (${q(r.slug)}, ${q(r.name)}, ${q(r.job_title)}, ${q(r.apply_slug)}, ${r.sort_order}) on conflict (slug) do update set name = excluded.name, job_title = excluded.job_title, apply_slug = excluded.apply_slug, sort_order = excluded.sort_order;`,
+    );
+  }
+  lines.push(
+    `insert into recruitment.experiments (slug, name, hypothesis, metric) values (${q(experiment.slug)}, ${q(experiment.name)}, ${q(experiment.hypothesis)}, ${q(experiment.metric)}) on conflict (slug) do nothing;`,
+  );
+  for (const r of roles) {
+    cities.forEach((c, i) => {
+      lines.push(
+        `insert into recruitment.landings (slug, role_slug, city, region, sort_order) values (${q(`${r.landing_prefix}-${c.slug}`)}, ${q(r.slug)}, ${q(c.city)}, ${q(c.region)}, ${i + 1}) on conflict (slug) do nothing;`,
+      );
+    });
+  }
+  // The control first: the other variants are derived from it.
+  for (const key of [...variantKeys].sort((a, b) => Number(isControl(b)) - Number(isControl(a)))) lines.push(...variantSql(key));
+  lines.push(...postSql());
+  for (const g of goals) {
+    lines.push(
+      `insert into recruitment.goals (key, description, metric, target, period, note) values (${q(g.key)}, ${q(g.description)}, ${q(g.metric)}, ${g.target}, ${q(g.period)}, ${q(g.note)}) on conflict (key) do nothing;`,
+    );
+  }
+  for (const n of needs) {
+    lines.push(`insert into recruitment.needs (key, description, why) values (${q(n.key)}, ${q(n.description)}, ${q(n.why)}) on conflict (key) do nothing;`);
+  }
+  return lines.join('\n') + '\n';
+}
+
+/** Every item the critic judges, with the name the review file uses for it and the hash of its exact text. */
+export function items() {
+  return [
+    ...roles.flatMap((r) => variantKeys.map((key) => ({ item: `variant:${r.slug}:${key}`, type: 'variant', id: variantId(r.slug, key), hash: contentHash(variantContent(r, key)), role: r, key }))),
+    ...posts.map((p) => ({ item: `post:${p.code}`, type: 'post', id: postId(p.code), hash: contentHash(p.content), post: p })),
+  ];
+}
+
+const fillFor = (text, r, city) => JSON.parse(JSON.stringify(text).replaceAll('{stad}', city.city).replaceAll('{provincie}', city.region).replaceAll('{functie}', r.job_title));
+
+function pageAsText(content) {
+  const out = [
+    `Titel in Google: ${content.seo.title}`,
+    `Omschrijving in Google: ${content.seo.description}`,
+    `Tekst op de overzichtspagina: ${content.card.text}`,
+    '',
+    `[boven de kop] ${content.hero.eyebrow}`,
+    `[kop] ${content.hero.h1}`,
+    `[intro] ${content.hero.intro}`,
+    `[knop] ${content.hero.cta}   [tweede knop] ${content.hero.whatsapp}`,
+    `[onder de knop] ${content.hero.cta_note}`,
+    `[vinkjes] ${content.trust.join(' | ')}`,
+    `[kernpunten] ${content.facts.map((f) => `${f.label}: ${f.value}`).join(' | ')}`,
+  ];
+  for (const s of content.sections) {
+    out.push('', `## ${s.heading}${s.kicker ? `   (kopje erboven: ${s.kicker})` : ''}`);
+    if (s.type === 'text') out.push(...s.body);
+    if (s.type === 'list') out.push(...s.items.map((i) => `- ${i}`));
+    if (s.type === 'steps') out.push(...s.items.map((i, n) => `${n + 1}. ${i.title}: ${i.text}`));
+    if (s.type === 'faq') out.push(...s.items.map((i) => `V: ${i.q}\nA: ${i.a}`));
+  }
+  out.push('', `[slotblok] ${content.closing.heading} ${content.closing.text}`);
+  return out.join('\n');
+}
+
+/** One file with everything the critic has to judge this round. */
+export function packet() {
+  const all = items();
+  const control = variantKeys.find(isControl);
+  const out = [
+    '# Beoordelingspakket',
+    '',
+    'Elk onderdeel heeft een naam (`item`) en een `content_hash`. Neem beide letterlijk over in je oordeel.',
+    'De vacaturepagina\'s staan hier met Groningen ingevuld; op de site wordt de plaats per pagina ingevuld',
+    '(Groningen/Groningen, Leeuwarden/Friesland, Assen/Drenthe).',
+    '',
+    `Experiment: ${experiment.name}`,
+    `Hypothese: ${experiment.hypothesis}`,
+    `Maat: aandeel bezoekers dat op een sollicitatieknop klikt.`,
+    '',
+    '## Overzichtspagina /werk (geen eigen item; meld problemen bij de vacaturepagina\'s)',
+    `Titel in Google: ${settings['site.index'].seo.title}`,
+    `Omschrijving in Google: ${settings['site.index'].seo.description}`,
+    `[boven de kop] ${settings['site.index'].eyebrow}`,
+    `[kop] ${settings['site.index'].h1}`,
+    `[intro] ${settings['site.index'].intro}`,
+    '',
+  ];
+  for (const r of roles) {
+    for (const key of variantKeys) {
+      const entry = all.find((i) => i.type === 'variant' && i.role === r && i.key === key);
+      out.push('---', '', `# item: ${entry.item}`, `content_hash: ${entry.hash}`, `Hypothese van deze variant: ${hypothesisOf(key)}`, '');
+      if (key === control) out.push(pageAsText(fillFor(variantContent(r, key), r, cities[0])), '');
+      else {
+        out.push(`Gelijk aan variant ${control} van deze functie, behalve:`);
+        for (const [place, value] of Object.entries(variants[key].changes(r))) out.push(`- ${place}: ${JSON.stringify(fillFor(value, r, cities[0]))}`);
+        out.push('');
+      }
+    }
+  }
+  for (const entry of all.filter((i) => i.type === 'post')) {
+    const p = entry.post;
+    out.push('---', '', `# item: ${entry.item}`, `content_hash: ${entry.hash}`, `Kanaal: ${p.channel}   Soort: ${p.kind}${p.landing_slug ? `   Hoort bij pagina: /werk/${p.landing_slug}` : ''}`, '');
+    for (const [field, value] of Object.entries(p.content)) {
+      out.push(typeof value === 'string' && value.includes('\n') ? `**${field}**\n\n${value}\n` : `**${field}**: ${typeof value === 'string' ? value : JSON.stringify(value)}`);
+    }
+    out.push('');
+  }
+  return out.join('\n');
+}
+
+const short = (text, max) => {
+  const clean = String(text ?? '').replace(/\s+/g, ' ').trim();
+  return clean.length > max ? `${clean.slice(0, max - 1)}…` : clean;
+};
+
+/**
+ * Statements that record one critic round. The file is the critic's own output; the hash it names must be
+ * a hash this working copy has produced, otherwise the round judged something else than what we have.
+ * The database keeps the verdict and the main findings; the full text stays in the review file.
+ */
+export function reviewSql(file) {
+  const review = JSON.parse(readFileSync(file, 'utf8'));
+  const known = Object.fromEntries(items().map((i) => [i.item, i]));
+  const rows = review.items.map((r) => {
+    const entry = known[r.item];
+    if (!entry) throw new Error(`Onbekend onderdeel in ${file}: ${r.item}`);
+    if (!/^[0-9a-f]{32}$/.test(r.content_hash)) throw new Error(`${r.item}: content_hash ontbreekt`);
+    const findings = (r.findings ?? [])
+      .sort((a, b) => ['blocker', 'major', 'minor'].indexOf(a.severity) - ['blocker', 'major', 'minor'].indexOf(b.severity))
+      .slice(0, 3)
+      .map((f) => ({ s: f.severity, w: short(f.where, 40), p: short(f.problem, 140) }));
+    return { t: entry.type, id: entry.id, h: r.content_hash, s: r.score, v: r.verdict, m: short(r.summary, 180), n: (r.findings ?? []).length, f: findings };
+  });
+  return `insert into recruitment.critic_reviews (item_type, item_id, round, content_hash, score, verdict, summary, findings, reviewer)
+select x.t, x.id::uuid, ${Number(review.round)}, x.h, x.s, x.v, x.m, jsonb_build_object('count', x.n, 'top', x.f, 'file', ${q(file.replace(root, ''))}), ${q(review.reviewer ?? 'criticus')}
+from jsonb_to_recordset(${j(rows)}) as x(t text, id text, h text, s int, v text, m text, n int, f jsonb);`;
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const [command = 'fixture', ...args] = process.argv.slice(2);
+  if (command === 'fixture') {
+    writeFileSync(join(root, 'tests/fixture.json'), JSON.stringify(buildSite(), null, 2));
+    console.log('Wrote tests/fixture.json');
+  } else if (command === 'sql') {
+    writeFileSync(join(root, 'db/003_seed.sql'), seedSql());
+    console.log('Wrote db/003_seed.sql');
+  } else if (command === 'variant-sql') {
+    console.log(args.flatMap((key) => variantSql(key)).join('\n'));
+  } else if (command === 'post-sql') {
+    console.log(postSql(args).join('\n'));
+  } else if (command === 'hashes') {
+    for (const i of items()) console.log(`${i.item.padEnd(40)} ${i.id}  ${i.hash}`);
+  } else if (command === 'packet') {
+    const dir = join(root, args[0] ?? 'review/ronde');
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, 'pakket.md'), packet());
+    console.log(`Wrote ${join(args[0] ?? 'review/ronde', 'pakket.md')}`);
+  } else if (command === 'review-sql') {
+    console.log(reviewSql(join(root, args[0])));
+  } else {
+    console.error(`Onbekend commando: ${command}`);
+    process.exit(1);
+  }
+}

@@ -5,8 +5,9 @@
   "type": "module",
   "description": "Recruitment agent van True Culture Marketing: vacaturepagina's, posts, meting en verbeterlus.",
   "scripts": {
-    "seed": "node scripts/build-seed.mjs",
+    "fixture": "node scripts/content.mjs fixture",
     "dev": "node scripts/dev.mjs",
-    "test": "node scripts/build-seed.mjs && node --test tests/"
+    "test": "node scripts/content.mjs fixture && node scripts/check-content.mjs && node --test tests/*.test.mjs",
+    "check": "node scripts/check-content.mjs"
   }
 }

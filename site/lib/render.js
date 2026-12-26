@@ -45,7 +45,7 @@ export const DEFAULTS = {
       description: 'Bijbaan of fulltime als promotor in Noord-Nederland. Kies je stad, bekijk de vacature en solliciteer in 2 minuten. Geen cv nodig.',
     },
     eyebrow: 'Vacatures in Noord-Nederland',
-    h1: 'Kies je stad en *ga aan de slag*',
+    h1: 'Kies je werk en *je stad*',
     intro: 'Je gaat met je team op pad en voert gesprekken aan de deur, op straat of op events. Geen ervaring nodig: je krijgt een training en verdient per resultaat.',
   },
 };
@@ -164,7 +164,7 @@ function footer(settings) {
 <div><strong>Contact</strong><p><a href="mailto:${esc(c.email)}">${esc(c.email)}</a><br><a href="tel:${esc(c.phone)}">${esc(c.phone_display)}</a></p></div>
 <div><strong>Meer weten</strong><p><a href="/werk">Alle vacatures</a><br><a href="${esc(c.url)}">${esc(c.url.replace(/^https?:\/\//, ''))}</a><br><a href="${esc(c.privacy_url)}">Privacyverklaring</a></p></div>
 </div>
-<p class="fine">We meten anoniem hoe deze pagina wordt gebruikt, zodat we hem kunnen verbeteren. We slaan daarbij geen naam, e-mailadres of IP-adres op. Je gegevens vul je pas in op het sollicitatieformulier van ${esc(c.short)}.</p>
+<p class="fine">We meten anoniem hoe deze pagina wordt gebruikt, zodat we hem kunnen verbeteren. Daarvoor plaatsen we één cookie met een willekeurig nummer. In die meting staat geen naam, e-mailadres of IP-adres, en er zijn geen advertentie- of volgcookies van andere partijen. Je gegevens vul je pas in op het sollicitatieformulier van ${esc(c.short)}.</p>
 <p class="fine">© ${new Date().getFullYear()} ${esc(c.name)}</p>
 </div></footer>`;
 }
@@ -203,6 +203,7 @@ export function renderLanding({ site, landing, role, variant, attribution, origi
   // Lists that follow each other (what you do / what we ask / what you get) are shown side by side.
   const blocks = [];
   let afterLists = false;
+  let steps = 0;
   const sections = content.sections ?? [];
   for (let i = 0; i < sections.length; i++) {
     const section = sections[i];
@@ -222,8 +223,8 @@ ${listCards(group)}
 <div class="prose sub">${(section.body ?? []).map((p) => `<p>${esc(p)}</p>`).join('')}</div>
 </div></section>`);
     } else if (section.type === 'steps') {
-      blocks.push(`<section><div class="wrap">
-<p class="kicker">Solliciteren</p>
+      blocks.push(`<section${steps++ % 2 ? ' class="dark2"' : ''}><div class="wrap">
+<p class="kicker">${esc(section.kicker || 'Solliciteren')}</p>
 <h2>${esc(section.heading)}</h2>
 ${section.intro ? `<p class="sub">${esc(section.intro)}</p>` : ''}
 <ol class="steps">${(section.items ?? []).map((s) => `<li><strong>${esc(s.title)}</strong><span>${esc(s.text)}</span></li>`).join('')}</ol>

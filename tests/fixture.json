@@ -255,6 +255,26 @@
           },
           {
             "type": "steps",
+            "kicker": "Een dag in het veld",
+            "heading": "Zo ziet je werkdag eruit",
+            "items": [
+              {
+                "title": "Samen van start",
+                "text": "Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan voor vandaag is."
+              },
+              {
+                "title": "In gesprek",
+                "text": "Je voert gesprekken aan de deur. Niet iedereen zegt ja, en dat is normaal."
+              },
+              {
+                "title": "Samen afsluiten",
+                "text": "Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?"
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "kicker": "Solliciteren",
             "heading": "Zo ga je aan de slag",
             "items": [
               {
@@ -362,8 +382,8 @@
           }
         ],
         "trust": [
-          "Geen ervaring nodig",
           "Geen cv nodig",
+          "Geen ervaring nodig",
           "Binnen 24 uur een belletje"
         ],
         "lists_kicker": "De vacature",
@@ -408,6 +428,26 @@
           },
           {
             "type": "steps",
+            "kicker": "Een dag in het veld",
+            "heading": "Zo ziet je werkdag eruit",
+            "items": [
+              {
+                "title": "Samen van start",
+                "text": "Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan voor vandaag is."
+              },
+              {
+                "title": "In gesprek",
+                "text": "Je voert gesprekken aan de deur. Niet iedereen zegt ja, en dat is normaal."
+              },
+              {
+                "title": "Samen afsluiten",
+                "text": "Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?"
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "kicker": "Solliciteren",
             "heading": "Zo ga je aan de slag",
             "items": [
               {
@@ -433,16 +473,16 @@
             "heading": "Goed om te weten",
             "items": [
               {
+                "q": "Hoeveel kan ik verdienen?",
+                "a": "Je verdient per resultaat. Hoe meer mensen je enthousiast maakt, hoe meer je verdient, en er zit geen plafond op: €300+ per dag is mogelijk. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou."
+              },
+              {
                 "q": "Heb ik ervaring nodig?",
                 "a": "Nee. Je krijgt een training en je team helpt je op weg. Wat je wel meeneemt: energie, een open houding en zin om te leren."
               },
               {
                 "q": "Wat voor werk is het precies?",
                 "a": "Je voert gesprekken met mensen bij hen thuis. Je vertelt over een product, dienst of organisatie van een van onze opdrachtgevers en helpt mensen om klant te worden."
-              },
-              {
-                "q": "Hoeveel kan ik verdienen?",
-                "a": "Je verdient per resultaat. Hoe meer mensen je enthousiast maakt, hoe meer je verdient, en er zit geen plafond op: €300+ per dag is mogelijk. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou."
               },
               {
                 "q": "Waar ga ik werken?",
@@ -561,6 +601,26 @@
           },
           {
             "type": "steps",
+            "kicker": "Een dag in het veld",
+            "heading": "Zo ziet je werkdag eruit",
+            "items": [
+              {
+                "title": "Samen van start",
+                "text": "Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan voor vandaag is."
+              },
+              {
+                "title": "In gesprek",
+                "text": "Je voert gesprekken op straat. Niet iedereen zegt ja, en dat is normaal."
+              },
+              {
+                "title": "Samen afsluiten",
+                "text": "Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?"
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "kicker": "Solliciteren",
             "heading": "Zo ga je aan de slag",
             "items": [
               {
@@ -668,8 +728,8 @@
           }
         ],
         "trust": [
-          "Geen ervaring nodig",
           "Geen cv nodig",
+          "Geen ervaring nodig",
           "Binnen 24 uur een belletje"
         ],
         "lists_kicker": "De vacature",
@@ -714,6 +774,26 @@
           },
           {
             "type": "steps",
+            "kicker": "Een dag in het veld",
+            "heading": "Zo ziet je werkdag eruit",
+            "items": [
+              {
+                "title": "Samen van start",
+                "text": "Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan voor vandaag is."
+              },
+              {
+                "title": "In gesprek",
+                "text": "Je voert gesprekken op straat. Niet iedereen zegt ja, en dat is normaal."
+              },
+              {
+                "title": "Samen afsluiten",
+                "text": "Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?"
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "kicker": "Solliciteren",
             "heading": "Zo ga je aan de slag",
             "items": [
               {
@@ -739,16 +819,16 @@
             "heading": "Goed om te weten",
             "items": [
               {
+                "q": "Hoeveel kan ik verdienen?",
+                "a": "Je verdient per resultaat. Hoe meer mensen je enthousiast maakt, hoe meer je verdient, en er zit geen plafond op: €300+ per dag is mogelijk. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou."
+              },
+              {
                 "q": "Heb ik ervaring nodig?",
                 "a": "Nee. Je krijgt een training en je team helpt je op weg. Wat je wel meeneemt: energie, een open houding en zin om te leren."
               },
               {
                 "q": "Wat voor werk is het precies?",
                 "a": "Je spreekt voorbijgangers aan op drukke plekken. Je vertelt over een product, dienst of organisatie van een van onze opdrachtgevers en helpt mensen om klant te worden."
-              },
-              {
-                "q": "Hoeveel kan ik verdienen?",
-                "a": "Je verdient per resultaat. Hoe meer mensen je enthousiast maakt, hoe meer je verdient, en er zit geen plafond op: €300+ per dag is mogelijk. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou."
               },
               {
                 "q": "Waar ga ik werken?",
@@ -867,6 +947,26 @@
           },
           {
             "type": "steps",
+            "kicker": "Een dag in het veld",
+            "heading": "Zo ziet je werkdag eruit",
+            "items": [
+              {
+                "title": "Samen van start",
+                "text": "Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan voor vandaag is."
+              },
+              {
+                "title": "In gesprek",
+                "text": "Je voert gesprekken bij je stand. Niet iedereen zegt ja, en dat is normaal."
+              },
+              {
+                "title": "Samen afsluiten",
+                "text": "Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?"
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "kicker": "Solliciteren",
             "heading": "Zo ga je aan de slag",
             "items": [
               {
@@ -974,8 +1074,8 @@
           }
         ],
         "trust": [
-          "Geen ervaring nodig",
           "Geen cv nodig",
+          "Geen ervaring nodig",
           "Binnen 24 uur een belletje"
         ],
         "lists_kicker": "De vacature",
@@ -1020,6 +1120,26 @@
           },
           {
             "type": "steps",
+            "kicker": "Een dag in het veld",
+            "heading": "Zo ziet je werkdag eruit",
+            "items": [
+              {
+                "title": "Samen van start",
+                "text": "Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan voor vandaag is."
+              },
+              {
+                "title": "In gesprek",
+                "text": "Je voert gesprekken bij je stand. Niet iedereen zegt ja, en dat is normaal."
+              },
+              {
+                "title": "Samen afsluiten",
+                "text": "Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?"
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "kicker": "Solliciteren",
             "heading": "Zo ga je aan de slag",
             "items": [
               {
@@ -1045,16 +1165,16 @@
             "heading": "Goed om te weten",
             "items": [
               {
+                "q": "Hoeveel kan ik verdienen?",
+                "a": "Je verdient per resultaat. Hoe meer mensen je enthousiast maakt, hoe meer je verdient, en er zit geen plafond op: €300+ per dag is mogelijk. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou."
+              },
+              {
                 "q": "Heb ik ervaring nodig?",
                 "a": "Nee. Je krijgt een training en je team helpt je op weg. Wat je wel meeneemt: energie, een open houding en zin om te leren."
               },
               {
                 "q": "Wat voor werk is het precies?",
                 "a": "Je staat met een stand op evenementen, op beurzen en in winkels. Je vertelt bezoekers over een product, dienst of organisatie van een van onze opdrachtgevers en helpt mensen om klant te worden."
-              },
-              {
-                "q": "Hoeveel kan ik verdienen?",
-                "a": "Je verdient per resultaat. Hoe meer mensen je enthousiast maakt, hoe meer je verdient, en er zit geen plafond op: €300+ per dag is mogelijk. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou."
               },
               {
                 "q": "Waar ga ik werken?",

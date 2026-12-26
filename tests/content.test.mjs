@@ -1,0 +1,57 @@
+// Checks the texts themselves and the helpers the agent relies on when it compares local texts with the database.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { roles, variantContent, variantKeys } from '../content/vacatures.mjs';
+import { checkPost, checkVariant } from '../scripts/check-content.mjs';
+import { contentHash, pgJsonbText } from '../scripts/pgjson.mjs';
+
+test('every vacancy text passes the content rules', () => {
+  for (const role of roles) for (const key of variantKeys) assert.deepEqual(checkVariant(variantContent(role, key)), [], `${role.slug} ${key}`);
+});
+
+test('the variants of the first test differ only in headline and intro', () => {
+  for (const role of roles) {
+    const [a, b] = ['A', 'B'].map((key) => structuredClone(variantContent(role, key)));
+    assert.notEqual(a.hero.h1, b.hero.h1);
+    assert.notEqual(a.hero.intro, b.hero.intro);
+    a.hero.h1 = b.hero.h1 = a.hero.intro = b.hero.intro = '';
+    assert.deepEqual(a, b, role.slug);
+  }
+});
+
+test('every post passes the content rules', async () => {
+  const { posts } = await import('../content/posts.mjs');
+  assert.ok(posts.length >= 10);
+  assert.equal(new Set(posts.map((p) => p.code)).size, posts.length, 'every post has its own code');
+  for (const post of posts) assert.deepEqual(checkPost(post), [], post.code);
+});
+
+test('the content rules catch what must never go out', () => {
+  const base = variantContent(roles[0], 'A');
+  const withChange = (change) => {
+    const copy = structuredClone(base);
+    change(copy);
+    return checkVariant(copy).join('\n');
+  };
+  assert.match(withChange((c) => (c.hero.intro = 'Verdien €450 per dag.')), /bedrag €450 staat niet op trueculture\.nl/);
+  assert.match(withChange((c) => (c.hero.intro = 'Je verdient €300+ per dag.')), /alleen als "mogelijk"/);
+  assert.match(withChange((c) => (c.facts[2].value = 'Vast uurloon plus bonus')), /"uurloon"/);
+  assert.match(withChange((c) => (c.hero.h1 = 'Kom werken in {plaats}')), /onbekende invulplek \{plaats\}/);
+  assert.match(withChange((c) => (c.hero.h1 = 'Een veel te lange kop die nooit op één telefoonscherm past')), /hero\.h1: \d+ tekens/);
+  assert.match(withChange((c) => (c.sections = c.sections.slice(0, 1))), /lengte: \d+ woorden/);
+  assert.match(withChange((c) => c.sections.push({ type: 'video', heading: 'x' })), /onbekend type "video"/);
+  assert.match(withChange((c) => (c.facts = c.facts.slice(0, 2))), /kernpunt over verdienen ontbreekt/);
+
+  const post = { code: 'li-x', channel: 'linkedin_page', kind: 'organic_post', content: { text: `${'Te lange opening '.repeat(10)}\n${'tekst '.repeat(80)}`, first_comment: 'Bekijk de vacatures', link_path: '/werk?utm_content=anders' } };
+  const problems = checkPost(post).join('\n');
+  assert.match(problems, /eerste regel is \d+ tekens/);
+  assert.match(problems, /code van de post ontbreekt in utm_content/);
+  assert.match(checkPost({ code: 'x', channel: 'indeed', kind: 'job_listing', content: { title: 'Verdien €300+ per dag!', location: 'Assen', description: 'x'.repeat(1000) } }).join('\n'), /alleen de functienaam/);
+});
+
+test('the local content hash equals the one the database computes', () => {
+  // Value and hash verified against md5(content::text) in the database on 2026-12-26.
+  const value = { b: 1, aa: [1, 'é\n"q"', { z: true, y: null }], a: null, 'Zo ga je': 'Promotor · {stad} €300+ – “x”', n: 1.5, t: 'tab\there' };
+  assert.equal(pgJsonbText(value), '{"a": null, "b": 1, "n": 1.5, "t": "tab\\there", "aa": [1, "é\\n\\"q\\"", {"y": null, "z": true}], "Zo ga je": "Promotor · {stad} €300+ – “x”"}');
+  assert.equal(contentHash(value), '2d89bfad9615cdf333c79c22f1e58264');
+});

@@ -174,7 +174,8 @@ export default async function handler(req, res) {
     const preview = previewId ? site.variants.find((v) => v.id === previewId && v.role_slug === role.slug) : null;
     const live = site.variants.filter((v) => v.role_slug === role.slug && v.status === 'live');
     const control = live.find((v) => v.is_control) ?? live.sort((a, b) => a.key.localeCompare(b.key))[0];
-    const variant = preview ?? (bot ? control : pickVariant(live, visitor, role.slug)) ?? control;
+    // One salt for all roles: a visitor who looks at several vacancies keeps seeing the same variant letter.
+    const variant = preview ?? (bot ? control : pickVariant(live, visitor, 'werk')) ?? control;
     // A page without a live variant is not published; it can only be opened as a preview.
     if (!variant || (!preview && landing.status !== 'live')) {
       return html(res, 404, renderMessage({ site, origin, status: 404, title: 'Deze pagina bestaat niet', text: 'De vacature die je zoekt is er niet (meer). Bekijk de vacatures die nu openstaan.' }), nonce);

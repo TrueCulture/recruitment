@@ -1,9 +1,10 @@
-// Starting content for the vacancy pages: three roles, three cities, two page variants per role.
-// Every fact here comes from trueculture.nl (vacancy pages, FAQ and application form). Nothing about pay,
-// hours, contract or locations may be added that the company has not published itself.
+// The vacancy pages as the agent writes them: three roles, three cities, and the page variants that are
+// being tested. Every fact comes from content/feiten.md. Nothing about pay, hours, contract or locations
+// may be added that the company has not published itself.
 //
-// After the first load the database is the source of truth: the agent adds new variants there.
-// {stad}, {provincie} and {functie} are filled in per page.
+// This file is the working copy. What visitors see is what is in the database (recruitment.variants);
+// scripts/content.mjs turns this file into the statements that put it there and into the content hashes
+// that prove both are the same. {stad}, {provincie} and {functie} are filled in per page.
 
 export const settings = {
   'site.company': {
@@ -40,6 +41,7 @@ export const cities = [
 
 const steps = {
   type: 'steps',
+  kicker: 'Solliciteren',
   heading: 'Zo ga je aan de slag',
   items: [
     { title: 'Solliciteer in 2 minuten', text: 'Laat je naam, telefoonnummer, e-mailadres en woonplaats achter. Een cv of motivatiebrief is niet nodig.' },
@@ -48,6 +50,17 @@ const steps = {
     { title: 'Training en je eerste dag', text: 'Je krijgt een training en gaat daarna samen met je team het veld in.' },
   ],
 };
+
+const workday = (role) => ({
+  type: 'steps',
+  kicker: 'Een dag in het veld',
+  heading: 'Zo ziet je werkdag eruit',
+  items: [
+    { title: 'Samen van start', text: 'Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan voor vandaag is.' },
+    { title: 'In gesprek', text: role.dayTalk },
+    { title: 'Samen afsluiten', text: 'Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?' },
+  ],
+});
 
 const offer = ['Verdienen per resultaat, zonder plafond', 'Een training vanaf je eerste dag', 'Een hecht team om je heen', 'Kans om door te groeien naar teamleider'];
 
@@ -90,6 +103,7 @@ export const roles = [
     requirements: ['Energie, een open houding en zin om te leren', 'Je vindt het leuk om met mensen in gesprek te gaan', 'Je spreekt goed Nederlands', 'Geen ervaring of cv nodig'],
     faqWork: 'Je voert gesprekken met mensen bij hen thuis. Je vertelt over een product, dienst of organisatie van een van onze opdrachtgevers en helpt mensen om klant te worden.',
     faqWhere: 'In Groningen, Friesland en Drenthe. Je gaat met je team naar wisselende woonwijken.',
+    dayTalk: 'Je voert gesprekken aan de deur. Niet iedereen zegt ja, en dat is normaal.',
   },
   {
     slug: 'straatwerving',
@@ -108,6 +122,7 @@ export const roles = [
     requirements: ['Je durft voorbijgangers aan te spreken', 'Een nee neem je niet persoonlijk', 'Energie, een open houding en zin om te leren', 'Geen ervaring of cv nodig'],
     faqWork: 'Je spreekt voorbijgangers aan op drukke plekken. Je vertelt over een product, dienst of organisatie van een van onze opdrachtgevers en helpt mensen om klant te worden.',
     faqWhere: 'In Groningen, Friesland en Drenthe. Je staat met je team op wisselende plekken: in winkelstraten, in winkelcentra en op stations.',
+    dayTalk: 'Je voert gesprekken op straat. Niet iedereen zegt ja, en dat is normaal.',
   },
   {
     slug: 'events-en-in-store',
@@ -126,35 +141,12 @@ export const roles = [
     requirements: ['Je houdt van drukte en afwisseling', 'Je geeft graag uitleg en beantwoordt vragen', 'Energie, een open houding en zin om te leren', 'Geen ervaring of cv nodig'],
     faqWork: 'Je staat met een stand op evenementen, op beurzen en in winkels. Je vertelt bezoekers over een product, dienst of organisatie van een van onze opdrachtgevers en helpt mensen om klant te worden.',
     faqWhere: 'In Groningen, Friesland en Drenthe. Je werkt met je team op wisselende evenementen, beurzen en in winkels.',
+    dayTalk: 'Je voert gesprekken bij je stand. Niet iedereen zegt ja, en dat is normaal.',
   },
 ];
 
-/**
- * First experiment: which opening works better for people who have never done this work?
- * A (control) opens with what you earn, B opens with "no experience needed, we train you".
- * Everything below the opening is the same, so a difference can only come from the opening.
- */
-const heroes = {
-  A: {
-    hypothesis: 'Controle: openen met verdienen per resultaat (de invalshoek van trueculture.nl).',
-    h1: 'Jij bepaalt *wat je verdient*',
-    intro: (role) =>
-      `Als ${role.job_title.toLowerCase()} ga je met je team op pad en ${role.doing}. Je verdient per resultaat, zonder plafond. Bijbaan of fulltime, voor wie in of rond {stad} woont.`,
-    trust: ['Geen cv nodig', 'Geen ervaring nodig', 'Binnen 24 uur een belletje'],
-    faqOrder: ['pay', 'experience', 'work', 'where', 'sideJob', 'clients', 'no', 'cv', 'speed'],
-  },
-  B: {
-    hypothesis: 'Openen met "geen ervaring nodig, je krijgt een training" verlaagt de drempel en geeft meer doorkliks naar het sollicitatieformulier dan openen met verdienen.',
-    h1: 'Geen ervaring? *Wij leren je het vak*',
-    intro: (role) =>
-      `Je krijgt vanaf je eerste dag een training en gaat altijd met je team op pad. Als ${role.job_title.toLowerCase()} ${role.doing} en verdien je per resultaat. Bijbaan of fulltime, voor wie in of rond {stad} woont.`,
-    trust: ['Geen ervaring nodig', 'Geen cv nodig', 'Binnen 24 uur een belletje'],
-    faqOrder: ['experience', 'work', 'pay', 'where', 'sideJob', 'clients', 'no', 'cv', 'speed'],
-  },
-};
-
-export function variantContent(role, key) {
-  const hero = heroes[key];
+/** The page for a role as the control variant shows it. Other variants are this page with a few changes. */
+function basePage(role) {
   const questions = faq(role);
   return {
     seo: {
@@ -164,8 +156,8 @@ export function variantContent(role, key) {
     card: { text: role.card },
     hero: {
       eyebrow: `${role.job_title} · {stad}`,
-      h1: hero.h1,
-      intro: hero.intro(role),
+      h1: 'Jij bepaalt *wat je verdient*',
+      intro: `Als ${role.job_title.toLowerCase()} ga je met je team op pad en ${role.doing}. Je verdient per resultaat, zonder plafond. Bijbaan of fulltime, voor wie in of rond {stad} woont.`,
       cta: 'Solliciteer in 2 minuten',
       cta_note: 'Geen cv nodig. We bellen je binnen 24 uur.',
       whatsapp: 'Eerst een vraag? App ons',
@@ -175,7 +167,7 @@ export function variantContent(role, key) {
       { label: 'Uren', value: 'Parttime of fulltime' },
       { label: 'Verdienen', value: 'Per resultaat, zonder plafond' },
     ],
-    trust: hero.trust,
+    trust: ['Geen cv nodig', 'Geen ervaring nodig', 'Binnen 24 uur een belletje'],
     lists_kicker: 'De vacature',
     lists_heading: 'Dit kun je verwachten',
     sections: [
@@ -183,19 +175,114 @@ export function variantContent(role, key) {
       { type: 'list', heading: 'Wat je doet', items: role.tasks },
       { type: 'list', heading: 'Wat we vragen', items: role.requirements },
       { type: 'list', heading: 'Wat je krijgt', items: offer },
+      workday(role),
       steps,
-      { type: 'faq', heading: 'Goed om te weten', items: hero.faqOrder.map((name) => questions[name]) },
+      { type: 'faq', heading: 'Goed om te weten', items: ['pay', 'experience', 'work', 'where', 'sideJob', 'clients', 'no', 'cv', 'speed'].map((name) => questions[name]) },
     ],
     closing: { heading: 'Zin om te beginnen?', text: 'Solliciteer in 2 minuten. Geen cv, geen sollicitatiebrief: binnen 24 uur bellen we je.' },
   };
 }
 
-export const variantKeys = Object.keys(heroes);
-export const hypothesisOf = (key) => heroes[key].hypothesis;
+/**
+ * The variants. Each one is the control page (A) with the changes listed here, written as
+ * "place on the page": new value, for example 'hero.h1' or 'sections[4].items'. Keeping a variant to the
+ * few places that belong to its hypothesis is what makes a test readable: a difference in results can
+ * then only come from those places.
+ *
+ * Experiment 1 (opening-verdienen-vs-training): which opening works better for people who have never done
+ * this work? A opens with what you earn, B with "no experience needed, we train you".
+ */
+export const variants = {
+  A: {
+    control: true,
+    experiment: 'opening-verdienen-vs-training',
+    hypothesis: 'Controle: openen met verdienen per resultaat (de invalshoek van trueculture.nl).',
+    changes: () => ({}),
+  },
+  B: {
+    experiment: 'opening-verdienen-vs-training',
+    hypothesis: 'Openen met "geen ervaring nodig, je krijgt een training" verlaagt de drempel en geeft meer doorkliks naar het sollicitatieformulier dan openen met verdienen.',
+    changes: (role) => ({
+      'hero.h1': 'Geen ervaring? *Wij leren je het vak*',
+      'hero.intro': `Je krijgt vanaf je eerste dag een training en gaat altijd met je team op pad. Als ${role.job_title.toLowerCase()} ${role.doing} en verdien je per resultaat. Bijbaan of fulltime, voor wie in of rond {stad} woont.`,
+    }),
+  },
+};
+
+/** 'sections[4].items' -> ['sections', 4, 'items'] */
+export const pathOf = (place) => place.split(/[.[\]]+/).filter(Boolean).map((part) => (/^\d+$/.test(part) ? Number(part) : part));
+
+export function variantContent(role, key) {
+  const page = basePage(role);
+  for (const [place, value] of Object.entries(variants[key].changes(role))) {
+    const path = pathOf(place);
+    let target = page;
+    for (const part of path.slice(0, -1)) target = target[part];
+    if (target === undefined) throw new Error(`Variant ${key}: ${place} bestaat niet op de pagina`);
+    target[path.at(-1)] = value;
+  }
+  return page;
+}
+
+export const variantKeys = Object.keys(variants);
+export const hypothesisOf = (key) => variants[key].hypothesis;
 
 export const experiment = {
   slug: 'opening-verdienen-vs-training',
   name: 'Opening: verdienen (A) tegenover training en geen ervaring nodig (B)',
-  hypothesis: heroes.B.hypothesis,
+  hypothesis: variants.B.hypothesis,
   metric: 'cta_rate',
 };
+
+// What the agent works towards. The targets are the agent's own starting assumptions: there are no numbers
+// yet for these pages. After four weeks of real figures they are set again.
+export const goals = [
+  {
+    key: 'sollicitaties-per-week',
+    description: 'Sollicitaties per week die binnenkomen via de vacaturepagina\'s en posts van de agent',
+    metric: 'applications_7d',
+    target: 10,
+    period: 'week',
+    note: 'Hoofddoel. Startaanname; bijstellen na 4 weken echte cijfers. Telt pas mee zodra sollicitaties per bron zichtbaar zijn voor de agent.',
+  },
+  {
+    key: 'bezoekers-per-week',
+    description: 'Unieke bezoekers per week op de vacaturepagina\'s',
+    metric: 'visitors_7d',
+    target: 150,
+    period: 'week',
+    note: 'Startaanname. Hangt af van Indeed, LinkedIn en vindbaarheid in Google.',
+  },
+  {
+    key: 'doorklik-naar-formulier',
+    description: 'Aandeel bezoekers van een vacaturepagina dat doorklikt naar het sollicitatieformulier',
+    metric: 'apply_click_rate_28d',
+    target: 12,
+    period: '28 dagen',
+    note: 'In procenten. Startaanname; dit is de maat waarop paginavarianten worden getest.',
+  },
+];
+
+// What the agent cannot arrange itself.
+export const needs = [
+  {
+    key: 'indeed-werkgeversaccount',
+    description: 'Een Indeed-werkgeversaccount op naam van True Culture Marketing, met toegang voor de agent',
+    why: 'Zonder account kunnen de vacatures niet rechtstreeks op Indeed worden geplaatst (3 gratis per maand) en is er geen zicht op weergaven en kliks van Indeed.',
+  },
+  {
+    key: 'linkedin-bedrijfspagina',
+    description: 'Een LinkedIn-bedrijfspagina (aan te maken vanaf een persoonlijk profiel) en de koppeling LinkedIn Hiring Pro',
+    why: 'LinkedIn laat alleen mensen met een eigen profiel een bedrijfspagina maken. Daarna kan de agent de teksten en posts plaatsen.',
+  },
+  {
+    key: 'gmail-koppeling',
+    description: 'De Gmail-koppeling voor het postvak van True Culture',
+    why: 'Om weekrapporten te mailen en de meldingen van nieuwe sollicitaties per bron te tellen.',
+  },
+  {
+    key: 'publiceren-op-trueculture-nl',
+    description: 'Akkoord om drie kleine wijzigingen op trueculture.nl te publiceren',
+    why: 'Verzonden sollicitaties per paginavariant meten, de vacaturepagina\'s onder trueculture.nl/werk tonen en het juiste webadres doorgeven aan Google.',
+  },
+];
