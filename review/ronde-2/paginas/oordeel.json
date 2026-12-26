@@ -1,0 +1,293 @@
+{
+  "round": 2,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "variant:deur-aan-deur:A",
+      "content_hash": "80bf8c5d70097ae331de63caa2001e9f",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Blockers uit ronde 1 zijn opgelost en de pagina is eerlijk, maar de eerste zin leest als samen aanbellen en dat staat volgens feiten.md niet vast; verder alleen kleine punten.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "hero.intro",
+          "problem": "\"Je belt met je team aan in woonwijken\" leest als samen aanbellen, en volgens feiten.md staat niet vast of je alleen aan de deur staat. De website zegt: \"ga je met je team naar een woonwijk. Je belt aan\"; feiten.md zegt uitdrukkelijk: \"Of je aan de deur of op straat met z'n tweeën staat of alleen het gesprek voert, staat er niet.\" De zin zet \"met je team\" bij het aanbellen zelf en belooft zo in zijn gewoonste lezing iets wat niet vaststaat, op de meest gelezen plek van de pagina; om de spiegelbeeldige reden is \"Persoonlijk en één op één\" geschrapt. Daarnaast leest \"Je belt met je team\" eerst als telefoneren, op een scherm waar ook \"We bellen je binnen 24 uur\" staat. Geen aantoonbaar onjuiste bewering (daarom geen blocker), wel dubbelzinnig waar het er het meest toe doet. De zin kwam uit het oordeel van ronde 1; de agent nam hem te goeder trouw over.",
+          "fix": "\"Je gaat met je team naar een woonwijk, belt aan en helpt mensen om klant te worden bij een opdrachtgever. Je verdient per resultaat, zonder plafond. Bijbaan of fulltime in {stad}.\" Dat volgt de zin van de website. Nagemeten met deze tekst op negen pagina's en zeven schermmaten (430x739 tot 320x480): de sollicitatieknop blijft overal in beeld en A en B verschillen hooguit 26 px (één regel), net als nu."
+        },
+        {
+          "severity": "minor",
+          "where": "ontbreekt (ronde 1, deels open)",
+          "problem": "Wat een kandidaat zonder ervaring wil weten, staat nog nergens: wat telt als resultaat, verdien je iets op een dag zonder resultaat, werktijden, minimumleeftijd, vervoer en contractvorm. De antwoorden staan niet in feiten.md: het is een vraag voor het bedrijf en geen tekst die de agent mag invullen. De pagina verwijst nu zichtbaar en eerlijk naar het eerste gesprek (blok \"Wat je verdient\"), precies wat ronde 1 voor de tussentijd vroeg; daarom is dit voor de tekst geen major meer. Wat wél gepubliceerd is en de pagina nog niet gebruikt: waar de training over gaat (\"Je krijgt een training over gesprekken voeren en over het project waar je aan werkt\", feiten.md), \"je zit nergens aan vast\" (feiten.md) en de zin onder de vragen op trueculture.nl: \"Staat je vraag er niet tussen? Stel hem gerust in het eerste belletje.\"",
+          "fix": "Stap 4: \"Je krijgt een training over gesprekken voeren en over het project waar je aan werkt. Daarna ga je met je team op pad.\" Onder de vragen: \"Staat je vraag er niet tussen? Stel hem via WhatsApp of in het eerste belletje. Je zit nergens aan vast.\" (zet de zin van de website eerst in feiten.md). De ontbrekende antwoorden blijven een vraag voor het bedrijf; zet ze bovenaan het weekrapport."
+        },
+        {
+          "severity": "minor",
+          "where": "voettekst + link Privacyverklaring",
+          "problem": "De voettekst klopt met wat de site doet, maar noemt geen bewaartermijn en linkt naar een privacyverklaring die deze meting tegenspreekt. Nagemeten: precies twee cookies (90 dagen en tot de browser sluit), alleen de eigen host, geen metingen en geen cookies bij Do Not Track of Global Privacy Control; opgeslagen wordt wat de voettekst opsomt. Wat ontbreekt of schuurt: (1) metingen worden nergens verwijderd (db/*.sql kent geen opschoning), en de voettekst zegt niet hoe lang ze blijven; (2) \"Privacyverklaring\" gaat naar trueculture.nl/privacy, waar staat: \"Deze website gebruikt geen tracking- of marketingcookies\" en \"alleen zolang het tabblad open is\". Die verklaring gaat over de andere site, maar een lezer ziet twee uitspraken van één bedrijf (ronde 1, nog open); (3) er staat niet dat bij een sollicitatie wordt doorgegeven via welke pagina, versie en link je kwam; (4) niet meten kan alleen via een browserinstelling die Safari op de iPhone niet heeft.",
+          "fix": "Kies een bewaartermijn, laat de dagelijkse run oudere metingen ook echt verwijderen en vul de voettekst aan, bijvoorbeeld: \"We bewaren deze metingen 12 maanden. Solliciteer je, dan geven we aan het sollicitatieformulier door via welke pagina en link je kwam. Vragen over deze meting? Mail of app ons; de gegevens staan hierboven.\" Noem de link \"Privacyverklaring van trueculture.nl\" zolang die verklaring de vacaturepagina's niet noemt. Wil je het compleet maken: een link \"Niet meten\" die een cookie zet waarna de site hetzelfde doet als bij Do Not Track. Vraag het bedrijf de verklaring aan te vullen; dat moet in elk geval gebeuren voordat de pagina's onder trueculture.nl komen."
+        },
+        {
+          "severity": "minor",
+          "where": "regel boven de kop (styles.css:44-45)",
+          "problem": "De regel boven de kop breekt op veelgebruikte telefoons midden in de functienaam. Gemeten op negen pagina's en zeven schermmaten: \"Promotor events en in- / store · Groningen\" op 393, 390, 375 en 360 px breed (Groningen en Leeuwarden); \"Promotor deur-aan- / deur · Groningen\" op 360 en 320 px (Leeuwarden ook op 375 px); bij straatwerving begint de tweede regel met het scheidingsteken: \"Promotor straatwerving / · Leeuwarden\" (375, 360 en 320 px). Het is de eerste regel die een bezoeker leest en hij staat in de h1.",
+          "fix": "Zet de functie met het scheidingsteken in één span (\"Promotor deur-aan-deur ·\") en de plaats in een tweede, beide met white-space: nowrap, en laat de regel alleen daartussen breken (flex-wrap op de regel). Dan breekt de functienaam nooit en begint er nooit een regel met het scheidingsteken. In de browser geprobeerd op 393 tot 320 px, alle negen pagina's: het past overal (de functie is 210 tot 240 px breed) en de sollicitatieknop blijft overal in beeld, hooguit 8 px lager dan nu."
+        },
+        {
+          "severity": "minor",
+          "where": "FAQ waar (ronde 1, deels open)",
+          "problem": "\"Deze vacature is voor Groningen. [...] True Culture werkt in Groningen, Friesland en Drenthe.\" is eerlijk over wat vaststaat, maar laat de vraag open: werk ik in mijn eigen stad of in drie provincies? De verwijzing die ronde 1 voorstelde (\"Vraag in het eerste gesprek waar jouw team verzamelt\") is weggelaten. Of elke functie in elke plaats openstaat, staat volgens feiten.md niet vast, en in de broncode van trueculture.nl heten de drie plaatsen een voorlopige invulling (lib/cms/seed.ts:570). Toch zegt elk van de negen pagina's dat er een vacature is.",
+          "fix": "Sluit het antwoord af met: \"Vraag in het eerste gesprek waar jouw team verzamelt en werkt.\" Houd de vraag aan het bedrijf bovenaan het weekrapport: staan alle negen combinaties echt open? Een pagina voor een vacature die er niet is, hoort op paused."
+        },
+        {
+          "severity": "minor",
+          "where": "taken[0], FAQ werk, kaart op /werk",
+          "problem": "\"bij mensen thuis\" leest als naar binnen gaan: \"Aanbellen en gesprekken voeren bij mensen thuis\" (taak), \"Je voert gesprekken met mensen bij hen thuis\" (vraag) en \"Je belt aan bij mensen thuis\" (kaart op /werk). De woorden staan op trueculture.nl, dus het is geen feitenkwestie, maar een scholier of een ouder denkt aan binnen zitten bij vreemden, terwijl de pagina elders zelf \"aan de deur\" zegt. Op de kaart staat bovendien twee keer \"mensen\" in één zin.",
+          "fix": "Taak: \"Aanbellen en gesprekken voeren aan de deur\". Vraag: \"Je voert gesprekken met mensen aan de deur. Je vertelt over een product, dienst of organisatie van een van onze opdrachtgevers en helpt ze om klant te worden.\" Kaart: \"Je belt aan in een woonwijk, vertelt over het aanbod van onze opdrachtgever en helpt mensen om klant te worden.\""
+        },
+        {
+          "severity": "minor",
+          "where": "kernpunten: facts[1] en facts[2]",
+          "problem": "\"Uren: 1 à 2 dagen, 3 à 4 dagen of fulltime\": het label zegt uren, de waarde noemt dagen, en \"per week\" ontbreekt. \"Verdienen: Per resultaat, zonder plafond\": in variant A staat \"zonder plafond\" drie keer op de eerste twee schermen (intro, kernpunt, blok \"Wat je verdient\") en in B twee keer, terwijl over de onderkant niets gezegd kan worden. Eén keer, in het blok met de uitleg, is genoeg.",
+          "fix": "\"Dagen per week: 1 à 2, 3 à 4 of fulltime\" en \"Verdienen: Per resultaat\" (de uitleg met \"zonder plafond\" en \"€300+ per dag is mogelijk\" staat in het blok eronder)."
+        },
+        {
+          "severity": "minor",
+          "where": "stap 2 (Zo ga je aan de slag)",
+          "problem": "\"We vertellen hoe het werk eruitziet en wat je kunt verdienen, en beantwoorden al je vragen\" wijkt af van de zin op de website: \"We vertellen je hoe het werk eruitziet, hoe je verdient en welke projecten er lopen. Je kunt al je vragen stellen.\" \"Wat je kunt verdienen\" klinkt als een bedrag in het eerste belletje; gepubliceerd is dat je hoort hoe het verdienen werkt. Het verschil is klein en wordt gedekt door \"In het eerste gesprek rekenen we samen uit wat realistisch is voor jou\", maar de gepubliceerde zin zegt meer: hij noemt ook de projecten, waar de vraag over opdrachtgevers naar verwijst.",
+          "fix": "\"We vertellen hoe het werk eruitziet, hoe je verdient en welke projecten er lopen. Je kunt al je vragen stellen.\""
+        },
+        {
+          "severity": "minor",
+          "where": "functienaam (gelijke behandeling)",
+          "problem": "Nergens staat dat de functie voor iedereen openstaat, en \"promotor\" is van vorm een mannelijk woord. De Wet gelijke behandeling van mannen en vrouwen vraagt bij een functienaam de mannelijke en de vrouwelijke vorm, of de uitdrukkelijke vermelding dat de functie voor mannen en vrouwen is (artikel 3, uit mijn hoofd: ik kon de wettekst hier niet nalezen). Of \"promotor\" als neutraal geldt, is niet zeker; de oplossing kost acht tekens. Verder vond ik geen bewoording die mensen uitsluit: \"ook naast je studie of een andere baan\" is juist ruim, en \"Je spreekt goed Nederlands\" hoort bij het werk.",
+          "fix": "Zet één keer per pagina \"(m/v/x)\" achter de functienaam, op een plek die de hoogte van de knop niet verandert, bijvoorbeeld als eerste kernpunt: \"Functie: Promotor deur-aan-deur (m/v/x)\". Niet in de titel voor Google: die is al 55 tot 65 tekens."
+        },
+        {
+          "severity": "minor",
+          "where": "eerste scherm op kleine telefoons",
+          "problem": "\"Geen cv nodig. We bellen je binnen 24 uur.\" staat onder de WhatsApp-knop (render.js:282-283) en valt daardoor buiten beeld op 320x480 (9 van 9 pagina's), 360x560 (7 à 8 van 9) en 375x548 (5 van 9). Juist die regel verlaagt de drempel. De sollicitatieknop zelf staat op alle zeven gemeten schermmaten in beeld en A en B verschillen hooguit 26 px: de major uit ronde 1 over de hoogte van de knop is opgelost.",
+          "fix": "Zet de regel direct onder de sollicitatieknop en de WhatsApp-knop daaronder, in beide varianten gelijk, en meet het na op 320x480."
+        },
+        {
+          "severity": "minor",
+          "where": "overzicht /werk",
+          "problem": "De knoppen uit ronde 1 staan er nu (sollicitatieknop onder de kaarten, WhatsApp rechtsboven). Wat overblijft: (1) \"Weet je nog niet welke functie?\" is geen hele zin. (2) In de intro staat \"op events\" waar de pagina's \"evenementen\" schrijven, en \"Geen ervaring nodig: je krijgt een training en verdient per resultaat\" hangt het verdienen achter de dubbele punt, alsof het uitlegt waarom je geen ervaring nodig hebt. (3) De sollicitatieknop staat op een telefoon 2,1 tot 3,9 schermen naar beneden (op 1534 px bij 430x739, op 1863 px bij 320x480) en de eerste plaatsknop valt op 375x548, 360x560 en 320x480 buiten beeld. (4) Zeven van de acht links uit posts en berichten komen nog steeds hier uit en niet op een vacaturepagina (ronde 1, hoort bij de posts).",
+          "fix": "(1) \"Twijfel je nog over de functie? Solliciteer in 2 minuten en geef aan hoeveel dagen je wilt werken. In het eerste gesprek kijken we samen wat past.\" (2) \"Je gaat met je team op pad, voert gesprekken aan de deur, op straat of op evenementen en helpt mensen om klant te worden bij een van onze opdrachtgevers. Geen ervaring nodig: je krijgt een training. Je verdient per resultaat.\" (3) Zet direct onder de intro een tekstlink \"Weet je het nog niet? Solliciteer direct\" naar het blok onderaan. (4) Laat een post over één functie naar die vacaturepagina linken."
+        },
+        {
+          "severity": "minor",
+          "where": "kleine taalpunten",
+          "problem": "Spel- of grammaticafouten vond ik niet, ook niet in de vaste teksten van de site en de vooringevulde WhatsApp-berichten. Wel vijf oneffenheden: (1) \"Een cv of motivatiebrief is niet nodig\" (stap 1) tegenover \"Geen cv, geen sollicitatiebrief\" (slot): twee woorden voor hetzelfde, en de dubbele punt in \"geen sollicitatiebrief: binnen 24 uur bellen we je\" verbindt twee dingen die niets met elkaar te maken hebben. (2) Het kopje \"Een werkdag\" boven \"Zo ziet je werkdag eruit\" zegt twee keer hetzelfde. (3) \"bij een opdrachtgever\", \"bij onze opdrachtgever\" en \"van een van onze opdrachtgevers\" staan door elkaar: is het er één of zijn het er meer? (4) \"Een hecht team om je heen\" staat nu in feiten.md, maar blijft een wervingscliché. (5) De voettekst opent met vaktaal: \"Face-to-face field marketing in Groningen, Friesland en Drenthe.\"",
+          "fix": "(1) \"Zin om te beginnen? Solliciteer in 2 minuten. Geen cv of motivatiebrief nodig. We bellen je binnen 24 uur.\" (2) Kopje weglaten of \"Van begin tot eind\". (3) In lijsten en vragen overal \"een van onze opdrachtgevers\". (4) \"Een team dat je op weg helpt\" (staat in feiten.md: \"je team helpt je op weg\"). (5) \"We werven klanten voor verschillende opdrachtgevers in Groningen, Friesland en Drenthe.\""
+        },
+        {
+          "severity": "minor",
+          "where": "toegankelijkheid",
+          "problem": "Vier punten die schermlezers en slechtzienden raken: (1) de kopjes boven secties op lichte achtergrond (styles.css:65, #8a6f00 op #f3f3f1) halen 4,34:1, terwijl 4,5:1 de norm is voor kleine tekst; (2) de knop rechtsboven op /werk toont \"App ons\" maar heet voor schermlezers \"Stel je vraag via WhatsApp\" (render.js:326): de zichtbare tekst hoort in de naam te staan; (3) de vaste balk onderaan is alleen uit beeld geschoven (styles.css:118) en blijft met de tabtoets bereikbaar terwijl hij niet te zien is; (4) de plaatsknoppen op /werk heten drie keer alleen \"Groningen\", \"Leeuwarden\" en \"Assen\". Verder in orde: één h1 met functie en plaats, logische kopjes, lang=\"nl\", alle knoppen minstens 44 px hoog, en op de gemeten schermmaten hoeft niemand opzij te scrollen.",
+          "fix": "(1) #7a6200 geeft 5,29:1. (2) aria-label=\"App ons: stel je vraag via WhatsApp\". (3) visibility:hidden op .sticky tot de klasse show erbij komt. (4) aria-label per knop, bijvoorbeeld \"Deur-aan-deur in Groningen\"."
+        },
+        {
+          "severity": "minor",
+          "where": "zoekrobots krijgen altijd A (app.js:93)",
+          "problem": "Zoekrobots krijgen op grond van hun user-agent altijd variant A (app.js:93 en 159). Googles uitleg over testen met varianten noemt juist dat als voorbeeld van wat niet moet: altijd de oorspronkelijke versie tonen zodra de user-agent Googlebot is (uit mijn hoofd; controleer de actuele tekst). Het risico is klein: alleen kop en intro verschillen en de vacaturegegevens zijn in beide varianten gelijk.",
+          "fix": "Leg in het weeklog vast dat dit een bewuste keuze is, houd de test zo kort als de beslisregels toelaten en maak de winnaar daarna voor iedereen de enige versie. Wil je het risico wegnemen: laat een robot loten zoals een bezoeker zonder cookie, zonder hem mee te tellen."
+        },
+        {
+          "severity": "minor",
+          "where": "feed /werk/feed/indeed.xml",
+          "problem": "De feed voor Indeed staat openbaar en biedt negen vacatures aan met drie teksten die elk drie keer voorkomen (alleen de plaats verschilt), zonder de gegevens die Indeed bij werk op provisie vraagt. Volgens feiten.md kunnen de Indeed-vacatures zo nog niet geplaatst worden, en volgens het draaiboek plaats je er gratis hooguit drie per maand. Zolang niemand de feed bij Indeed aanmeldt, gebeurt er niets; het is een los eind.",
+          "fix": "Laat de feed een 404 geven tot het bedrijf de drie gegevens heeft bevestigd, en bied daarna alleen de vacatures aan die echt geplaatst worden."
+        },
+        {
+          "severity": "minor",
+          "where": "vaste teksten buiten het pakket",
+          "problem": "Vaste teksten uit site/lib/render.js staan niet in het pakket en vallen buiten elke content_hash: de kopjes \"De vacature\", \"Dit kun je verwachten\" en \"Veelgestelde vragen\", de knop \"Solliciteer\", \"Naar inhoud\", de voettekst en de vooringevulde WhatsApp-berichten (\"Hoi! Ik zag de vacature … en heb een vraag.\"). Ze kunnen veranderen zonder dat een criticus ze ziet. Deze ronde heb ik ze in de broncode gelezen; ze zijn in orde.",
+          "fix": "Neem ze op in pakket.md onder een eigen kop \"Vaste teksten van de site\", zodat elke ronde ze meeleest."
+        },
+        {
+          "severity": "minor",
+          "where": "meetbaarheid (ronde 1, deels open)",
+          "problem": "De beslisregels liggen nu vooraf vast (300 bezoekers per variant en 14 dagen, 95% zekerheid, stoppen na 56 dagen of 1500 bezoekers): dat punt uit ronde 1 is opgelost, net als het botfilter. De varianten verschillen alleen in kop en intro en de knop staat even hoog, dus de test meet wat de hypothese zegt. Open blijft dat de test beslist op kliks naar het formulier en niet op verzonden sollicitaties; dat kan pas als het postvak leesbaar is. Bij 150 bezoekers per week is na vier weken alleen een groot verschil aan te tonen.",
+          "fix": "Geen tekstwijziging. Noem een uitslag in het weekrapport \"kliks, geen sollicitaties\" en leg sollicitaties per variant vast zodra het postvak leesbaar is."
+        },
+        {
+          "severity": "minor",
+          "where": "niet overgenomen uit ronde 1",
+          "problem": "Mijn oordeel over de drie bevindingen die de agent niet overnam: alle drie terecht. (1) validThrough: Google vraagt die eigenschap alleen bij een vacature met einddatum (uit mijn hoofd: \"If a job posting never expires, or you do not know when the job will expire, do not include this property\"). Voorwaarde is dat een gesloten vacature direct offline gaat; de code geeft dan een 404. De vacaturegegevens zelf zijn geldig: alle verplichte eigenschappen staan erin; loon en straatadres ontbreken, en die kan de agent ook niet invullen. (2) Dubbele vacaturegegevens met trueculture.nl: met tekst niet op te lossen en geen overtreding, wel een risico voor de vindbaarheid, want Google krijgt elke functie twee keer aangeboden (daar één vacature met drie plaatsen, hier negen pagina's). (3) KvK-nummer en adres: terecht niet ingevuld, ze staan niet in feiten.md.",
+          "fix": "(1) Niets wijzigen. (2) Neem het op in het verzoek om onder trueculture.nl te mogen publiceren: één adres per vacature. (3) Houd de vraag aan het bedrijf open; een KvK-nummer op de website is waarschijnlijk ook een wettelijke plicht (laat het bedrijf dat nakijken)."
+        }
+      ]
+    },
+    {
+      "item": "variant:deur-aan-deur:B",
+      "content_hash": "4c638b73ee4ecf1ec4004392cc499b27",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Eerlijke opening die bij de hypothese past, geen blockers of majors meer; het eerste scherm zegt wel drie keer hetzelfde en \"Wij leren het je\" wordt nergens concreet.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "hero.intro + vinkjes",
+          "problem": "Het eerste scherm zegt drie keer hetzelfde: kop \"Geen ervaring? Wij leren het je\", intro \"Je krijgt een training en gaat altijd met je team op pad\" en de vinkjes \"Geen ervaring nodig\", \"Training vanaf je eerste dag\", \"Altijd met je team op pad\" (dat laatste staat er letterlijk twee keer). In A voegen de vinkjes iets toe, in B niets. De vinkjes dragen bovendien de boodschap van B ook in A, wat het verschil tussen de varianten kleiner maakt dan de hypothese bedoelt.",
+          "fix": "Intro: \"Je krijgt een training en tips van ervaren collega's. Je belt aan in woonwijken, helpt mensen om klant te worden en verdient per resultaat. Bijbaan of fulltime in {stad}.\" (\"tips van ervaren collega's\" staat in feiten.md.) Nagemeten met deze tekst op negen pagina's en zeven schermmaten (430x739 tot 320x480): de sollicitatieknop blijft overal in beeld en A en B verschillen hooguit 26 px (één regel), net als nu."
+        },
+        {
+          "severity": "minor",
+          "where": "hero.h1 tegenover de rest van de pagina",
+          "problem": "De kop belooft \"Wij leren het je\", maar nergens staat wat je leert of hoe: de pagina noemt de training zes keer zonder te zeggen waar die over gaat. feiten.md heeft het antwoord: \"Je krijgt een training over gesprekken voeren en over het project waar je aan werkt\" en \"krijgt onderweg tips van ervaren collega's. Zo word je elke week beter in gesprekken voeren.\" Wie op deze kop doorleest, zoekt precies dat.",
+          "fix": "Vraag \"Heb ik ervaring nodig?\": \"Nee. Je krijgt een training over gesprekken voeren en over het project waar je aan werkt. Onderweg krijg je tips van ervaren collega's. Wat je wel meeneemt: energie, een open houding en zin om te leren.\" Stap 4: \"Je krijgt een training over gesprekken voeren en over het project waar je aan werkt. Daarna ga je met je team op pad.\" Deze tekst is gedeeld met A; dat mag, de varianten blijven alleen in kop en intro verschillen."
+        },
+        {
+          "severity": "minor",
+          "where": "gedeeld met variant:deur-aan-deur:A",
+          "problem": "De minors die bij variant:deur-aan-deur:A voluit staan, gelden hier ook, want tekst en site zijn gedeeld: ontbrekende informatie en ongebruikte feiten over de training; voettekst zonder bewaartermijn en de link naar een privacyverklaring die deze meting tegenspreekt; de regel boven de kop die op smalle telefoons breekt; \"Waar ga ik werken?\" zonder verwijzing naar het eerste gesprek; de kernpunten \"Uren\" en \"zonder plafond\"; stap 2 (\"wat je kunt verdienen\"); (m/v/x) bij de functienaam; de regel onder de knop buiten beeld op kleine telefoons; de overzichtspagina; de kleine taalpunten; toegankelijkheid; zoekrobots die altijd A krijgen; de openbare Indeed-feed; vaste teksten buiten het pakket; beslissen op kliks. Mijn oordeel over de drie niet overgenomen bevindingen staat daar ook. Ook \"bij mensen thuis\" in de takenlijst, de vraag en de kaart op /werk geldt hier.",
+          "fix": "Zie de oplossingen bij variant:deur-aan-deur:A."
+        }
+      ]
+    },
+    {
+      "item": "variant:straatwerving:A",
+      "content_hash": "f6643d2c48e886f986acb108e8bcefdc",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Eerlijk en duidelijk, geen blockers of majors meer; de eerste zin leest eerst als praten met je team en de eis over een nee botst nog met de vraag verderop.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "hero.intro",
+          "problem": "\"Je spreekt met je team voorbijgangers aan op drukke plekken\" leest eerst als praten met je team; pas bij \"aan\" valt de zin op zijn plek. Het is de meest gelezen zin van de pagina en hij hoort in één keer goed te vallen. Anders dan bij deur-aan-deur is het hier geen feitenkwestie: de website zegt zelf \"Je werkt met een team om je heen\". Pas hem aan in dezelfde ronde als de intro van deur-aan-deur A.",
+          "fix": "\"Je staat met je team op drukke plekken, spreekt voorbijgangers aan en helpt ze om klant te worden bij een opdrachtgever. Je verdient per resultaat, zonder plafond. Bijbaan of fulltime in {stad}.\" Nagemeten met deze tekst op negen pagina's en zeven schermmaten (430x739 tot 320x480): de sollicitatieknop blijft overal in beeld en A en B verschillen hooguit 26 px (één regel), net als nu."
+        },
+        {
+          "severity": "minor",
+          "where": "eis + FAQ over een nee (ronde 1, open)",
+          "problem": "\"Een nee neem je niet persoonlijk\" staat bij de eisen, en verderop leer je het pas: \"Je leert om een nee niet persoonlijk op te vatten\". Beide zinnen staan op de website, maar samen op één pagina weet iemand zonder ervaring niet of hij het al moet kunnen. Ronde 1 noemde dit al; het is niet aangepast en niet weerlegd.",
+          "fix": "Laat de eis staan en schrijf in de vraag: \"Dat hoort erbij. Je team houdt je scherp en gemotiveerd.\" Of schrap de eis uit de lijst en laat de vraag het zeggen. Vraag het bedrijf wat het bedoelt."
+        },
+        {
+          "severity": "minor",
+          "where": "gedeeld met variant:deur-aan-deur:A",
+          "problem": "De minors die bij variant:deur-aan-deur:A voluit staan, gelden hier ook, want tekst en site zijn gedeeld: ontbrekende informatie en ongebruikte feiten over de training; voettekst zonder bewaartermijn en de link naar een privacyverklaring die deze meting tegenspreekt; de regel boven de kop die op smalle telefoons breekt; \"Waar ga ik werken?\" zonder verwijzing naar het eerste gesprek; de kernpunten \"Uren\" en \"zonder plafond\"; stap 2 (\"wat je kunt verdienen\"); (m/v/x) bij de functienaam; de regel onder de knop buiten beeld op kleine telefoons; de overzichtspagina; de kleine taalpunten; toegankelijkheid; zoekrobots die altijd A krijgen; de openbare Indeed-feed; vaste teksten buiten het pakket; beslissen op kliks. Mijn oordeel over de drie niet overgenomen bevindingen staat daar ook.",
+          "fix": "Zie de oplossingen bij variant:deur-aan-deur:A."
+        }
+      ]
+    },
+    {
+      "item": "variant:straatwerving:B",
+      "content_hash": "73b5b4d5339b96d766f5d18fd0f31df8",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Schone eerste zin en eerlijke kop, geen blockers of majors; het eerste scherm herhaalt zichzelf en de eis over een nee botst nog met de vraag verderop.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "hero.intro + vinkjes",
+          "problem": "Het eerste scherm zegt drie keer hetzelfde: kop \"Geen ervaring? Wij leren het je\", intro \"Je krijgt een training en gaat altijd met je team op pad\" en de vinkjes \"Geen ervaring nodig\", \"Training vanaf je eerste dag\", \"Altijd met je team op pad\" (dat laatste staat er letterlijk twee keer). In A voegen de vinkjes iets toe, in B niets. De vinkjes dragen bovendien de boodschap van B ook in A, wat het verschil tussen de varianten kleiner maakt dan de hypothese bedoelt.",
+          "fix": "Intro: \"Je krijgt een training en tips van ervaren collega's. Je spreekt voorbijgangers aan op drukke plekken, helpt ze om klant te worden en verdient per resultaat. Bijbaan of fulltime in {stad}.\" (\"tips van ervaren collega's\" staat in feiten.md.) Nagemeten met deze tekst op negen pagina's en zeven schermmaten (430x739 tot 320x480): de sollicitatieknop blijft overal in beeld en A en B verschillen hooguit 26 px (één regel), net als nu."
+        },
+        {
+          "severity": "minor",
+          "where": "hero.h1 tegenover de rest van de pagina",
+          "problem": "De kop belooft \"Wij leren het je\", maar nergens staat wat je leert of hoe: de pagina noemt de training zes keer zonder te zeggen waar die over gaat. feiten.md heeft het antwoord: \"Je krijgt een training over gesprekken voeren en over het project waar je aan werkt\" en \"krijgt onderweg tips van ervaren collega's. Zo word je elke week beter in gesprekken voeren.\" Wie op deze kop doorleest, zoekt precies dat.",
+          "fix": "Vraag \"Heb ik ervaring nodig?\": \"Nee. Je krijgt een training over gesprekken voeren en over het project waar je aan werkt. Onderweg krijg je tips van ervaren collega's. Wat je wel meeneemt: energie, een open houding en zin om te leren.\" Stap 4: \"Je krijgt een training over gesprekken voeren en over het project waar je aan werkt. Daarna ga je met je team op pad.\" Deze tekst is gedeeld met A; dat mag, de varianten blijven alleen in kop en intro verschillen."
+        },
+        {
+          "severity": "minor",
+          "where": "eis + FAQ over een nee (ronde 1, open)",
+          "problem": "\"Een nee neem je niet persoonlijk\" staat bij de eisen, en verderop leer je het pas: \"Je leert om een nee niet persoonlijk op te vatten\". Beide zinnen staan op de website, maar samen op één pagina weet iemand zonder ervaring niet of hij het al moet kunnen. Ronde 1 noemde dit al; het is niet aangepast en niet weerlegd.",
+          "fix": "Laat de eis staan en schrijf in de vraag: \"Dat hoort erbij. Je team houdt je scherp en gemotiveerd.\" Of schrap de eis uit de lijst en laat de vraag het zeggen. Vraag het bedrijf wat het bedoelt."
+        },
+        {
+          "severity": "minor",
+          "where": "gedeeld met variant:deur-aan-deur:A",
+          "problem": "De minors die bij variant:deur-aan-deur:A voluit staan, gelden hier ook, want tekst en site zijn gedeeld: ontbrekende informatie en ongebruikte feiten over de training; voettekst zonder bewaartermijn en de link naar een privacyverklaring die deze meting tegenspreekt; de regel boven de kop die op smalle telefoons breekt; \"Waar ga ik werken?\" zonder verwijzing naar het eerste gesprek; de kernpunten \"Uren\" en \"zonder plafond\"; stap 2 (\"wat je kunt verdienen\"); (m/v/x) bij de functienaam; de regel onder de knop buiten beeld op kleine telefoons; de overzichtspagina; de kleine taalpunten; toegankelijkheid; zoekrobots die altijd A krijgen; de openbare Indeed-feed; vaste teksten buiten het pakket; beslissen op kliks. Mijn oordeel over de drie niet overgenomen bevindingen staat daar ook.",
+          "fix": "Zie de oplossingen bij variant:deur-aan-deur:A."
+        }
+      ]
+    },
+    {
+      "item": "variant:events-en-in-store:A",
+      "content_hash": "0a7d9ba989c55f3fbf16ddc85875c835",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Duidelijke eerste zin en eerlijk blok over verdienen, geen blockers of majors; de regel boven de kop breekt juist hier op de meeste telefoons midden in \"in-store\".",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "regel boven de kop (styles.css:44-45)",
+          "problem": "Op de pagina's voor Groningen en Leeuwarden breekt de regel boven de kop op 393, 390, 375 en 360 px breed (de meeste iPhones en Android-telefoons) midden in de functienaam: \"Promotor events en in- / store · Groningen\". Dat is de eerste regel van de pagina, en bij deze functie treft het de meeste bezoekers. Gemeten op zeven schermmaten.",
+          "fix": "Zet de functie met het scheidingsteken in één span (\"Promotor events en in-store ·\") en de plaats in een tweede, beide met white-space: nowrap, en laat de regel alleen daartussen breken (flex-wrap op de regel). Dan breekt de functienaam nooit en begint er nooit een regel met het scheidingsteken. In de browser geprobeerd op 393 tot 320 px, alle negen pagina's: het past overal (de functie is 210 tot 240 px breed) en de sollicitatieknop blijft overal in beeld, hooguit 8 px lager dan nu."
+        },
+        {
+          "severity": "minor",
+          "where": "FAQ waar (events)",
+          "problem": "\"Je werkt met je team op wisselende evenementen, beurzen en in winkels\": de opsomming loopt scheef (op …, …, in …) en \"wisselende\" lijkt alleen bij evenementen te horen.",
+          "fix": "\"Deze vacature is voor {stad}. Je werkt met je team op wisselende plekken: op evenementen, op beurzen en in winkels. True Culture werkt in Groningen, Friesland en Drenthe. Vraag in het eerste gesprek waar jouw team verzamelt en werkt.\""
+        },
+        {
+          "severity": "minor",
+          "where": "gedeeld met variant:deur-aan-deur:A",
+          "problem": "De minors die bij variant:deur-aan-deur:A voluit staan, gelden hier ook, want tekst en site zijn gedeeld: ontbrekende informatie en ongebruikte feiten over de training; voettekst zonder bewaartermijn en de link naar een privacyverklaring die deze meting tegenspreekt; de regel boven de kop die op smalle telefoons breekt; \"Waar ga ik werken?\" zonder verwijzing naar het eerste gesprek; de kernpunten \"Uren\" en \"zonder plafond\"; stap 2 (\"wat je kunt verdienen\"); (m/v/x) bij de functienaam; de regel onder de knop buiten beeld op kleine telefoons; de overzichtspagina; de kleine taalpunten; toegankelijkheid; zoekrobots die altijd A krijgen; de openbare Indeed-feed; vaste teksten buiten het pakket; beslissen op kliks. Mijn oordeel over de drie niet overgenomen bevindingen staat daar ook.",
+          "fix": "Zie de oplossingen bij variant:deur-aan-deur:A."
+        }
+      ]
+    },
+    {
+      "item": "variant:events-en-in-store:B",
+      "content_hash": "f039f87c74098b356009b3650ca01c38",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Eerlijke kop en duidelijke intro, geen blockers of majors; het eerste scherm herhaalt zichzelf en de regel boven de kop breekt op de meeste telefoons.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "hero.intro + vinkjes",
+          "problem": "Het eerste scherm zegt drie keer hetzelfde: kop \"Geen ervaring? Wij leren het je\", intro \"Je krijgt een training en gaat altijd met je team op pad\" en de vinkjes \"Geen ervaring nodig\", \"Training vanaf je eerste dag\", \"Altijd met je team op pad\" (dat laatste staat er letterlijk twee keer). In A voegen de vinkjes iets toe, in B niets. De vinkjes dragen bovendien de boodschap van B ook in A, wat het verschil tussen de varianten kleiner maakt dan de hypothese bedoelt.",
+          "fix": "Intro: \"Je krijgt een training en tips van ervaren collega's. Je staat bij een stand op evenementen en in winkels, helpt bezoekers om klant te worden en verdient per resultaat. Bijbaan of fulltime in {stad}.\" (\"tips van ervaren collega's\" staat in feiten.md.) Nagemeten met deze tekst op negen pagina's en zeven schermmaten (430x739 tot 320x480): de sollicitatieknop blijft overal in beeld en A en B verschillen hooguit 26 px (één regel), net als nu."
+        },
+        {
+          "severity": "minor",
+          "where": "hero.h1 tegenover de rest van de pagina",
+          "problem": "De kop belooft \"Wij leren het je\", maar nergens staat wat je leert of hoe: de pagina noemt de training zes keer zonder te zeggen waar die over gaat. feiten.md heeft het antwoord: \"Je krijgt een training over gesprekken voeren en over het project waar je aan werkt\" en \"krijgt onderweg tips van ervaren collega's. Zo word je elke week beter in gesprekken voeren.\" Wie op deze kop doorleest, zoekt precies dat.",
+          "fix": "Vraag \"Heb ik ervaring nodig?\": \"Nee. Je krijgt een training over gesprekken voeren en over het project waar je aan werkt. Onderweg krijg je tips van ervaren collega's. Wat je wel meeneemt: energie, een open houding en zin om te leren.\" Stap 4: \"Je krijgt een training over gesprekken voeren en over het project waar je aan werkt. Daarna ga je met je team op pad.\" Deze tekst is gedeeld met A; dat mag, de varianten blijven alleen in kop en intro verschillen."
+        },
+        {
+          "severity": "minor",
+          "where": "regel boven de kop (styles.css:44-45)",
+          "problem": "Op de pagina's voor Groningen en Leeuwarden breekt de regel boven de kop op 393, 390, 375 en 360 px breed (de meeste iPhones en Android-telefoons) midden in de functienaam: \"Promotor events en in- / store · Groningen\". Dat is de eerste regel van de pagina, en bij deze functie treft het de meeste bezoekers. Gemeten op zeven schermmaten.",
+          "fix": "Zet de functie met het scheidingsteken in één span (\"Promotor events en in-store ·\") en de plaats in een tweede, beide met white-space: nowrap, en laat de regel alleen daartussen breken (flex-wrap op de regel). Dan breekt de functienaam nooit en begint er nooit een regel met het scheidingsteken. In de browser geprobeerd op 393 tot 320 px, alle negen pagina's: het past overal (de functie is 210 tot 240 px breed) en de sollicitatieknop blijft overal in beeld, hooguit 8 px lager dan nu."
+        },
+        {
+          "severity": "minor",
+          "where": "FAQ waar (events)",
+          "problem": "\"Je werkt met je team op wisselende evenementen, beurzen en in winkels\": de opsomming loopt scheef (op …, …, in …) en \"wisselende\" lijkt alleen bij evenementen te horen.",
+          "fix": "\"Deze vacature is voor {stad}. Je werkt met je team op wisselende plekken: op evenementen, op beurzen en in winkels. True Culture werkt in Groningen, Friesland en Drenthe. Vraag in het eerste gesprek waar jouw team verzamelt en werkt.\""
+        },
+        {
+          "severity": "minor",
+          "where": "gedeeld met variant:deur-aan-deur:A",
+          "problem": "De minors die bij variant:deur-aan-deur:A voluit staan, gelden hier ook, want tekst en site zijn gedeeld: ontbrekende informatie en ongebruikte feiten over de training; voettekst zonder bewaartermijn en de link naar een privacyverklaring die deze meting tegenspreekt; de regel boven de kop die op smalle telefoons breekt; \"Waar ga ik werken?\" zonder verwijzing naar het eerste gesprek; de kernpunten \"Uren\" en \"zonder plafond\"; stap 2 (\"wat je kunt verdienen\"); (m/v/x) bij de functienaam; de regel onder de knop buiten beeld op kleine telefoons; de overzichtspagina; de kleine taalpunten; toegankelijkheid; zoekrobots die altijd A krijgen; de openbare Indeed-feed; vaste teksten buiten het pakket; beslissen op kliks. Mijn oordeel over de drie niet overgenomen bevindingen staat daar ook.",
+          "fix": "Zie de oplossingen bij variant:deur-aan-deur:A."
+        }
+      ]
+    }
+  ],
+  "overall": "De blockers uit ronde 1 zijn opgelost: de pagina's beweren alleen nog wat op trueculture.nl staat, het blok over verdienen is eerlijk en zichtbaar, de sollicitatieknop staat op alle gemeten telefoonschermen in beeld en de voettekst klopt met wat de site meet (nagemeten). Het grootste risico zit nu in wat het bedrijf nog niet heeft gezegd: wat een resultaat is en of er een vast deel is, werktijden en minimumleeftijd, of alle negen vacatures echt openstaan, en een privacyverklaring die de meting op deze pagina's niet noemt. De grootste kans: maak de belofte \"Wij leren het je\" waar met wat al in feiten.md staat over de training, herschrijf de eerste zin van deur-aan-deur A en werk de kleine punten af, zodat ronde 3 alleen nog over de kans op een sollicitatie hoeft te gaan.",
+  "questions_for_company": [
+    "Wat telt als een \"resultaat\", en verdien je iets op een dag zonder resultaat (een vast deel of een dagvergoeding)? Dit is de eerste vraag van elke kandidaat en Indeed vraagt het ook. (Open sinds ronde 1.)",
+    "Hoe vaak halen promotors €300 of meer op een dag, en wat verdient een beginner in de eerste weken? \"€300+ per dag is mogelijk\" moet het bedrijf kunnen onderbouwen als een kandidaat ernaar vraagt.",
+    "Staat elke functie in elke plaats echt open (negen pagina's), en waar verzamelt en werkt het team per plaats? In de broncode van trueculture.nl staan Groningen, Leeuwarden en Assen als voorlopige invulling. (Open sinds ronde 1.)",
+    "Sta je aan de deur en op straat alleen of met z'n tweeën? De pagina's zeggen \"Je werkt nooit alleen\" en \"Altijd met je team op pad\". (Open sinds ronde 1.)",
+    "Welke werktijden gelden, vanaf welke leeftijd mag je beginnen, hoe kom je op de werkplek (eigen vervoer, reiskosten), in welke vorm werk je (loondienst, oproep, zelfstandige) en wanneer word je uitbetaald? (Open sinds ronde 1.)",
+    "Hoe lang duurt de training en word je daarvoor betaald? (Open sinds ronde 1.)",
+    "Is \"Een nee neem je niet persoonlijk\" bij straatwerving een eis vooraf of iets wat je bij True Culture leert? En geldt \"Je spreekt goed Nederlands\" alleen voor deur-aan-deur of voor alle functies?",
+    "Mag de pagina eerlijker zeggen hoe vaak je nee hoort, bijvoorbeeld \"Je hoort vaker nee dan ja\"? Nu staat er alleen \"Niet iedereen zegt ja, en dat is normaal.\"",
+    "Wil het bedrijf de privacyverklaring op trueculture.nl aanvullen met de meting op de vacaturepagina's (twee cookies, 90 dagen, het vergelijken van versies, de bewaartermijn)? Nu staat daar \"Deze website gebruikt geen tracking- of marketingcookies\". Dit moet in elk geval voordat de pagina's onder trueculture.nl komen. (Open sinds ronde 1.)",
+    "Wat zijn het KvK-nummer en het vestigingsadres voor de voettekst? Kandidaten en ouders zoeken dat op, en een KvK-nummer op de website is waarschijnlijk ook wettelijk verplicht. (Open sinds ronde 1.)",
+    "Halen jullie \"binnen 24 uur gebeld\" ook in het weekend en op feestdagen? (Open sinds ronde 1.)",
+    "Loontransparantie: de Nederlandse invoering van de Europese richtlijn was aangekondigd voor 1 januari 2027 (ik heb de huidige stand niet kunnen nalezen). Die verplicht werkgevers om sollicitanten vóór het gesprek over de beloning te informeren en vacatures sekseneutraal te houden. Hoe wil het bedrijf dat doen bij beloning per resultaat?",
+    "Kan het bedrijf per week het aantal verzonden sollicitaties per herkomst aanleveren, of het postvak leesbaar maken? Zonder die cijfers beslist de test op kliks en niet op sollicitaties. (Open sinds ronde 1.)",
+    "Zijn er een echte teamfoto en ervaringen van medewerkers (met toestemming)? Die zeggen een kandidaat meer dan elke zin over het team. (Open sinds ronde 1.)"
+  ]
+}

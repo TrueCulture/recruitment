@@ -1,0 +1,462 @@
+{
+  "round": 2,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:indeed-deur-aan-deur-groningen",
+      "content_hash": "f408baa120b07711f04ee34e62ff6159",
+      "score": 6,
+      "verdict": "revise",
+      "summary": "Eerlijk en leesbaar geworden, maar niet te plaatsen: opbouw van de beloning, contractvorm, product en plaats zijn niet bevestigd, en de uren staan er niet in.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "description, posting_notes",
+          "problem": "Open uit ronde 1 (blocker 1 en 3). Niet te plaatsen, en dat zegt het onderdeel zelf: \"Nog niet plaatsen\". De tekst zegt \"Je verdient per resultaat\" en \"klant te worden bij een opdrachtgever\", maar niet of er een vast deel is, of je in loondienst of als zelfstandige werkt, voor welk product of welke dienst je werft, en of deze functie in Groningen echt openstaat. Indeed vraagt dat bij werk op provisie (uit eigen kennis en uit het onderzoek van ronde 1; de helppagina's van Indeed waren vanuit deze sessie niet te openen, controleer de actuele regels in het account). De keuze van de agent om niets te verzinnen en de vacature als concept te laten staan, is juist.",
+          "fix": "Laat staan als concept tot het bedrijf antwoordt. Wat er dan nog verandert: (1) Eerste alinea en \"Wat je verdient\": één zin over de opbouw, bijvoorbeeld \"Je krijgt [een vast bedrag van € ... per uur of dag, plus] een bedrag per resultaat. Een resultaat is [wat het bedrijf opgeeft].\" (2) Contract: \"Je werkt [in loondienst / als zelfstandige].\" Bij loondienst geldt voor zover ik weet ook bij beloning per resultaat minstens het wettelijk minimumloon per gewerkt uur; bevestigt het bedrijf dat het zo betaalt, schrijf dat er dan bij, want dat is de vraag die elke kandidaat heeft. Bij zelfstandigen: zeg het in de eerste alinea, kies in Indeed het dienstverband dat daarbij hoort en vraag vanaf welke leeftijd het kan. (3) Product: \"... om klant te worden bij [soort product of dienst]\" in plaats van \"bij een opdrachtgever\". (4) Plaats: alleen plaatsen als het bedrijf bevestigt dat er in Groningen wordt gewerkt of verzameld; op trueculture.nl staan de drie plaatsen alleen als werkplaats voor Google en de broncode noemt ze \"Placeholder work areas\" (zie post:li-post-01-start). (5) pay_field: is er een vast bedrag, vul dat dan in; nooit een schatting van wat je per resultaat verdient. (6) \"€300+ per dag is mogelijk\": alleen met de opbouw ernaast, en vraag het bedrijf wat een beginner gemiddeld verdient; Indeed raadt beloftes over hoge verdiensten af. (7) Velden die Indeed bij het plaatsen vraagt (uren per week, rooster, aantal plekken, startdatum): vraag ze het bedrijf en vul niets op gevoel in. Weigert Indeed gratis plaatsing van werk op provisie, herschrijf de tekst dan niet om de controle heen, maar meld het."
+        },
+        {
+          "severity": "major",
+          "where": "description (uren per week)",
+          "problem": "Open uit ronde 1 (minor 9, tweede deel). Hoeveel dagen je werkt, staat nergens: de tekst zegt alleen \"Bijbaan of fulltime in Groningen\". Het voorstel uit ronde 1 (\"Je kiest zelf\") heeft de agent terecht niet overgenomen, want dat staat niet op de website, maar daarmee is de informatie helemaal verdwenen. Ik weeg dit zwaarder dan ronde 1, omdat er nu niets concreets meer over uren staat: uren zijn naast verdienen het eerste wat een kandidaat wil weten, en via Indeed stelt niemand de vraag naar dagen die het eigen formulier wel stelt.",
+          "fix": "Zet onder \"Solliciteren\", na de zin over het cv: \"Geef aan hoeveel dagen per week je beschikbaar bent: 1 à 2 dagen, 3 à 4 dagen of fulltime. Dan kijken we samen wat past.\" En in apply_method: \"Voeg de vraag toe: Hoeveel dagen per week ben je beschikbaar?\""
+        },
+        {
+          "severity": "minor",
+          "where": "description (eerste zin, Wat je doet)",
+          "problem": "\"Je belt met je team aan in woonwijken\" leest eerst als bellen met je team; pas bij \"aan\" klopt de zin. Dit is de zin die een kandidaat als eerste ziet. Hij wekt ook de indruk dat je samen voor de deur staat, en dat is niet bekend (feiten.md: \"Of je aan de deur of op straat met z'n tweeën staat of alleen het gesprek voert, staat er niet\"). \"met je team\" staat zeven keer in 398 woorden. En \"gesprekken voeren bij mensen thuis\" kan gelezen worden als: binnen.",
+          "fix": "Eerste zin: \"Je gaat met je team naar woonwijken, belt aan bij mensen thuis en helpt ze om klant te worden bij een van onze opdrachtgevers.\" Slot van de eerste alinea: \"Geen ervaring of cv nodig: je krijgt een training vanaf je eerste dag.\" Eerste taak: \"Aanbellen en gesprekken voeren aan de deur\"."
+        },
+        {
+          "severity": "minor",
+          "where": "description (taal)",
+          "problem": "Drie kleine dingen. (1) \"Niet iedereen zegt ja, en dat is normaal.\" staat er twee keer letterlijk, in \"Over de functie\" en in \"Zo ziet je werkdag eruit\"; dat leest als een plakfout. (2) De opdrachtgever heet achtereenvolgens \"een opdrachtgever\", \"een van onze opdrachtgevers\" en \"onze opdrachtgever\". (3) \"In dat gesprek hoor je ook welke projecten er lopen.\" staat onder \"Wat je verdient\", maar gaat over het werk.",
+          "fix": "(1) Laat de zin staan in \"Over de functie\" en schrijf in de werkdag: \"Je voert gesprekken aan de deur. Een nee hoort erbij.\" (2) Overal \"een van onze opdrachtgevers\". (3) Zet aan het eind van \"Over de functie\": \"Welke projecten er lopen, hoor je in het eerste gesprek.\""
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes, job_type",
+          "problem": "Voor wie de vacature straks plaatst, ontbreken vier dingen. (1) Kopjes en opsommingen staan in het pakket als platte tekst; zo geplakt wordt het één blok. (2) Sollicitaties via Indeed komen niet binnen als \"Nieuwe sollicitatie\" van de website; nergens staat hoe ze per vacature worden geteld. (3) De eigen vacaturepagina bevat vacaturegegevens voor zoekmachines; neemt Indeed die pagina zelf over, dan staat de vacature dubbel. (4) Wie op Indeed op bijbaan filtert, ziet voor zover ik weet alleen vacatures met dat dienstverband.",
+          "fix": "Zet in posting_notes: \"Maak de kopjes vet en de opsommingen tot lijstjes. Tel sollicitaties uit de meldingen van Indeed en leg ze vast met bron indeed en de code van deze vacature. Zoek een week na plaatsing op Indeed op functienaam en plaats: de vacature hoort er één keer te staan, zonder geschat salaris van Indeed erbij.\" En bij job_type: kies ook \"Bijbaan\" als Indeed die keuze biedt."
+        }
+      ]
+    },
+    {
+      "item": "post:indeed-straatwerving-leeuwarden",
+      "content_hash": "a477677ed62999e45023e14b55761168",
+      "score": 6,
+      "verdict": "revise",
+      "summary": "Eerlijk en leesbaar geworden, maar niet te plaatsen: opbouw van de beloning, contractvorm, product en de plaats Leeuwarden zijn niet bevestigd, en de uren ontbreken.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "description, posting_notes",
+          "problem": "Open uit ronde 1 (blocker 1 en 3). Niet te plaatsen, en dat zegt het onderdeel zelf: \"Nog niet plaatsen\". De tekst zegt \"Je verdient per resultaat\" en \"klant te worden bij een opdrachtgever\", maar niet of er een vast deel is, of je in loondienst of als zelfstandige werkt, voor welk product of welke dienst je werft, en of deze functie in Leeuwarden echt openstaat. Indeed vraagt dat bij werk op provisie (uit eigen kennis en uit het onderzoek van ronde 1; de helppagina's van Indeed waren vanuit deze sessie niet te openen, controleer de actuele regels in het account). Leeuwarden is bovendien een van de twee plaatsen waarvoor geen andere bron bestaat dan de voorlopige invulling op trueculture.nl. De keuze van de agent om niets te verzinnen en de vacature als concept te laten staan, is juist.",
+          "fix": "Laat staan als concept tot het bedrijf antwoordt. Wat er dan nog verandert: (1) Eerste alinea en \"Wat je verdient\": één zin over de opbouw, bijvoorbeeld \"Je krijgt [een vast bedrag van € ... per uur of dag, plus] een bedrag per resultaat. Een resultaat is [wat het bedrijf opgeeft].\" (2) Contract: \"Je werkt [in loondienst / als zelfstandige].\" Bij loondienst geldt voor zover ik weet ook bij beloning per resultaat minstens het wettelijk minimumloon per gewerkt uur; bevestigt het bedrijf dat het zo betaalt, schrijf dat er dan bij, want dat is de vraag die elke kandidaat heeft. Bij zelfstandigen: zeg het in de eerste alinea, kies in Indeed het dienstverband dat daarbij hoort en vraag vanaf welke leeftijd het kan. (3) Product: \"... om klant te worden bij [soort product of dienst]\" in plaats van \"bij een opdrachtgever\". (4) Plaats: alleen plaatsen als het bedrijf bevestigt dat er in Leeuwarden wordt gewerkt of verzameld; op trueculture.nl staan de drie plaatsen alleen als werkplaats voor Google en de broncode noemt ze \"Placeholder work areas\" (zie post:li-post-01-start). (5) pay_field: is er een vast bedrag, vul dat dan in; nooit een schatting van wat je per resultaat verdient. (6) \"€300+ per dag is mogelijk\": alleen met de opbouw ernaast, en vraag het bedrijf wat een beginner gemiddeld verdient; Indeed raadt beloftes over hoge verdiensten af. (7) Velden die Indeed bij het plaatsen vraagt (uren per week, rooster, aantal plekken, startdatum): vraag ze het bedrijf en vul niets op gevoel in. Weigert Indeed gratis plaatsing van werk op provisie, herschrijf de tekst dan niet om de controle heen, maar meld het."
+        },
+        {
+          "severity": "major",
+          "where": "description (uren per week)",
+          "problem": "Open uit ronde 1 (minor 9, tweede deel). Hoeveel dagen je werkt, staat nergens: de tekst zegt alleen \"Bijbaan of fulltime in Leeuwarden\". Het voorstel uit ronde 1 (\"Je kiest zelf\") heeft de agent terecht niet overgenomen, want dat staat niet op de website, maar daarmee is de informatie helemaal verdwenen. Ik weeg dit zwaarder dan ronde 1, omdat er nu niets concreets meer over uren staat: uren zijn naast verdienen het eerste wat een kandidaat wil weten, en via Indeed stelt niemand de vraag naar dagen die het eigen formulier wel stelt.",
+          "fix": "Zet onder \"Solliciteren\", na de zin over het cv: \"Geef aan hoeveel dagen per week je beschikbaar bent: 1 à 2 dagen, 3 à 4 dagen of fulltime. Dan kijken we samen wat past.\" En in apply_method: \"Voeg de vraag toe: Hoeveel dagen per week ben je beschikbaar?\""
+        },
+        {
+          "severity": "minor",
+          "where": "description (eerste zin)",
+          "problem": "\"Je spreekt met je team voorbijgangers aan op drukke plekken\" leest eerst als praten met je team; pas bij \"voorbijgangers aan\" klopt de zin. Dit is de zin die een kandidaat als eerste ziet.",
+          "fix": "\"Je staat met je team op drukke plekken, spreekt voorbijgangers aan en helpt ze om klant te worden bij een van onze opdrachtgevers.\""
+        },
+        {
+          "severity": "minor",
+          "where": "description (taal)",
+          "problem": "Drie kleine dingen. (1) \"Niet iedereen zegt ja, en dat is normaal.\" staat er twee keer letterlijk, in \"Over de functie\" en in \"Zo ziet je werkdag eruit\"; dat leest als een plakfout. (2) De opdrachtgever heet eerst \"een opdrachtgever\" en daarna twee keer \"onze opdrachtgever\". (3) \"In dat gesprek hoor je ook welke projecten er lopen.\" staat onder \"Wat je verdient\", maar gaat over het werk.",
+          "fix": "(1) Laat de zin staan in \"Over de functie\" en schrijf in de werkdag: \"Je voert gesprekken op straat. Een nee hoort erbij.\" (2) Overal \"een van onze opdrachtgevers\". (3) Zet aan het eind van \"Over de functie\": \"Welke projecten er lopen, hoor je in het eerste gesprek.\""
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes, job_type",
+          "problem": "Voor wie de vacature straks plaatst, ontbreken vier dingen. (1) Kopjes en opsommingen staan in het pakket als platte tekst; zo geplakt wordt het één blok. (2) Sollicitaties via Indeed komen niet binnen als \"Nieuwe sollicitatie\" van de website; nergens staat hoe ze per vacature worden geteld. (3) De eigen vacaturepagina bevat vacaturegegevens voor zoekmachines; neemt Indeed die pagina zelf over, dan staat de vacature dubbel. (4) Wie op Indeed op bijbaan filtert, ziet voor zover ik weet alleen vacatures met dat dienstverband.",
+          "fix": "Zet in posting_notes: \"Maak de kopjes vet en de opsommingen tot lijstjes. Tel sollicitaties uit de meldingen van Indeed en leg ze vast met bron indeed en de code van deze vacature. Zoek een week na plaatsing op Indeed op functienaam en plaats: de vacature hoort er één keer te staan, zonder geschat salaris van Indeed erbij.\" En bij job_type: kies ook \"Bijbaan\" als Indeed die keuze biedt."
+        }
+      ]
+    },
+    {
+      "item": "post:indeed-events-assen",
+      "content_hash": "45c699711e563fe706bc9db96f6cadab",
+      "score": 6,
+      "verdict": "revise",
+      "summary": "Takenlijst en toon zijn nu goed, maar niet te plaatsen: opbouw van de beloning, contractvorm, product en de plaats Assen zijn niet bevestigd, en de uren ontbreken.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "description, posting_notes",
+          "problem": "Open uit ronde 1 (blocker 1 en 3). Niet te plaatsen, en dat zegt het onderdeel zelf: \"Nog niet plaatsen\". De tekst zegt \"Je verdient per resultaat\" en \"klant te worden bij een opdrachtgever\", maar niet of er een vast deel is, of je in loondienst of als zelfstandige werkt, voor welk product of welke dienst je werft, en of deze functie in Assen echt openstaat. Indeed vraagt dat bij werk op provisie (uit eigen kennis en uit het onderzoek van ronde 1; de helppagina's van Indeed waren vanuit deze sessie niet te openen, controleer de actuele regels in het account). Assen is bovendien een van de twee plaatsen waarvoor geen andere bron bestaat dan de voorlopige invulling op trueculture.nl. De keuze van de agent om niets te verzinnen en de vacature als concept te laten staan, is juist.",
+          "fix": "Laat staan als concept tot het bedrijf antwoordt. Wat er dan nog verandert: (1) Eerste alinea en \"Wat je verdient\": één zin over de opbouw, bijvoorbeeld \"Je krijgt [een vast bedrag van € ... per uur of dag, plus] een bedrag per resultaat. Een resultaat is [wat het bedrijf opgeeft].\" (2) Contract: \"Je werkt [in loondienst / als zelfstandige].\" Bij loondienst geldt voor zover ik weet ook bij beloning per resultaat minstens het wettelijk minimumloon per gewerkt uur; bevestigt het bedrijf dat het zo betaalt, schrijf dat er dan bij, want dat is de vraag die elke kandidaat heeft. Bij zelfstandigen: zeg het in de eerste alinea, kies in Indeed het dienstverband dat daarbij hoort en vraag vanaf welke leeftijd het kan. (3) Product: \"... om klant te worden bij [soort product of dienst]\" in plaats van \"bij een opdrachtgever\". (4) Plaats: alleen plaatsen als het bedrijf bevestigt dat er in Assen wordt gewerkt of verzameld; op trueculture.nl staan de drie plaatsen alleen als werkplaats voor Google en de broncode noemt ze \"Placeholder work areas\" (zie post:li-post-01-start). (5) pay_field: is er een vast bedrag, vul dat dan in; nooit een schatting van wat je per resultaat verdient. (6) \"€300+ per dag is mogelijk\": alleen met de opbouw ernaast, en vraag het bedrijf wat een beginner gemiddeld verdient; Indeed raadt beloftes over hoge verdiensten af. (7) Velden die Indeed bij het plaatsen vraagt (uren per week, rooster, aantal plekken, startdatum): vraag ze het bedrijf en vul niets op gevoel in. Weigert Indeed gratis plaatsing van werk op provisie, herschrijf de tekst dan niet om de controle heen, maar meld het."
+        },
+        {
+          "severity": "major",
+          "where": "description (uren per week)",
+          "problem": "Open uit ronde 1 (minor 9, tweede deel). Hoeveel dagen je werkt, staat nergens: de tekst zegt alleen \"Bijbaan of fulltime in Assen\". Het voorstel uit ronde 1 (\"Je kiest zelf\") heeft de agent terecht niet overgenomen, want dat staat niet op de website, maar daarmee is de informatie helemaal verdwenen. Ik weeg dit zwaarder dan ronde 1, omdat er nu niets concreets meer over uren staat: uren zijn naast verdienen het eerste wat een kandidaat wil weten, en via Indeed stelt niemand de vraag naar dagen die het eigen formulier wel stelt.",
+          "fix": "Zet onder \"Solliciteren\", na de zin over het cv: \"Geef aan hoeveel dagen per week je beschikbaar bent: 1 à 2 dagen, 3 à 4 dagen of fulltime. Dan kijken we samen wat past.\" En in apply_method: \"Voeg de vraag toe: Hoeveel dagen per week ben je beschikbaar?\""
+        },
+        {
+          "severity": "minor",
+          "where": "description (eerste zin)",
+          "problem": "\"Je staat met je team bij een stand op evenementen en in winkels en helpt bezoekers om klant te worden bij een opdrachtgever\": twee keer \"en\" achter elkaar maakt de zin stroef, en de beurzen uit de functieomschrijving zijn weggevallen. Dit is de zin die een kandidaat als eerste ziet.",
+          "fix": "\"Je staat met je team bij een stand op evenementen, op beurzen en in winkels. Je helpt bezoekers om klant te worden bij een van onze opdrachtgevers.\""
+        },
+        {
+          "severity": "minor",
+          "where": "description (taal)",
+          "problem": "Drie kleine dingen. (1) \"Niet iedereen zegt ja, en dat is normaal.\" staat er twee keer letterlijk, in \"Over de functie\" en in \"Zo ziet je werkdag eruit\"; dat leest als een plakfout. (2) De opdrachtgever heet eerst \"een opdrachtgever\" en daarna \"een van onze opdrachtgevers\". (3) \"In dat gesprek hoor je ook welke projecten er lopen.\" staat onder \"Wat je verdient\", maar gaat over het werk.",
+          "fix": "(1) Laat de zin staan in \"Over de functie\" en schrijf in de werkdag: \"Je voert gesprekken bij je stand. Een nee hoort erbij.\" (2) Overal \"een van onze opdrachtgevers\". (3) Zet aan het eind van \"Over de functie\": \"Welke projecten er lopen, hoor je in het eerste gesprek.\""
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes, job_type",
+          "problem": "Voor wie de vacature straks plaatst, ontbreken vier dingen. (1) Kopjes en opsommingen staan in het pakket als platte tekst; zo geplakt wordt het één blok. (2) Sollicitaties via Indeed komen niet binnen als \"Nieuwe sollicitatie\" van de website; nergens staat hoe ze per vacature worden geteld. (3) De eigen vacaturepagina bevat vacaturegegevens voor zoekmachines; neemt Indeed die pagina zelf over, dan staat de vacature dubbel. (4) Wie op Indeed op bijbaan filtert, ziet voor zover ik weet alleen vacatures met dat dienstverband.",
+          "fix": "Zet in posting_notes: \"Maak de kopjes vet en de opsommingen tot lijstjes. Tel sollicitaties uit de meldingen van Indeed en leg ze vast met bron indeed en de code van deze vacature. Zoek een week na plaatsing op Indeed op functienaam en plaats: de vacature hoort er één keer te staan, zonder geschat salaris van Indeed erbij.\" En bij job_type: kies ook \"Bijbaan\" als Indeed die keuze biedt."
+        }
+      ]
+    },
+    {
+      "item": "post:li-job-deur-aan-deur-groningen",
+      "content_hash": "1d29e6afb6c6cef6b3578df1f46315a5",
+      "score": 6,
+      "verdict": "revise",
+      "summary": "Zelfde tekst en zelfde stilstand als Indeed: gegevens van het bedrijf ontbreken, en er is geen beoordeelde tekst voor als een externe sollicitatielink niet kan.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "description, posting_notes",
+          "problem": "Open uit ronde 1 (major 5 en blocker 2). Niet te plaatsen, en dat zegt het onderdeel zelf: \"Nog niet plaatsen\". De tekst zegt \"Je verdient per resultaat\", maar niet of er een vast deel is, of je in loondienst of als zelfstandige werkt, voor welk product of welke dienst je werft, en of deze functie in Groningen echt openstaat. LinkedIns vacaturebeleid noemt het volgens het onderzoek van ronde 1 misleidend als beloning op provisie niet duidelijk vermeld staat (niet opnieuw kunnen nalezen: de helppagina's waren vanuit deze sessie niet te openen). De keuze van de agent om de vacature als concept te laten staan, is juist.",
+          "fix": "Laat staan als concept tot het bedrijf antwoordt. Daarna dezelfde aanvullingen als bij post:indeed-deur-aan-deur-groningen: één zin over de opbouw van de beloning en wat een resultaat is, de contractvorm (bij loondienst met de bevestiging dat je minstens het wettelijk minimumloon per gewerkt uur krijgt), het soort product of dienst in plaats van \"een opdrachtgever\", en de bevestiging van de plaats. Kies dan bij job_type het dienstverband dat bij de contractvorm hoort."
+        },
+        {
+          "severity": "major",
+          "where": "apply_method, Solliciteren",
+          "problem": "Open uit ronde 1 (minor 7, tweede deel), en zwaarder dan het toen leek. apply_method zegt \"Solliciteren op de website van het bedrijf (externe link)\", zonder terugvaloptie. Ik weet niet zeker of een gratis vacature op LinkedIn naar een externe site mag verwijzen. Kan het niet, dan klopt de alinea \"Solliciteren duurt 2 minuten: je vult je naam, telefoonnummer, e-mailadres en woonplaats in ...\" niet, is er geen telefoonnummer voor \"We bellen je binnen 24 uur\" en wordt de sollicitatie niet geteld. Een goedgekeurde tekst mag niet meer veranderen, dus wie dan plaatst, moet kiezen tussen een onjuiste alinea en een niet beoordeelde.",
+          "fix": "Neem de tweede alinea nu op in het onderdeel, zodat hij wordt meebeoordeeld (veld solliciteren_via_linkedin): \"Solliciteer direct via LinkedIn. Een cv of motivatiebrief is niet nodig. Zet je telefoonnummer erbij: we bellen je binnen 24 uur, vertellen hoe het werk eruitziet en beantwoorden al je vragen. Daarna maken we kennis en kijken we samen of het werk bij je past.\" En in posting_notes: \"Kan een externe link niet, gebruik dan deze alinea, stel het telefoonnummer verplicht en tel de sollicitaties uit de meldingen van LinkedIn.\""
+        },
+        {
+          "severity": "minor",
+          "where": "description (Solliciteren)",
+          "problem": "\"... en kiest hoeveel dagen je wilt werken\" (een formulering uit ronde 1) schuift op naar wat feiten.md onder niet bekend zet: \"je kiest zelf je dagen\". De website zegt: je geeft aan hoeveel dagen je beschikbaar bent, \"dan kijken we samen wat past\". De keuzes zelf staan nergens in de tekst.",
+          "fix": "\"Solliciteren duurt 2 minuten. Je vult je naam, telefoonnummer, e-mailadres en woonplaats in en geeft aan hoeveel dagen per week je beschikbaar bent: 1 à 2 dagen, 3 à 4 dagen of fulltime.\""
+        },
+        {
+          "severity": "minor",
+          "where": "description (eerste zin, Wat je doet)",
+          "problem": "\"Je belt met je team aan in woonwijken\" leest eerst als bellen met je team; pas bij \"aan\" klopt de zin. Dit is de zin die een kandidaat als eerste ziet. Hij wekt ook de indruk dat je samen voor de deur staat, en dat is niet bekend (feiten.md: \"Of je aan de deur of op straat met z'n tweeën staat of alleen het gesprek voert, staat er niet\"). \"met je team\" staat zeven keer in 410 woorden. En \"gesprekken voeren bij mensen thuis\" kan gelezen worden als: binnen.",
+          "fix": "Eerste zin: \"Je gaat met je team naar woonwijken, belt aan bij mensen thuis en helpt ze om klant te worden bij een van onze opdrachtgevers.\" Slot van de eerste alinea: \"Geen ervaring of cv nodig: je krijgt een training vanaf je eerste dag.\" Eerste taak: \"Aanbellen en gesprekken voeren aan de deur\"."
+        },
+        {
+          "severity": "minor",
+          "where": "description (taal)",
+          "problem": "Drie kleine dingen. (1) \"Niet iedereen zegt ja, en dat is normaal.\" staat er twee keer letterlijk, in \"Over de functie\" en in \"Zo ziet je werkdag eruit\"; dat leest als een plakfout. (2) De opdrachtgever heet achtereenvolgens \"een opdrachtgever\", \"een van onze opdrachtgevers\" en \"onze opdrachtgever\". (3) \"In dat gesprek hoor je ook welke projecten er lopen.\" staat onder \"Wat je verdient\", maar gaat over het werk.",
+          "fix": "(1) Laat de zin staan in \"Over de functie\" en schrijf in de werkdag: \"Je voert gesprekken aan de deur. Een nee hoort erbij.\" (2) Overal \"een van onze opdrachtgevers\". (3) Zet aan het eind van \"Over de functie\": \"Welke projecten er lopen, hoor je in het eerste gesprek.\""
+        },
+        {
+          "severity": "minor",
+          "where": "link_path",
+          "problem": "De knop op LinkedIn opent de vacaturepagina, waar dezelfde tekst nog een keer staat; de kandidaat moet daar opnieuw een knop zoeken en komt dan pas bij het formulier. Het adres is bovendien trueculture-werk.vercel.app, niet dat van het bedrijf.",
+          "fix": "Overweeg de knop rechtstreeks naar het formulier te sturen: trueculture.nl/solliciteren met vacature=deur-aan-deur, utm_source=linkedin, utm_medium=job, utm_campaign=promotor-deur-aan-deur-groningen en utm_content=li-job-deur-aan-deur-groningen. Eén stap minder; de site telt de klik dan niet, maar de sollicitatiemail draagt de herkomst wel."
+        }
+      ]
+    },
+    {
+      "item": "post:li-pagina-profiel",
+      "content_hash": "df9229b5b0d33f32d0893225eda58634",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: de zinnen staan letterlijk op de website, het werk en verdienen per resultaat staan erin en de lengtes kloppen; vier kleine punten.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "about (alinea 2)",
+          "problem": "Deels open uit ronde 1: de feiten zijn opgelost (de zinnen staan letterlijk op de website, nagekeken), het cliché niet. \"Field marketing draait om gesprekken, en een goed gesprek voer je alleen als je energie hebt, weet waar je over praat en je gesteund voelt door je team\" is van twee zinnen van de website één zin van 28 woorden geworden. \"Daarom investeren we in onze mensen: ... en in een sfeer waarin je jezelf kunt zijn\" blijft een zin die op elke bedrijfspagina staat.",
+          "fix": "Neem de twee zinnen van de website over en kort de derde in: \"Field marketing draait om gesprekken. Een goed gesprek voer je alleen als je energie hebt, als je weet waar je over praat en als je je gesteund voelt door je team. Daarom investeren we in training en coaching.\""
+        },
+        {
+          "severity": "minor",
+          "where": "about (Waar we voor staan)",
+          "problem": "\"Groei: met training en coaching word je elke week beter.\" staat letterlijk op de website, maar is dezelfde soort belofte als \"Elk gesprek maakt je beter\", die de agent zelf als overdrijving op de lijst \"Bewust niet gebruikt\" zette.",
+          "fix": "\"Groei: je krijgt training en coaching, en wie wil, kan doorgroeien.\""
+        },
+        {
+          "severity": "minor",
+          "where": "about (Werken bij True Culture)",
+          "problem": "Het rijtje noemt verdienen per resultaat, maar niet dat mensen nee zeggen. Bij het principe \"Eerlijk: geen mooie praatjes\" hoort dat erbij.",
+          "fix": "\"- Je voert gesprekken en helpt mensen om klant te worden bij een van onze opdrachtgevers. Niet iedereen zegt ja, en dat is normaal\""
+        },
+        {
+          "severity": "minor",
+          "where": "about (slot), button",
+          "problem": "\"Solliciteren duurt 2 minuten en binnen 24 uur bellen we je.\" zegt niet waar. Een link in deze tekst is voor zover ik weet niet aanklikbaar; de link zit achter de knop. Welk adres in het websiteveld van de pagina komt, staat nergens.",
+          "fix": "\"Solliciteren duurt 2 minuten via de knop 'Website bezoeken' bovenaan deze pagina. Binnen 24 uur bellen we je.\" En in posting_notes: \"Websiteveld: trueculture.nl. Knop: de link met de code van dit profiel.\""
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-01-start",
+      "content_hash": "281659536be2f970365c34162eaba5e6",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Sterke, eerlijke post met een goede eerste regel; alleen staan in regel 2 en in het beeld drie plaatsen waarvan er twee niet door het bedrijf zijn bevestigd.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "text (regel 2), visual",
+          "problem": "\"Wij zoeken promotors in Groningen, Leeuwarden en Assen\" en in het beeld \"Promotors gezocht in Groningen, Leeuwarden en Assen\". Op trueculture.nl staan Leeuwarden en Assen alleen als werkplaats in de vacaturegegevens voor Google (toelichting bij dat veld: \"Google toont de vacature bij zoekopdrachten in en rond deze plaatsen\"); bezoekers zien \"Werkgebied: Groningen, Friesland en Drenthe\", en de broncode van de site noemt de drie plaatsen \"Placeholder work areas, one per province; adjust them in the dashboard to where the teams actually go\" (lib/cms/seed.ts, regel 570). De agent houdt de vacatures zelf tegen tot het bedrijf bevestigt \"dat deze functie in deze plaats openstaat\", en feiten.md zet dat onder wat niet bekend is. Dan kan een post het niet als feit melden: wie in Assen solliciteert en hoort dat het team vanuit een andere plaats werkt, is zijn vertrouwen kwijt.",
+          "fix": "Tot het bedrijf de plaatsen bevestigt: \"Wij zoeken promotors in Groningen, Friesland en Drenthe. Bijbaan of fulltime.\" en in het beeld \"Promotors gezocht in Groningen, Friesland en Drenthe\". #Groningen kan blijven. Zet in content/feiten.md bij \"Vacatureplaatsen\" dat ze alleen in de vacaturegegevens voor Google staan en niet zijn bevestigd. Bevestigt het bedrijf ze, dan mogen de plaatsen terug."
+        },
+        {
+          "severity": "minor",
+          "where": "text (verdienen)",
+          "problem": "Deels open uit ronde 1 (minor 2). De regel is uit het rijtje voordelen gehaald, maar \"Je verdient per resultaat, zonder plafond.\" noemt nog steeds alleen de bovenkant. De vacaturepagina's zetten de keerzijde erbij; deze post niet.",
+          "fix": "\"Je verdient per resultaat: wat je op een dag verdient, hangt af van je resultaat. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.\""
+        },
+        {
+          "severity": "minor",
+          "where": "visual (beeld)",
+          "problem": "Geldt voor alle vier de beelden (scripts/visuals.mjs). Onderin staat een gele knopvorm \"Solliciteer in 2 minuten\", maar een beeld is geen knop: wie erop tikt, krijgt de afbeelding groot in beeld. Die tekst en \"Bijbaan of fulltime\" staan vast in het script, dus niet in het pakket en niet in de hash: ze kunnen veranderen zonder nieuwe beoordeling. De beelden zaten niet in het pakket; ik heb ze zelf gemaakt om ze te zien. De koppen zijn goed leesbaar en niets is afgesneden.",
+          "fix": "Vervang de knopvorm door een gewone regel die zegt waar de link staat: \"Link in de eerste reactie\". Neem de vaste teksten op in het veld visual en lever de beelden in ronde 3 mee. Los hiervan: scripts/check-content.mjs staat vier hashtags toe (regel 136), de regel is drie."
+        },
+        {
+          "severity": "minor",
+          "where": "link_path (meting, alle vier de posts)",
+          "problem": "Elke post heeft zijn eigen code in de link; dat is goed. Maar de vier posts verschillen in alles tegelijk (invalshoek, eerste regel, beeld, dag), en een nieuwe pagina heeft nauwelijks volgers: na vier weken staan er per post hooguit een handvol kliks. Daaruit valt niet af te leiden welke invalshoek werkt.",
+          "fix": "Trek na vier weken geen conclusie per post. Tel per post kliks en sollicitaties, herhaal elke invalshoek minstens drie keer voordat je vergelijkt, en laat collega's elke post delen."
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-02-werkdag",
+      "content_hash": "9f9d49c69c898dac6548a5e6e58ce921",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Duidelijk en eerlijk, de punten uit ronde 1 zijn opgelost; de drie plaatsen zijn niet bevestigd, en opening en slot laten een sollicitatie liggen.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "text (slot)",
+          "problem": "\"We zoeken promotors in Groningen, Leeuwarden en Assen.\" Leeuwarden en Assen zijn niet door het bedrijf bevestigd: op trueculture.nl staan ze alleen in de vacaturegegevens voor Google, de broncode noemt ze een voorlopige invulling, en de agent houdt de vacatures er zelf voor tegen (onderbouwing bij post:li-post-01-start).",
+          "fix": "Tot het bedrijf de plaatsen bevestigt: \"We zoeken promotors in Groningen, Friesland en Drenthe.\""
+        },
+        {
+          "severity": "minor",
+          "where": "text (regel 1)",
+          "problem": "\"Hoe ziet een werkdag als promotor eruit?\" zegt iemand die niet zoekt niet dat hier werk wordt aangeboden. De eerste regel is het enige wat hij zeker ziet.",
+          "fix": "\"Bijbaan of fulltime als promotor: zo ziet je werkdag eruit.\" De zin \"Zo ziet een dag eruit:\" kan dan weg."
+        },
+        {
+          "severity": "minor",
+          "where": "text (slot), first_comment",
+          "problem": "Het slot mist de lage drempel die de andere posts wel hebben: \"De vacatures staan in de eerste reactie.\" en first_comment \"Hier vind je de vacatures per plaats\". Geen 2 minuten, geen cv.",
+          "fix": "Slot: \"Solliciteren duurt 2 minuten, zonder cv. De link staat in de eerste reactie.\" first_comment: \"Bekijk de vacatures en solliciteer in 2 minuten: [link]\""
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-03-nee",
+      "content_hash": "fbb7f8a1f034c986bc54ef3325232a7a",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "De eerlijkste post van de vier en alle punten uit ronde 1 zijn opgelost; de zin met drie functies in drie plaatsen beweert precies wat niet bekend is.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "text (alinea \"Past dat bij je?\")",
+          "problem": "\"We zoeken promotors voor deur-aan-deur, straatwerving en events in Groningen, Leeuwarden en Assen.\" Dat leest als: elke functie in elke plaats. feiten.md zet juist dat onder \"Wat NIET bekend is en dus nergens beweerd wordt\": \"Of elke functie in elke plaats openstaat\". Leeuwarden en Assen zijn bovendien niet door het bedrijf bevestigd (onderbouwing bij post:li-post-01-start).",
+          "fix": "\"We zoeken promotors in Groningen, Friesland en Drenthe: voor deur-aan-deur, straatwerving en events.\""
+        },
+        {
+          "severity": "minor",
+          "where": "text (regel 1)",
+          "problem": "\"Een terechte vraag als je over dit werk nadenkt.\" Welk werk, staat pas in de tweede alinea; de eerste regel is wat iemand ziet voordat hij doorklikt.",
+          "fix": "\"Wat als mensen nee zeggen?\" Een terechte vraag als je nadenkt over werk als promotor."
+        },
+        {
+          "severity": "minor",
+          "where": "text (verdienen)",
+          "problem": "\"Je verdient per resultaat.\" staat er nu, maar het verband met het onderwerp van de post ontbreekt: een dag met veel nee is een dag waarop je minder verdient.",
+          "fix": "\"Je verdient per resultaat: wat je op een dag verdient, hangt af van je resultaat. Wat realistisch is voor jou, rekenen we samen uit in het eerste gesprek.\""
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-04-bijbaan",
+      "content_hash": "98ec1fd50db9844f977159944aa43cf7",
+      "score": 6,
+      "verdict": "revise",
+      "summary": "Van afgekeurd naar bruikbaar: het werk staat erin. Maar de post met het bedrag zwijgt over nee horen, het beeld spreekt alleen studenten aan en de plaatsen zijn onbevestigd.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "text (hele post)",
+          "problem": "Open uit ronde 1 (major 3, tweede deel). Dit is de enige post met \"€300+ per dag is mogelijk\" en de enige waarin niet staat dat mensen nee zeggen. Het voorstel uit ronde 1 bevatte \"niet iedereen zegt ja, en dat is normaal\"; die zin is niet overgenomen. Wie alleen deze post leest, ziet bijbaan, training, team en €300+.",
+          "fix": "Zet achter de zin over het werk: \"Niet iedereen zegt ja, en dat is normaal.\""
+        },
+        {
+          "severity": "major",
+          "where": "visual",
+          "problem": "\"Bijbaan naast\" / \"je studie?\" Het beeld is wat de meeste mensen zien, en het spreekt alleen studenten aan, terwijl de tekst zegt \"naast je studie of je andere baan\". Werving die zich alleen tot studenten richt, kan indirect onderscheid naar leeftijd opleveren (Wet gelijke behandeling op grond van leeftijd bij de arbeid; het College voor de Rechten van de Mens rekent \"student\" in vacatures daartoe), en de herintreder van 45 scrolt door.",
+          "fix": "Beeld: \"Bijbaan naast\" / \"studie of baan?\""
+        },
+        {
+          "severity": "major",
+          "where": "text (slot), visual",
+          "problem": "\"We zoeken promotors in Groningen, Leeuwarden en Assen.\" en in het beeld \"Promotor in Groningen, Leeuwarden en Assen\". Leeuwarden en Assen zijn niet door het bedrijf bevestigd (onderbouwing bij post:li-post-01-start).",
+          "fix": "Tot het bedrijf de plaatsen bevestigt: \"We zoeken promotors in Groningen, Friesland en Drenthe.\" en in het beeld \"Promotor in Groningen, Friesland en Drenthe\"."
+        },
+        {
+          "severity": "minor",
+          "where": "text (Hoe het werkt)",
+          "problem": "Het derde punt bevat twee zinnen en eindigt zonder punt: \"→ Je verdient per resultaat: €300+ per dag is mogelijk. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou\". De dubbele punt maakt van het bedrag de uitleg van \"per resultaat\".",
+          "fix": "Haal verdienen uit het rijtje en maak er een eigen alinea van: \"Je verdient per resultaat: wat je op een dag verdient, hangt af van je resultaat. €300+ per dag is mogelijk. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.\""
+        }
+      ]
+    },
+    {
+      "item": "post:li-bericht-uitnodiging",
+      "content_hash": "7a5f55d5843ffc9fe3ab387dda73b660",
+      "score": 6,
+      "verdict": "revise",
+      "summary": "Kort genoeg en zonder druk, maar zegt nog niet wat het werk is, wie \"wij\" is en dat je per resultaat verdient; plaatsen onbevestigd en er staat niet wie verstuurt.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "text",
+          "problem": "Open uit ronde 1 (major 1, tweede deel). \"Wij zoeken promotors in [plaats van de vacature], als bijbaan of fulltime. Ervaring is niet nodig.\" zegt niet wat een promotor doet, niet dat je per resultaat verdient en niet wie \"wij\" is. Een vreemde krijgt een aanbod zonder afzender en zonder inhoud; op LinkedIn is een promotor ook de hoogleraar die een promovendus begeleidt. De lengte is nu wel goed: 179 tekens, ingevuld hooguit 166.",
+          "fix": "\"Hoi [voornaam], ik zag dat je openstaat voor werk. True Culture zoekt promotors in [plaats]: gesprekken aan de deur, op straat of op events, betaald per resultaat. Mag ik je de vacatures sturen?\" (194 tekens; met de langste naam en plaats 197). Gebruik [plaats] als invulveld, anders telt de automatische controle de lange veldnaam mee. \"Bijbaan of fulltime\" en \"ervaring niet nodig\" verhuizen naar het vervolgbericht."
+        },
+        {
+          "severity": "major",
+          "where": "text_na_reactie, when_to_use",
+          "problem": "\"Wij zoeken promotors in Groningen, Leeuwarden en Assen\" en \"Vul de plaats van de vacature in (Groningen, Leeuwarden of Assen)\". Leeuwarden en Assen zijn niet door het bedrijf bevestigd (onderbouwing bij post:li-post-01-start). In een persoonlijk bericht aan iemand uit die plaats weegt dat zwaarder dan in een post.",
+          "fix": "text_na_reactie: \"Hoi [voornaam], dank voor je reactie op onze post. True Culture zoekt promotors in Groningen, Friesland en Drenthe, als bijbaan of fulltime. Mag ik je de vacatures sturen?\" (171 tekens). when_to_use: \"Vul Groningen, Friesland of Drenthe in; een plaats pas als het bedrijf die heeft bevestigd.\""
+        },
+        {
+          "severity": "major",
+          "where": "posting_notes (wie verstuurt)",
+          "problem": "Wie verstuurt, staat niet in het onderdeel. In content/posts.mjs staat het alleen als opmerking in de code (\"every message is sent by a person from their own account, one at a time\"), terwijl het draaiboek de agent zelf berichten laat sturen via een account waar hij toegang toe heeft. LinkedIn verbiedt voor zover ik weet geautomatiseerd uitnodigen en berichten sturen en het delen van een persoonlijk account (gebruikersovereenkomst; niet online kunnen nalezen). Het risico is een geblokkeerd profiel van een collega.",
+          "fix": "Zet in posting_notes: \"Een collega verstuurt elke uitnodiging zelf, met de hand, vanaf het eigen profiel. Geen hulpprogramma's en niet door de agent. Bewaar niets over de ontvanger buiten LinkedIn.\""
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes, when_to_use_na_reactie",
+          "problem": "\"Kies dus wie je uitnodigt.\" zegt niet waarop. Kiezen op foto, naam of leeftijd is verboden onderscheid bij werving. En \"mensen die op een van onze posts reageerden\" omvat ook wie alleen een duimpje gaf; \"dank voor je reactie\" past daar niet bij, en een uitnodiging voelt dan opdringerig.",
+          "fix": "posting_notes: \"Kies op regio en op het signaal dat iemand openstaat voor werk; nooit op foto, naam of leeftijd.\" when_to_use_na_reactie: \"Alleen bij wie in een reactie belangstelling toont of een vraag stelt, niet bij een like. Antwoord eerst onder de post zelf. Ook één keer.\""
+        }
+      ]
+    },
+    {
+      "item": "post:li-bericht-vacature",
+      "content_hash": "658f83cc169b5604009ca8d591a8e175",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: kort, eerlijk over nee horen en verdienen per resultaat, één stap en geen druk; beide punten uit ronde 1 zijn verwerkt.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text (alinea 2)",
+          "problem": "De naam van het bedrijf staat nergens in het bericht: \"Kort wat het werk inhoudt\". Verandert de uitnodiging zoals voorgesteld, dan staan \"bijbaan of fulltime\" en \"ervaring niet nodig\" ook nergens meer.",
+          "fix": "\"Kort wat het werk bij True Culture inhoudt: ...\" en vóór de slotalinea: \"Het kan als bijbaan of fulltime, en ervaring heb je niet nodig.\""
+        },
+        {
+          "severity": "minor",
+          "where": "link_path",
+          "problem": "In een persoonlijk bericht staat straks een lang adres op vercel.app met drie codes erachter. Dat oogt als reclame, niet als een bericht van een collega.",
+          "fix": "Vraag het bedrijf om een eigen adres voor de vacaturesite, bijvoorbeeld werk.trueculture.nl (dat is toegang tot de domeininstellingen). Tot dan is dit geen reden om niet te versturen."
+        },
+        {
+          "severity": "minor",
+          "where": "when_to_use",
+          "problem": "Er staat niet wie verstuurt (zie post:li-bericht-uitnodiging).",
+          "fix": "Voeg toe: \"Een collega verstuurt dit zelf, vanaf het eigen profiel.\""
+        }
+      ]
+    },
+    {
+      "item": "post:wa-antwoord-eerste-vraag",
+      "content_hash": "b0f856a6f93c76a5a6f0a1cd4594843f",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Vaste antwoorden en toon zijn goed, maar de link is niet opgelost: standaard het overzicht, en een zelf getypt vacatureadres geeft bij één tikfout een foutpagina.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "link_path, when_to_use",
+          "problem": "Half open uit ronde 1 (major 1). De link gaat nog steeds naar het overzicht /werk; daar staat de sollicitatieknop op een telefoon pas onder de negen plaatsknoppen. De oplossing \"zet dan de naam van die pagina achter /werk/\" werkt in de praktijk niet: wie het adres typt met een hoofdletter, zonder \"promotor-\" of met de functienaam voluit, krijgt \"Deze pagina bestaat niet\" (lokaal getest), en de codes voor de meting ontbreken dan ook. Een warme kandidaat op een foutpagina is het duurste wat hier mis kan gaan.",
+          "fix": "Lever de negen links kant-en-klaar mee in het onderdeel (veld links), met het adres van de site ervoor en de codes erachter, één per functie en plaats, zodat niemand een adres typt. when_to_use: \"Kopieer de link van de vacature waar de vraag over gaat; weet je die niet, gebruik dan de link naar het overzicht.\""
+        },
+        {
+          "severity": "minor",
+          "where": "answers",
+          "problem": "Drie antwoorden kunnen eerlijker. \"Wat verdien ik?\": \"Je verdient per resultaat, zonder plafond. €300+ per dag is mogelijk.\" noemt alleen de bovenkant, tegen iemand die er rechtstreeks naar vraagt. \"Waar werk ik?\": \"In Groningen, Friesland en Drenthe.\" is geen antwoord voor wie op een vacature in één plaats reageert. \"Voor wie werk ik?\": \"vertel ik je graag in het eerste gesprek\" houdt af. De collega die antwoordt, kent het echte antwoord; de agent niet.",
+          "fix": "Verdienen: \"Je verdient per resultaat: wat je op een dag verdient, hangt af van je resultaat. [Zeg erbij of er een vast deel is.] €300+ per dag is mogelijk. Wat realistisch is voor jou, rekenen we samen uit in het eerste gesprek.\" Waar: \"[Zeg waar het team voor deze vacature verzamelt en in welk gebied jullie werken.] Je werkt met je team op wisselende locaties.\" Voor wie: \"We werken voor verschillende opdrachtgevers. [Noem het soort product of dienst als het bedrijf dat goedvindt.] Welke projecten er nu lopen, vertel ik je graag aan de telefoon.\""
+        },
+        {
+          "severity": "minor",
+          "where": "text (opbouw)",
+          "problem": "Na het antwoord volgen twee vervolgstappen: \"Zal ik je even bellen, of app je liever verder?\" en \"Solliciteren kan ook direct, dat duurt 2 minuten\". De sollicitatie, waar het om gaat, staat als laatste en als bijzaak (\"kan ook\"); de komma voor \"dat duurt\" hoort een punt of \"en\" te zijn.",
+          "fix": "\"Hoi! [naam] van True Culture hier. Leuk dat je appt! / [antwoord op de vraag: zie de vaste antwoorden] / Solliciteren duurt 2 minuten en kan hier: [link] / Heb je nog een vraag? Stel hem gerust. Ik kan je ook even bellen als je dat fijner vindt.\""
+        },
+        {
+          "severity": "minor",
+          "where": "when_to_use",
+          "problem": "Er staat niet wat je doet als iemand na het antwoord niet meer reageert, niet vanaf welk nummer je antwoordt en niet wat er met het nummer van de vraagsteller gebeurt. Voor vragen onder een LinkedIn-post is er nog geen tekst.",
+          "fix": "Voeg toe: \"Antwoord vanaf het WhatsApp-nummer van het bedrijf. Reageert iemand niet meer, stuur dan geen herinnering. Gebruik het nummer alleen voor deze vraag: niet in een lijst zetten, niet later opnieuw benaderen. Dezelfde vaste antwoorden gelden voor vragen onder een LinkedIn-post. Geef vragen die niet in de lijst staan door, zonder naam of nummer, zodat de pagina's ze kunnen beantwoorden.\""
+        }
+      ]
+    },
+    {
+      "item": "post:wa-geen-gehoor",
+      "content_hash": "36ad65202f00f16292460ab0a78a22b2",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: persoonlijk, één vraag, geen druk, en beide punten uit ronde 1 zijn verwerkt; vier kleine verbeteringen.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text (regel 1)",
+          "problem": "\"Je hebt gesolliciteerd als [functie]\" kan niet worden ingevuld bij wie zonder functie solliciteert; het overzicht biedt dat aan (\"Weet je nog niet welke functie?\").",
+          "fix": "Tweede openingszin voor dat geval: \"Je hebt bij ons gesolliciteerd, leuk!\""
+        },
+        {
+          "severity": "minor",
+          "where": "text (alinea 2)",
+          "problem": "\"wat je kunt verdienen\" klinkt naar bedragen; de website belooft voor dit gesprek \"hoe je verdient\".",
+          "fix": "\"Dan vertel ik je hoe het werk eruitziet en hoe je verdient, en kun je al je vragen stellen.\""
+        },
+        {
+          "severity": "minor",
+          "where": "when_to_use",
+          "problem": "Er staat niet vanaf welk nummer het bericht komt. Een onbekend privénummer na een gemiste oproep wordt minder snel vertrouwd.",
+          "fix": "Voeg toe: \"Stuur vanaf het WhatsApp-nummer van het bedrijf, hetzelfde nummer dat op de website staat.\""
+        },
+        {
+          "severity": "minor",
+          "where": "when_to_use (toestemming)",
+          "problem": "De sollicitant gaf zijn nummer om gebeld te worden; het formulier zegt niets over WhatsApp. WhatsApp vraagt van bedrijven voor zover ik weet dat de ontvanger vooraf akkoord is met berichten (niet online kunnen nalezen). Eén bericht na een gemiste oproep past bij het doel van het nummer en is gangbaar, maar het kan netter.",
+          "fix": "Vraag het bedrijf om op het sollicitatieformulier te zetten: \"We bellen of appen je binnen 24 uur.\" Tot dan: één bericht, zoals nu, en niets anders via WhatsApp."
+        }
+      ]
+    }
+  ],
+  "overall": "Het grootste risico zit niet meer in de formuleringen, maar in wat het bedrijf nog niet heeft bevestigd: hoe de beloning is opgebouwd, of je in loondienst of als zelfstandige werkt, en of er in Leeuwarden en Assen echt wordt gewerkt; de vier vacatures staan daarom terecht stil, maar de posts en de uitnodiging noemen de plaatsen wel als feit. Uit ronde 1 staan nog open: de gegevens voor Indeed en LinkedIn (beloning, product, plaats), de uren in de Indeed-teksten, de terugvaloptie voor de LinkedIn-vacature, het cliché in het profiel, \"zonder plafond\" in post 1, het nee-zeggen in post 4, de inhoud van de uitnodiging en de link in het WhatsApp-antwoord. De grootste kans: de taal is nu helder en eerlijk, de citaten in feiten.md staan echt op de website (47 van de 51 letterlijk, de andere vier zijn verklaard), en met één antwoordronde van het bedrijf kunnen de vacatures in één keer af. De regels van Indeed en LinkedIn heb ik vanuit deze sessie niet online kunnen nalezen; wat ik erover zeg, komt uit eigen kennis en uit ronde 1 en moet in het account worden gecontroleerd.",
+  "questions_for_company": [
+    "Nog open uit ronde 1: is er naast de beloning per resultaat een vast deel, wat telt als een resultaat, en wat verdien je op een dag zonder resultaat?",
+    "Nog open uit ronde 1: werk je in loondienst (met welk contract) of als zelfstandige, en wanneer word je uitbetaald? Bij loondienst: bevestigt het bedrijf dat je per gewerkt uur minstens het wettelijk minimumloon krijgt? Dan mag dat in de vacature.",
+    "Nog open uit ronde 1: voor welk soort product of dienst werf je per functie? En mag het team dat in WhatsApp en op LinkedIn al noemen?",
+    "Wordt er in Leeuwarden en Assen echt gewerkt of verzameld, en voor welke functies? Op trueculture.nl staan die plaatsen alleen in de vacaturegegevens voor Google, en de broncode noemt ze een voorlopige invulling. Waar verzamelt het team, en hoe kom je op de werkplek?",
+    "Nog open uit ronde 1: welke werktijden gelden, vanaf welke leeftijd mag je beginnen, heb je eigen vervoer nodig, worden reiskosten vergoed, en hoe lang duurt de training en wordt die betaald? Indeed vraagt bij het plaatsen ook uren per week, rooster, aantal plekken en startdatum.",
+    "Wat verdient een beginner gemiddeld op een dag in de eerste weken? Dan krijgt \"€300+ per dag is mogelijk\" een eerlijk getal ernaast.",
+    "Mogen we schrijven dat je vaker nee hoort dan ja, en dat je de hele dag buiten loopt of staat? Nu kunnen we alleen \"niet iedereen zegt ja\" gebruiken.",
+    "Nog open uit ronde 1: halen jullie \"binnen 24 uur gebeld\" ook in het weekend en rond feestdagen, en geldt dat ook voor sollicitaties via Indeed en LinkedIn?",
+    "Wie verstuurt de LinkedIn-uitnodigingen met de hand, en vanaf welk profiel (gratis of Premium)? Vanaf welk nummer beantwoordt het team WhatsApp, hoe lang blijven gesprekken bewaard van mensen die niet solliciteren, en mag op het sollicitatieformulier komen te staan dat jullie bellen of appen?",
+    "Kan de vacaturesite een adres onder trueculture.nl krijgen, bijvoorbeeld werk.trueculture.nl? Een link op vercel.app in een persoonlijk bericht wekt minder vertrouwen.",
+    "Kan de agent de aantallen sollicitaties per vacature uit Indeed en LinkedIn zien of doorgestuurd krijgen? Anders is niet te zeggen welke vacature werkt.",
+    "Laat nagaan of de Nederlandse wet voor loontransparantie al geldt of per 1 januari 2027 ingaat: dan moet een sollicitant in loondienst vóór het eerste gesprek weten wat het aanvangsloon is, en komt \"in het eerste gesprek rekenen we samen uit\" mogelijk te laat. De stand van die wet heb ik niet kunnen nalezen."
+  ]
+}
