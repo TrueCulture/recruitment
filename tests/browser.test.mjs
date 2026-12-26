@@ -2,8 +2,24 @@
 // Skipped when no browser is installed.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { startDevServer } from '../scripts/dev.mjs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+// The current texts (tests/fixture.json) in a copy these tests may change, to show one variant at a time.
+const root = new URL('..', import.meta.url).pathname;
+const fixturePath = join(mkdtempSync(join(tmpdir(), 'tcw-browser-')), 'fixture.json');
+const original = readFileSync(join(root, 'tests/fixture.json'), 'utf8');
+writeFileSync(fixturePath, original);
+process.env.TCW_FIXTURE = fixturePath;
+const { startDevServer } = await import('../scripts/dev.mjs');
+const variantKeys = [...new Set(JSON.parse(original).variants.map((v) => v.key))].sort();
+const showOnly = (key) => {
+  const site = JSON.parse(original);
+  site.variants = site.variants.filter((v) => v.key === key);
+  writeFileSync(fixturePath, JSON.stringify(site));
+};
 
 let chromium;
 try {
@@ -53,21 +69,29 @@ async function open(viewport, userAgent, path = PATH) {
   return { context, page, errors };
 }
 
-test('on a phone the apply button is visible without scrolling, for every vacancy', { skip: !chromium }, async () => {
-  // 390x664 is what the browser of a common phone shows; 360x560 is a small phone with the browser bars in place.
-  for (const viewport of [{ width: 390, height: 664 }, { width: 360, height: 560 }]) {
-    for (const path of ['/werk/promotor-deur-aan-deur-groningen', '/werk/promotor-straatwerving-leeuwarden', '/werk/promotor-events-en-in-store-leeuwarden']) {
-      const { context, page, errors } = await open(viewport, PHONE, path);
-      const button = await page.locator('[data-first-cta]').boundingBox();
-      assert.ok(button.y + button.height <= viewport.height, `${path} at ${viewport.width}x${viewport.height}: the apply button ends at ${Math.round(button.y + button.height)}px`);
-      assert.ok(button.height >= 44, 'large enough to tap');
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-      assert.ok(overflow <= 0, `the page is ${overflow}px wider than the screen`);
-      assert.equal(await page.locator('h1').count(), 1);
-      assert.equal(await page.evaluate(() => document.fonts.check('900 40px Archivo')), true, 'the heading font is loaded');
-      assert.deepEqual(errors, []);
-      await context.close();
+test('on a phone the apply button is visible without scrolling, in every variant of every vacancy', { skip: !chromium }, async () => {
+  try {
+    for (const key of variantKeys) {
+      showOnly(key);
+      // 390x664 is what the browser of a common phone shows; 360x560 is a small phone with the browser bars in place.
+      for (const viewport of [{ width: 390, height: 664 }, { width: 360, height: 560 }]) {
+        for (const path of ['/werk/promotor-deur-aan-deur-groningen', '/werk/promotor-straatwerving-leeuwarden', '/werk/promotor-events-en-in-store-leeuwarden']) {
+          const where = `variant ${key}, ${path} at ${viewport.width}x${viewport.height}`;
+          const { context, page, errors } = await open(viewport, PHONE, path);
+          const button = await page.locator('[data-first-cta]').boundingBox();
+          assert.ok(button.y + button.height <= viewport.height, `${where}: the apply button ends at ${Math.round(button.y + button.height)}px`);
+          assert.ok(button.height >= 44, `${where}: large enough to tap`);
+          const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+          assert.ok(overflow <= 0, `${where}: the page is ${overflow}px wider than the screen`);
+          assert.equal(await page.locator('h1').count(), 1, where);
+          assert.equal(await page.evaluate(() => document.fonts.check('900 40px Archivo')), true, 'the heading font is loaded');
+          assert.deepEqual(errors, [], where);
+          await context.close();
+        }
+      }
     }
+  } finally {
+    writeFileSync(fixturePath, original);
   }
 });
 
@@ -92,12 +116,12 @@ test('the visit is measured: view, reading half, opening a question and clicking
   await page.locator('details[data-q="1"] summary').click();
   const [question] = await waitForEvent('faq_open');
   assert.equal(question.m.q, 1);
-  assert.match(await page.locator('details[data-q="1"] p').innerText(), /per resultaat/);
+  assert.ok((await page.locator('details[data-q="1"] p').innerText()).trim().length > 20, 'the answer is shown');
 
   const stickyApply = page.locator('.sticky a[data-t="cta_click"]');
   const target = new URL(await stickyApply.getAttribute('href'));
   assert.equal(target.searchParams.get('utm_source'), 'indeed');
-  assert.match(target.searchParams.get('utm_content'), /^[AB]-indeed-straatwerving-leeuwarden$/);
+  assert.match(target.searchParams.get('utm_content'), new RegExp(`^(${variantKeys.join('|')})-indeed-straatwerving-leeuwarden$`));
   await stickyApply.click();
   await page.waitForURL(/trueculture\.nl\/solliciteren/);
   const [click] = await waitForEvent('cta_click');

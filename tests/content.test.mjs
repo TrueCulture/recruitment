@@ -1,7 +1,7 @@
 // Checks the texts themselves and the helpers the agent relies on when it compares local texts with the database.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { roles, variantContent, variantKeys } from '../content/vacatures.mjs';
+import { pathOf, roles, variantContent, variantKeys, variants } from '../content/vacatures.mjs';
 import { checkPost, checkVariant } from '../scripts/check-content.mjs';
 import { contentHash, pgJsonbText } from '../scripts/pgjson.mjs';
 
@@ -9,13 +9,27 @@ test('every vacancy text passes the content rules', () => {
   for (const role of roles) for (const key of variantKeys) assert.deepEqual(checkVariant(variantContent(role, key)), [], `${role.slug} ${key}`);
 });
 
-test('the variants of the first test differ only in headline and intro', () => {
+const controlKey = variantKeys.find((key) => variants[key].control);
+const blank = (content, place) => {
+  const path = pathOf(place);
+  const parent = path.slice(0, -1).reduce((node, part) => node[part], content);
+  const value = parent[path.at(-1)];
+  parent[path.at(-1)] = null;
+  return value;
+};
+
+test('there is exactly one control, and every challenger differs from it only where its hypothesis says', () => {
+  assert.equal(variantKeys.filter((key) => variants[key].control).length, 1);
   for (const role of roles) {
-    const [a, b] = ['A', 'B'].map((key) => structuredClone(variantContent(role, key)));
-    assert.notEqual(a.hero.h1, b.hero.h1);
-    assert.notEqual(a.hero.intro, b.hero.intro);
-    a.hero.h1 = b.hero.h1 = a.hero.intro = b.hero.intro = '';
-    assert.deepEqual(a, b, role.slug);
+    for (const key of variantKeys.filter((k) => k !== controlKey)) {
+      const places = Object.keys(variants[key].changes(role));
+      assert.ok(places.length > 0, `${key} changes something`);
+      assert.ok(variants[key].hypothesis, `${key} says what it expects and why`);
+      const control = structuredClone(variantContent(role, controlKey));
+      const challenger = structuredClone(variantContent(role, key));
+      for (const place of places) assert.notDeepEqual(blank(challenger, place), blank(control, place), `${role.slug} ${key}: ${place} is the same as the control`);
+      assert.deepEqual(challenger, control, `${role.slug} ${key} differs from the control outside ${places.join(', ')}`);
+    }
   }
 });
 
@@ -27,7 +41,7 @@ test('every post passes the content rules', async () => {
 });
 
 test('the content rules catch what must never go out', () => {
-  const base = variantContent(roles[0], 'A');
+  const base = variantContent(roles[0], controlKey);
   const withChange = (change) => {
     const copy = structuredClone(base);
     change(copy);

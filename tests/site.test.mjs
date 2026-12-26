@@ -1,4 +1,6 @@
-// Checks the vacancy site through its real request handler, with the content of tests/fixture.json.
+// Checks the vacancy site through its real request handler.
+// The texts come from tests/fixtures/site.json: a frozen example, so these tests keep judging the code and do
+// not break when the agent rewrites a vacancy. The current texts are checked in content.test.mjs and browser.test.mjs.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -8,7 +10,7 @@ import { join } from 'node:path';
 
 const root = new URL('..', import.meta.url).pathname;
 const fixturePath = join(mkdtempSync(join(tmpdir(), 'tcw-')), 'fixture.json');
-const original = readFileSync(join(root, 'tests/fixture.json'), 'utf8');
+const original = readFileSync(join(root, 'tests/fixtures/site.json'), 'utf8');
 writeFileSync(fixturePath, original);
 process.env.TCW_FIXTURE = fixturePath;
 delete process.env.SITE_ORIGIN;
