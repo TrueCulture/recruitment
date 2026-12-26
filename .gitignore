@@ -3,4 +3,4 @@ node_modules/
 .env*
 test-results/
 *.log
-review/*/schermen/
+review/**/schermen/

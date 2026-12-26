@@ -4,27 +4,46 @@ Dit is de enige bron voor wat de agent over het bedrijf en het werk mag beweren.
 op trueculture.nl (gecontroleerd op 26 december 2026). Staat iets hier niet, dan komt het niet in een
 vacaturetekst, post of bericht. Verandert de website, dan wordt eerst dit bestand bijgewerkt.
 
+Zinnen tussen aanhalingstekens staan letterlijk zo op de website. Ze mogen worden gebruikt of ingekort,
+nooit sterker gemaakt.
+
 ## Het bedrijf
 
-- True Culture Marketing is een face-to-face field marketingbureau uit Noord-Nederland.
+- "True Culture Marketing is een face-to-face field marketingbureau uit Noord-Nederland. We werven klanten
+  voor verschillende opdrachtgevers, met een team dat elkaar scherp houdt en elkaars successen viert."
 - Werkgebied: Groningen, Friesland en Drenthe.
-- Het bureau werft klanten voor verschillende opdrachtgevers. Namen van opdrachtgevers staan niet op de
-  site; welke projecten lopen, hoort een kandidaat in het eerste gesprek.
-- Principes: eerlijk ("geen mooie praatjes, wel duidelijke afspraken"), samen, groei, plezier.
+- Namen van opdrachtgevers staan niet op de site: "We werken voor verschillende opdrachtgevers. Welke
+  projecten er nu lopen, hoor je in het eerste gesprek."
+- Over de cultuur: "een team waarin cultuur voorop staat". "Field marketing draait om gesprekken. Een goed
+  gesprek voer je alleen als je energie hebt, als je weet waar je over praat en als je je gesteund voelt
+  door je team. Daarom investeren we in onze mensen: in training, in coaching en in een sfeer waarin je
+  jezelf kunt zijn."
+- De vier principes:
+  - Eerlijk: "We zijn eerlijk tegen de mensen die we spreken en tegen elkaar. Geen mooie praatjes, wel
+    duidelijke afspraken."
+  - Samen: "Je staat er nooit alleen voor. We gaan samen op pad, helpen elkaar en vieren samen de successen."
+  - Groei: "Iedereen begint ergens. Met training en coaching word je elke week beter, en wie wil, kan
+    doorgroeien."
+  - Plezier: "Hard werken mag leuk zijn. Een goede sfeer in het team is de basis van alles wat we doen."
 - Contact: info@trueculture.nl, telefoon en WhatsApp +31 6 42787443.
 
 ## De functies
 
-| Functie | Wat je doet | Waar |
+| Functie | Wat je doet (van de website) | Waar |
 | --- | --- | --- |
-| Promotor deur-aan-deur | Aanbellen bij mensen thuis, een praatje maken en vertellen over een product, dienst of organisatie van een opdrachtgever. Mensen eerlijk informeren, zodat ze zelf een goede keuze maken. | Woonwijken |
-| Promotor straatwerving | Voorbijgangers aanspreken, nieuwsgierig maken en vertellen over het aanbod van de opdrachtgever. Elke dag een andere plek. | Winkelstraten, winkelcentra, stations |
-| Promotor events en in-store | Met een stand staan. Bezoekers komen naar je toe of jij stapt op ze af. Uitleg geven, vragen beantwoorden, mensen helpen om klant te worden. | Evenementen, beurzen, winkels |
+| Promotor deur-aan-deur | "Als field marketeer deur-aan-deur ga je met je team naar een woonwijk. Je belt aan, maakt een praatje en vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Je leert snel contact maken en mensen eerlijk informeren, zodat ze zelf een goede keuze maken." | Woonwijken |
+| Promotor straatwerving | "Bij straatwerving sta je op drukke plekken: in winkelstraten, in winkelcentra of op stations. Je spreekt voorbijgangers aan, maakt ze nieuwsgierig en vertelt over het aanbod van onze opdrachtgever. Je werkt met een team om je heen en elke dag ziet er weer anders uit." | Winkelstraten, winkelcentra, stations |
+| Promotor events en in-store | "Op evenementen, beurzen en in winkels sta je met een stand van een van onze opdrachtgevers. Bezoekers komen naar je toe of jij stapt op ze af. Je geeft uitleg, beantwoordt vragen en helpt mensen om klant te worden. Ideaal als je houdt van drukte en afwisseling." | Evenementen, beurzen, winkels |
+
+Voor alle functies geldt het doel van het werk: "Je vertelt over een product, dienst of organisatie van een
+van onze opdrachtgevers en je helpt mensen om klant te worden."
 
 Teamleider is geen vacature voor buitenstaanders: het is een doorgroeistap voor wie al een tijd bij het
 bedrijf werkt en goede resultaten haalt.
 
-Vacatureplaatsen op de site: Groningen (Groningen), Leeuwarden (Friesland), Assen (Drenthe).
+Vacatureplaatsen op de site: Groningen (Groningen), Leeuwarden (Friesland), Assen (Drenthe). Over het
+werkgebied zegt de site: "In Groningen, Friesland en Drenthe. Je werkt met je team op wisselende locaties:
+in woonwijken, in winkelstraten en op evenementen." Hoe ver je van de vacatureplaats werkt, staat er niet.
 
 ## Wat het bedrijf vraagt
 
@@ -37,36 +56,73 @@ Vacatureplaatsen op de site: Groningen (Groningen), Leeuwarden (Friesland), Asse
 
 ## Wat het bedrijf biedt
 
-- Verdienen per resultaat, zonder plafond. De site zegt letterlijk: "€300+ per dag is mogelijk" en
-  "In het eerste gesprek rekenen we samen uit wat realistisch is voor jou."
-- Een training vanaf de eerste dag (over gesprekken voeren en over het project), en coaching van ervaren
-  collega's.
-- Je werkt nooit alleen: je gaat met je team op pad.
-- Doorgroeien naar teamleider is mogelijk.
-- Parttime of fulltime; kan als bijbaan naast studie of een andere baan. Bij het solliciteren kies je:
-  1 à 2 dagen, 3 à 4 dagen, fulltime of "weet ik nog niet".
+- Verdienen: "Verdienen per resultaat, zonder plafond", "€300+ per dag is mogelijk" en "In het eerste
+  gesprek rekenen we samen uit wat realistisch is voor jou."
+- Training: "Een training vanaf je eerste dag". "Je krijgt een training over gesprekken voeren en over het
+  project waar je aan werkt." "Je begint met een training en krijgt onderweg tips van ervaren collega's.
+  Zo word je elke week beter in gesprekken voeren."
+- Team: "Je werkt nooit alleen. Je gaat met je team op pad, je krijgt coaching en samen vieren jullie de
+  successen." "Een hecht team om je heen". Of je aan de deur of op straat met z'n tweeën staat of alleen
+  het gesprek voert, staat er niet.
+- Doorgroeien: "Kans om door te groeien naar teamleider".
+- Parttime of fulltime: "Ja, ook naast je studie of een andere baan. Geef in je sollicitatie aan hoeveel
+  dagen per week je beschikbaar bent, dan kijken we samen wat past." Het formulier biedt: 1 à 2 dagen,
+  3 à 4 dagen, fulltime of "weet ik nog niet".
+- Over een nee: "Niet iedereen zegt ja, en dat is normaal." En: "Dat hoort erbij, ook bij de besten. Je
+  leert om een nee niet persoonlijk op te vatten en je team houdt je scherp en gemotiveerd. Elk gesprek
+  maakt je beter." (Het begin en het eind van die tweede zin gebruikt de agent niet; zie hieronder.)
 
 ## Solliciteren
 
 1. Formulier van 2 minuten: naam, telefoonnummer, e-mailadres, woonplaats, aantal dagen per week. Geen cv
-   of motivatiebrief.
-2. Binnen 24 uur belt het bedrijf: hoe het werk eruitziet, hoe je verdient, welke projecten er lopen.
-3. Kennismaking: samen kijken of het werk en het team passen. Zonder verplichtingen.
-4. Training en eerste dag met het team in het veld.
+   of motivatiebrief. "Het duurt maar 2 minuten en je zit nergens aan vast."
+2. Binnen 24 uur belt het bedrijf: "We vertellen je hoe het werk eruitziet, hoe je verdient en welke
+   projecten er lopen. Je kunt al je vragen stellen."
+3. Kennismaking: "We spreken af om kennis te maken en kijken samen of het werk en het team bij je passen."
+   "Eerlijk en zonder verplichtingen."
+4. Training en eerste dag: "Je krijgt een training en gaat daarna samen met je team het veld in."
 
 ## Een werkdag
 
-Samen van start met het team (waar gaan we heen, wat is het plan); gesprekken voeren (niet iedereen zegt
-ja, en dat is normaal); samen afsluiten (wat ging goed, wat kan beter, wat heb je verdiend).
+- Samen van start: "Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan voor
+  vandaag is."
+- In gesprek: "Je voert gesprekken aan de deur, op straat of op een event. Niet iedereen zegt ja, en dat
+  is normaal."
+- Samen afsluiten: "Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat
+  heb je verdiend?"
+
+## Bewust niet gebruikt, ook al staat het op de website
+
+Deze zinnen staan op trueculture.nl, maar de agent neemt ze niet over. Een kandidaat leest ze als een
+belofte, en de feiten hierboven dragen die belofte niet.
+
+- "Bij True Culture bepaal je zelf wat je verdient", "Wat je verdient, bepaal je met je eigen inzet",
+  "jouw inzet bepaalt wat je verdient", "Hoe meer mensen je enthousiast maakt, hoe meer je verdient",
+  "Wie hard werkt, verdient bij ons goed". Wat je verdient hangt af van je resultaat, en dat heb je niet
+  volledig zelf in de hand. De agent schrijft: "Je verdient per resultaat". Ook eigen varianten hierop,
+  zoals "Jij bepaalt wat je verdient", gebruikt de agent niet.
+- "Verdien €300+ per dag" zonder "is mogelijk". De agent noemt het bedrag alleen als mogelijkheid, met
+  erbij dat het eerste gesprek duidelijk maakt wat realistisch is.
+- "Bij een gewone bijbaan krijg je een vast uurloon." Een vergelijking met andere bijbanen, die ook iets
+  zegt over wat er hier niet is. Niet bevestigd.
+- "Dat hoort erbij, ook bij de besten", "Elk gesprek maakt je beter", "daar heb je je hele carrière plezier
+  van", "skills waar je je hele leven iets aan hebt". Overdrijving zonder onderbouwing.
+- "Persoonlijk en één op één" (deur-aan-deur). Kan gelezen worden als: je staat alleen aan de deur.
 
 ## Wat NIET bekend is en dus nergens beweerd wordt
 
-- Een vast uurloon, basisloon, garantie of gemiddelde verdienste. Alleen "per resultaat" en
-  "€300+ per dag is mogelijk" staan vast.
-- De contractvorm (loondienst, zzp, oproep), reiskosten, vervoer, werktijden, minimumleeftijd.
-- Namen van opdrachtgevers en wat er precies verkocht of geworven wordt.
+- Of er naast de beloning per resultaat een vast deel is; een uurloon, basisloon, garantie of gemiddelde
+  verdienste; wat als resultaat telt.
+- De contractvorm (loondienst, zzp, oproep), wanneer je wordt uitbetaald, reiskosten, vervoer, werktijden,
+  minimumleeftijd.
+- Namen van opdrachtgevers en om welk product of welke dienst het per project gaat.
+- Of elke functie in elke plaats openstaat, en waar het team verzamelt.
+- Hoe lang de training duurt en of die wordt betaald.
 - Cijfers over het team (aantal collega's, hoeveel mensen doorgroeien) en ervaringen van medewerkers.
+- Bedrijfsgegevens zoals KvK-nummer, vestigingsadres en bedrijfsgrootte.
+- "In en rond <plaats>", "je kiest zelf je dagen": staat nergens.
 
-Wie een van deze dingen wil noemen, heeft eerst een bevestiging van het bedrijf nodig. "€300+ per dag"
-wordt nooit als belofte of gemiddelde gebracht: altijd als wat mogelijk is, met erbij dat het eerste
-gesprek duidelijk maakt wat realistisch is.
+Wie een van deze dingen wil noemen, heeft eerst een bevestiging van het bedrijf nodig. De vragen staan in
+`recruitment.backlog` (soort `question`). Zolang het antwoord er niet is, kunnen de vacatures voor Indeed en
+LinkedIn niet worden geplaatst: die platforms vragen bij werk op provisie hoe de beloning is opgebouwd, of je
+in loondienst of als zelfstandige werkt en om welk product of welke dienst het gaat.

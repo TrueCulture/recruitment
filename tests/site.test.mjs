@@ -22,6 +22,15 @@ const { pickVariant } = await import('../site/lib/util.js');
 const BROWSER = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
 const fixture = JSON.parse(original);
 const PAGE = '/werk/promotor-deur-aan-deur-groningen';
+// What the example says, so that no test repeats a sentence from it.
+const variantOf = (key) => fixture.variants.find((v) => v.role_slug === 'deur-aan-deur' && v.key === key);
+const headline = (key) => variantOf(key).content.hero.h1.replace(/\*(.+?)\*/g, '<em>$1</em>');
+const introOf = (key) => variantOf(key).content.hero.intro.replaceAll('{stad}', 'Groningen');
+const IN_APP = [
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Indeed App 76.1',
+  'Mozilla/5.0 (Linux; Android 14; SM-A546B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36 [LinkedInApp]/9.29',
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/21F90 Instagram 335.0.0',
+];
 
 let server;
 let base;
@@ -41,8 +50,8 @@ test('a vacancy page shows the vacancy for that city', async () => {
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /<title>Vacature promotor deur-aan-deur in Groningen \| True Culture<\/title>/);
-  assert.match(html, /<h1>.+<\/h1>/);
-  assert.match(html, /Bijbaan of fulltime in en rond Groningen\./);
+  assert.match(html, /<h1><span class="eyebrow">Promotor deur-aan-deur · Groningen<\/span> [^<]+<em>[^<]+<\/em><\/h1>/, 'the main heading names the job and the city');
+  assert.ok(['A', 'B'].some((key) => html.includes(introOf(key))), 'the intro, with the city filled in');
   assert.doesNotMatch(html, /\{(stad|provincie|functie)\}/, 'every placeholder is filled in');
   assert.match(html, /<link rel="canonical" href="http:\/\/127\.0\.0\.1:\d+\/werk\/promotor-deur-aan-deur-groningen">/);
   assert.equal((html.match(/data-t="cta_click"/g) ?? []).length, 5, 'apply button in the top bar, hero, middle, bottom and sticky bar');
@@ -113,13 +122,60 @@ test('visitors are split evenly over the variants', () => {
 });
 
 test('crawlers get the control variant, no cookies and are not counted', async () => {
-  for (const agent of ['Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)', 'Mozilla/5.0 (compatible; Indeed/1.0)', 'curl/8.5.0']) {
+  const crawlers = [
+    'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
+    'Mozilla/5.0 (compatible; IndeedBot 1.1)',
+    'LinkedInBot/1.0 (compatible; Mozilla/5.0; Apache-HttpClient +http://www.linkedin.com)',
+    'WhatsApp/2.23.20.0 A',
+    'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)',
+    'curl/8.5.0',
+  ];
+  for (const agent of crawlers) {
     const response = await get(PAGE, { 'user-agent': agent });
     const html = await response.text();
     assert.equal(response.headers.getSetCookie().length, 0, agent);
-    assert.match(html, /Jij bepaalt <em>wat je verdient<\/em>/, `${agent} sees variant A`);
+    assert.ok(html.includes(headline('A')), `${agent} sees variant A`);
     assert.match(html, /"track":false/);
   }
+});
+
+test('visitors who open the page inside the Indeed, LinkedIn or Instagram app are counted', async () => {
+  for (const agent of IN_APP) {
+    const response = await get(PAGE, { 'user-agent': agent });
+    assert.ok(visitorOf(response), agent);
+    assert.match(await response.text(), /"track":true/, agent);
+  }
+});
+
+test('a browser that asks not to be followed gets no cookies and is not measured', async () => {
+  for (const header of [{ 'sec-gpc': '1' }, { dnt: '1' }]) {
+    const response = await get(`${PAGE}?utm_source=indeed`, header);
+    const html = await response.text();
+    assert.equal(response.headers.getSetCookie().length, 0, JSON.stringify(header));
+    assert.match(html, /"track":false/);
+    assert.ok(html.includes(headline('A')), 'the control variant');
+    assert.equal(applyLink(html).searchParams.get('utm_source'), 'indeed', 'the application still says where the visitor came from');
+  }
+  // Also when the browser still holds a visitor number from before.
+  const stored = fixtureEvents.length;
+  const visitor = visitorOf(await get(PAGE));
+  const body = JSON.stringify({ e: 'view', l: 'promotor-deur-aan-deur-groningen' });
+  const refused = await fetch(`${base}/werk/t`, { method: 'POST', headers: { 'user-agent': BROWSER, cookie: `tcw=${visitor}`, 'sec-gpc': '1' }, body });
+  assert.equal(refused.status, 204);
+  assert.equal(fixtureEvents.length, stored, 'nothing is stored');
+  await fetch(`${base}/werk/t`, { method: 'POST', headers: { 'user-agent': BROWSER, cookie: `tcw=${visitor}` }, body });
+  assert.equal(fixtureEvents.length, stored + 1, 'the same request without the signal is counted');
+});
+
+test('the footer says what is measured, and matches the cookies the site sets', async () => {
+  const response = await get(`${PAGE}?utm_source=indeed`);
+  const cookies = response.headers.getSetCookie();
+  assert.equal(cookies.length, 2, 'a visitor number and where the visitor came from');
+  assert.match(cookies.find((c) => c.startsWith('tcw=')), /Max-Age=7776000/, '90 days');
+  assert.doesNotMatch(cookies.find((c) => c.startsWith('tcw_src=')), /Max-Age|Expires/, 'until the browser closes');
+  const html = await response.text();
+  assert.match(html, /twee cookies: één met een willekeurig nummer \(90 dagen\) en één die onthoudt via welke link je kwam \(tot je de browser sluit\)/);
+  assert.match(html, /Vraagt je browser om niet gevolgd te worden, dan meten we niets/);
 });
 
 test('the page describes one vacancy in one city to search engines', async () => {
@@ -137,7 +193,10 @@ test('the page describes one vacancy in one city to search engines', async () =>
   assert.equal(job.directApply, undefined, 'the form is on another site, so this is not claimed');
   assert.equal(job.baseSalary, undefined, 'no pay amount is published, so none is stated');
   // What search engines read must be on the page too.
-  for (const sentence of ['Aanbellen en gesprekken voeren bij mensen thuis', 'Je spreekt goed Nederlands', 'Per resultaat, zonder plafond']) {
+  const control = variantOf('A').content;
+  const sentences = [...control.sections.filter((s) => s.type === 'list').map((s) => s.items[0]), control.facts.find((f) => /verdien/i.test(f.label)).value];
+  assert.ok(sentences.length >= 3);
+  for (const sentence of sentences) {
     assert.ok(job.description.includes(sentence) && html.replace(/<script.+?<\/script>/gs, '').includes(sentence), sentence);
   }
 });
@@ -149,6 +208,41 @@ test('the overview lists every role with its cities', async () => {
   for (const landing of fixture.landings) assert.ok(html.includes(`href="/werk/${landing.slug}"`), landing.slug);
   assert.doesNotMatch(html, /application\/ld\+json/, 'an overview is not a single vacancy');
   assert.equal((await get('/')).headers.get('location'), '/werk');
+});
+
+test('a visitor of the overview who has not chosen a role can apply or ask a question', async () => {
+  const html = await (await get('/werk?utm_source=linkedin&utm_medium=social&utm_content=li-post-01-start')).text();
+  const apply = new URL(/<a class="btn btn-primary" href="([^"]+)" data-t="cta_click" data-pos="index"/.exec(html)[1].replaceAll('&amp;', '&'));
+  assert.equal(apply.origin + apply.pathname, 'https://trueculture.nl/solliciteren');
+  assert.equal(apply.searchParams.get('vacature'), null, 'no vacancy chosen yet');
+  assert.equal(apply.searchParams.get('utm_source'), 'linkedin');
+  assert.equal(apply.searchParams.get('utm_campaign'), 'overzicht');
+  assert.equal(apply.searchParams.get('utm_content'), 'li-post-01-start', 'the post that brought the visitor');
+  const chats = [...html.matchAll(/href="(https:\/\/wa\.me\/31642787443\?text=[^"]+)"[^>]*data-t="wa_click" data-pos="(index-top|index)"/g)];
+  assert.deepEqual(chats.map((m) => m[2]), ['index-top', 'index'], 'WhatsApp at the top and under the cards');
+  const direct = await (await get('/werk')).text();
+  assert.match(direct, /utm_source=direct&amp;utm_medium=werk&amp;utm_campaign=overzicht"/);
+});
+
+test('what you earn is shown as a block of its own, above the lists', async () => {
+  const boxed = JSON.parse(original);
+  for (const variant of boxed.variants) {
+    const sections = variant.content.sections.filter((s) => s.heading !== 'Wat je verdient');
+    sections.splice(1, 0, { type: 'text', style: 'box', heading: 'Wat je verdient', body: ['Je verdient per resultaat.', 'In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.'] });
+    variant.content.sections = sections;
+  }
+  writeFileSync(fixturePath, JSON.stringify(boxed));
+  try {
+    const html = await (await get(PAGE)).text();
+    const box = html.indexOf('<div class="box">');
+    assert.ok(box > 0, 'the block is there');
+    assert.ok(box < html.indexOf('<div class="cards">'), 'above the lists');
+    assert.match(html.slice(box, box + 400), /<h2>Wat je verdient<\/h2>\s*<div class="prose sub"><p>Je verdient per resultaat\.<\/p>/);
+    const job = JSON.parse(/<script type="application\/ld\+json">(.+?)<\/script>/s.exec(await (await get(PAGE, { 'user-agent': 'Googlebot' })).text())[1]);
+    assert.ok(job.description.includes('rekenen we samen uit wat realistisch is'), 'search engines get the same explanation');
+  } finally {
+    writeFileSync(fixturePath, original);
+  }
 });
 
 test('pages that do not exist say so', async () => {
@@ -204,7 +298,7 @@ test('a variant that is not live can be previewed, without being indexed or coun
     const response = await get(`${PAGE}?v=${id}`);
     assert.equal(response.status, 200);
     const html = await response.text();
-    assert.match(html, /Geen ervaring\? <em>Wij leren je het vak<\/em>/);
+    assert.ok(html.includes(headline('B')), 'the concept variant is shown');
     assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
     assert.match(html, /"preview":true,"track":false/);
     assert.doesNotMatch(html, /application\/ld\+json/);

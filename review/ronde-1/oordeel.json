@@ -1,0 +1,994 @@
+{
+  "round": 1,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "variant:deur-aan-deur:A",
+      "content_hash": "a522fb1b5b99c9ac08bdaf692e0e97c6",
+      "score": 5,
+      "verdict": "revise",
+      "summary": "Opbouw en eerste scherm zijn sterk, maar de kop en vier zinnen beloven meer dan feiten.md toelaat, de werkplek is tegenstrijdig en de cookietekst klopt niet.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "hero.h1",
+          "problem": "\"Jij bepaalt *wat je verdient*\" staat niet in feiten.md en rekt \"verdienen per resultaat\" op: wat je verdient hangt af van hoeveel mensen ja zeggen, niet alleen van jou. Iemand zonder ervaring leest hier een belofte van grip die het werk niet geeft, en de kop zegt niet wat het werk is. Dat trueculture.nl volgens zijn broncode soortgelijke zinnen gebruikt (\"jouw inzet bepaalt wat je verdient\"), maakt het niet toegestaan: volgens feiten.md staan alleen \"per resultaat\" en \"€300+ per dag is mogelijk\" vast.",
+          "fix": "Bijvoorbeeld \"Verdien *per resultaat*\". De hypothese \"openen met verdienen\" blijft dan overeind. Met deze kop en de intro uit de bevinding over het doel van het werk staat de knop op alle negen pagina's in beeld op 390x664, 375x548, 360x560 en 320x480 (zelf gemeten). Wil het bedrijf zijn eigen kop houden, dan moet het die eerst bevestigen voor feiten.md; ik raad het af."
+        },
+        {
+          "severity": "blocker",
+          "where": "sections[0].body[1]",
+          "problem": "\"Wat je verdient, bepaal je met je eigen inzet\" staat niet in feiten.md (wel in de broncode van trueculture.nl) en klopt niet met \"per resultaat\": een dag hard werken met weinig ja's levert weinig op, en dat zegt deze zin juist niet. Ook \"samen vieren jullie de successen\" staat niet in feiten.md.",
+          "fix": "\"Je werkt nooit alleen: je gaat met je team op pad en krijgt coaching van ervaren collega's. Niet iedereen zegt ja, en dat is normaal. Je verdient per resultaat.\""
+        },
+        {
+          "severity": "blocker",
+          "where": "sections[6].items[0] (FAQ verdienen)",
+          "problem": "\"Hoe meer mensen je enthousiast maakt, hoe meer je verdient\" staat niet in feiten.md (wel in de broncode van trueculture.nl) en verzacht hoe de beloning werkt: je verdient per resultaat, niet per enthousiast gesprek. Wat als resultaat telt, heeft het bedrijf niet gepubliceerd.",
+          "fix": "\"Je verdient per resultaat, zonder plafond. €300+ per dag is mogelijk. In het eerste gesprek leggen we uit hoe je verdient en rekenen we samen uit wat realistisch is voor jou.\""
+        },
+        {
+          "severity": "blocker",
+          "where": "hero.intro, facts[0], FAQ waar",
+          "problem": "\"Bijbaan of fulltime in en rond Groningen\" (op de site per pagina de eigen plaats): \"en rond\" staat niet in feiten.md (daar: vacatureplaats en een werkgebied van drie provincies) en botst met de rest van de pagina: \"Werkgebied: Groningen, Friesland en Drenthe\", \"Met je team op pad in Groningen, Friesland en Drenthe\" en de vraag \"Waar ga ik werken?\": \"In Groningen, Friesland en Drenthe. Je gaat met je team naar wisselende woonwijken.\" Een kandidaat uit Assen weet niet of hij bij huis werkt of drie provincies door moet. In de broncode van trueculture.nl (lib/cms/seed.ts) staan de drie plaatsen bovendien als voorlopige invulling: \"Placeholder work areas, one per province; adjust them in the dashboard to where the teams actually go.\"",
+          "fix": "Laat het bedrijf eerst bevestigen dat deze functie in elke plaats echt openstaat en waar het team verzamelt en werkt. Schrijf tot dan overal hetzelfde en alleen wat vaststaat: intro \"Bijbaan of fulltime in {stad}.\"; kernpunt \"Vacature in: {stad} ({provincie})\"; FAQ \"Deze vacature is voor {stad}. True Culture werkt in Groningen, Friesland en Drenthe. Vraag in het eerste gesprek waar jouw team verzamelt.\""
+        },
+        {
+          "severity": "blocker",
+          "where": "voettekst (site/lib/render.js:167)",
+          "problem": "\"Daarvoor plaatsen we één cookie met een willekeurig nummer\" klopt niet: elke pagina zet twee cookies (tcw, 90 dagen, en tcw_src met de link waarlangs je kwam; site/api/app.js regel 159-163, lokaal nagekeken in de antwoordheaders). De bewaartermijn staat er niet bij en \"hoe deze pagina wordt gebruikt\" zegt niet wat er gemeten wordt. De privacyverklaring waar de voettekst naar linkt, noemt deze cookie volgens de broncode van trueculture.nl niet (\"Deze website gebruikt geen tracking- of marketingcookies.\").",
+          "fix": "\"We meten hoe deze pagina wordt gebruikt: welke pagina je bekijkt, hoe ver je scrolt, welke knoppen en vragen je aanklikt, of je een telefoon of computer gebruikt en via welke link je binnenkwam. Je ziet één van twee versies van de pagina, zodat we kunnen vergelijken. Daarvoor plaatsen we twee cookies: één met een willekeurig nummer (90 dagen) en één met de link waarlangs je kwam (tot je je browser sluit). We slaan geen naam, e-mailadres of IP-adres op en gebruiken geen advertentie- of volgcookies van andere partijen. Je gegevens vul je pas in op het sollicitatieformulier van True Culture.\" Laat het bedrijf de privacyverklaring aanvullen voordat de pagina's live gaan."
+        },
+        {
+          "severity": "blocker",
+          "where": "sections[3].items[2], FAQ nee, card.text",
+          "problem": "Niet in feiten.md: \"Een hecht team om je heen\" (Wat je krijgt), en in de vraag \"Wat als mensen nee zeggen?\": \"ook bij de besten\", \"Je leert om een nee niet persoonlijk op te vatten\", \"je team houdt je scherp en gemotiveerd\", \"Elk gesprek maakt je beter\". Op de overzichtskaart: \"Persoonlijk en één op één\" (staat er ook niet, en schuurt met \"Je werkt nooit alleen\"). Het klinkt goed, maar het maakt het nee-zeggen kleiner dan het is.",
+          "fix": "Wat je krijgt: \"Coaching van ervaren collega's\". FAQ: \"Dat hoort erbij: niet iedereen zegt ja, en dat is normaal. Je krijgt een training in gesprekken voeren, je gaat altijd met je team op pad en ervaren collega's coachen je.\" Kaart: \"Je belt aan bij mensen thuis en vertelt over het aanbod van onze opdrachtgever.\" Wil het bedrijf de oude zinnen houden (ze staan in de broncode van trueculture.nl), dan horen ze eerst in feiten.md."
+        },
+        {
+          "severity": "major",
+          "where": "opbouw: FAQ 1 dichtgeklapt onderaan",
+          "problem": "Wat \"per resultaat\" inhoudt staat alleen in een dichtgeklapte vraag op 72% van de pagina: ruim zes tot acht telefoonschermen naar beneden. Daarboven leest een kandidaat drie keer \"per resultaat\" zonder de zin die het eerlijk maakt: \"In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.\"",
+          "fix": "Zet direct onder \"Over de functie\" een zichtbaar blok \"Wat je verdient\": \"Je verdient per resultaat, zonder plafond. €300+ per dag is mogelijk. In het eerste gesprek leggen we uit hoe je verdient en rekenen we samen uit wat realistisch is voor jou.\""
+        },
+        {
+          "severity": "major",
+          "where": "hero.intro, sections[1].items",
+          "problem": "In de zichtbare tekst staat nergens dat het doel is dat mensen klant worden; dat staat alleen in een dichtgeklapte vraag (\"helpt mensen om klant te worden\"). De intro zegt \"voer je met je team gesprekken bij mensen thuis\" en de takenlijst \"Eerlijk vertellen over het aanbod van onze opdrachtgever\". Wie dit werk niet kent, denkt aan voorlichting, niet aan klanten werven.",
+          "fix": "Intro: \"Je belt met je team aan in woonwijken en helpt mensen om klant te worden bij een opdrachtgever. Je verdient per resultaat, zonder plafond. Bijbaan of fulltime in {stad}.\" Tweede taak: \"Mensen eerlijk informeren en helpen om klant te worden bij onze opdrachtgever\"."
+        },
+        {
+          "severity": "major",
+          "where": "ontbreekt op de pagina",
+          "problem": "Wat een kandidaat zonder ervaring eerst wil weten, staat nergens: wat telt als resultaat, verdien ik iets op een dag zonder resultaat, welke tijden werk ik, hoe oud moet ik zijn, hoe kom ik er, in welke vorm werk ik? Geen van die antwoorden staat in feiten.md.",
+          "fix": "Niet zelf invullen. Leg de vragen voor aan het bedrijf (zie questions_for_company), zet de antwoorden in feiten.md en daarna zichtbaar op de pagina. Tot dan verwijst de pagina eerlijk naar het eerste gesprek (zie het blok \"Wat je verdient\")."
+        },
+        {
+          "severity": "major",
+          "where": "overzicht /werk (render.js:305)",
+          "problem": "7 van de 8 links uit posts en berichten komen uit op /werk. Daar staat geen sollicitatie- of WhatsApp-knop, en de enige knop bovenin leidt weg: \"Naar trueculture.nl\". Een bezoeker moet eerst een functie en een plaats kiezen (negen knoppen) voor hij kan solliciteren.",
+          "fix": "Zet bovenin \"Eerst een vraag? App ons\" in plaats van \"Naar trueculture.nl\" (de link naar de site staat al in de voettekst) en onder de kaarten een sollicitatieknop met \"Weet je nog niet welke functie? Solliciteer in 2 minuten.\" Laat een post over één functie rechtstreeks naar die vacaturepagina linken."
+        },
+        {
+          "severity": "minor",
+          "where": "hero.cta_note + trust",
+          "problem": "Op het eerste scherm staat twee keer hetzelfde: onder de knop \"Geen cv nodig. We bellen je binnen 24 uur.\" en direct daaronder de vinkjes \"Geen cv nodig\" en \"Binnen 24 uur een belletje\".",
+          "fix": "Vinkjes: \"Geen ervaring nodig\", \"Training vanaf je eerste dag\", \"Altijd met je team op pad\"."
+        },
+        {
+          "severity": "minor",
+          "where": "facts[1]",
+          "problem": "\"Uren: Parttime of fulltime\" is vager dan wat vaststaat.",
+          "fix": "\"Uren: 1 à 2 dagen, 3 à 4 dagen of fulltime\" (feiten.md)."
+        },
+        {
+          "severity": "minor",
+          "where": "sections[5].items[0], FAQ cv",
+          "problem": "\"Laat je naam, telefoonnummer, e-mailadres en woonplaats achter\" en \"Je naam, telefoonnummer, e-mailadres en woonplaats zijn genoeg\" kloppen niet helemaal: het formulier vraagt ook hoeveel dagen per week je wilt werken (feiten.md).",
+          "fix": "\"Laat je naam, telefoonnummer, e-mailadres en woonplaats achter en kies hoeveel dagen je wilt werken (weet je het nog niet, dan kan dat ook). Een cv of motivatiebrief is niet nodig.\""
+        },
+        {
+          "severity": "minor",
+          "where": "sections[4].kicker, sections[5].items[3]",
+          "problem": "\"Een dag in het veld\" en \"gaat daarna samen met je team het veld in\": \"het veld\" is vaktaal die een scholier niet kent.",
+          "fix": "Kopje \"Een werkdag\"; stap 4: \"Je krijgt een training en gaat daarna met je team op pad.\""
+        },
+        {
+          "severity": "minor",
+          "where": "experiment (meetbaarheid)",
+          "problem": "Na vier weken valt er bij de eigen aannames (150 bezoekers per week, 12% klikt) weinig te zeggen: met ongeveer 300 bezoekers per variant is alleen een verschil van 12% naar ruim 20% aan te tonen; voor 12% tegen 15% zijn ongeveer 2.000 bezoekers per variant nodig. De maat telt bovendien kliks op de knop, geen verzonden sollicitaties.",
+          "fix": "Leg vooraf vast wanneer je beslist (bijvoorbeeld bij 1.000 bezoekers per variant of na 8 weken) en noem een eerdere uitslag \"een richting, geen bewijs\". Beslis op verzonden sollicitaties per variant: de sollicitatielink geeft de variantletter al mee in utm_content, het bedrijf moet die aantallen kunnen aanleveren."
+        },
+        {
+          "severity": "minor",
+          "where": "vaste balken op telefoon",
+          "problem": "Tijdens het scrollen staan er twee vaste balken met een sollicitatieknop: de bovenbalk (65 px) en de onderbalk (81 tot 99 px). Samen is dat 22 tot 29% van een telefoonscherm (zelf gemeten op 390x664 en 360x560).",
+          "fix": "Verberg op telefoons de knop in de bovenbalk zodra de onderbalk verschijnt, of laat de bovenbalk daar meescrollen."
+        },
+        {
+          "severity": "minor",
+          "where": "vindbaarheid",
+          "problem": "De h1 bevat geen functienaam of plaats (die staan alleen in de kleine regel erboven). De vacaturegegevens voor Google hebben geen einddatum (validThrough). En trueculture.nl heeft volgens zijn broncode eigen vacaturepagina's (/vacatures/...) met dezelfde vacaturegegevens, zodat Google elke vacature twee keer aangeboden krijgt.",
+          "fix": "Neem functie en plaats op in de h1 (de regel erboven kan binnen de h1 staan), voeg validThrough toe en spreek met het bedrijf af welke pagina per vacature de gegevens voor Google draagt."
+        },
+        {
+          "severity": "minor",
+          "where": "site/lib/util.js:42 (isBot)",
+          "problem": "Elke bezoeker met \"indeed\", \"whatsapp\" of \"preview\" in de user-agent wordt als robot behandeld: die krijgt altijd A en telt niet mee. Zet een app zijn naam in de user-agent van de ingebouwde browser, dan vallen echte bezoekers buiten de meting.",
+          "fix": "Open een vacaturepagina op een telefoon vanuit de Indeed-app en vanuit WhatsApp en kijk of het bezoek wordt geteld; maak het filter zo nodig specifieker."
+        },
+        {
+          "severity": "minor",
+          "where": "voettekst (bedrijfsgegevens)",
+          "problem": "In de voettekst staan geen KvK-nummer en geen adres. Voor een kandidaat (of ouder) die het bedrijf niet kent, is dat het eerste wat vertrouwen geeft. Ze staan niet in feiten.md.",
+          "fix": "Vraag het bedrijf om KvK-nummer en vestigingsadres en zet ze in feiten.md en in de voettekst."
+        }
+      ]
+    },
+    {
+      "item": "variant:deur-aan-deur:B",
+      "content_hash": "9547302493c2929b6f8f576159db0879",
+      "score": 5,
+      "verdict": "revise",
+      "summary": "De kop is eerlijk en past bij de hypothese, maar de gedeelde tekst heeft dezelfde blockers als A en de knop staat 41 tot 90 px lager, wat de test vertekent.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "sections[0].body[1]",
+          "problem": "\"Wat je verdient, bepaal je met je eigen inzet\" staat niet in feiten.md (wel in de broncode van trueculture.nl) en klopt niet met \"per resultaat\": een dag hard werken met weinig ja's levert weinig op, en dat zegt deze zin juist niet. Ook \"samen vieren jullie de successen\" staat niet in feiten.md.",
+          "fix": "\"Je werkt nooit alleen: je gaat met je team op pad en krijgt coaching van ervaren collega's. Niet iedereen zegt ja, en dat is normaal. Je verdient per resultaat.\""
+        },
+        {
+          "severity": "blocker",
+          "where": "sections[6].items[0] (FAQ verdienen)",
+          "problem": "\"Hoe meer mensen je enthousiast maakt, hoe meer je verdient\" staat niet in feiten.md (wel in de broncode van trueculture.nl) en verzacht hoe de beloning werkt: je verdient per resultaat, niet per enthousiast gesprek. Wat als resultaat telt, heeft het bedrijf niet gepubliceerd.",
+          "fix": "\"Je verdient per resultaat, zonder plafond. €300+ per dag is mogelijk. In het eerste gesprek leggen we uit hoe je verdient en rekenen we samen uit wat realistisch is voor jou.\""
+        },
+        {
+          "severity": "blocker",
+          "where": "hero.intro, facts[0], FAQ waar",
+          "problem": "\"Bijbaan of fulltime in en rond Groningen\" (op de site per pagina de eigen plaats): \"en rond\" staat niet in feiten.md (daar: vacatureplaats en een werkgebied van drie provincies) en botst met de rest van de pagina: \"Werkgebied: Groningen, Friesland en Drenthe\", \"Met je team op pad in Groningen, Friesland en Drenthe\" en de vraag \"Waar ga ik werken?\": \"In Groningen, Friesland en Drenthe. Je gaat met je team naar wisselende woonwijken.\" Een kandidaat uit Assen weet niet of hij bij huis werkt of drie provincies door moet. Op trueculture.nl lijken de drie plaatsen een voorlopige invulling (zie variant:deur-aan-deur:A).",
+          "fix": "Laat het bedrijf eerst bevestigen dat deze functie in elke plaats echt openstaat en waar het team verzamelt en werkt. Schrijf tot dan overal hetzelfde en alleen wat vaststaat: intro \"Bijbaan of fulltime in {stad}.\"; kernpunt \"Vacature in: {stad} ({provincie})\"; FAQ \"Deze vacature is voor {stad}. True Culture werkt in Groningen, Friesland en Drenthe. Vraag in het eerste gesprek waar jouw team verzamelt.\""
+        },
+        {
+          "severity": "blocker",
+          "where": "voettekst (site/lib/render.js:167)",
+          "problem": "\"Daarvoor plaatsen we één cookie met een willekeurig nummer\" klopt niet: elke pagina zet twee cookies (tcw, 90 dagen, en tcw_src met de link waarlangs je kwam). Bewaartermijn en wat er gemeten wordt staan er niet bij.",
+          "fix": "Zelfde nieuwe voettekst als bij variant:deur-aan-deur:A: het is één tekst voor alle pagina's."
+        },
+        {
+          "severity": "blocker",
+          "where": "sections[3].items[2], FAQ nee, card.text",
+          "problem": "Niet in feiten.md: \"Een hecht team om je heen\" (Wat je krijgt), en in de vraag \"Wat als mensen nee zeggen?\": \"ook bij de besten\", \"Je leert om een nee niet persoonlijk op te vatten\", \"je team houdt je scherp en gemotiveerd\", \"Elk gesprek maakt je beter\". Op de overzichtskaart: \"Persoonlijk en één op één\" (staat er ook niet, en schuurt met \"Je werkt nooit alleen\"). Het klinkt goed, maar het maakt het nee-zeggen kleiner dan het is.",
+          "fix": "Wat je krijgt: \"Coaching van ervaren collega's\". FAQ: \"Dat hoort erbij: niet iedereen zegt ja, en dat is normaal. Je krijgt een training in gesprekken voeren, je gaat altijd met je team op pad en ervaren collega's coachen je.\" Kaart: \"Je belt aan bij mensen thuis en vertelt over het aanbod van onze opdrachtgever.\" Wil het bedrijf de oude zinnen houden (ze staan in de broncode van trueculture.nl), dan horen ze eerst in feiten.md."
+        },
+        {
+          "severity": "major",
+          "where": "hero.h1 + hero.intro (hoogte)",
+          "problem": "Door de langere kop (drie regels in plaats van twee) staat de sollicitatieknop in B 41 tot 90 px lager dan in A (gemeten op alle negen pagina's, van 390x664 tot 320x480). Op 320x480 valt de knop in B op alle negen pagina's buiten beeld (onderkant op 518 tot 543 px); in A niet. Zo meet de test ook de plek van de knop en niet alleen de boodschap.",
+          "fix": "Maak B even hoog als A. Kop: \"Geen ervaring? *Wij leren het je*\" (twee regels). Intro: \"Je krijgt een training en gaat altijd met je team op pad. Je belt aan in woonwijken, helpt mensen om klant te worden en verdient per resultaat. Bijbaan of fulltime in {stad}.\" Met deze teksten en de voorgestelde A-teksten staat de knop in A en B even hoog (hooguit één regel verschil) en overal in beeld (zelf gemeten op alle negen pagina's en vier schermmaten)."
+        },
+        {
+          "severity": "major",
+          "where": "opbouw: FAQ 1 dichtgeklapt onderaan",
+          "problem": "Wat \"per resultaat\" inhoudt staat alleen in een dichtgeklapte vraag op 72% van de pagina. De zin \"In het eerste gesprek rekenen we samen uit wat realistisch is voor jou\" ziet een kandidaat pas als hij die vraag openklapt.",
+          "fix": "Zet direct onder \"Over de functie\" een zichtbaar blok \"Wat je verdient\": \"Je verdient per resultaat, zonder plafond. €300+ per dag is mogelijk. In het eerste gesprek leggen we uit hoe je verdient en rekenen we samen uit wat realistisch is voor jou.\""
+        },
+        {
+          "severity": "major",
+          "where": "hero.intro, sections[1].items",
+          "problem": "In de zichtbare tekst staat nergens dat het doel is dat mensen klant worden; dat staat alleen in een dichtgeklapte vraag. De intro zegt \"Je voert gesprekken bij mensen thuis en verdient per resultaat\" en de takenlijst \"Eerlijk vertellen over het aanbod van onze opdrachtgever\". Wie dit werk niet kent, denkt aan voorlichting, niet aan klanten werven.",
+          "fix": "Intro: \"Je krijgt een training en gaat altijd met je team op pad. Je belt aan in woonwijken, helpt mensen om klant te worden en verdient per resultaat. Bijbaan of fulltime in {stad}.\" Tweede taak: \"Mensen eerlijk informeren en helpen om klant te worden bij onze opdrachtgever\"."
+        },
+        {
+          "severity": "major",
+          "where": "ontbreekt op de pagina",
+          "problem": "Nergens staat wat als resultaat telt, of je iets verdient op een dag zonder resultaat, welke tijden je werkt, hoe oud je moet zijn, hoe je er komt en in welke vorm je werkt. De antwoorden staan niet in feiten.md.",
+          "fix": "Niet zelf invullen. Leg de vragen voor aan het bedrijf (zie questions_for_company), zet de antwoorden in feiten.md en daarna zichtbaar op de pagina. Tot dan verwijst de pagina eerlijk naar het eerste gesprek (zie het blok \"Wat je verdient\")."
+        },
+        {
+          "severity": "major",
+          "where": "overzicht /werk (render.js:305)",
+          "problem": "Op /werk, waar 7 van de 8 links uit posts en berichten uitkomen, staat geen sollicitatie- of WhatsApp-knop, en de enige knop bovenin leidt weg (\"Naar trueculture.nl\").",
+          "fix": "Zie variant:deur-aan-deur:A: WhatsApp-knop bovenin en een sollicitatieknop onder de kaarten."
+        },
+        {
+          "severity": "minor",
+          "where": "gedeeld met variant:deur-aan-deur:A",
+          "problem": "De negen minors bij variant:deur-aan-deur:A gelden hier ook, want tekst en site zijn gedeeld: dubbele vinkjes, \"Uren: Parttime of fulltime\", het formulier vraagt ook dagen per week, \"het veld\", de meetperiode, twee vaste balken, vindbaarheid, het botfilter en KvK-nummer en adres.",
+          "fix": "Zie daar; elke aanpassing in de gedeelde tekst of de site geldt voor alle zes de pagina's."
+        }
+      ]
+    },
+    {
+      "item": "variant:straatwerving:A",
+      "content_hash": "803224c4a5cacd813b1a5719788c51b0",
+      "score": 5,
+      "verdict": "revise",
+      "summary": "Sterke opbouw, maar de kop, \"eigen inzet\", de vraag over verdienen en \"in en rond\" gaan verder dan feiten.md, en het doel van het werk blijft onzichtbaar.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "hero.h1",
+          "problem": "\"Jij bepaalt *wat je verdient*\" staat niet in feiten.md en rekt \"verdienen per resultaat\" op: wat je verdient hangt af van hoeveel mensen ja zeggen, niet alleen van jou. De kop zegt ook niet wat het werk is.",
+          "fix": "\"Verdien *per resultaat*\" (twee regels; toelichting en meting bij variant:deur-aan-deur:A)."
+        },
+        {
+          "severity": "blocker",
+          "where": "sections[0].body[1]",
+          "problem": "\"wat je verdient, bepaal je met je eigen inzet\" staat niet in feiten.md (wel in de broncode van trueculture.nl) en klopt niet met \"per resultaat\": een dag hard werken met weinig ja's levert weinig op, en dat zegt deze zin juist niet. Ook \"samen vieren jullie de successen\" staat niet in feiten.md.",
+          "fix": "\"Je werkt met je team en staat elke dag op een andere plek. Je krijgt coaching van ervaren collega's. Niet iedereen zegt ja, en dat is normaal. Je verdient per resultaat.\""
+        },
+        {
+          "severity": "blocker",
+          "where": "sections[6].items[0] (FAQ verdienen)",
+          "problem": "\"Hoe meer mensen je enthousiast maakt, hoe meer je verdient\" staat niet in feiten.md (wel in de broncode van trueculture.nl) en verzacht hoe de beloning werkt: je verdient per resultaat, niet per enthousiast gesprek. Wat als resultaat telt, heeft het bedrijf niet gepubliceerd.",
+          "fix": "\"Je verdient per resultaat, zonder plafond. €300+ per dag is mogelijk. In het eerste gesprek leggen we uit hoe je verdient en rekenen we samen uit wat realistisch is voor jou.\""
+        },
+        {
+          "severity": "blocker",
+          "where": "hero.intro, facts[0], FAQ waar",
+          "problem": "\"Bijbaan of fulltime in en rond Groningen\" (op de site per pagina de eigen plaats): \"en rond\" staat niet in feiten.md (daar: vacatureplaats en een werkgebied van drie provincies) en botst met de rest van de pagina: \"Werkgebied: Groningen, Friesland en Drenthe\", \"Werken op steeds wisselende locaties in Noord-Nederland\" en de vraag \"Waar ga ik werken?\": \"In Groningen, Friesland en Drenthe. Je staat met je team op wisselende plekken: in winkelstraten, in winkelcentra en op stations.\" Een kandidaat uit Assen weet niet of hij bij huis werkt of drie provincies door moet. Op trueculture.nl lijken de drie plaatsen een voorlopige invulling (zie variant:deur-aan-deur:A).",
+          "fix": "Laat het bedrijf eerst bevestigen dat deze functie in elke plaats echt openstaat en waar het team verzamelt en werkt. Schrijf tot dan overal hetzelfde en alleen wat vaststaat: intro \"Bijbaan of fulltime in {stad}.\"; kernpunt \"Vacature in: {stad} ({provincie})\"; FAQ \"Deze vacature is voor {stad}. True Culture werkt in Groningen, Friesland en Drenthe. Vraag in het eerste gesprek waar jouw team verzamelt.\""
+        },
+        {
+          "severity": "blocker",
+          "where": "voettekst (site/lib/render.js:167)",
+          "problem": "\"Daarvoor plaatsen we één cookie met een willekeurig nummer\" klopt niet: elke pagina zet twee cookies (tcw, 90 dagen, en tcw_src met de link waarlangs je kwam). Bewaartermijn en wat er gemeten wordt staan er niet bij.",
+          "fix": "Zelfde nieuwe voettekst als bij variant:deur-aan-deur:A: het is één tekst voor alle pagina's."
+        },
+        {
+          "severity": "blocker",
+          "where": "sections[3].items[2], FAQ nee, taak 1",
+          "problem": "Niet in feiten.md: \"Een hecht team om je heen\" (Wat je krijgt), en in de vraag \"Wat als mensen nee zeggen?\": \"ook bij de besten\", \"Je leert om een nee niet persoonlijk op te vatten\", \"je team houdt je scherp en gemotiveerd\", \"Elk gesprek maakt je beter\". In de takenlijst: \"Voorbijgangers aanspreken en enthousiast maken\" (feiten.md zegt \"nieuwsgierig maken\"). Op deze pagina is \"Een nee neem je niet persoonlijk\" bovendien een eis (Wat we vragen) en tegelijk iets wat je volgens de FAQ nog leert. Het klinkt goed, maar het maakt het nee-zeggen kleiner dan het is.",
+          "fix": "Wat je krijgt: \"Coaching van ervaren collega's\". FAQ: \"Dat hoort erbij: niet iedereen zegt ja, en dat is normaal. Je krijgt een training in gesprekken voeren, je gaat altijd met je team op pad en ervaren collega's coachen je.\" Eerste taak: \"Voorbijgangers aanspreken en nieuwsgierig maken\". Wil het bedrijf de oude zinnen houden (ze staan in de broncode van trueculture.nl), dan horen ze eerst in feiten.md."
+        },
+        {
+          "severity": "major",
+          "where": "opbouw: FAQ 1 dichtgeklapt onderaan",
+          "problem": "Wat \"per resultaat\" inhoudt staat alleen in een dichtgeklapte vraag op 72% van de pagina. De zin \"In het eerste gesprek rekenen we samen uit wat realistisch is voor jou\" ziet een kandidaat pas als hij die vraag openklapt.",
+          "fix": "Zet direct onder \"Over de functie\" een zichtbaar blok \"Wat je verdient\": \"Je verdient per resultaat, zonder plafond. €300+ per dag is mogelijk. In het eerste gesprek leggen we uit hoe je verdient en rekenen we samen uit wat realistisch is voor jou.\""
+        },
+        {
+          "severity": "major",
+          "where": "hero.intro, sections[1].items",
+          "problem": "In de zichtbare tekst staat nergens dat het doel is dat mensen klant worden; dat staat alleen in een dichtgeklapte vraag (\"helpt mensen om klant te worden\"). De intro zegt \"spreek je met je team voorbijgangers aan op drukke plekken\" en de takenlijst \"Vertellen over het aanbod van onze opdrachtgever\". Wie dit werk niet kent, denkt aan folders uitdelen, niet aan klanten werven.",
+          "fix": "Intro: \"Je spreekt met je team voorbijgangers aan en helpt ze om klant te worden bij een opdrachtgever. Je verdient per resultaat, zonder plafond. Bijbaan of fulltime in {stad}.\" Tweede taak: \"Vertellen over het aanbod van onze opdrachtgever en mensen helpen om klant te worden\"."
+        },
+        {
+          "severity": "major",
+          "where": "ontbreekt op de pagina",
+          "problem": "Nergens staat wat als resultaat telt, of je iets verdient op een dag zonder resultaat, welke tijden je werkt, hoe oud je moet zijn, hoe je er komt en in welke vorm je werkt. De antwoorden staan niet in feiten.md.",
+          "fix": "Niet zelf invullen. Leg de vragen voor aan het bedrijf (zie questions_for_company), zet de antwoorden in feiten.md en daarna zichtbaar op de pagina. Tot dan verwijst de pagina eerlijk naar het eerste gesprek (zie het blok \"Wat je verdient\")."
+        },
+        {
+          "severity": "major",
+          "where": "overzicht /werk (render.js:305)",
+          "problem": "Op /werk, waar 7 van de 8 links uit posts en berichten uitkomen, staat geen sollicitatie- of WhatsApp-knop, en de enige knop bovenin leidt weg (\"Naar trueculture.nl\").",
+          "fix": "Zie variant:deur-aan-deur:A: WhatsApp-knop bovenin en een sollicitatieknop onder de kaarten."
+        },
+        {
+          "severity": "minor",
+          "where": "gedeeld met variant:deur-aan-deur:A",
+          "problem": "De negen minors bij variant:deur-aan-deur:A gelden hier ook, want tekst en site zijn gedeeld: dubbele vinkjes, \"Uren: Parttime of fulltime\", het formulier vraagt ook dagen per week, \"het veld\", de meetperiode, twee vaste balken, vindbaarheid, het botfilter en KvK-nummer en adres.",
+          "fix": "Zie daar; elke aanpassing in de gedeelde tekst of de site geldt voor alle zes de pagina's."
+        }
+      ]
+    },
+    {
+      "item": "variant:straatwerving:B",
+      "content_hash": "a09e2781b89bad07cfaa3448c4f19bc7",
+      "score": 5,
+      "verdict": "revise",
+      "summary": "Eerlijke kop, maar dezelfde gedeelde blockers als A; de langere kop duwt de knop omlaag en op een scherm van 320 px breed uit beeld.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "sections[0].body[1]",
+          "problem": "\"wat je verdient, bepaal je met je eigen inzet\" staat niet in feiten.md (wel in de broncode van trueculture.nl) en klopt niet met \"per resultaat\": een dag hard werken met weinig ja's levert weinig op, en dat zegt deze zin juist niet. Ook \"samen vieren jullie de successen\" staat niet in feiten.md.",
+          "fix": "\"Je werkt met je team en staat elke dag op een andere plek. Je krijgt coaching van ervaren collega's. Niet iedereen zegt ja, en dat is normaal. Je verdient per resultaat.\""
+        },
+        {
+          "severity": "blocker",
+          "where": "sections[6].items[0] (FAQ verdienen)",
+          "problem": "\"Hoe meer mensen je enthousiast maakt, hoe meer je verdient\" staat niet in feiten.md (wel in de broncode van trueculture.nl) en verzacht hoe de beloning werkt: je verdient per resultaat, niet per enthousiast gesprek. Wat als resultaat telt, heeft het bedrijf niet gepubliceerd.",
+          "fix": "\"Je verdient per resultaat, zonder plafond. €300+ per dag is mogelijk. In het eerste gesprek leggen we uit hoe je verdient en rekenen we samen uit wat realistisch is voor jou.\""
+        },
+        {
+          "severity": "blocker",
+          "where": "hero.intro, facts[0], FAQ waar",
+          "problem": "\"Bijbaan of fulltime in en rond Groningen\" (op de site per pagina de eigen plaats): \"en rond\" staat niet in feiten.md (daar: vacatureplaats en een werkgebied van drie provincies) en botst met de rest van de pagina: \"Werkgebied: Groningen, Friesland en Drenthe\", \"Werken op steeds wisselende locaties in Noord-Nederland\" en de vraag \"Waar ga ik werken?\": \"In Groningen, Friesland en Drenthe. Je staat met je team op wisselende plekken: in winkelstraten, in winkelcentra en op stations.\" Een kandidaat uit Assen weet niet of hij bij huis werkt of drie provincies door moet. Op trueculture.nl lijken de drie plaatsen een voorlopige invulling (zie variant:deur-aan-deur:A).",
+          "fix": "Laat het bedrijf eerst bevestigen dat deze functie in elke plaats echt openstaat en waar het team verzamelt en werkt. Schrijf tot dan overal hetzelfde en alleen wat vaststaat: intro \"Bijbaan of fulltime in {stad}.\"; kernpunt \"Vacature in: {stad} ({provincie})\"; FAQ \"Deze vacature is voor {stad}. True Culture werkt in Groningen, Friesland en Drenthe. Vraag in het eerste gesprek waar jouw team verzamelt.\""
+        },
+        {
+          "severity": "blocker",
+          "where": "voettekst (site/lib/render.js:167)",
+          "problem": "\"Daarvoor plaatsen we één cookie met een willekeurig nummer\" klopt niet: elke pagina zet twee cookies (tcw, 90 dagen, en tcw_src met de link waarlangs je kwam). Bewaartermijn en wat er gemeten wordt staan er niet bij.",
+          "fix": "Zelfde nieuwe voettekst als bij variant:deur-aan-deur:A: het is één tekst voor alle pagina's."
+        },
+        {
+          "severity": "blocker",
+          "where": "sections[3].items[2], FAQ nee, taak 1",
+          "problem": "Niet in feiten.md: \"Een hecht team om je heen\" (Wat je krijgt), en in de vraag \"Wat als mensen nee zeggen?\": \"ook bij de besten\", \"Je leert om een nee niet persoonlijk op te vatten\", \"je team houdt je scherp en gemotiveerd\", \"Elk gesprek maakt je beter\". In de takenlijst: \"Voorbijgangers aanspreken en enthousiast maken\" (feiten.md zegt \"nieuwsgierig maken\"). Op deze pagina is \"Een nee neem je niet persoonlijk\" bovendien een eis (Wat we vragen) en tegelijk iets wat je volgens de FAQ nog leert. Het klinkt goed, maar het maakt het nee-zeggen kleiner dan het is.",
+          "fix": "Wat je krijgt: \"Coaching van ervaren collega's\". FAQ: \"Dat hoort erbij: niet iedereen zegt ja, en dat is normaal. Je krijgt een training in gesprekken voeren, je gaat altijd met je team op pad en ervaren collega's coachen je.\" Eerste taak: \"Voorbijgangers aanspreken en nieuwsgierig maken\". Wil het bedrijf de oude zinnen houden (ze staan in de broncode van trueculture.nl), dan horen ze eerst in feiten.md."
+        },
+        {
+          "severity": "major",
+          "where": "hero.h1 + hero.intro (hoogte)",
+          "problem": "Door de langere kop (drie regels in plaats van twee) staat de sollicitatieknop in B 41 tot 90 px lager dan in A (gemeten op alle negen pagina's, van 390x664 tot 320x480). Op 320x480 valt de knop in B op alle negen pagina's buiten beeld (onderkant op 518 tot 543 px); in A niet. Zo meet de test ook de plek van de knop en niet alleen de boodschap.",
+          "fix": "Maak B even hoog als A. Kop: \"Geen ervaring? *Wij leren het je*\" (twee regels). Intro: \"Je krijgt een training en gaat altijd met je team op pad. Je spreekt voorbijgangers aan, helpt ze om klant te worden en verdient per resultaat. Bijbaan of fulltime in {stad}.\" Met deze teksten en de voorgestelde A-teksten staat de knop in A en B even hoog (hooguit één regel verschil) en overal in beeld (zelf gemeten op alle negen pagina's en vier schermmaten)."
+        },
+        {
+          "severity": "major",
+          "where": "opbouw: FAQ 1 dichtgeklapt onderaan",
+          "problem": "Wat \"per resultaat\" inhoudt staat alleen in een dichtgeklapte vraag op 72% van de pagina. De zin \"In het eerste gesprek rekenen we samen uit wat realistisch is voor jou\" ziet een kandidaat pas als hij die vraag openklapt.",
+          "fix": "Zet direct onder \"Over de functie\" een zichtbaar blok \"Wat je verdient\": \"Je verdient per resultaat, zonder plafond. €300+ per dag is mogelijk. In het eerste gesprek leggen we uit hoe je verdient en rekenen we samen uit wat realistisch is voor jou.\""
+        },
+        {
+          "severity": "major",
+          "where": "hero.intro, sections[1].items",
+          "problem": "In de zichtbare tekst staat nergens dat het doel is dat mensen klant worden; dat staat alleen in een dichtgeklapte vraag. De intro zegt \"Je spreekt voorbijgangers aan op drukke plekken en verdient per resultaat\" en de takenlijst \"Vertellen over het aanbod van onze opdrachtgever\". Wie dit werk niet kent, denkt aan folders uitdelen, niet aan klanten werven.",
+          "fix": "Intro: \"Je krijgt een training en gaat altijd met je team op pad. Je spreekt voorbijgangers aan, helpt ze om klant te worden en verdient per resultaat. Bijbaan of fulltime in {stad}.\" Tweede taak: \"Vertellen over het aanbod van onze opdrachtgever en mensen helpen om klant te worden\"."
+        },
+        {
+          "severity": "major",
+          "where": "ontbreekt op de pagina",
+          "problem": "Nergens staat wat als resultaat telt, of je iets verdient op een dag zonder resultaat, welke tijden je werkt, hoe oud je moet zijn, hoe je er komt en in welke vorm je werkt. De antwoorden staan niet in feiten.md.",
+          "fix": "Niet zelf invullen. Leg de vragen voor aan het bedrijf (zie questions_for_company), zet de antwoorden in feiten.md en daarna zichtbaar op de pagina. Tot dan verwijst de pagina eerlijk naar het eerste gesprek (zie het blok \"Wat je verdient\")."
+        },
+        {
+          "severity": "major",
+          "where": "overzicht /werk (render.js:305)",
+          "problem": "Op /werk, waar 7 van de 8 links uit posts en berichten uitkomen, staat geen sollicitatie- of WhatsApp-knop, en de enige knop bovenin leidt weg (\"Naar trueculture.nl\").",
+          "fix": "Zie variant:deur-aan-deur:A: WhatsApp-knop bovenin en een sollicitatieknop onder de kaarten."
+        },
+        {
+          "severity": "minor",
+          "where": "gedeeld met variant:deur-aan-deur:A",
+          "problem": "De negen minors bij variant:deur-aan-deur:A gelden hier ook, want tekst en site zijn gedeeld: dubbele vinkjes, \"Uren: Parttime of fulltime\", het formulier vraagt ook dagen per week, \"het veld\", de meetperiode, twee vaste balken, vindbaarheid, het botfilter en KvK-nummer en adres.",
+          "fix": "Zie daar; elke aanpassing in de gedeelde tekst of de site geldt voor alle zes de pagina's."
+        }
+      ]
+    },
+    {
+      "item": "variant:events-en-in-store:A",
+      "content_hash": "a863ba774417db25817c3e849c71c9a3",
+      "score": 5,
+      "verdict": "revise",
+      "summary": "Sterke opbouw, maar de kop belooft te veel, de takenlijst leest als gastheerwerk en de vraag over verdienen, de werkplek en de cookietekst kloppen niet met feiten.md.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "hero.h1",
+          "problem": "\"Jij bepaalt *wat je verdient*\" staat niet in feiten.md en rekt \"verdienen per resultaat\" op: wat je verdient hangt af van hoeveel mensen ja zeggen, niet alleen van jou. De kop zegt ook niet wat het werk is.",
+          "fix": "\"Verdien *per resultaat*\" (twee regels; toelichting en meting bij variant:deur-aan-deur:A)."
+        },
+        {
+          "severity": "blocker",
+          "where": "sections[6].items[0] (FAQ verdienen)",
+          "problem": "\"Hoe meer mensen je enthousiast maakt, hoe meer je verdient\" staat niet in feiten.md (wel in de broncode van trueculture.nl) en verzacht hoe de beloning werkt: je verdient per resultaat, niet per enthousiast gesprek. Wat als resultaat telt, heeft het bedrijf niet gepubliceerd.",
+          "fix": "\"Je verdient per resultaat, zonder plafond. €300+ per dag is mogelijk. In het eerste gesprek leggen we uit hoe je verdient en rekenen we samen uit wat realistisch is voor jou.\""
+        },
+        {
+          "severity": "blocker",
+          "where": "hero.intro, facts[0], FAQ waar",
+          "problem": "\"Bijbaan of fulltime in en rond Groningen\" (op de site per pagina de eigen plaats): \"en rond\" staat niet in feiten.md (daar: vacatureplaats en een werkgebied van drie provincies) en botst met de rest van de pagina: \"Werkgebied: Groningen, Friesland en Drenthe\" en de vraag \"Waar ga ik werken?\": \"In Groningen, Friesland en Drenthe. Je werkt met je team op wisselende evenementen, beurzen en in winkels.\" Een kandidaat uit Assen weet niet of hij bij huis werkt of drie provincies door moet. Op trueculture.nl lijken de drie plaatsen een voorlopige invulling (zie variant:deur-aan-deur:A).",
+          "fix": "Laat het bedrijf eerst bevestigen dat deze functie in elke plaats echt openstaat en waar het team verzamelt en werkt. Schrijf tot dan overal hetzelfde en alleen wat vaststaat: intro \"Bijbaan of fulltime in {stad}.\"; kernpunt \"Vacature in: {stad} ({provincie})\"; FAQ \"Deze vacature is voor {stad}. True Culture werkt in Groningen, Friesland en Drenthe. Vraag in het eerste gesprek waar jouw team verzamelt.\""
+        },
+        {
+          "severity": "blocker",
+          "where": "voettekst (site/lib/render.js:167)",
+          "problem": "\"Daarvoor plaatsen we één cookie met een willekeurig nummer\" klopt niet: elke pagina zet twee cookies (tcw, 90 dagen, en tcw_src met de link waarlangs je kwam). Bewaartermijn en wat er gemeten wordt staan er niet bij.",
+          "fix": "Zelfde nieuwe voettekst als bij variant:deur-aan-deur:A: het is één tekst voor alle pagina's."
+        },
+        {
+          "severity": "blocker",
+          "where": "sections[3].items[2], FAQ nee",
+          "problem": "Niet in feiten.md: \"Een hecht team om je heen\" (Wat je krijgt), en in de vraag \"Wat als mensen nee zeggen?\": \"ook bij de besten\", \"Je leert om een nee niet persoonlijk op te vatten\", \"je team houdt je scherp en gemotiveerd\", \"Elk gesprek maakt je beter\". Het klinkt goed, maar het maakt het nee-zeggen kleiner dan het is.",
+          "fix": "Wat je krijgt: \"Coaching van ervaren collega's\". FAQ: \"Dat hoort erbij: niet iedereen zegt ja, en dat is normaal. Je krijgt een training in gesprekken voeren, je gaat altijd met je team op pad en ervaren collega's coachen je.\" Wil het bedrijf de oude zinnen houden (ze staan in de broncode van trueculture.nl), dan horen ze eerst in feiten.md."
+        },
+        {
+          "severity": "major",
+          "where": "opbouw: FAQ 1 dichtgeklapt onderaan",
+          "problem": "Wat \"per resultaat\" inhoudt staat alleen in een dichtgeklapte vraag op 72% van de pagina. De zin \"In het eerste gesprek rekenen we samen uit wat realistisch is voor jou\" ziet een kandidaat pas als hij die vraag openklapt.",
+          "fix": "Zet direct onder \"Over de functie\" een zichtbaar blok \"Wat je verdient\": \"Je verdient per resultaat, zonder plafond. €300+ per dag is mogelijk. In het eerste gesprek leggen we uit hoe je verdient en rekenen we samen uit wat realistisch is voor jou.\""
+        },
+        {
+          "severity": "major",
+          "where": "hero.intro, sections[1].items",
+          "problem": "De alinea \"Over de functie\" zegt het goed (\"jij stapt op ze af\", \"helpt mensen om klant te worden\"), maar de twee plekken die een lezer op een telefoon scant, doen dat niet. De intro zegt alleen \"sta je met je team bij een stand op evenementen en in winkels\", en de takenlijst leest als gastheerwerk: \"Bezoekers ontvangen bij een stand\", \"Uitleg geven en vragen beantwoorden\".",
+          "fix": "Intro: \"Je staat met je team bij een stand op evenementen en in winkels en helpt bezoekers om klant te worden. Je verdient per resultaat, zonder plafond. Bijbaan of fulltime in {stad}.\" Taken: \"Bezoekers aanspreken bij een stand op evenementen, beurzen en in winkels\", \"Uitleg geven en vragen beantwoorden\", \"Mensen helpen om klant te worden\"."
+        },
+        {
+          "severity": "major",
+          "where": "ontbreekt op de pagina",
+          "problem": "Nergens staat wat als resultaat telt, of je iets verdient op een dag zonder resultaat, welke tijden je werkt, hoe oud je moet zijn, hoe je er komt en in welke vorm je werkt. De antwoorden staan niet in feiten.md.",
+          "fix": "Niet zelf invullen. Leg de vragen voor aan het bedrijf (zie questions_for_company), zet de antwoorden in feiten.md en daarna zichtbaar op de pagina. Tot dan verwijst de pagina eerlijk naar het eerste gesprek (zie het blok \"Wat je verdient\")."
+        },
+        {
+          "severity": "major",
+          "where": "overzicht /werk (render.js:305)",
+          "problem": "Op /werk, waar 7 van de 8 links uit posts en berichten uitkomen, staat geen sollicitatie- of WhatsApp-knop, en de enige knop bovenin leidt weg (\"Naar trueculture.nl\").",
+          "fix": "Zie variant:deur-aan-deur:A: WhatsApp-knop bovenin en een sollicitatieknop onder de kaarten."
+        },
+        {
+          "severity": "minor",
+          "where": "gedeeld met variant:deur-aan-deur:A",
+          "problem": "De negen minors bij variant:deur-aan-deur:A gelden hier ook, want tekst en site zijn gedeeld: dubbele vinkjes, \"Uren: Parttime of fulltime\", het formulier vraagt ook dagen per week, \"het veld\", de meetperiode, twee vaste balken, vindbaarheid, het botfilter en KvK-nummer en adres.",
+          "fix": "Zie daar; elke aanpassing in de gedeelde tekst of de site geldt voor alle zes de pagina's."
+        }
+      ]
+    },
+    {
+      "item": "variant:events-en-in-store:B",
+      "content_hash": "1f40a54139d5b1529b1c8b68284d4b85",
+      "score": 5,
+      "verdict": "revise",
+      "summary": "Eerlijke kop en een schone functietekst, maar de vraag over verdienen, \"hecht team\", de werkplek en de cookietekst blijven blockers en de knop staat lager dan in A.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "sections[6].items[0] (FAQ verdienen)",
+          "problem": "\"Hoe meer mensen je enthousiast maakt, hoe meer je verdient\" staat niet in feiten.md (wel in de broncode van trueculture.nl) en verzacht hoe de beloning werkt: je verdient per resultaat, niet per enthousiast gesprek. Wat als resultaat telt, heeft het bedrijf niet gepubliceerd.",
+          "fix": "\"Je verdient per resultaat, zonder plafond. €300+ per dag is mogelijk. In het eerste gesprek leggen we uit hoe je verdient en rekenen we samen uit wat realistisch is voor jou.\""
+        },
+        {
+          "severity": "blocker",
+          "where": "hero.intro, facts[0], FAQ waar",
+          "problem": "\"Bijbaan of fulltime in en rond Groningen\" (op de site per pagina de eigen plaats): \"en rond\" staat niet in feiten.md (daar: vacatureplaats en een werkgebied van drie provincies) en botst met de rest van de pagina: \"Werkgebied: Groningen, Friesland en Drenthe\" en de vraag \"Waar ga ik werken?\": \"In Groningen, Friesland en Drenthe. Je werkt met je team op wisselende evenementen, beurzen en in winkels.\" Een kandidaat uit Assen weet niet of hij bij huis werkt of drie provincies door moet. Op trueculture.nl lijken de drie plaatsen een voorlopige invulling (zie variant:deur-aan-deur:A).",
+          "fix": "Laat het bedrijf eerst bevestigen dat deze functie in elke plaats echt openstaat en waar het team verzamelt en werkt. Schrijf tot dan overal hetzelfde en alleen wat vaststaat: intro \"Bijbaan of fulltime in {stad}.\"; kernpunt \"Vacature in: {stad} ({provincie})\"; FAQ \"Deze vacature is voor {stad}. True Culture werkt in Groningen, Friesland en Drenthe. Vraag in het eerste gesprek waar jouw team verzamelt.\""
+        },
+        {
+          "severity": "blocker",
+          "where": "voettekst (site/lib/render.js:167)",
+          "problem": "\"Daarvoor plaatsen we één cookie met een willekeurig nummer\" klopt niet: elke pagina zet twee cookies (tcw, 90 dagen, en tcw_src met de link waarlangs je kwam). Bewaartermijn en wat er gemeten wordt staan er niet bij.",
+          "fix": "Zelfde nieuwe voettekst als bij variant:deur-aan-deur:A: het is één tekst voor alle pagina's."
+        },
+        {
+          "severity": "blocker",
+          "where": "sections[3].items[2], FAQ nee",
+          "problem": "Niet in feiten.md: \"Een hecht team om je heen\" (Wat je krijgt), en in de vraag \"Wat als mensen nee zeggen?\": \"ook bij de besten\", \"Je leert om een nee niet persoonlijk op te vatten\", \"je team houdt je scherp en gemotiveerd\", \"Elk gesprek maakt je beter\". Het klinkt goed, maar het maakt het nee-zeggen kleiner dan het is.",
+          "fix": "Wat je krijgt: \"Coaching van ervaren collega's\". FAQ: \"Dat hoort erbij: niet iedereen zegt ja, en dat is normaal. Je krijgt een training in gesprekken voeren, je gaat altijd met je team op pad en ervaren collega's coachen je.\" Wil het bedrijf de oude zinnen houden (ze staan in de broncode van trueculture.nl), dan horen ze eerst in feiten.md."
+        },
+        {
+          "severity": "major",
+          "where": "hero.h1 + hero.intro (hoogte)",
+          "problem": "Door de langere kop (drie regels in plaats van twee) staat de sollicitatieknop in B 41 tot 90 px lager dan in A (gemeten op alle negen pagina's, van 390x664 tot 320x480). Op 320x480 valt de knop in B op alle negen pagina's buiten beeld (onderkant op 518 tot 543 px); in A niet. Zo meet de test ook de plek van de knop en niet alleen de boodschap.",
+          "fix": "Maak B even hoog als A. Kop: \"Geen ervaring? *Wij leren het je*\" (twee regels). Intro: \"Je krijgt een training en gaat altijd met je team op pad. Je helpt bezoekers bij een stand om klant te worden en verdient per resultaat. Bijbaan of fulltime in {stad}.\" Met deze teksten en de voorgestelde A-teksten staat de knop in A en B even hoog (hooguit één regel verschil) en overal in beeld (zelf gemeten op alle negen pagina's en vier schermmaten)."
+        },
+        {
+          "severity": "major",
+          "where": "opbouw: FAQ 1 dichtgeklapt onderaan",
+          "problem": "Wat \"per resultaat\" inhoudt staat alleen in een dichtgeklapte vraag op 72% van de pagina. De zin \"In het eerste gesprek rekenen we samen uit wat realistisch is voor jou\" ziet een kandidaat pas als hij die vraag openklapt.",
+          "fix": "Zet direct onder \"Over de functie\" een zichtbaar blok \"Wat je verdient\": \"Je verdient per resultaat, zonder plafond. €300+ per dag is mogelijk. In het eerste gesprek leggen we uit hoe je verdient en rekenen we samen uit wat realistisch is voor jou.\""
+        },
+        {
+          "severity": "major",
+          "where": "hero.intro, sections[1].items",
+          "problem": "De alinea \"Over de functie\" zegt het goed (\"jij stapt op ze af\", \"helpt mensen om klant te worden\"), maar de twee plekken die een lezer op een telefoon scant, doen dat niet. De intro zegt alleen \"Je staat bij een stand op evenementen en in winkels en verdient per resultaat\", en de takenlijst leest als gastheerwerk: \"Bezoekers ontvangen bij een stand\", \"Uitleg geven en vragen beantwoorden\".",
+          "fix": "Intro: \"Je krijgt een training en gaat altijd met je team op pad. Je helpt bezoekers bij een stand om klant te worden en verdient per resultaat. Bijbaan of fulltime in {stad}.\" Taken: \"Bezoekers aanspreken bij een stand op evenementen, beurzen en in winkels\", \"Uitleg geven en vragen beantwoorden\", \"Mensen helpen om klant te worden\"."
+        },
+        {
+          "severity": "major",
+          "where": "ontbreekt op de pagina",
+          "problem": "Nergens staat wat als resultaat telt, of je iets verdient op een dag zonder resultaat, welke tijden je werkt, hoe oud je moet zijn, hoe je er komt en in welke vorm je werkt. De antwoorden staan niet in feiten.md.",
+          "fix": "Niet zelf invullen. Leg de vragen voor aan het bedrijf (zie questions_for_company), zet de antwoorden in feiten.md en daarna zichtbaar op de pagina. Tot dan verwijst de pagina eerlijk naar het eerste gesprek (zie het blok \"Wat je verdient\")."
+        },
+        {
+          "severity": "major",
+          "where": "overzicht /werk (render.js:305)",
+          "problem": "Op /werk, waar 7 van de 8 links uit posts en berichten uitkomen, staat geen sollicitatie- of WhatsApp-knop, en de enige knop bovenin leidt weg (\"Naar trueculture.nl\").",
+          "fix": "Zie variant:deur-aan-deur:A: WhatsApp-knop bovenin en een sollicitatieknop onder de kaarten."
+        },
+        {
+          "severity": "minor",
+          "where": "gedeeld met variant:deur-aan-deur:A",
+          "problem": "De negen minors bij variant:deur-aan-deur:A gelden hier ook, want tekst en site zijn gedeeld: dubbele vinkjes, \"Uren: Parttime of fulltime\", het formulier vraagt ook dagen per week, \"het veld\", de meetperiode, twee vaste balken, vindbaarheid, het botfilter en KvK-nummer en adres.",
+          "fix": "Zie daar; elke aanpassing in de gedeelde tekst of de site geldt voor alle zes de pagina's."
+        }
+      ]
+    },
+    {
+      "item": "post:indeed-deur-aan-deur-groningen",
+      "content_hash": "edb45b680dcfa2c9acc9c24cf18cc3e4",
+      "score": 4,
+      "verdict": "revise",
+      "summary": "Goede opbouw, maar zo niet te plaatsen: Indeed vraagt beloningsstructuur en product, de tekst bevat zinnen die niet in feiten.md staan en een taalfout.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "description (beloning en product)",
+          "problem": "Indeeds regels voor werk op commissie en directe verkoop vragen dat de beloningsstructuur duidelijk is (basissalaris, basis plus commissie of alleen commissie) en dat erbij staat welk product of welke dienst je verkoopt; \"onbeperkt verdienpotentieel\" raadt Indeed af, en misleidende functies op alleen commissie en vaag omschreven marketingrollen staat het in de regel niet toe. Deze tekst zegt \"Verdienen per resultaat, zonder plafond\", \"er zit geen plafond op: €300+ per dag is mogelijk\" en \"een product, dienst of organisatie van een van onze opdrachtgevers\". Zulke vacatures kan Indeed verbergen, verwijderen of alleen betaald tonen. Bron: Indeeds \"Regels en richtlijnen voor het plaatsen van vacatures op Indeed voor werkgevers\" (nl.indeed.com/personeel/hulpmiddelen-voor-werving/howtohub/regels-en-richtlijnen-voor-het-plaatsen-van-vacatures-op-indeed-voor-werkgevers), gelezen via zoekresultaten omdat de pagina vanuit deze sessie niet te openen was; controleer de actuele tekst.",
+          "fix": "Niet plaatsen voordat het bedrijf twee dingen aanlevert die niet in feiten.md staan: of er naast de beloning per resultaat een vast deel is, en voor welk soort product of dienst je in deze plaats werft. Schrijf dan: \"Beloning: [alleen per resultaat / vast bedrag plus beloning per resultaat]. Je werft klanten voor [soort product of dienst].\" Laat op Indeed \"zonder plafond\" en \"er zit geen plafond op\" weg; zolang de beloningsstructuur er niet bij staat, is ook \"€300+ per dag is mogelijk\" daar een risico."
+        },
+        {
+          "severity": "blocker",
+          "where": "description (Wat je verdient)",
+          "problem": "\"Hoe meer mensen je enthousiast maakt, hoe meer je verdient\" staat niet in feiten.md (wel in de broncode van trueculture.nl) en verzacht hoe de beloning werkt: je verdient per resultaat, niet per enthousiast gesprek.",
+          "fix": "\"Je verdient per resultaat. €300+ per dag is mogelijk. In het eerste gesprek leggen we uit hoe je verdient en rekenen we samen uit wat realistisch is voor jou.\""
+        },
+        {
+          "severity": "blocker",
+          "where": "description (eerste regel)",
+          "problem": "\"Bijbaan of fulltime in en rond Groningen\": \"en rond\" staat niet in feiten.md, en verderop staat \"Met je team op pad in Groningen, Friesland en Drenthe\". Waar werkt de kandidaat nu? Op trueculture.nl lijken de drie plaatsen bovendien een voorlopige invulling (zie variant:deur-aan-deur:A); Indeed staat alleen vacatures toe die echt openstaan.",
+          "fix": "Laat het bedrijf bevestigen dat deze functie in Groningen openstaat en waar het team werkt. Schrijf tot dan: \"Bijbaan of fulltime in Groningen.\""
+        },
+        {
+          "severity": "blocker",
+          "where": "description (Wat je krijgt, Over ons)",
+          "problem": "Niet in feiten.md (wel in de broncode van trueculture.nl): \"Een hecht team om je heen\" en \"met een team dat elkaar scherp houdt en elkaars successen viert\".",
+          "fix": "\"Coaching van ervaren collega's\" en \"True Culture Marketing is een face-to-face field marketingbureau uit Noord-Nederland. We werven klanten voor verschillende opdrachtgevers: aan de deur, op straat en op events.\""
+        },
+        {
+          "severity": "major",
+          "where": "description (Zo ziet je werkdag eruit)",
+          "problem": "Taalfout midden in de tekst: \"Daarna je voert gesprekken aan de deur.\" De zin wordt in content/posts.mjs (regel 41) samengesteld en staat zo in alle vier de vacatureteksten.",
+          "fix": "\"Daarna voer je gesprekken aan de deur. Niet iedereen zegt ja, en dat is normaal.\""
+        },
+        {
+          "severity": "major",
+          "where": "description (opening)",
+          "problem": "De eerste twee zinnen zeggen niet wat het werk is en niet dat je per resultaat verdient: \"Bijbaan of fulltime in en rond Groningen. Geen ervaring of cv nodig: je krijgt een training en gaat altijd met je team op pad.\" Dit zijn de zinnen die een kandidaat als eerste leest.",
+          "fix": "\"Je belt met je team aan in woonwijken en helpt mensen om klant te worden bij een opdrachtgever. Je verdient per resultaat. Bijbaan of fulltime in Groningen; ervaring of een cv heb je niet nodig.\""
+        },
+        {
+          "severity": "major",
+          "where": "description (Solliciteren)",
+          "problem": "\"Solliciteer direct via Indeed met je naam en telefoonnummer\" en \"We bellen je binnen 24 uur\" kloppen alleen als elke sollicitatie een telefoonnummer bevat. Voor zover ik kon nagaan is dat veld bij Indeed niet standaard verplicht; controleer het in het account.",
+          "fix": "Zet in het Indeed-account het telefoonnummer op verplicht of voeg de vraag \"Op welk nummer kunnen we je bellen?\" toe, en schrijf: \"Solliciteer direct via Indeed. Een cv of motivatiebrief is niet nodig. Zet je telefoonnummer erbij: we bellen je binnen 24 uur, vertellen hoe het werk eruitziet en beantwoorden al je vragen.\""
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes (dubbele vacatures)",
+          "problem": "De site biedt zelf een Indeed-feed aan met alle negen vacatures (/werk/feed/indeed.xml; in_feed staat standaard aan). Wordt die bij Indeed aangemeld, dan staat deze vacature dubbel naast de handmatige plaatsing, en dubbele vacatures verbergt Indeed.",
+          "fix": "Kies per vacature één route: handmatig plaatsen en in_feed voor deze pagina uitzetten, of alleen de feed."
+        },
+        {
+          "severity": "minor",
+          "where": "pay_field + description",
+          "problem": "pay_field zegt \"er is geen vast bedrag\"; of er een vast deel is, staat niet in feiten.md. En de tekst noemt niet dat je zelf je dagen kiest.",
+          "fix": "pay_field: \"Niet invullen: het bedrijf heeft geen bedrag gepubliceerd.\" Voeg onder \"Wat je krijgt\" toe: \"Je kiest zelf: 1 à 2 dagen, 3 à 4 dagen of fulltime\"."
+        }
+      ]
+    },
+    {
+      "item": "post:indeed-straatwerving-leeuwarden",
+      "content_hash": "26de749f4a2048f1f98ca383a4da3d8c",
+      "score": 4,
+      "verdict": "revise",
+      "summary": "Goede opbouw, maar zo niet te plaatsen: Indeed vraagt beloningsstructuur en product, de tekst bevat zinnen die niet in feiten.md staan en een taalfout.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "description (beloning en product)",
+          "problem": "Indeeds regels voor werk op commissie en directe verkoop vragen dat de beloningsstructuur duidelijk is (basissalaris, basis plus commissie of alleen commissie) en dat erbij staat welk product of welke dienst je verkoopt; \"onbeperkt verdienpotentieel\" raadt Indeed af, en misleidende functies op alleen commissie en vaag omschreven marketingrollen staat het in de regel niet toe. Deze tekst zegt \"Verdienen per resultaat, zonder plafond\", \"er zit geen plafond op: €300+ per dag is mogelijk\" en \"het aanbod van onze opdrachtgever\". Zulke vacatures kan Indeed verbergen, verwijderen of alleen betaald tonen. Bron: Indeeds \"Regels en richtlijnen voor het plaatsen van vacatures op Indeed voor werkgevers\" (nl.indeed.com/personeel/hulpmiddelen-voor-werving/howtohub/regels-en-richtlijnen-voor-het-plaatsen-van-vacatures-op-indeed-voor-werkgevers), gelezen via zoekresultaten omdat de pagina vanuit deze sessie niet te openen was; controleer de actuele tekst.",
+          "fix": "Niet plaatsen voordat het bedrijf twee dingen aanlevert die niet in feiten.md staan: of er naast de beloning per resultaat een vast deel is, en voor welk soort product of dienst je in deze plaats werft. Schrijf dan: \"Beloning: [alleen per resultaat / vast bedrag plus beloning per resultaat]. Je werft klanten voor [soort product of dienst].\" Laat op Indeed \"zonder plafond\" en \"er zit geen plafond op\" weg; zolang de beloningsstructuur er niet bij staat, is ook \"€300+ per dag is mogelijk\" daar een risico."
+        },
+        {
+          "severity": "blocker",
+          "where": "description (Wat je verdient)",
+          "problem": "\"Hoe meer mensen je enthousiast maakt, hoe meer je verdient\" staat niet in feiten.md (wel in de broncode van trueculture.nl) en verzacht hoe de beloning werkt: je verdient per resultaat, niet per enthousiast gesprek.",
+          "fix": "\"Je verdient per resultaat. €300+ per dag is mogelijk. In het eerste gesprek leggen we uit hoe je verdient en rekenen we samen uit wat realistisch is voor jou.\""
+        },
+        {
+          "severity": "blocker",
+          "where": "description (eerste regel)",
+          "problem": "\"Bijbaan of fulltime in en rond Leeuwarden\": \"en rond\" staat niet in feiten.md, en verderop staat \"Werken op steeds wisselende locaties in Noord-Nederland\". Waar werkt de kandidaat nu? Op trueculture.nl lijken de drie plaatsen bovendien een voorlopige invulling (zie variant:deur-aan-deur:A); Indeed staat alleen vacatures toe die echt openstaan.",
+          "fix": "Laat het bedrijf bevestigen dat deze functie in Leeuwarden openstaat en waar het team werkt. Schrijf tot dan: \"Bijbaan of fulltime in Leeuwarden.\""
+        },
+        {
+          "severity": "blocker",
+          "where": "description (Wat je krijgt, Over ons)",
+          "problem": "Niet in feiten.md (wel in de broncode van trueculture.nl): \"Een hecht team om je heen\" en \"met een team dat elkaar scherp houdt en elkaars successen viert\". Ook \"Voorbijgangers aanspreken en enthousiast maken\" wijkt af: feiten.md zegt \"nieuwsgierig maken\".",
+          "fix": "\"Coaching van ervaren collega's\" en \"True Culture Marketing is een face-to-face field marketingbureau uit Noord-Nederland. We werven klanten voor verschillende opdrachtgevers: aan de deur, op straat en op events.\" Eerste taak: \"Voorbijgangers aanspreken en nieuwsgierig maken\"."
+        },
+        {
+          "severity": "major",
+          "where": "description (Zo ziet je werkdag eruit)",
+          "problem": "Taalfout midden in de tekst: \"Daarna je voert gesprekken op straat.\" De zin wordt in content/posts.mjs (regel 41) samengesteld en staat zo in alle vier de vacatureteksten.",
+          "fix": "\"Daarna voer je gesprekken op straat. Niet iedereen zegt ja, en dat is normaal.\""
+        },
+        {
+          "severity": "major",
+          "where": "description (opening)",
+          "problem": "De eerste twee zinnen zeggen niet wat het werk is en niet dat je per resultaat verdient: \"Bijbaan of fulltime in en rond Leeuwarden. Geen ervaring of cv nodig: je krijgt een training en gaat altijd met je team op pad.\" Dit zijn de zinnen die een kandidaat als eerste leest.",
+          "fix": "\"Je spreekt met je team voorbijgangers aan in winkelstraten, winkelcentra en op stations en helpt ze om klant te worden bij een opdrachtgever. Je verdient per resultaat. Bijbaan of fulltime in Leeuwarden; ervaring of een cv heb je niet nodig.\""
+        },
+        {
+          "severity": "major",
+          "where": "description (Solliciteren)",
+          "problem": "\"Solliciteer direct via Indeed met je naam en telefoonnummer\" en \"We bellen je binnen 24 uur\" kloppen alleen als elke sollicitatie een telefoonnummer bevat. Voor zover ik kon nagaan is dat veld bij Indeed niet standaard verplicht; controleer het in het account.",
+          "fix": "Zet in het Indeed-account het telefoonnummer op verplicht of voeg de vraag \"Op welk nummer kunnen we je bellen?\" toe, en schrijf: \"Solliciteer direct via Indeed. Een cv of motivatiebrief is niet nodig. Zet je telefoonnummer erbij: we bellen je binnen 24 uur, vertellen hoe het werk eruitziet en beantwoorden al je vragen.\""
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes (dubbele vacatures)",
+          "problem": "De site biedt zelf een Indeed-feed aan met alle negen vacatures (/werk/feed/indeed.xml; in_feed staat standaard aan). Wordt die bij Indeed aangemeld, dan staat deze vacature dubbel naast de handmatige plaatsing, en dubbele vacatures verbergt Indeed.",
+          "fix": "Kies per vacature één route: handmatig plaatsen en in_feed voor deze pagina uitzetten, of alleen de feed."
+        },
+        {
+          "severity": "minor",
+          "where": "pay_field + description",
+          "problem": "pay_field zegt \"er is geen vast bedrag\"; of er een vast deel is, staat niet in feiten.md. En de tekst noemt niet dat je zelf je dagen kiest.",
+          "fix": "pay_field: \"Niet invullen: het bedrijf heeft geen bedrag gepubliceerd.\" Voeg onder \"Wat je krijgt\" toe: \"Je kiest zelf: 1 à 2 dagen, 3 à 4 dagen of fulltime\"."
+        }
+      ]
+    },
+    {
+      "item": "post:indeed-events-assen",
+      "content_hash": "bf5130226a64d34385ecd63bec8fab6c",
+      "score": 4,
+      "verdict": "revise",
+      "summary": "Zo niet te plaatsen: Indeed vraagt beloningsstructuur en product, de takenlijst leest als gastheerwerk en de tekst bevat niet-onderbouwde zinnen en een taalfout.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "description (beloning en product)",
+          "problem": "Indeeds regels voor werk op commissie en directe verkoop vragen dat de beloningsstructuur duidelijk is (basissalaris, basis plus commissie of alleen commissie) en dat erbij staat welk product of welke dienst je verkoopt; \"onbeperkt verdienpotentieel\" raadt Indeed af, en misleidende functies op alleen commissie en vaag omschreven marketingrollen staat het in de regel niet toe. Deze tekst zegt \"Verdienen per resultaat, zonder plafond\", \"er zit geen plafond op: €300+ per dag is mogelijk\" en \"een stand van een van onze opdrachtgevers\". Zulke vacatures kan Indeed verbergen, verwijderen of alleen betaald tonen. Bron: Indeeds \"Regels en richtlijnen voor het plaatsen van vacatures op Indeed voor werkgevers\" (nl.indeed.com/personeel/hulpmiddelen-voor-werving/howtohub/regels-en-richtlijnen-voor-het-plaatsen-van-vacatures-op-indeed-voor-werkgevers), gelezen via zoekresultaten omdat de pagina vanuit deze sessie niet te openen was; controleer de actuele tekst.",
+          "fix": "Niet plaatsen voordat het bedrijf twee dingen aanlevert die niet in feiten.md staan: of er naast de beloning per resultaat een vast deel is, en voor welk soort product of dienst je in deze plaats werft. Schrijf dan: \"Beloning: [alleen per resultaat / vast bedrag plus beloning per resultaat]. Je werft klanten voor [soort product of dienst].\" Laat op Indeed \"zonder plafond\" en \"er zit geen plafond op\" weg; zolang de beloningsstructuur er niet bij staat, is ook \"€300+ per dag is mogelijk\" daar een risico."
+        },
+        {
+          "severity": "blocker",
+          "where": "description (Wat je verdient)",
+          "problem": "\"Hoe meer mensen je enthousiast maakt, hoe meer je verdient\" staat niet in feiten.md (wel in de broncode van trueculture.nl) en verzacht hoe de beloning werkt: je verdient per resultaat, niet per enthousiast gesprek.",
+          "fix": "\"Je verdient per resultaat. €300+ per dag is mogelijk. In het eerste gesprek leggen we uit hoe je verdient en rekenen we samen uit wat realistisch is voor jou.\""
+        },
+        {
+          "severity": "blocker",
+          "where": "description (eerste regel)",
+          "problem": "\"Bijbaan of fulltime in en rond Assen\": \"en rond\" staat niet in feiten.md, en nergens staat waar die evenementen, beurzen en winkels zijn. Waar werkt de kandidaat nu? Op trueculture.nl lijken de drie plaatsen bovendien een voorlopige invulling (zie variant:deur-aan-deur:A); Indeed staat alleen vacatures toe die echt openstaan.",
+          "fix": "Laat het bedrijf bevestigen dat deze functie in Assen openstaat en waar het team werkt. Schrijf tot dan: \"Bijbaan of fulltime in Assen.\""
+        },
+        {
+          "severity": "blocker",
+          "where": "description (Wat je krijgt, Over ons)",
+          "problem": "Niet in feiten.md (wel in de broncode van trueculture.nl): \"Een hecht team om je heen\" en \"met een team dat elkaar scherp houdt en elkaars successen viert\".",
+          "fix": "\"Coaching van ervaren collega's\" en \"True Culture Marketing is een face-to-face field marketingbureau uit Noord-Nederland. We werven klanten voor verschillende opdrachtgevers: aan de deur, op straat en op events.\""
+        },
+        {
+          "severity": "major",
+          "where": "description (Zo ziet je werkdag eruit)",
+          "problem": "Taalfout midden in de tekst: \"Daarna je voert gesprekken bij je stand.\" De zin wordt in content/posts.mjs (regel 41) samengesteld en staat zo in alle vier de vacatureteksten.",
+          "fix": "\"Daarna voer je gesprekken bij je stand. Niet iedereen zegt ja, en dat is normaal.\""
+        },
+        {
+          "severity": "major",
+          "where": "description (opening)",
+          "problem": "De eerste twee zinnen zeggen niet wat het werk is en niet dat je per resultaat verdient: \"Bijbaan of fulltime in en rond Assen. Geen ervaring of cv nodig: je krijgt een training en gaat altijd met je team op pad.\" Dit zijn de zinnen die een kandidaat als eerste leest.",
+          "fix": "\"Je staat met je team bij een stand op evenementen, beurzen en in winkels en helpt bezoekers om klant te worden. Je verdient per resultaat. Bijbaan of fulltime in Assen; ervaring of een cv heb je niet nodig.\""
+        },
+        {
+          "severity": "major",
+          "where": "description (Wat je doet)",
+          "problem": "\"Bezoekers ontvangen bij een stand\" en \"Uitleg geven en vragen beantwoorden\" lezen als gastheerwerk, terwijl de alinea erboven zegt dat je ook zelf op bezoekers afstapt (\"of jij stapt op ze af\") en mensen helpt om klant te worden.",
+          "fix": "\"Bezoekers aanspreken bij een stand\", \"Uitleg geven en vragen beantwoorden\", \"Mensen helpen om klant te worden\"."
+        },
+        {
+          "severity": "major",
+          "where": "description (Solliciteren)",
+          "problem": "\"Solliciteer direct via Indeed met je naam en telefoonnummer\" en \"We bellen je binnen 24 uur\" kloppen alleen als elke sollicitatie een telefoonnummer bevat. Voor zover ik kon nagaan is dat veld bij Indeed niet standaard verplicht; controleer het in het account.",
+          "fix": "Zet in het Indeed-account het telefoonnummer op verplicht of voeg de vraag \"Op welk nummer kunnen we je bellen?\" toe, en schrijf: \"Solliciteer direct via Indeed. Een cv of motivatiebrief is niet nodig. Zet je telefoonnummer erbij: we bellen je binnen 24 uur, vertellen hoe het werk eruitziet en beantwoorden al je vragen.\""
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes (dubbele vacatures)",
+          "problem": "De site biedt zelf een Indeed-feed aan met alle negen vacatures (/werk/feed/indeed.xml; in_feed staat standaard aan). Wordt die bij Indeed aangemeld, dan staat deze vacature dubbel naast de handmatige plaatsing, en dubbele vacatures verbergt Indeed.",
+          "fix": "Kies per vacature één route: handmatig plaatsen en in_feed voor deze pagina uitzetten, of alleen de feed."
+        },
+        {
+          "severity": "minor",
+          "where": "pay_field + description",
+          "problem": "pay_field zegt \"er is geen vast bedrag\"; of er een vast deel is, staat niet in feiten.md. En de tekst noemt niet dat je zelf je dagen kiest.",
+          "fix": "pay_field: \"Niet invullen: het bedrijf heeft geen bedrag gepubliceerd.\" Voeg onder \"Wat je krijgt\" toe: \"Je kiest zelf: 1 à 2 dagen, 3 à 4 dagen of fulltime\"."
+        }
+      ]
+    },
+    {
+      "item": "post:li-job-deur-aan-deur-groningen",
+      "content_hash": "25ed3abcea209a1b16def2c186bdc4ce",
+      "score": 5,
+      "verdict": "revise",
+      "summary": "Zelfde tekst als Indeed: zinnen over verdienen en team die niet in feiten.md staan, \"in en rond\", een taalfout, en onduidelijk of er een vast deel is.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "description (Wat je verdient)",
+          "problem": "\"Hoe meer mensen je enthousiast maakt, hoe meer je verdient\" staat niet in feiten.md (wel in de broncode van trueculture.nl) en verzacht hoe de beloning werkt: je verdient per resultaat, niet per enthousiast gesprek.",
+          "fix": "\"Je verdient per resultaat, zonder plafond. €300+ per dag is mogelijk. In het eerste gesprek leggen we uit hoe je verdient en rekenen we samen uit wat realistisch is voor jou.\""
+        },
+        {
+          "severity": "blocker",
+          "where": "description (eerste regel)",
+          "problem": "\"Bijbaan of fulltime in en rond Groningen\": \"en rond\" staat niet in feiten.md, en verderop staat \"Met je team op pad in Groningen, Friesland en Drenthe\". Waar werkt de kandidaat nu? Op trueculture.nl lijken de drie plaatsen bovendien een voorlopige invulling (zie variant:deur-aan-deur:A).",
+          "fix": "Laat het bedrijf bevestigen dat deze functie in Groningen openstaat en waar het team werkt. Schrijf tot dan: \"Bijbaan of fulltime in Groningen.\""
+        },
+        {
+          "severity": "blocker",
+          "where": "description (Wat je krijgt, Over ons)",
+          "problem": "Niet in feiten.md (wel in de broncode van trueculture.nl): \"Een hecht team om je heen\" en \"met een team dat elkaar scherp houdt en elkaars successen viert\".",
+          "fix": "\"Coaching van ervaren collega's\" en \"True Culture Marketing is een face-to-face field marketingbureau uit Noord-Nederland. We werven klanten voor verschillende opdrachtgevers: aan de deur, op straat en op events.\""
+        },
+        {
+          "severity": "major",
+          "where": "description (Zo ziet je werkdag eruit)",
+          "problem": "Taalfout midden in de tekst: \"Daarna je voert gesprekken aan de deur.\" De zin wordt in content/posts.mjs (regel 41) samengesteld en staat zo in alle vier de vacatureteksten.",
+          "fix": "\"Daarna voer je gesprekken aan de deur. Niet iedereen zegt ja, en dat is normaal.\""
+        },
+        {
+          "severity": "major",
+          "where": "description (beloning)",
+          "problem": "LinkedIns vacaturebeleid (gelezen via zoekresultaten, controleer de actuele tekst) noemt het misleidend als beloning op commissie niet duidelijk vermeld staat, en staat \"business opportunities\" die geheel of bijna geheel op commissie draaien niet toe. De tekst zegt wel \"per resultaat\", maar niet of er een vast deel is.",
+          "fix": "Vraag het bedrijf of er naast de beloning per resultaat een vast deel is, zet het antwoord in de tekst en plaats de vacature daarna pas."
+        },
+        {
+          "severity": "major",
+          "where": "description (opening)",
+          "problem": "De eerste twee zinnen zeggen niet wat het werk is en niet dat je per resultaat verdient: \"Bijbaan of fulltime in en rond Groningen. Geen ervaring of cv nodig: je krijgt een training en gaat altijd met je team op pad.\" Dit zijn de zinnen die een kandidaat als eerste leest.",
+          "fix": "\"Je belt met je team aan in woonwijken en helpt mensen om klant te worden bij een opdrachtgever. Je verdient per resultaat. Bijbaan of fulltime in Groningen; ervaring of een cv heb je niet nodig.\""
+        },
+        {
+          "severity": "minor",
+          "where": "job_type, apply_method, Solliciteren",
+          "problem": "job_type \"Parttime, Fulltime\": LinkedIn laat één dienstverband kiezen. Of een gratis vacature naar een eigen website mag verwijzen, kon ik niet bevestigen. En \"je laat je naam, telefoonnummer, e-mailadres en woonplaats achter\" noemt de dagen per week niet die het formulier ook vraagt.",
+          "fix": "Kies \"Parttime\" en laat \"of fulltime\" in de eerste zin staan. Controleer bij het plaatsen of een externe sollicitatielink kan; zo niet, gebruik solliciteren via LinkedIn met een verplichte vraag naar het telefoonnummer. Tekst: \"... en woonplaats achter en kiest hoeveel dagen je wilt werken.\""
+        }
+      ]
+    },
+    {
+      "item": "post:li-pagina-profiel",
+      "content_hash": "df4e0e05a1eefbc8ee0bada04dd8438a",
+      "score": 6,
+      "verdict": "revise",
+      "summary": "Feitelijk en helder waar het over het werk gaat, maar de alinea over cultuur en de uitleg bij de principes staan niet in feiten.md.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "about (alinea 2, Waar we voor staan)",
+          "problem": "Niet in feiten.md: \"De naam zegt het al: cultuur voorop\", \"een goed gesprek voer je alleen als je energie hebt, weet waar je over praat en je gesteund voelt door je team\", \"Daarom investeren we in onze mensen ... en in een sfeer waarin je jezelf kunt zijn\", \"met training en coaching word je elke week beter\" en \"hard werken mag leuk zijn\". feiten.md noemt de vier principes alleen als woorden, met één citaat bij eerlijk. \"Een sfeer waarin je jezelf kunt zijn\" is bovendien een wervingscliché.",
+          "fix": "Alinea 2: \"Je krijgt bij ons een training vanaf je eerste dag en coaching van ervaren collega's, en je gaat altijd met je team op pad.\" Waar we voor staan: laat \"Eerlijk\" en \"Samen\" staan; \"Groei: een training vanaf je eerste dag, coaching van ervaren collega's en de kans om teamleider te worden.\"; \"Plezier\" zonder uitleg. Of laat het bedrijf de uitleg per principe bevestigen voor feiten.md (de zinnen staan in de broncode van trueculture.nl)."
+        },
+        {
+          "severity": "minor",
+          "where": "ontbreekt: bedrijfsgrootte en type",
+          "problem": "LinkedIn vraagt bij het aanmaken van een pagina ook bedrijfsgrootte en organisatietype. Die staan niet in het profiel en niet in feiten.md. De branche \"Reclame en marketing\" bestaat bij LinkedIn voor zover ik weet niet onder die naam.",
+          "fix": "Vraag het bedrijf om grootte en type. Kies bij het aanmaken de branche uit de lijst van LinkedIn die het dichtst bij ligt (waarschijnlijk \"Marketingdiensten\" of \"Reclamediensten\") en noteer de gekozen naam in het profiel."
+        },
+        {
+          "severity": "minor",
+          "where": "tagline",
+          "problem": "\"Face-to-face field marketing in Groningen, Friesland en Drenthe.\" begint met vaktaal; een kandidaat weet dan nog niet wat het bedrijf doet.",
+          "fix": "\"Wij werven klanten aan de deur, op straat en op events in Noord-Nederland. Bijbaan of fulltime als promotor.\" (108 tekens; het maximum is 120)"
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes (bereik)",
+          "problem": "Een nieuwe pagina heeft geen volgers. Posts vanaf die pagina bereiken dan vrijwel niemand, en zeker niet de scholier of student die een bijbaan zoekt.",
+          "fix": "Zet in de posting_notes: \"Vraag collega's om de pagina te volgen en elke post vanaf hun eigen profiel te delen.\""
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-01-start",
+      "content_hash": "24d3254d3cf9e270457a42891798bac3",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "De sterkste post, met een duidelijke opening en een eerlijk beeld van het werk, maar één zin belooft iets wat niet in feiten.md staat.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "text (alinea \"Eerlijk is eerlijk\")",
+          "problem": "\"Dat hoort erbij, ook bij de besten. Je leert om een nee niet persoonlijk op te vatten, en daar heb je je hele carrière plezier van.\" Dat je dit leert en er je hele carrière plezier van hebt, staat niet in feiten.md.",
+          "fix": "\"Eerlijk is eerlijk: niet iedereen zegt ja, en dat is normaal. Je krijgt een training en ervaren collega's coachen je.\" Wil het bedrijf de oude zin houden (hij staat in de broncode van trueculture.nl), dan hoort hij eerst in feiten.md."
+        },
+        {
+          "severity": "minor",
+          "where": "text (Wat je krijgt)",
+          "problem": "\"Verdienen per resultaat, zonder plafond\" staat tussen de voordelen. Dat een dag met weinig ja's weinig oplevert, moet de lezer zelf bedenken.",
+          "fix": "Haal de regel uit het rijtje en zet eronder: \"Je verdient per resultaat. Wat realistisch is, rekenen we in het eerste gesprek samen uit.\""
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-02-werkdag",
+      "content_hash": "deb62b50bcf0839a41ebf0c7dceeb418",
+      "score": 6,
+      "verdict": "revise",
+      "summary": "Feitelijk in orde, maar \"echt\" wordt niet waargemaakt: de post zegt niet waar de gesprekken over gaan en niet dat je per resultaat verdient.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "text (stap 2 en 3)",
+          "problem": "De eerste regel belooft hoe een werkdag er \"echt\" uitziet, maar de post zegt niet waar de gesprekken over gaan (klanten werven voor een opdrachtgever) en niet dat je per resultaat verdient. Wie het werk niet kent, weet na het lezen nog niet wat een promotor doet.",
+          "fix": "Stap 2: \"Aan de deur, op straat of bij een stand vertel je over het aanbod van een opdrachtgever en help je mensen om klant te worden. Niet iedereen zegt ja, en dat is normaal.\" Stap 3: \"... wat ging goed, wat kan beter en wat heb je verdiend? Je verdient per resultaat.\""
+        },
+        {
+          "severity": "minor",
+          "where": "text (hashtags), visual",
+          "problem": "\"#fieldmarketing\" en \"in het veld\" (beeld) zijn vaktaal voor iemand die een bijbaan zoekt.",
+          "fix": "\"#bijbaan\" in plaats van \"#fieldmarketing\"; beeld: \"Een werkdag\" / \"als promotor\"."
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-03-nee",
+      "content_hash": "a8bd95eefeeff8e233ed04104d4cc425",
+      "score": 5,
+      "verdict": "revise",
+      "summary": "Goede, eerlijke invalshoek, maar de helft van de tekst bestaat uit beloftes die niet in feiten.md staan, en het werk zelf wordt niet genoemd.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "text (alinea 3 en 4)",
+          "problem": "Niet in feiten.md: \"Bij ons leer je om een nee niet persoonlijk op te vatten\", \"Je team houdt je scherp en gemotiveerd, en elk gesprek maakt je beter\" en \"Wat je eraan overhoudt: overtuigen, presenteren en tegen een stootje kunnen. Daar heb je je hele carrière plezier van, wat je daarna ook gaat doen.\" De helft van de post bestaat uit beloftes die het bedrijf niet heeft vastgelegd.",
+          "fix": "\"Ons eerlijke antwoord: dat gebeurt. Niet iedereen zegt ja, en dat is normaal. Je staat er niet alleen voor: je gaat altijd met je team op pad, je krijgt een training in gesprekken voeren en ervaren collega's coachen je.\""
+        },
+        {
+          "severity": "major",
+          "where": "text (opening en slot)",
+          "problem": "De post zegt nergens wat \"dit werk\" is en niet dat je per resultaat verdient. Juist bij dit onderwerp hoort dat erbij: een dag met veel nee's is een dag waarop je minder verdient.",
+          "fix": "Laat de eerste regel staan en zet eronder: \"Als promotor voer je gesprekken aan de deur, op straat of bij een stand en help je mensen om klant te worden. Je verdient per resultaat.\""
+        },
+        {
+          "severity": "minor",
+          "where": "text (slot, hashtags)",
+          "problem": "\"Durf je het aan?\" is een uitdaging uit het wervingsboekje; \"#sales\" is vaktaal voor de doelgroep.",
+          "fix": "\"Past dat bij je?\" en \"#bijbaan\"."
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-04-bijbaan",
+      "content_hash": "39c41a9e280c9de3c637add257ca8908",
+      "score": 3,
+      "verdict": "reject",
+      "summary": "Afgekeurd: de post draait om \"je inzet bepaalt wat je verdient\", maakt van geen vast bedrag een voordeel en noemt het werk en het nee-zeggen niet.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "text (regel 1), visual",
+          "problem": "\"Een bijbaan waarbij je inzet bepaalt wat je verdient\" en het beeld (\"Jouw inzet,\" met \"jouw verdienste\") staan niet in feiten.md en kloppen niet met \"per resultaat\": je wordt betaald voor resultaat, niet voor inzet. Verderop zegt de post het zelf wel goed: \"Wat je verdient hangt af van je resultaat\".",
+          "fix": "Schrappen. Zie de nieuwe opzet bij de derde bevinding."
+        },
+        {
+          "severity": "blocker",
+          "where": "text (alinea 2)",
+          "problem": "\"Bij de meeste bijbanen staat vast wat je verdient, hoe hard je ook werkt\" maakt van het ontbreken van een vast bedrag een voordeel en noemt de keerzijde niet. Of er een vast deel is, staat niet in feiten.md; de vergelijking met andere bijbanen (overgenomen van trueculture.nl) ook niet.",
+          "fix": "Schrappen."
+        },
+        {
+          "severity": "major",
+          "where": "text (hele post)",
+          "problem": "De post zegt nergens wat het werk is (geen deur, straat, stand of klanten) en nergens dat mensen nee zeggen. Wat overblijft is: bijbaan, verdienen naar inzet, €300+ per dag. Dat leest als te mooi om waar te zijn en trekt mensen aan die na een week stoppen.",
+          "fix": "Nieuwe opzet rond wat wel vaststaat, zelf je dagen kiezen: \"Een bijbaan voor 1 of 2 dagen per week, zonder cv of ervaring. / Wat je doet: gesprekken voeren aan de deur, op straat of bij een stand, en mensen helpen om klant te worden bij een van onze opdrachtgevers. / Hoe het werkt: → Je kiest zelf: 1 à 2 dagen, 3 à 4 dagen of fulltime → Het kan naast je studie of een andere baan → Je krijgt een training vanaf je eerste dag → Je gaat altijd met je team op pad / Eerlijk is eerlijk: niet iedereen zegt ja, en dat is normaal. Je verdient per resultaat: €300+ per dag is mogelijk, en in het eerste gesprek rekenen we samen uit wat realistisch is voor jou. / We zoeken promotors in Groningen, Leeuwarden en Assen. Solliciteren duurt 2 minuten. De link staat in de eerste reactie.\" Beeld: \"Bijbaan\" / \"zonder cv\", met \"Promotor in Groningen, Leeuwarden en Assen\"."
+        }
+      ]
+    },
+    {
+      "item": "post:li-bericht-uitnodiging",
+      "content_hash": "5701d77d405005ed6155b2b50558f6a6",
+      "score": 5,
+      "verdict": "revise",
+      "summary": "Vriendelijk en zonder druk, maar te lang voor een gratis LinkedIn-account, onwaar voor wie alleen op een post reageerde en vaag over het werk.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "text (lengte)",
+          "problem": "Het bericht telt 258 tekens, nog zonder ingevulde naam en plaats. Een gratis LinkedIn-account mag bij een uitnodiging hooguit 200 tekens meesturen en maar een handvol uitnodigingen met tekst per maand (bronnen noemen 3 tot 10); alleen Premium mag 300 tekens (nagegaan via zoekresultaten; LinkedIn past dit geregeld aan, controleer het in het account). De automatische controle rekent met 300. Het bericht zegt ook niet wat een promotor doet en niet dat je per resultaat verdient.",
+          "fix": "Maximaal 200 tekens, en zeg in die ruimte wat het werk is: \"Hoi [voornaam], ik zag dat je openstaat voor werk. Wij zoeken promotors in [plaats]: gesprekken aan de deur, op straat of op events, betaald per resultaat. Mag ik je de vacature sturen?\" (185 tekens zonder ingevulde naam en plaats). Vraag het bedrijf vanaf welk account wordt verstuurd."
+        },
+        {
+          "severity": "major",
+          "where": "text + when_to_use",
+          "problem": "\"ik zag dat je in [plaats] woont en openstaat voor werk\" is niet waar voor de tweede groep uit when_to_use: mensen \"die op een van onze posts reageerden\". Die hebben nergens gezegd dat ze werk zoeken.",
+          "fix": "Maak een tweede versie voor wie op een post reageerde: \"Hoi [voornaam], dank voor je reactie op onze post. Wij zoeken promotors in [plaats]: gesprekken aan de deur, op straat of op events, betaald per resultaat. Mag ik je de vacature sturen?\""
+        },
+        {
+          "severity": "minor",
+          "where": "text ([plaats])",
+          "problem": "LinkedIn toont de plaats of regio die iemand zelf invult (vaak \"Groningen en omgeving\"). Dat is niet altijd de woonplaats, en \"ik zag dat je in [plaats] woont\" voelt als meekijken.",
+          "fix": "Noem de plaats van de vacature in plaats van de woonplaats van de ontvanger, zoals in de voorgestelde tekst."
+        }
+      ]
+    },
+    {
+      "item": "post:li-bericht-vacature",
+      "content_hash": "8249a6acfd5b0aba0d3225fa7b935c82",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goed: kort, eerlijk over het werk en over verdienen per resultaat, met één duidelijke stap en zonder druk; twee kleine verbeteringen.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text (regel 1) + when_to_use",
+          "problem": "\"dank voor het accepteren!\" past niet bij het tweede gebruik uit when_to_use: iemand die \"zelf om meer informatie vraagt\".",
+          "fix": "Tweede opening voor dat geval: \"Hoi [voornaam], goed dat je het vraagt!\""
+        },
+        {
+          "severity": "minor",
+          "where": "text (alinea 2)",
+          "problem": "\"vertelt over het aanbod van een van onze opdrachtgevers\" laat weg waar het om gaat, en dat mensen nee zeggen.",
+          "fix": "\"... en helpt mensen om klant te worden bij een van onze opdrachtgevers. Niet iedereen zegt ja, en dat is normaal.\""
+        }
+      ]
+    },
+    {
+      "item": "post:wa-antwoord-eerste-vraag",
+      "content_hash": "d2a75cd51f784b2e45458949ea950886",
+      "score": 6,
+      "verdict": "revise",
+      "summary": "Goede toon, maar de link stuurt een warme kandidaat terug naar het overzicht, en voor het antwoord zelf is er geen houvast.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "link_path",
+          "problem": "De link gaat naar het overzicht /werk, terwijl je de vacature al kent: het voorgevulde WhatsApp-bericht luidt \"Hoi! Ik zag de vacature {functie} in {stad} en heb een vraag.\" Wie volgens when_to_use \"bijna zover\" is, moet nu opnieuw functie en plaats kiezen op een pagina zonder sollicitatieknop.",
+          "fix": "Link naar de vacaturepagina uit het bericht van de kandidaat, bijvoorbeeld /werk/promotor-deur-aan-deur-groningen?utm_source=whatsapp&utm_medium=bericht&utm_content=wa-antwoord-eerste-vraag."
+        },
+        {
+          "severity": "major",
+          "where": "text ([antwoord op de vraag])",
+          "problem": "De kern van het bericht is een lege plek. De vragen die via WhatsApp komen (wat verdien ik, is er een uurloon, hoe oud moet ik zijn, welke tijden) zijn precies de vragen waarop feiten.md geen antwoord heeft. Zonder houvast wordt hier geïmproviseerd, en zo ontstaat een belofte.",
+          "fix": "Voeg vaste antwoorden toe die in feiten.md staan. Verdienen: \"Je verdient per resultaat, zonder plafond. €300+ per dag is mogelijk; in het eerste gesprek rekenen we samen uit wat realistisch is voor jou.\" Ervaring: \"Nee, je krijgt een training vanaf je eerste dag.\" Opdrachtgevers: \"Welke projecten er lopen, hoor je in het eerste gesprek.\" En zet in when_to_use: \"Staat het antwoord niet in feiten.md, geef dan alleen een antwoord dat het bedrijf zelf heeft bevestigd.\""
+        },
+        {
+          "severity": "minor",
+          "where": "text (regel 1)",
+          "problem": "De afzender stelt zich niet voor, en [voornaam] is op WhatsApp vaak onbekend: het voorgevulde bericht bevat geen naam.",
+          "fix": "\"Hoi! [naam] van True Culture hier, leuk dat je appt!\""
+        },
+        {
+          "severity": "minor",
+          "where": "text (alinea 3)",
+          "problem": "\"Dan bel ik je even, dat praat het makkelijkst\" stuurt iemand die juist voor appen koos naar de telefoon.",
+          "fix": "\"Zal ik je even bellen, of app je liever verder? Allebei prima.\""
+        },
+        {
+          "severity": "minor",
+          "where": "link_path (meting)",
+          "problem": "De link zet de bron op whatsapp. De bron waarlangs iemand eerst kwam (bijvoorbeeld een LinkedIn-post) raakt de sollicitatie daarmee kwijt: campagnetags winnen (site/api/app.js regel 44-54).",
+          "fix": "Bewaar de eerste bron naast de laatste, of meld in de rapportage dat WhatsApp-sollicitaties ook uit andere kanalen komen."
+        }
+      ]
+    },
+    {
+      "item": "post:wa-geen-gehoor",
+      "content_hash": "0cec0f241d9223005d07c6b1298bd9f1",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goed: persoonlijk, duidelijk, één vraag en geen druk, passend bij de belofte van bellen binnen 24 uur; twee kleine verbeteringen.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "when_to_use",
+          "problem": "Er staat niet wat je doet als de sollicitant niet reageert.",
+          "fix": "Voeg toe: \"Komt er geen reactie, stuur dan geen tweede bericht.\""
+        },
+        {
+          "severity": "minor",
+          "where": "text",
+          "problem": "\"[functie]\" letterlijk uit de vacaturetitel overnemen (\"Promotor deur-aan-deur\") leest stijf, en voor \"maar\" hoort een komma.",
+          "fix": "\"Je hebt gesolliciteerd als promotor deur-aan-deur, leuk!\" en \"Ik heb je net gebeld, maar kreeg je niet te pakken.\""
+        }
+      ]
+    }
+  ],
+  "overall": "Het grootste risico zit in wat de teksten over verdienen en over de werkplek zeggen: \"Jij bepaalt wat je verdient\", \"wat je verdient, bepaal je met je eigen inzet\", \"hoe meer mensen je enthousiast maakt\" en \"in en rond Groningen\" gaan verder dan feiten.md (de meeste zinnen zijn overgenomen van trueculture.nl, maar geven iemand zonder ervaring een rooskleuriger beeld dan \"per resultaat\"), en de Indeed-vacatures voldoen zo niet aan Indeeds regels voor werk op commissie. De grootste kans: het eerste scherm, de lage drempel (2 minuten, geen cv, binnen 24 uur gebeld) en de eerlijke toon over nee-zeggen staan er al; met antwoorden van het bedrijf op een handvol vragen (wat is een resultaat, is er een vast deel, waar werk je, welke tijden, vanaf welke leeftijd) worden dit teksten waar het bedrijf op aangesproken mag worden. De A/B-test zegt bij het verwachte bezoek na vier weken weinig: leg vooraf vast wanneer je beslist en tel verzonden sollicitaties, niet alleen kliks.",
+  "questions_for_company": [
+    "Wat telt als een \"resultaat\", en verdien je iets op een dag zonder resultaat (een vast deel of een dagvergoeding)? Zonder dit antwoord kunnen de Indeed-vacatures niet volgens Indeeds regels worden geplaatst.",
+    "Voor welk soort product, dienst of organisatie werf je per functie en plaats (bijvoorbeeld energie, abonnementen, goede doelen)? Indeed vraagt dit in de vacaturetekst en kandidaten vragen het als eerste.",
+    "Staat elke functie in elke plaats echt open (negen combinaties), en waar verzamelt en werkt het team per plaats? Op trueculture.nl lijken Groningen, Leeuwarden en Assen een voorlopige invulling.",
+    "Hoe kom je op de werkplek: heb je eigen vervoer nodig, rijdt het team samen, worden reiskosten vergoed?",
+    "Welke werktijden gelden (begin en eind van een dag, avonden, weekenden)?",
+    "Vanaf welke leeftijd mag je beginnen, en verschilt dat per functie?",
+    "In welke vorm werk je (loondienst, oproep, zelfstandige) en wanneer word je uitbetaald?",
+    "Hoe lang duurt de training, en word je daarvoor betaald?",
+    "Sta je aan de deur alleen of met z'n tweeën? De site zegt \"je werkt nooit alleen\" en ook \"één op één\".",
+    "Staat het bedrijf achter \"jij bepaalt wat je verdient\" en \"je inzet bepaalt wat je verdient\" als belofte, of volstaat \"per resultaat\"? En mogen de zinnen over het team die op trueculture.nl staan (\"een hecht team\", \"samen successen vieren\", \"elk gesprek maakt je beter\", de uitleg bij de vier principes) in feiten.md?",
+    "Halen jullie \"binnen 24 uur gebeld\" ook in het weekend en op feestdagen?",
+    "Vanaf welk LinkedIn-account worden uitnodigingen verstuurd (gratis of Premium), en wat zijn bedrijfsgrootte en organisatietype voor de LinkedIn-pagina?",
+    "Wat zijn het KvK-nummer en het vestigingsadres voor de voettekst, en wil het bedrijf de privacyverklaring aanvullen met de meetcookies van de vacaturepagina's (90 dagen)?",
+    "Kan het bedrijf per week het aantal verzonden sollicitaties per herkomst (pagina, variant, post) aanleveren? Zonder die cijfers meet de test alleen kliks.",
+    "Zijn er een echte teamfoto, een echte dagindeling en ervaringen van medewerkers (met toestemming)? Die zeggen een kandidaat meer dan elke zin over het team.",
+    "Het wetsvoorstel loontransparantie (nog niet in werking) gaat werkgevers verplichten sollicitanten vóór het gesprek over de beloning te informeren. Hoe wil het bedrijf dat doen bij beloning per resultaat?"
+  ]
+}

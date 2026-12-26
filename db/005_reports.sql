@@ -34,17 +34,20 @@ language sql
 stable
 set search_path = ''
 as $$
+  -- Vacancy pages and the overview are counted apart: the click rate is about vacancy pages only, so that it
+  -- means the same as in an experiment.
   select jsonb_build_object(
     'visitors', count(distinct e.visitor) filter (where e.event = 'view' and e.landing_slug is not null),
     'read_half', count(distinct e.visitor) filter (where e.event = 'scroll50' and e.landing_slug is not null),
-    'apply_clicks', count(distinct e.visitor) filter (where e.event = 'cta_click'),
+    'apply_clicks', count(distinct e.visitor) filter (where e.event = 'cta_click' and e.landing_slug is not null),
     'whatsapp_clicks', count(distinct e.visitor) filter (where e.event = 'wa_click'),
     'applications', count(*) filter (where e.event = 'apply'),
     'apply_click_rate', case when count(distinct e.visitor) filter (where e.event = 'view' and e.landing_slug is not null) > 0 then
-      round(100.0 * count(distinct e.visitor) filter (where e.event = 'cta_click')
+      round(100.0 * count(distinct e.visitor) filter (where e.event = 'cta_click' and e.landing_slug is not null)
         / count(distinct e.visitor) filter (where e.event = 'view' and e.landing_slug is not null), 1) end,
     'overview_visitors', count(distinct e.visitor) filter (where e.event = 'view' and e.landing_slug is null),
-    'overview_to_vacancy', count(distinct e.visitor) filter (where e.event = 'nav_click'))
+    'overview_to_vacancy', count(distinct e.visitor) filter (where e.event = 'nav_click'),
+    'overview_apply_clicks', count(distinct e.visitor) filter (where e.event = 'cta_click' and e.landing_slug is null))
   from recruitment.events e
   where e.ts >= p_from and e.ts < p_to;
 $$;
@@ -394,10 +397,10 @@ as $$
     'by_device', (
       select coalesce(jsonb_agg(to_jsonb(s) order by s.visitors desc), '[]'::jsonb) from (
         select coalesce(e.device, '?') as device,
-          count(distinct e.visitor) filter (where e.event = 'view' and e.landing_slug is not null) as visitors,
+          count(distinct e.visitor) filter (where e.event = 'view') as visitors,
           count(distinct e.visitor) filter (where e.event = 'scroll50') as read_half,
           count(distinct e.visitor) filter (where e.event = 'cta_click') as apply_clicks
-        from ev28 e group by 1) s),
+        from ev28 e where e.landing_slug is not null group by 1) s),
     'button_positions', (
       select coalesce(jsonb_agg(to_jsonb(s) order by s.clicks desc), '[]'::jsonb) from (
         select e.event, coalesce(e.meta ->> 'pos', '?') as position, count(*) as clicks, count(distinct e.visitor) as visitors

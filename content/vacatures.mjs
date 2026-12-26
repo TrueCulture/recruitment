@@ -29,7 +29,13 @@ export const settings = {
     },
     eyebrow: 'Vacatures in Noord-Nederland',
     h1: 'Kies je werk en *je stad*',
-    intro: 'Je gaat met je team op pad en voert gesprekken aan de deur, op straat of op events. Geen ervaring nodig: je krijgt een training en verdient per resultaat.',
+    intro: 'Je gaat met je team op pad, voert gesprekken aan de deur, op straat of op events en helpt mensen om klant te worden bij een van onze opdrachtgevers. Geen ervaring nodig: je krijgt een training en verdient per resultaat.',
+    apply_heading: 'Weet je nog niet welke functie?',
+    apply_text: 'Solliciteer in 2 minuten en geef aan hoeveel dagen je wilt werken. In het eerste gesprek kijken we samen wat past.',
+    cta: 'Solliciteer in 2 minuten',
+    cta_note: 'Geen cv nodig. We bellen je binnen 24 uur.',
+    whatsapp: 'Eerst een vraag? App ons',
+    whatsapp_text: 'Hoi! Ik zag jullie vacatures en heb een vraag.',
   },
 };
 
@@ -44,16 +50,16 @@ const steps = {
   kicker: 'Solliciteren',
   heading: 'Zo ga je aan de slag',
   items: [
-    { title: 'Solliciteer in 2 minuten', text: 'Laat je naam, telefoonnummer, e-mailadres en woonplaats achter. Een cv of motivatiebrief is niet nodig.' },
+    { title: 'Solliciteer in 2 minuten', text: 'Laat je naam, telefoonnummer, e-mailadres en woonplaats achter en kies hoeveel dagen je wilt werken. Een cv of motivatiebrief is niet nodig.' },
     { title: 'We bellen je binnen 24 uur', text: 'We vertellen hoe het werk eruitziet en wat je kunt verdienen, en beantwoorden al je vragen.' },
     { title: 'Kennismaken', text: 'We spreken af en kijken samen of het werk bij je past. Eerlijk en zonder verplichtingen.' },
-    { title: 'Training en je eerste dag', text: 'Je krijgt een training en gaat daarna samen met je team het veld in.' },
+    { title: 'Training en je eerste dag', text: 'Je krijgt een training en gaat daarna met je team op pad.' },
   ],
 };
 
 const workday = (role) => ({
   type: 'steps',
-  kicker: 'Een dag in het veld',
+  kicker: 'Een werkdag',
   heading: 'Zo ziet je werkdag eruit',
   items: [
     { title: 'Samen van start', text: 'Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan voor vandaag is.' },
@@ -62,14 +68,19 @@ const workday = (role) => ({
   ],
 });
 
-const offer = ['Verdienen per resultaat, zonder plafond', 'Een training vanaf je eerste dag', 'Een hecht team om je heen', 'Kans om door te groeien naar teamleider'];
+// How you are paid is not a perk: it has its own block ("Wat je verdient"), right above these lists.
+export const offer = ['Een training vanaf je eerste dag', "Coaching en tips van ervaren collega's", 'Een hecht team om je heen', 'Kans om door te groeien naar teamleider'];
+
+// What you earn is shown in full view, not behind a question: it is the first thing a candidate wants to
+// know, and "per resultaat" needs the sentences that make it honest right next to it.
+export const payText = [
+  'Je verdient per resultaat, zonder plafond. €300+ per dag is mogelijk. Wat je op een dag verdient, hangt af van je resultaat.',
+  'In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.',
+];
+const pay = { type: 'text', style: 'box', heading: 'Wat je verdient', body: payText };
 
 const faq = (role) => ({
   experience: { q: 'Heb ik ervaring nodig?', a: 'Nee. Je krijgt een training en je team helpt je op weg. Wat je wel meeneemt: energie, een open houding en zin om te leren.' },
-  pay: {
-    q: 'Hoeveel kan ik verdienen?',
-    a: 'Je verdient per resultaat. Hoe meer mensen je enthousiast maakt, hoe meer je verdient, en er zit geen plafond op: €300+ per dag is mogelijk. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.',
-  },
   work: { q: 'Wat voor werk is het precies?', a: role.faqWork },
   clients: { q: 'Voor welke opdrachtgevers werk ik?', a: 'We werken voor verschillende opdrachtgevers. Welke projecten er nu lopen, hoor je in het eerste gesprek.' },
   where: { q: 'Waar ga ik werken?', a: role.faqWhere },
@@ -79,9 +90,9 @@ const faq = (role) => ({
   },
   no: {
     q: 'Wat als mensen nee zeggen?',
-    a: 'Dat hoort erbij, ook bij de besten. Je leert om een nee niet persoonlijk op te vatten en je team houdt je scherp en gemotiveerd. Elk gesprek maakt je beter.',
+    a: 'Dat hoort erbij: niet iedereen zegt ja, en dat is normaal. Je leert om een nee niet persoonlijk op te vatten en je team houdt je scherp en gemotiveerd.',
   },
-  cv: { q: 'Heb ik een cv nodig?', a: 'Nee. Je naam, telefoonnummer, e-mailadres en woonplaats zijn genoeg. De rest bespreken we in het eerste gesprek.' },
+  cv: { q: 'Heb ik een cv nodig?', a: 'Nee. Je vult je naam, telefoonnummer, e-mailadres en woonplaats in en kiest hoeveel dagen je wilt werken. De rest bespreken we in het eerste gesprek.' },
   speed: { q: 'Hoe snel hoor ik iets?', a: 'Binnen 24 uur bellen we je op het nummer dat je hebt opgegeven.' },
 });
 
@@ -93,17 +104,17 @@ export const roles = [
     apply_slug: 'deur-aan-deur',
     landing_prefix: 'promotor-deur-aan-deur',
     sort_order: 1,
-    card: 'Je belt aan bij mensen thuis en vertelt over het aanbod van onze opdrachtgever. Persoonlijk en één op één.',
-    introA: 'voer je met je team gesprekken bij mensen thuis',
-    introB: 'voert gesprekken bij mensen thuis',
+    card: 'Je belt aan bij mensen thuis, vertelt over het aanbod van onze opdrachtgever en helpt mensen om klant te worden.',
+    pitchA: 'Je belt met je team aan in woonwijken en helpt mensen om klant te worden bij een opdrachtgever',
+    pitchB: 'Je belt aan in woonwijken, helpt mensen om klant te worden',
     about: [
-      'Als promotor deur-aan-deur ga je met je team naar een woonwijk. Je belt aan, maakt een praatje en vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Je informeert mensen eerlijk, zodat ze zelf een goede keuze maken.',
-      'Je werkt nooit alleen. Je gaat met je team op pad, je krijgt coaching en samen vieren jullie de successen. Wat je verdient, bepaal je met je eigen inzet.',
+      'Als promotor deur-aan-deur ga je met je team naar een woonwijk. Je belt aan, maakt een praatje en vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Je informeert mensen eerlijk, zodat ze zelf een goede keuze maken, en helpt ze om klant te worden.',
+      'Je werkt nooit alleen: je gaat met je team op pad en krijgt coaching. Niet iedereen zegt ja, en dat is normaal.',
     ],
-    tasks: ['Aanbellen en gesprekken voeren bij mensen thuis', 'Eerlijk vertellen over het aanbod van onze opdrachtgever', 'Met je team op pad in Groningen, Friesland en Drenthe'],
+    tasks: ['Aanbellen en gesprekken voeren bij mensen thuis', 'Mensen eerlijk informeren en helpen om klant te worden bij onze opdrachtgever', 'Met je team op pad naar wisselende woonwijken'],
     requirements: ['Energie, een open houding en zin om te leren', 'Je vindt het leuk om met mensen in gesprek te gaan', 'Je spreekt goed Nederlands', 'Geen ervaring of cv nodig'],
     faqWork: 'Je voert gesprekken met mensen bij hen thuis. Je vertelt over een product, dienst of organisatie van een van onze opdrachtgevers en helpt mensen om klant te worden.',
-    faqWhere: 'In Groningen, Friesland en Drenthe. Je gaat met je team naar wisselende woonwijken.',
+    faqWhere: 'Deze vacature is voor {stad}. Je gaat met je team naar wisselende woonwijken. True Culture werkt in Groningen, Friesland en Drenthe.',
     dayTalk: 'Je voert gesprekken aan de deur. Niet iedereen zegt ja, en dat is normaal.',
   },
   {
@@ -113,17 +124,17 @@ export const roles = [
     apply_slug: 'straatwerving',
     landing_prefix: 'promotor-straatwerving',
     sort_order: 2,
-    card: 'In winkelstraten, winkelcentra en op stations spreek je voorbijgangers aan. Elke dag een andere plek.',
-    introA: 'spreek je met je team voorbijgangers aan op drukke plekken',
-    introB: 'spreekt voorbijgangers aan op drukke plekken',
+    card: 'In winkelstraten, winkelcentra en op stations spreek je voorbijgangers aan en help je ze om klant te worden.',
+    pitchA: 'Je spreekt met je team voorbijgangers aan op drukke plekken en helpt ze om klant te worden bij een opdrachtgever',
+    pitchB: 'Je spreekt voorbijgangers aan op drukke plekken, helpt ze om klant te worden',
     about: [
-      'Bij straatwerving sta je op drukke plekken: in winkelstraten, in winkelcentra of op stations. Je spreekt voorbijgangers aan, maakt ze nieuwsgierig en vertelt over het aanbod van onze opdrachtgever.',
-      'Je werkt met een team om je heen en elke dag ziet er weer anders uit. Je krijgt coaching, samen vieren jullie de successen en wat je verdient, bepaal je met je eigen inzet.',
+      'Bij straatwerving sta je op drukke plekken: in winkelstraten, in winkelcentra of op stations. Je spreekt voorbijgangers aan, maakt ze nieuwsgierig en vertelt over het aanbod van onze opdrachtgever. Zo help je mensen om klant te worden.',
+      'Je werkt met een team om je heen en elke dag ziet er weer anders uit. Je krijgt coaching. Niet iedereen zegt ja, en dat is normaal.',
     ],
-    tasks: ['Voorbijgangers aanspreken en enthousiast maken', 'Vertellen over het aanbod van onze opdrachtgever', 'Werken op steeds wisselende locaties in Noord-Nederland'],
+    tasks: ['Voorbijgangers aanspreken en nieuwsgierig maken', 'Vertellen over het aanbod van onze opdrachtgever en mensen helpen om klant te worden', 'Werken op wisselende plekken: winkelstraten, winkelcentra en stations'],
     requirements: ['Je durft voorbijgangers aan te spreken', 'Een nee neem je niet persoonlijk', 'Energie, een open houding en zin om te leren', 'Geen ervaring of cv nodig'],
     faqWork: 'Je spreekt voorbijgangers aan op drukke plekken. Je vertelt over een product, dienst of organisatie van een van onze opdrachtgevers en helpt mensen om klant te worden.',
-    faqWhere: 'In Groningen, Friesland en Drenthe. Je staat met je team op wisselende plekken: in winkelstraten, in winkelcentra en op stations.',
+    faqWhere: 'Deze vacature is voor {stad}. Je staat met je team op wisselende plekken: in winkelstraten, in winkelcentra en op stations. True Culture werkt in Groningen, Friesland en Drenthe.',
     dayTalk: 'Je voert gesprekken op straat. Niet iedereen zegt ja, en dat is normaal.',
   },
   {
@@ -133,17 +144,17 @@ export const roles = [
     apply_slug: 'events-en-in-store',
     landing_prefix: 'promotor-events-en-in-store',
     sort_order: 3,
-    card: 'Op evenementen, beurzen en in winkels sta je met een stand en vertel je bezoekers over het aanbod.',
-    introA: 'sta je met je team bij een stand op evenementen en in winkels',
-    introB: 'staat bij een stand op evenementen en in winkels',
+    card: 'Op evenementen, beurzen en in winkels sta je met een stand, geef je uitleg en help je bezoekers om klant te worden.',
+    pitchA: 'Je staat met je team bij een stand op evenementen en in winkels en helpt bezoekers om klant te worden bij een opdrachtgever',
+    pitchB: 'Je staat bij een stand op evenementen en in winkels, helpt bezoekers om klant te worden',
     about: [
       'Op evenementen, beurzen en in winkels sta je met een stand van een van onze opdrachtgevers. Bezoekers komen naar je toe of jij stapt op ze af. Je geeft uitleg, beantwoordt vragen en helpt mensen om klant te worden.',
-      'Ideaal als je houdt van drukte en afwisseling. Je staat er niet alleen voor: je werkt met je team, krijgt coaching en verdient per resultaat.',
+      'Ideaal als je houdt van drukte en afwisseling. Je staat er niet alleen voor: je werkt met je team en krijgt coaching. Niet iedereen zegt ja, en dat is normaal.',
     ],
-    tasks: ['Bezoekers ontvangen bij een stand', 'Uitleg geven en vragen beantwoorden', 'Werken op evenementen, beurzen en in winkels'],
+    tasks: ['Bezoekers aanspreken bij een stand', 'Uitleg geven en vragen beantwoorden', 'Mensen helpen om klant te worden', 'Werken op evenementen, beurzen en in winkels'],
     requirements: ['Je houdt van drukte en afwisseling', 'Je geeft graag uitleg en beantwoordt vragen', 'Energie, een open houding en zin om te leren', 'Geen ervaring of cv nodig'],
     faqWork: 'Je staat met een stand op evenementen, op beurzen en in winkels. Je vertelt bezoekers over een product, dienst of organisatie van een van onze opdrachtgevers en helpt mensen om klant te worden.',
-    faqWhere: 'In Groningen, Friesland en Drenthe. Je werkt met je team op wisselende evenementen, beurzen en in winkels.',
+    faqWhere: 'Deze vacature is voor {stad}. Je werkt met je team op wisselende evenementen, beurzen en in winkels. True Culture werkt in Groningen, Friesland en Drenthe.',
     dayTalk: 'Je voert gesprekken bij je stand. Niet iedereen zegt ja, en dat is normaal.',
   },
 ];
@@ -159,28 +170,29 @@ function basePage(role) {
     card: { text: role.card },
     hero: {
       eyebrow: `${role.job_title} · {stad}`,
-      h1: 'Jij bepaalt *wat je verdient*',
-      intro: `Als ${role.job_title.toLowerCase()} ${role.introA}. Je verdient per resultaat, zonder plafond. Bijbaan of fulltime in en rond {stad}.`,
+      h1: 'Verdien *per resultaat*',
+      intro: `${role.pitchA}. Je verdient per resultaat, zonder plafond. Bijbaan of fulltime in {stad}.`,
       cta: 'Solliciteer in 2 minuten',
       cta_note: 'Geen cv nodig. We bellen je binnen 24 uur.',
       whatsapp: 'Eerst een vraag? App ons',
     },
     facts: [
-      { label: 'Werkgebied', value: 'Groningen, Friesland en Drenthe' },
-      { label: 'Uren', value: 'Parttime of fulltime' },
+      { label: 'Plaats', value: '{stad}' },
+      { label: 'Uren', value: '1 à 2 dagen, 3 à 4 dagen of fulltime' },
       { label: 'Verdienen', value: 'Per resultaat, zonder plafond' },
     ],
-    trust: ['Geen cv nodig', 'Geen ervaring nodig', 'Binnen 24 uur een belletje'],
+    trust: ['Geen ervaring nodig', 'Training vanaf je eerste dag', 'Altijd met je team op pad'],
     lists_kicker: 'De vacature',
     lists_heading: 'Dit kun je verwachten',
     sections: [
       { type: 'text', heading: 'Over de functie', body: role.about },
+      pay,
       { type: 'list', heading: 'Wat je doet', items: role.tasks },
       { type: 'list', heading: 'Wat we vragen', items: role.requirements },
       { type: 'list', heading: 'Wat je krijgt', items: offer },
       workday(role),
       steps,
-      { type: 'faq', heading: 'Goed om te weten', items: ['pay', 'experience', 'work', 'where', 'sideJob', 'clients', 'no', 'cv', 'speed'].map((name) => questions[name]) },
+      { type: 'faq', heading: 'Goed om te weten', items: ['experience', 'work', 'where', 'sideJob', 'clients', 'no', 'cv', 'speed'].map((name) => questions[name]) },
     ],
     closing: { heading: 'Zin om te beginnen?', text: 'Solliciteer in 2 minuten. Geen cv, geen sollicitatiebrief: binnen 24 uur bellen we je.' },
   };
@@ -193,21 +205,22 @@ function basePage(role) {
  * then only come from those places.
  *
  * Experiment 1 (opening-verdienen-vs-training): which opening works better for people who have never done
- * this work? A opens with what you earn, B with "no experience needed, we train you".
+ * this work? A opens with how you earn, B with "no experience needed, we train you". Both openings are
+ * equally long, so the apply button sits at the same height and only the message differs.
  */
 export const variants = {
   A: {
     control: true,
     experiment: 'opening-verdienen-vs-training',
-    hypothesis: 'Controle: openen met verdienen per resultaat (de invalshoek van trueculture.nl).',
+    hypothesis: 'Controle: openen met verdienen per resultaat.',
     changes: () => ({}),
   },
   B: {
     experiment: 'opening-verdienen-vs-training',
     hypothesis: 'Openen met "geen ervaring nodig, je krijgt een training" verlaagt de drempel en geeft meer doorkliks naar het sollicitatieformulier dan openen met verdienen.',
     changes: (role) => ({
-      'hero.h1': 'Geen ervaring? *Wij leren je het vak*',
-      'hero.intro': `Je krijgt een training vanaf je eerste dag en gaat altijd met je team op pad. Je ${role.introB} en verdient per resultaat. Bijbaan of fulltime in en rond {stad}.`,
+      'hero.h1': 'Geen ervaring? *Wij leren het je*',
+      'hero.intro': `Je krijgt een training en gaat altijd met je team op pad. ${role.pitchB} en verdient per resultaat. Bijbaan of fulltime in {stad}.`,
     }),
   },
 };
@@ -232,7 +245,7 @@ export const hypothesisOf = (key) => variants[key].hypothesis;
 
 export const experiment = {
   slug: 'opening-verdienen-vs-training',
-  name: 'Opening: verdienen (A) tegenover training en geen ervaring nodig (B)',
+  name: 'Opening: verdienen per resultaat (A) tegenover training en geen ervaring nodig (B)',
   hypothesis: variants.B.hypothesis,
   metric: 'cta_rate',
 };

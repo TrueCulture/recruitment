@@ -70,12 +70,16 @@ async function open(viewport, userAgent, path = PATH) {
 }
 
 test('on a phone the apply button is visible without scrolling, in every variant of every vacancy', { skip: !chromium }, async () => {
+  // What the browser of a common phone shows (390x664), an older iPhone (375x548), a small Android phone
+  // (360x560) and the smallest screen still in use (320x480), each with the browser's own bars in place.
+  const screens = [{ width: 390, height: 664 }, { width: 375, height: 548 }, { width: 360, height: 560 }, { width: 320, height: 480 }];
+  const paths = ['/werk/promotor-deur-aan-deur-leeuwarden', '/werk/promotor-straatwerving-groningen', '/werk/promotor-events-en-in-store-leeuwarden'];
+  const ends = {};
   try {
     for (const key of variantKeys) {
       showOnly(key);
-      // 390x664 is what the browser of a common phone shows; 360x560 is a small phone with the browser bars in place.
-      for (const viewport of [{ width: 390, height: 664 }, { width: 360, height: 560 }]) {
-        for (const path of ['/werk/promotor-deur-aan-deur-groningen', '/werk/promotor-straatwerving-leeuwarden', '/werk/promotor-events-en-in-store-leeuwarden']) {
+      for (const viewport of screens) {
+        for (const path of paths) {
           const where = `variant ${key}, ${path} at ${viewport.width}x${viewport.height}`;
           const { context, page, errors } = await open(viewport, PHONE, path);
           const button = await page.locator('[data-first-cta]').boundingBox();
@@ -86,6 +90,7 @@ test('on a phone the apply button is visible without scrolling, in every variant
           assert.equal(await page.locator('h1').count(), 1, where);
           assert.equal(await page.evaluate(() => document.fonts.check('900 40px Archivo')), true, 'the heading font is loaded');
           assert.deepEqual(errors, [], where);
+          (ends[`${path} at ${viewport.width}x${viewport.height}`] ??= []).push(button.y + button.height);
           await context.close();
         }
       }
@@ -93,6 +98,46 @@ test('on a phone the apply button is visible without scrolling, in every variant
   } finally {
     writeFileSync(fixturePath, original);
   }
+  // A test compares messages. If one variant pushed the button much further down, it would lose on layout.
+  for (const [where, list] of Object.entries(ends)) {
+    const spread = Math.round(Math.max(...list) - Math.min(...list));
+    assert.ok(spread <= 40, `${where}: the apply button sits ${spread}px lower in one variant than in another (more than a line of text)`);
+  }
+});
+
+test('on a phone the top bar scrolls away and the apply bar takes over', { skip: !chromium }, async () => {
+  const { context, page } = await open({ width: 390, height: 664 }, PHONE);
+  await page.evaluate(() => scrollTo(0, 1500));
+  await page.waitForSelector('.sticky.show');
+  const covered = await page.evaluate(() => {
+    const top = document.querySelector('.top').getBoundingClientRect();
+    const bar = document.querySelector('.sticky').getBoundingClientRect();
+    return { top: Math.max(0, top.bottom), bar: innerHeight - bar.top };
+  });
+  assert.equal(covered.top, 0, 'the top bar is out of view');
+  assert.ok(covered.bar > 40 && covered.bar < 110, `one bar of ${Math.round(covered.bar)}px stays on screen`);
+  await context.close();
+});
+
+test('the overview lets a visitor pick a vacancy, apply right away or ask a question', { skip: !chromium }, async () => {
+  await fetch(`${base}/__events`, { method: 'DELETE' });
+  const { context, page, errors } = await open({ width: 390, height: 664 }, PHONE, '/werk?utm_source=linkedin&utm_medium=social&utm_content=li-post-01-start');
+  assert.equal(await page.locator('.role').count(), 3, 'a card per role');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, 'no sideways scrolling');
+  const chat = await page.locator('.top a[data-t="wa_click"]').boundingBox();
+  assert.ok(chat && chat.y + chat.height <= 664, 'the WhatsApp button is in view when the page opens');
+  const apply = page.locator('.undecided a[data-t="cta_click"]');
+  const target = new URL(await apply.getAttribute('href'));
+  assert.equal(target.searchParams.get('utm_campaign'), 'overzicht');
+  assert.equal(target.searchParams.get('utm_content'), 'li-post-01-start');
+  await apply.click();
+  await page.waitForURL(/trueculture\.nl\/solliciteren/);
+  const [click] = await waitForEvent('cta_click');
+  assert.equal(click.m.pos, 'index');
+  assert.equal(click.l, null, 'counted as a click on the overview, not on a vacancy page');
+  assert.equal(click.source, 'linkedin');
+  assert.deepEqual(errors, []);
+  await context.close();
 });
 
 test('the visit is measured: view, reading half, opening a question and clicking apply', { skip: !chromium }, async () => {

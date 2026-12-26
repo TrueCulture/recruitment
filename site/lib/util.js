@@ -39,10 +39,16 @@ export function parseCookies(header) {
   return cookies;
 }
 
-const BOT = /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|telegram|preview|lighthouse|pagespeed|monitor|uptime|curl|wget|python|node-fetch|undici|axios|go-http|okhttp|java\/|headless|phantom|scrapy|indeed|jobboerse|adsbot|bingpreview|vercel/i;
+// Crawlers, link previews and tools. Deliberately specific: the in-app browsers of Indeed, WhatsApp,
+// LinkedIn and Instagram carry the app's name in their user-agent and are real visitors.
+const BOT =
+  /(?<!cu)bot(?![a-z])|crawl|spider|slurp|facebookexternalhit|meta-externalagent|google-inspectiontool|bingpreview|lighthouse|pagespeed|headless|phantom|scrapy|uptime|pingdom|statuscake|python-|curl\/|wget|node-fetch|undici|axios|go-http|okhttp|java\/|libwww|httpclient/i;
 
-/** Crawlers and tools: they always get the control variant and are never counted as visitors. */
-export const isBot = (userAgent) => !userAgent || BOT.test(userAgent);
+/**
+ * Crawlers and tools always get the control variant and are never counted as visitors. Every real browser
+ * calls itself "Mozilla/..."; link previews (for example "WhatsApp/2.23") and scripts do not.
+ */
+export const isBot = (userAgent) => !/^Mozilla\//.test(String(userAgent ?? '')) || BOT.test(userAgent);
 
 export function deviceOf(userAgent) {
   const ua = String(userAgent ?? '');

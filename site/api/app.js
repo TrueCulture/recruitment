@@ -86,11 +86,17 @@ async function readBody(req, limit = 2048) {
   return Buffer.concat(chunks).toString('utf8');
 }
 
+/**
+ * Not counted and no cookies: crawlers, and visitors whose browser asks not to be followed (Global Privacy
+ * Control or Do Not Track). Both get the control variant.
+ */
+const untracked = (req) => isBot(req.headers['user-agent']) || req.headers['sec-gpc'] === '1' || req.headers.dnt === '1';
+
 async function handleTrack(req, res, cookies) {
   const userAgent = req.headers['user-agent'];
   if (req.method !== 'POST') return send(res, 405, '', { Allow: 'POST' });
   // Only count real browsers that we gave a visitor id on a page view.
-  if (isBot(userAgent) || !isVisitorId(cookies[VISITOR_COOKIE])) return send(res, 204, '');
+  if (untracked(req) || !isVisitorId(cookies[VISITOR_COOKIE])) return send(res, 204, '');
   let data;
   try {
     data = JSON.parse(await readBody(req));
@@ -150,8 +156,7 @@ export default async function handler(req, res) {
       return send(res, 200, JSON.stringify(health), { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
     }
 
-    const userAgent = req.headers['user-agent'];
-    const bot = isBot(userAgent);
+    const bot = untracked(req);
     const setCookies = [];
     let visitor = cookies[VISITOR_COOKIE];
     if (!bot && !isVisitorId(visitor)) {
@@ -165,7 +170,7 @@ export default async function handler(req, res) {
     const headers = setCookies.length ? { 'Set-Cookie': setCookies } : {};
 
     if (path === '/werk') {
-      return html(res, 200, renderIndex({ site, origin, controlByRole: controlByRole(site), track: !bot, nonce }), nonce, headers);
+      return html(res, 200, renderIndex({ site, origin, controlByRole: controlByRole(site), attribution, track: !bot, nonce }), nonce, headers);
     }
 
     const match = /^\/werk\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(path);

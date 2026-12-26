@@ -4,26 +4,29 @@
 // After the first load the database (recruitment.posts) is the source of truth.
 // A post's code travels in its link as utm_content, so visits and applications can be traced back to it.
 // Links are stored as a path; the address of the vacancy site is added when the post is published.
-import { roles } from './vacatures.mjs';
+import { roles, offer } from './vacatures.mjs';
 
 const role = Object.fromEntries(roles.map((r) => [r.slug, r]));
 const bullets = (items) => items.map((item) => `- ${item}`).join('\n');
-const lower = (text) => text[0].toLowerCase() + text.slice(1);
 
-const offer = ['Verdienen per resultaat, zonder plafond', 'Een training vanaf je eerste dag', 'Een hecht team om je heen', 'Kans om door te groeien naar teamleider'];
-
+// On job boards "zonder plafond" is left out: Indeed advises against promises of unlimited earnings.
 const pay =
-  'Je verdient per resultaat. Hoe meer mensen je enthousiast maakt, hoe meer je verdient, en er zit geen plafond op: €300+ per dag is mogelijk. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.';
+  'Je verdient per resultaat: wat je op een dag verdient, hangt af van je resultaat. €300+ per dag is mogelijk. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou. In dat gesprek hoor je ook welke projecten er lopen.';
 
 const company =
-  'True Culture Marketing is een face-to-face field marketingbureau uit Noord-Nederland. We werven klanten voor verschillende opdrachtgevers, met een team dat elkaar scherp houdt en elkaars successen viert.';
+  'True Culture Marketing is een face-to-face field marketingbureau uit Noord-Nederland. We werven klanten voor verschillende opdrachtgevers: aan de deur, op straat en op events in Groningen, Friesland en Drenthe.';
+
+// What a job board needs before this listing may be placed, and the company has not published. Until the
+// company confirms these, a listing stays a concept (see recruitment.backlog, kind "question").
+const beforePosting =
+  'Nog niet plaatsen. Eerst bevestigt het bedrijf: (1) of er naast de beloning per resultaat een vast deel is, (2) of je in loondienst of als zelfstandige werkt, (3) om welk product of welke dienst het gaat, (4) dat deze functie in deze plaats openstaat. Indeed en LinkedIn vragen de eerste drie bij werk op provisie. Daarna komen ze in de tekst en volgt een nieuwe beoordeling.';
 
 /** The vacancy as plain text, for job boards. It must stand on its own: applicants there may never see our page. */
 function listing(r, city, howToApply) {
-  return `Bijbaan of fulltime in en rond ${city}. Geen ervaring of cv nodig: je krijgt een training en gaat altijd met je team op pad.
+  return `${r.pitchA}. Je verdient per resultaat. Bijbaan of fulltime in ${city}. Geen ervaring of cv nodig: je krijgt een training en gaat altijd met je team op pad.
 
 Over de functie
-${r.about[0]}
+${r.about.join(' ')}
 
 Wat je doet
 ${bullets(r.tasks)}
@@ -38,7 +41,7 @@ Wat je verdient
 ${pay}
 
 Zo ziet je werkdag eruit
-Je begint de dag met je team en hoort waar jullie naartoe gaan. Daarna ${lower(r.dayTalk)} Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?
+Je begint de dag met je team en hoort waar jullie naartoe gaan. ${r.dayTalk} Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?
 
 Solliciteren
 ${howToApply}
@@ -48,10 +51,10 @@ ${company}`;
 }
 
 const viaIndeed =
-  'Solliciteer direct via Indeed met je naam en telefoonnummer. Een cv of motivatiebrief is niet nodig. We bellen je binnen 24 uur, vertellen hoe het werk eruitziet en beantwoorden al je vragen. Daarna maken we kennis en kijken we samen of het werk bij je past.';
+  'Solliciteer direct via Indeed. Een cv of motivatiebrief is niet nodig. Zet je telefoonnummer erbij: we bellen je binnen 24 uur, vertellen hoe het werk eruitziet en beantwoorden al je vragen. Daarna maken we kennis en kijken we samen of het werk bij je past.';
 
 const viaSite =
-  'Solliciteren duurt 2 minuten: je laat je naam, telefoonnummer, e-mailadres en woonplaats achter. Een cv of motivatiebrief is niet nodig. We bellen je binnen 24 uur, vertellen hoe het werk eruitziet en beantwoorden al je vragen. Daarna maken we kennis en kijken we samen of het werk bij je past.';
+  'Solliciteren duurt 2 minuten: je vult je naam, telefoonnummer, e-mailadres en woonplaats in en kiest hoeveel dagen je wilt werken. Een cv of motivatiebrief is niet nodig. We bellen je binnen 24 uur, vertellen hoe het werk eruitziet en beantwoorden al je vragen. Daarna maken we kennis en kijken we samen of het werk bij je past.';
 
 function indeed(code, r, city, landing) {
   return {
@@ -64,10 +67,10 @@ function indeed(code, r, city, landing) {
       title: r.job_title,
       location: city,
       job_type: 'Parttime, Fulltime',
-      pay_field: 'Niet invullen: er is geen vast bedrag. De beloning staat in de tekst.',
+      pay_field: 'Leeg laten: er is geen vast bedrag gepubliceerd. Vul geen schatting in; hoe je verdient staat in de tekst.',
       description: listing(r, city, viaIndeed),
-      apply_method: 'Solliciteren via Indeed, met meldingen naar het postvak van True Culture. Zet "cv verplicht" uit.',
-      posting_notes: 'Eén vacature per plaats en functie. Na 30 dagen laten verlopen en een andere combinatie plaatsen: dubbele of telkens ververste vacatures verbergt Indeed.',
+      apply_method: 'Solliciteren via Indeed, met meldingen naar het postvak van True Culture. Zet "cv verplicht" uit en "telefoonnummer" als vraag aan.',
+      posting_notes: `${beforePosting} Eén vacature per plaats en functie, en dezelfde vacature niet ook via de feed aanbieden: dubbele of telkens ververste vacatures verbergt Indeed. Na 30 dagen laten verlopen en een andere combinatie plaatsen.`,
     },
   };
 }
@@ -88,12 +91,12 @@ export const posts = [
     content: {
       title: role['deur-aan-deur'].job_title,
       location: 'Groningen',
-      job_type: 'Parttime, Fulltime',
+      job_type: 'Parttime (LinkedIn vraagt één keuze; dat fulltime ook kan, staat in de tekst)',
       workplace: 'Op locatie',
       description: listing(role['deur-aan-deur'], 'Groningen', viaSite),
       apply_method: 'Solliciteren op de website van het bedrijf (externe link).',
       link_path: '/werk/promotor-deur-aan-deur-groningen?utm_source=linkedin&utm_medium=job&utm_content=li-job-deur-aan-deur-groningen',
-      posting_notes: 'Gratis vacature: er kan er één tegelijk open staan. Na twee weken wisselen van functie of plaats.',
+      posting_notes: `${beforePosting} Gratis vacature: er kan er één tegelijk open staan. Na twee weken wisselen van functie of plaats.`,
     },
   },
 
@@ -103,17 +106,18 @@ export const posts = [
     kind: 'profile',
     content: {
       name: 'True Culture Marketing',
-      tagline: 'Face-to-face field marketing in Groningen, Friesland en Drenthe. Bijbaan of fulltime als promotor.',
+      tagline: 'Wij werven klanten aan de deur, op straat en op events in Noord-Nederland. Bijbaan of fulltime als promotor.',
       about: `True Culture Marketing is een face-to-face field marketingbureau uit Noord-Nederland. We werven klanten voor verschillende opdrachtgevers: aan de deur, op straat en op events in Groningen, Friesland en Drenthe.
 
-De naam zegt het al: cultuur voorop. Field marketing draait om gesprekken, en een goed gesprek voer je alleen als je energie hebt, weet waar je over praat en je gesteund voelt door je team. Daarom investeren we in onze mensen: in training, in coaching en in een sfeer waarin je jezelf kunt zijn.
+Bij ons staat cultuur voorop. Field marketing draait om gesprekken, en een goed gesprek voer je alleen als je energie hebt, weet waar je over praat en je gesteund voelt door je team. Daarom investeren we in onze mensen: in training, in coaching en in een sfeer waarin je jezelf kunt zijn.
 
 Werken bij True Culture
 - Als promotor deur-aan-deur, straatwerving of events en in-store
+- Je voert gesprekken en helpt mensen om klant te worden bij een van onze opdrachtgevers
 - Bijbaan of fulltime, ook naast je studie of een andere baan
 - Geen ervaring of cv nodig: je krijgt een training vanaf je eerste dag
 - Je gaat altijd met je team op pad
-- Je verdient per resultaat, zonder plafond
+- Je verdient per resultaat
 - Doorgroeien naar teamleider is mogelijk
 
 Waar we voor staan
@@ -123,11 +127,12 @@ Groei: met training en coaching word je elke week beter.
 Plezier: hard werken mag leuk zijn.
 
 Solliciteren duurt 2 minuten en binnen 24 uur bellen we je.`,
-      industry: 'Reclame en marketing',
+      industry: 'Marketingdiensten',
       specialties: ['Field marketing', 'Face-to-face marketing', 'Deur-aan-deur', 'Straatwerving', 'Events en in-store promotie'],
       button: 'Website bezoeken',
       link_path: '/werk?utm_source=linkedin&utm_medium=social&utm_content=li-pagina-profiel',
-      posting_notes: 'Logo: het beeldmerk op zwart. Omslag: een teamfoto zodra die er is, anders de gele woordmerkbanner.',
+      posting_notes:
+        'Bedrijfsgrootte, bedrijfstype en vestigingsplaats vult het bedrijf zelf in: die staan niet op de website. Logo: het beeldmerk op zwart. Omslag: een teamfoto zodra die er is, anders de gele woordmerkbanner. Vraag collega\'s om de pagina te volgen en de eerste posts te delen: een nieuwe pagina heeft nog geen bereik.',
     },
   },
 
@@ -147,17 +152,19 @@ Wat je doet: gesprekken voeren. Aan de deur, op straat of bij een stand op een e
 Wat je krijgt:
 → Een training vanaf je eerste dag
 → Een team waarmee je altijd samen op pad gaat
-→ Verdienen per resultaat, zonder plafond
+→ Coaching en tips van ervaren collega's
 → De kans om door te groeien naar teamleider
 
-Eerlijk is eerlijk: niet iedereen zegt ja. Dat hoort erbij, ook bij de besten. Je leert om een nee niet persoonlijk op te vatten, en daar heb je je hele carrière plezier van.
+Je verdient per resultaat, zonder plafond. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.
+
+Eerlijk is eerlijk: niet iedereen zegt ja. Dat hoort erbij, en je leert om een nee niet persoonlijk op te vatten.
 
 Solliciteren duurt 2 minuten. De link staat in de eerste reactie.
 
 #vacature #bijbaan #Groningen`,
       first_comment: 'Bekijk de vacatures en solliciteer in 2 minuten: [link]',
       link_path: '/werk?utm_source=linkedin&utm_medium=social&utm_content=li-post-01-start',
-      visual: { headline: 'Geen cv. Geen ervaring.', accent: 'Wel een team.', sub: 'Promotors gezocht in Groningen, Leeuwarden en Assen' },
+      visual: { headline: 'Geen cv. Geen ervaring.', accent: 'Wel een training.', sub: 'Promotors gezocht in Groningen, Leeuwarden en Assen' },
     },
   },
   {
@@ -165,7 +172,9 @@ Solliciteren duurt 2 minuten. De link staat in de eerste reactie.
     channel: 'linkedin_page',
     kind: 'organic_post',
     content: {
-      text: `Hoe ziet een werkdag als promotor er echt uit?
+      text: `Hoe ziet een werkdag als promotor eruit?
+
+Als promotor voer je gesprekken en help je mensen om klant te worden bij een van onze opdrachtgevers. Zo ziet een dag eruit:
 
 1. Samen van start
 Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan voor vandaag is.
@@ -176,14 +185,14 @@ Aan de deur, op straat of op een event. Niet iedereen zegt ja, en dat is normaal
 3. Samen afsluiten
 Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?
 
-Je staat er nooit alleen voor. En ervaring heb je niet nodig: je krijgt een training en onderweg tips van ervaren collega's.
+Je verdient per resultaat. Ervaring heb je niet nodig: je krijgt een training en onderweg tips van ervaren collega's.
 
-We zoeken collega's in Groningen, Friesland en Drenthe. Bijbaan of fulltime. De vacatures staan in de eerste reactie.
+We zoeken promotors in Groningen, Leeuwarden en Assen. Bijbaan of fulltime. De vacatures staan in de eerste reactie.
 
-#vacature #fieldmarketing #NoordNederland`,
+#vacature #bijbaan #NoordNederland`,
       first_comment: 'Hier vind je de vacatures per plaats: [link]',
       link_path: '/werk?utm_source=linkedin&utm_medium=social&utm_content=li-post-02-werkdag',
-      visual: { headline: 'Een werkdag', accent: 'in het veld', sub: 'Samen van start. In gesprek. Samen afsluiten.' },
+      visual: { headline: 'Een werkdag', accent: 'als promotor', sub: 'Samen van start. In gesprek. Samen afsluiten.' },
     },
   },
   {
@@ -193,20 +202,24 @@ We zoeken collega's in Groningen, Friesland en Drenthe. Bijbaan of fulltime. De 
     content: {
       text: `"Wat als mensen nee zeggen?" Een terechte vraag als je over dit werk nadenkt.
 
-Ons eerlijke antwoord: dat gebeurt. Niet iedereen zegt ja, ook niet tegen de besten.
+Ons eerlijke antwoord: dat gebeurt, en het hoort bij het werk. Als promotor spreek je mensen aan, vertel je over het aanbod van een opdrachtgever en help je ze om klant te worden. Niet iedereen zegt ja, en dat is normaal.
 
-Het verschil zit in wat je ermee doet. Bij ons leer je om een nee niet persoonlijk op te vatten. Je team houdt je scherp en gemotiveerd, en elk gesprek maakt je beter.
+Je staat er niet alleen voor:
+→ Je krijgt een training vanaf je eerste dag
+→ Je gaat altijd met je team op pad
+→ Je krijgt onderweg tips van ervaren collega's
+→ Je leert om een nee niet persoonlijk op te vatten
 
-Wat je eraan overhoudt: overtuigen, presenteren en tegen een stootje kunnen. Daar heb je je hele carrière plezier van, wat je daarna ook gaat doen.
+Je verdient per resultaat. Wat realistisch is voor jou, rekenen we samen uit in het eerste gesprek.
 
-Durf je het aan? We zoeken promotors voor deur-aan-deur, straatwerving en events in Groningen, Leeuwarden en Assen. Geen ervaring of cv nodig.
+Past dat bij je? We zoeken promotors voor deur-aan-deur, straatwerving en events in Groningen, Leeuwarden en Assen. Geen ervaring of cv nodig.
 
 De vacatures staan in de eerste reactie.
 
-#vacature #sales #Groningen`,
+#vacature #bijbaan #Groningen`,
       first_comment: 'Bekijk de vacatures en solliciteer in 2 minuten: [link]',
       link_path: '/werk?utm_source=linkedin&utm_medium=social&utm_content=li-post-03-nee',
-      visual: { headline: 'Wat als mensen', accent: 'nee zeggen?', sub: 'Dat hoort erbij. Ook bij de besten.' },
+      visual: { headline: 'Wat als mensen', accent: 'nee zeggen?', sub: 'Dat hoort erbij. Je staat er niet alleen voor.' },
     },
   },
   {
@@ -214,24 +227,23 @@ De vacatures staan in de eerste reactie.
     channel: 'linkedin_page',
     kind: 'organic_post',
     content: {
-      text: `Een bijbaan waarbij je inzet bepaalt wat je verdient.
+      text: `Een bijbaan naast je studie of je andere baan? Als promotor kan dat.
 
-Bij de meeste bijbanen staat vast wat je verdient, hoe hard je ook werkt. Bij ons verdien je per resultaat, zonder plafond.
+Bij je sollicitatie geef je aan hoeveel dagen per week je beschikbaar bent: 1 à 2 dagen, 3 à 4 dagen of fulltime. Daarna kijken we samen wat past.
+
+Wat het werk is: je voert gesprekken aan de deur, op straat of op events en helpt mensen om klant te worden bij een van onze opdrachtgevers.
 
 Hoe het werkt:
-→ Je geeft zelf aan hoeveel dagen je wilt werken: 1 à 2 dagen per week, 3 à 4 dagen of fulltime
-→ Het kan naast je studie of een andere baan
 → Je krijgt een training vanaf je eerste dag
 → Je gaat altijd met je team op pad
-
-Wat je verdient hangt af van je resultaat: €300+ per dag is mogelijk. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.
+→ Je verdient per resultaat: €300+ per dag is mogelijk. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou
 
 We zoeken promotors in Groningen, Leeuwarden en Assen. Solliciteren duurt 2 minuten, zonder cv. De link staat in de eerste reactie.
 
 #bijbaan #vacature #Groningen`,
       first_comment: 'Kies je plaats en solliciteer in 2 minuten: [link]',
       link_path: '/werk?utm_source=linkedin&utm_medium=social&utm_content=li-post-04-bijbaan',
-      visual: { headline: 'Jouw inzet,', accent: 'jouw verdienste', sub: 'Bijbaan of fulltime als promotor in Noord-Nederland' },
+      visual: { headline: 'Bijbaan naast', accent: 'je studie?', sub: 'Promotor in Groningen, Leeuwarden en Assen' },
     },
   },
 
@@ -243,8 +255,11 @@ We zoeken promotors in Groningen, Leeuwarden en Assen. Solliciteren duurt 2 minu
     kind: 'message_template',
     content: {
       type: 'connection_note',
-      text: 'Hoi [voornaam], ik zag dat je in [plaats] woont en openstaat voor werk. Wij zoeken promotors bij True Culture Marketing, als bijbaan of fulltime. Ervaring is niet nodig: je krijgt een training en gaat altijd met een team op pad. Mag ik je de vacature sturen?',
-      when_to_use: 'Alleen bij mensen in Groningen, Friesland of Drenthe die op LinkedIn aangeven dat ze werk zoeken, of die op een van onze posts reageerden. Eén keer; geen reactie is ook een antwoord.',
+      text: 'Hoi [voornaam], ik zag dat je openstaat voor werk. Wij zoeken promotors in [plaats van de vacature], als bijbaan of fulltime. Ervaring is niet nodig. Mag ik je de vacature sturen?',
+      when_to_use: 'Bij mensen in Groningen, Friesland of Drenthe die op hun profiel aangeven dat ze openstaan voor werk. Vul de plaats van de vacature in (Groningen, Leeuwarden of Assen), niet de woonplaats van de ontvanger. Eén keer; geen reactie is ook een antwoord.',
+      text_na_reactie: 'Hoi [voornaam], dank voor je reactie op onze post. Wij zoeken promotors in Groningen, Leeuwarden en Assen, als bijbaan of fulltime. Mag ik je de vacature sturen?',
+      when_to_use_na_reactie: 'Bij mensen die op een van onze posts reageerden. Ook één keer.',
+      posting_notes: 'Een bericht bij een uitnodiging mag bij een gratis LinkedIn-account hooguit 200 tekens zijn, en LinkedIn beperkt hoeveel uitnodigingen met een bericht je per maand verstuurt. Kies dus wie je uitnodigt.',
     },
   },
   {
@@ -255,13 +270,14 @@ We zoeken promotors in Groningen, Leeuwarden en Assen. Solliciteren duurt 2 minu
       type: 'message',
       text: `Hoi [voornaam], dank voor het accepteren!
 
-Kort wat het werk inhoudt: je voert gesprekken aan de deur, op straat of op events en vertelt over het aanbod van een van onze opdrachtgevers. Je werkt altijd met je team, krijgt een training vanaf je eerste dag en verdient per resultaat.
+Kort wat het werk inhoudt: je voert gesprekken aan de deur, op straat of op events, vertelt over het aanbod van een van onze opdrachtgevers en helpt mensen om klant te worden. Niet iedereen zegt ja, en dat hoort erbij. Je werkt altijd met je team, krijgt een training vanaf je eerste dag en verdient per resultaat.
 
 Hier staan de vacatures per plaats: [link]
 
 Solliciteren duurt 2 minuten en een cv is niet nodig. Heb je eerst een vraag? Stel hem gerust hier.`,
+      opening_als_iemand_zelf_vroeg: 'Hoi [voornaam], leuk dat je meer wilt weten!',
       link_path: '/werk?utm_source=linkedin&utm_medium=bericht&utm_content=li-bericht-vacature',
-      when_to_use: 'Nadat iemand de uitnodiging heeft geaccepteerd of zelf om meer informatie vraagt. Daarna alleen nog antwoorden op vragen, niet blijven aandringen.',
+      when_to_use: 'Nadat iemand de uitnodiging heeft geaccepteerd. Vroeg iemand zelf om informatie, gebruik dan de andere openingszin. Daarna alleen nog antwoorden op vragen, niet blijven aandringen.',
     },
   },
   {
@@ -270,15 +286,24 @@ Solliciteren duurt 2 minuten en een cv is niet nodig. Heb je eerst een vraag? St
     kind: 'message_template',
     content: {
       type: 'message',
-      text: `Hoi [voornaam], leuk dat je appt!
+      text: `Hoi! [naam] van True Culture hier. Leuk dat je appt!
 
-[antwoord op de vraag, in één of twee zinnen]
+[antwoord op de vraag: zie de vaste antwoorden]
 
-Wil je meer weten over het werk en wat je kunt verdienen? Dan bel ik je even, dat praat het makkelijkst. Wanneer komt het jou uit?
+Zal ik je even bellen, of app je liever verder?
 
 Solliciteren kan ook direct, dat duurt 2 minuten: [link]`,
+      answers: {
+        'Wat verdien ik?': 'Je verdient per resultaat, zonder plafond. €300+ per dag is mogelijk. Wat realistisch is voor jou, rekenen we samen uit in het eerste gesprek.',
+        'Heb ik ervaring nodig?': 'Nee. Je krijgt een training vanaf je eerste dag en gaat altijd met je team op pad.',
+        'Kan het als bijbaan?': 'Ja, ook naast je studie of een andere baan. Bij je sollicitatie geef je aan hoeveel dagen per week je beschikbaar bent, en dan kijken we samen wat past.',
+        'Voor wie werk ik?': 'We werken voor verschillende opdrachtgevers. Welke projecten er nu lopen, vertel ik je graag in het eerste gesprek.',
+        'Waar werk ik?': 'In Groningen, Friesland en Drenthe. Je werkt met je team op wisselende locaties.',
+        'Een andere vraag': 'Beantwoord hem zelf, kort en eerlijk. Weet je het antwoord niet zeker, zeg dat dan en stel voor om te bellen.',
+      },
       link_path: '/werk?utm_source=whatsapp&utm_medium=bericht&utm_content=wa-antwoord-eerste-vraag',
-      when_to_use: 'Als iemand via de WhatsApp-knop op een vacaturepagina een vraag stelt. Antwoord binnen een paar uur; wie een vraag stelt, is bijna zover.',
+      when_to_use: 'Als iemand via de WhatsApp-knop op een vacaturepagina een vraag stelt. Antwoord binnen een paar uur; wie een vraag stelt, is bijna zover. Stuur bij voorkeur de link van de vacature waar de vraag over gaat: zet dan de naam van die pagina achter /werk/.',
+      posting_notes: 'Wie via deze link solliciteert, telt als bron "whatsapp". Waar iemand de eerste keer vandaan kwam, staat dan niet meer bij de sollicitatie.',
     },
   },
   {
@@ -289,8 +314,8 @@ Solliciteren kan ook direct, dat duurt 2 minuten: [link]`,
       type: 'message',
       text: `Hoi [voornaam], [naam] van True Culture hier. Je hebt gesolliciteerd als [functie], leuk!
 
-Ik heb je net gebeld maar kreeg je niet te pakken. Wanneer kan ik je het beste bellen? Dan vertel ik je hoe het werk eruitziet en wat je kunt verdienen, en kun je al je vragen stellen.`,
-      when_to_use: 'Direct na een gemiste belpoging bij een nieuwe sollicitant, binnen de 24 uur die we beloven. Bel daarna nog één keer op het moment dat de sollicitant noemt.',
+Ik heb je net gebeld, maar kreeg je niet te pakken. Wanneer kan ik je het beste bellen? Dan vertel ik je hoe het werk eruitziet en wat je kunt verdienen, en kun je al je vragen stellen.`,
+      when_to_use: 'Direct na een gemiste belpoging bij een nieuwe sollicitant, binnen de 24 uur die we beloven. Schrijf de functie met kleine letters (promotor deur-aan-deur). Bel nog één keer op het moment dat de sollicitant noemt. Komt er geen reactie, stuur dan geen tweede bericht.',
     },
   },
 ];

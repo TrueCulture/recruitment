@@ -31,7 +31,7 @@ em{font-style:normal;color:var(--accent)}
 .btn svg{flex:none}
 
 /* Top bar */
-.top{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{position:static;z-index:20;background:rgba(5,5,5,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4rem}
 .logo{display:inline-flex;align-items:center}
 .logo img{height:2.5rem;width:auto;display:block}
@@ -42,6 +42,7 @@ em{font-style:normal;color:var(--accent)}
 .crumbs a{text-decoration:none}
 .crumbs a:hover{text-decoration:underline}
 .eyebrow{display:inline-flex;align-items:center;gap:.5rem;margin-bottom:1rem;padding:.35rem .8rem;border:1px solid var(--line);border-radius:999px;background:var(--ink2);font-size:.8125rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+h1 .eyebrow{display:flex;width:fit-content;font:600 .8125rem/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-stretch:normal;font-variation-settings:normal;letter-spacing:.04em}
 .lead{margin-top:.9rem;max-width:40rem;font-size:1.0625rem;line-height:1.5;color:#e6e6e2}
 .facts{margin:2rem 0 0;padding:0;border:1px solid var(--line);border-radius:1.25rem;background:var(--ink2);overflow:hidden}
 .facts div{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.85rem 1.1rem}
@@ -90,7 +91,15 @@ section{padding:3.5rem 0}
 .cta-band .btn-ghost{border-color:rgba(5,5,5,.35);color:var(--ink)}
 .cta-band .btn-ghost:hover{border-color:var(--ink)}
 
+/* A short block that must not be missed (what you earn) */
+.boxed{padding-top:0}
+.box{max-width:44rem;padding:1.5rem;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:1.25rem;background:var(--ink2)}
+.box h2{font-size:clamp(1.75rem,7vw,2.5rem)}
+.box .sub{margin-top:.75rem;color:#e6e6e2}
+
 /* Overview page */
+.undecided{margin-top:2.5rem;padding:1.5rem;border:1px solid var(--line);border-radius:1.5rem;background:var(--ink2)}
+.undecided h2{font-size:clamp(1.75rem,7vw,2.5rem)}
 .roles{display:grid;gap:1rem;margin-top:2rem}
 .role{padding:1.5rem;border:1px solid var(--line);border-radius:1.5rem;background:var(--ink2)}
 .role p{margin-top:.75rem;color:var(--muted)}
@@ -113,9 +122,19 @@ footer strong{color:var(--paper)}
 .preview{background:#7a1f1f;color:#fff;text-align:center;padding:.5rem 1rem;font-size:.875rem;font-weight:600}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
+/* The smallest phones: tighter above the fold, so the apply button stays in view. */
+@media (max-width:21.5rem){
+  .top .wrap{min-height:3.25rem}
+  .hero{padding-top:.75rem}
+  h1 .eyebrow{margin-bottom:.6rem}
+  .lead{margin-top:.7rem;font-size:1rem;line-height:1.45}
+  .actions{margin-top:1rem}
+}
 @media (min-width:48rem){
   :root{--pad:2rem}
+  .top{position:sticky;top:0}
   .hero{padding:4rem 0 5rem}
+  .boxed{padding-top:0}
   .crumbs{display:block}
   .lead{font-size:1.125rem;line-height:1.6}
   section{padding:5.5rem 0}

@@ -5,7 +5,8 @@
 //   node scripts/content.mjs sql                   db/003_seed.sql: first load of the database, everything as concept
 //   node scripts/content.mjs variant-sql B         statements that put variant B (of every role) in the database
 //   node scripts/content.mjs post-sql [code...]    statements that put posts in the database
-//   node scripts/content.mjs packet review/ronde-1 everything the critic has to judge, in one readable file
+//   node scripts/content.mjs packet review/ronde-1 [B] [post-code...]
+//                                                  what the critic has to judge, in one readable file (default: everything)
 //   node scripts/content.mjs review-sql review/ronde-1/oordeel.json
 //                                                  statements that record a critic round in the database
 import { createHash } from 'node:crypto';
@@ -14,6 +15,7 @@ import { join } from 'node:path';
 import { cities, experiment, goals, hypothesisOf, needs, pathOf, roles, settings, variantContent, variantKeys, variants } from '../content/vacatures.mjs';
 import { posts } from '../content/posts.mjs';
 import { contentHash } from './pgjson.mjs';
+import { measureNotice } from '../site/lib/render.js';
 
 const root = new URL('..', import.meta.url).pathname;
 
@@ -142,7 +144,7 @@ function pageAsText(content) {
   ];
   for (const s of content.sections) {
     out.push('', `## ${s.heading}${s.kicker ? `   (kopje erboven: ${s.kicker})` : ''}`);
-    if (s.type === 'text') out.push(...s.body);
+    if (s.type === 'text') out.push(...(s.style === 'box' ? ['(opvallend blok met een gele rand)'] : []), ...s.body);
     if (s.type === 'list') out.push(...s.items.map((i) => `- ${i}`));
     if (s.type === 'steps') out.push(...s.items.map((i, n) => `${n + 1}. ${i.title}: ${i.text}`));
     if (s.type === 'faq') out.push(...s.items.map((i) => `V: ${i.q}\nA: ${i.a}`));
@@ -151,10 +153,18 @@ function pageAsText(content) {
   return out.join('\n');
 }
 
-/** One file with everything the critic has to judge this round. */
-export function packet() {
+/**
+ * One file with everything the critic has to judge this round. Without a selection that is every text;
+ * with one (a variant letter, a post code or a full item name) only those, so a weekly run can hand over
+ * just what is new. A challenger is always shown next to the control it is compared with.
+ */
+export function packet(selection = []) {
   const all = items();
   const control = variantKeys.find(isControl);
+  const wanted = (entry) =>
+    !selection.length || selection.includes(entry.item) || (entry.type === 'variant' ? selection.includes(entry.key) : selection.includes(entry.post.code));
+  const unknown = selection.filter((name) => !all.some((entry) => entry.item === name || entry.key === name || entry.post?.code === name));
+  if (unknown.length) throw new Error(`Onbekend onderdeel: ${unknown.join(', ')}`);
   const out = [
     '# Beoordelingspakket',
     '',
@@ -172,11 +182,23 @@ export function packet() {
     `[boven de kop] ${settings['site.index'].eyebrow}`,
     `[kop] ${settings['site.index'].h1}`,
     `[intro] ${settings['site.index'].intro}`,
+    '[daaronder] per functie een kaart met de tekst van de overzichtspagina en een knop per plaats',
+    `[blok onder de kaarten] ${settings['site.index'].apply_heading} ${settings['site.index'].apply_text}`,
+    `[knop] ${settings['site.index'].cta}   [tweede knop, ook rechtsboven] ${settings['site.index'].whatsapp}`,
+    `[onder de knop] ${settings['site.index'].cta_note}`,
+    '',
+    '## Voettekst op elke pagina (geen eigen item; meld problemen bij de vacaturepagina\'s)',
+    measureNotice(settings['site.company']),
     '',
   ];
   for (const r of roles) {
-    for (const key of variantKeys) {
-      const entry = all.find((i) => i.type === 'variant' && i.role === r && i.key === key);
+    const entryOf = (key) => all.find((i) => i.type === 'variant' && i.role === r && i.key === key);
+    const chosen = variantKeys.filter((key) => wanted(entryOf(key)));
+    if (chosen.length && !chosen.includes(control)) {
+      out.push('---', '', `# Ter vergelijking, geen item en niet beoordelen: variant ${control} van ${r.name} (de controle)`, '', pageAsText(fillFor(variantContent(r, control), r, cities[0])), '');
+    }
+    for (const key of chosen) {
+      const entry = entryOf(key);
       out.push('---', '', `# item: ${entry.item}`, `content_hash: ${entry.hash}`, `Hypothese van deze variant: ${hypothesisOf(key)}`, '');
       if (key === control) out.push(pageAsText(fillFor(variantContent(r, key), r, cities[0])), '');
       else {
@@ -186,7 +208,7 @@ export function packet() {
       }
     }
   }
-  for (const entry of all.filter((i) => i.type === 'post')) {
+  for (const entry of all.filter((i) => i.type === 'post' && wanted(i))) {
     const p = entry.post;
     out.push('---', '', `# item: ${entry.item}`, `content_hash: ${entry.hash}`, `Kanaal: ${p.channel}   Soort: ${p.kind}${p.landing_slug ? `   Hoort bij pagina: /werk/${p.landing_slug}` : ''}`, '');
     for (const [field, value] of Object.entries(p.content)) {
@@ -242,7 +264,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   } else if (command === 'packet') {
     const dir = join(root, args[0] ?? 'review/ronde');
     mkdirSync(dir, { recursive: true });
-    writeFileSync(join(dir, 'pakket.md'), packet());
+    writeFileSync(join(dir, 'pakket.md'), packet(args.slice(1)));
     console.log(`Wrote ${join(args[0] ?? 'review/ronde', 'pakket.md')}`);
   } else if (command === 'review-sql') {
     console.log(reviewSql(join(root, args[0])));

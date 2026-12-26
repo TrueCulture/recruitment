@@ -70,6 +70,16 @@ export function applyUrl(settings, role, landing, variant, attribution) {
   return url.toString();
 }
 
+/** The application form without a vacancy chosen, for visitors of the overview who do not know yet which role they want. */
+export function generalApplyUrl(settings, attribution) {
+  const url = new URL(settings.apply.url);
+  url.searchParams.set('utm_source', attribution?.source || 'direct');
+  url.searchParams.set('utm_medium', attribution?.medium || 'werk');
+  url.searchParams.set('utm_campaign', 'overzicht');
+  if (attribution?.content) url.searchParams.set('utm_content', attribution.content);
+  return url.toString();
+}
+
 export function whatsappUrl(settings, vars) {
   return `https://wa.me/${settings.company.whatsapp}?text=${encodeURIComponent(fill(settings.apply.whatsapp_text, vars))}`;
 }
@@ -156,6 +166,14 @@ ${cta ?? ''}
 </div></header>`;
 }
 
+/**
+ * What we tell visitors about measuring. It must match what the site really does: two cookies (see
+ * VISITOR_COOKIE and SOURCE_COOKIE in api/app.js), nothing stored that names a person, and no measuring at
+ * all for browsers that ask not to be followed.
+ */
+export const measureNotice = (company) =>
+  `We meten hoe deze pagina's worden gebruikt, zodat we ze kunnen verbeteren: welke pagina je bekijkt, hoe ver je leest, op welke knoppen en vragen je klikt, of je een telefoon of computer gebruikt en via welke link je kwam. Je ziet één van de versies van een pagina die we met elkaar vergelijken. Daarvoor plaatsen we twee cookies: één met een willekeurig nummer (90 dagen) en één die onthoudt via welke link je kwam (tot je de browser sluit). In die meting staat geen naam, e-mailadres of IP-adres, en er zijn geen advertentie- of volgcookies van andere partijen. Vraagt je browser om niet gevolgd te worden, dan meten we niets en plaatsen we geen cookies. Je gegevens vul je pas in op het sollicitatieformulier van ${company.short || company.name}.`;
+
 function footer(settings) {
   const c = settings.company;
   return `<footer><div class="wrap">
@@ -164,7 +182,7 @@ function footer(settings) {
 <div><strong>Contact</strong><p><a href="mailto:${esc(c.email)}">${esc(c.email)}</a><br><a href="tel:${esc(c.phone)}">${esc(c.phone_display)}</a></p></div>
 <div><strong>Meer weten</strong><p><a href="/werk">Alle vacatures</a><br><a href="${esc(c.url)}">${esc(c.url.replace(/^https?:\/\//, ''))}</a><br><a href="${esc(c.privacy_url)}">Privacyverklaring</a></p></div>
 </div>
-<p class="fine">We meten anoniem hoe deze pagina wordt gebruikt, zodat we hem kunnen verbeteren. Daarvoor plaatsen we één cookie met een willekeurig nummer. In die meting staat geen naam, e-mailadres of IP-adres, en er zijn geen advertentie- of volgcookies van andere partijen. Je gegevens vul je pas in op het sollicitatieformulier van ${esc(c.short)}.</p>
+<p class="fine">${esc(measureNotice(c))}</p>
 <p class="fine">© ${new Date().getFullYear()} ${esc(c.name)}</p>
 </div></footer>`;
 }
@@ -218,10 +236,12 @@ ${listCards(group)}
 </div></section>`);
       afterLists = true;
     } else if (section.type === 'text') {
-      blocks.push(`<section class="${afterLists ? 'dark2' : ''}"><div class="wrap">
+      // style "box": a short block that must not be missed, such as what you earn.
+      const box = section.style === 'box';
+      blocks.push(`<section class="${[afterLists ? 'dark2' : '', box ? 'boxed' : ''].filter(Boolean).join(' ')}"><div class="wrap">${box ? '<div class="box">' : ''}
 <h2>${esc(section.heading)}</h2>
 <div class="prose sub">${(section.body ?? []).map((p) => `<p>${esc(p)}</p>`).join('')}</div>
-</div></section>`);
+${box ? '</div>' : ''}</div></section>`);
     } else if (section.type === 'steps') {
       blocks.push(`<section${steps++ % 2 ? ' class="dark2"' : ''}><div class="wrap">
 <p class="kicker">${esc(section.kicker || 'Solliciteren')}</p>
@@ -257,8 +277,7 @@ ${topBar(settings, `<a class="btn btn-primary btn-sm" href="${esc(apply)}" data-
 <section class="hero"><div class="wrap hero-grid">
 <div>
 <nav class="crumbs" aria-label="Kruimelpad"><a href="/werk">Vacatures</a> / ${esc(role.name)} / ${esc(landing.city)}</nav>
-<p class="eyebrow">${esc(hero.eyebrow || `Vacature in ${landing.city}`)}</p>
-<h1>${rich(hero.h1 || role.job_title)}</h1>
+<h1><span class="eyebrow">${esc(hero.eyebrow || `${role.job_title} · ${landing.city}`)}</span> ${rich(hero.h1 || role.job_title)}</h1>
 <p class="lead">${rich(hero.intro || '')}</p>
 <div class="actions">${applyButton('hero', 'btn btn-primary', ' data-first-cta')}${whatsappButton('hero')}</div>
 ${hero.cta_note ? `<p class="note">${esc(hero.cta_note)}</p>` : ''}
@@ -281,9 +300,11 @@ ${scripts({ l: landing.slug, r: role.slug, v: variant.id, preview: Boolean(previ
 }
 
 /** The overview: every role with the cities it is open in. */
-export function renderIndex({ site, origin, controlByRole, track, nonce }) {
+export function renderIndex({ site, origin, controlByRole, attribution, track, nonce }) {
   const settings = settingsOf(site);
   const index = settings.index;
+  const apply = generalApplyUrl(settings, attribution);
+  const whatsapp = `https://wa.me/${settings.company.whatsapp}?text=${encodeURIComponent(index.whatsapp_text || 'Hoi! Ik zag jullie vacatures en heb een vraag.')}`;
   const roles = site.roles
     .map((role) => ({ role, landings: site.landings.filter((l) => l.role_slug === role.slug).sort((a, b) => a.sort_order - b.sort_order) }))
     .filter((entry) => entry.landings.length && controlByRole[entry.role.slug]);
@@ -302,13 +323,17 @@ export function renderIndex({ site, origin, controlByRole, track, nonce }) {
   return `${head({ title: index.seo.title, description: index.seo.description, canonical: `${origin}/werk`, origin })}
 <body>
 <a class="skip" href="#inhoud">Naar inhoud</a>
-${topBar(settings, `<a class="btn btn-ghost btn-sm" href="${esc(settings.company.url)}">Naar ${esc(settings.company.url.replace(/^https?:\/\//, ''))}</a>`)}
+${topBar(settings, `<a class="btn btn-ghost btn-sm" href="${esc(whatsapp)}" target="_blank" rel="noopener" data-t="wa_click" data-pos="index-top">${ICON.whatsapp} ${esc(index.whatsapp || 'Eerst een vraag? App ons')}</a>`)}
 <main id="inhoud">
 <section class="hero"><div class="wrap">
 <p class="eyebrow">${esc(index.eyebrow)}</p>
 <h1>${rich(index.h1)}</h1>
 <p class="lead">${rich(index.intro)}</p>
 ${cards ? `<div class="roles">${cards}</div>` : '<p class="lead">Er staan op dit moment geen vacatures open. Kijk binnenkort nog eens.</p>'}
+${cards ? `<div class="undecided"><h2>${esc(index.apply_heading || 'Weet je nog niet welke functie?')}</h2>
+<p class="sub">${esc(index.apply_text || 'Solliciteer in 2 minuten. In het eerste gesprek kijken we samen wat bij je past.')}</p>
+<div class="actions"><a class="btn btn-primary" href="${esc(apply)}" data-t="cta_click" data-pos="index">${esc(index.cta || 'Solliciteer in 2 minuten')} ${ICON.arrow}</a><a class="btn btn-ghost" href="${esc(whatsapp)}" target="_blank" rel="noopener" data-t="wa_click" data-pos="index">${ICON.whatsapp} ${esc(index.whatsapp || 'Eerst een vraag? App ons')}</a></div>
+<p class="note">${esc(index.cta_note || 'Geen cv nodig. We bellen je binnen 24 uur.')}</p></div>` : ''}
 </div></section>
 </main>
 ${footer(settings)}
@@ -355,7 +380,7 @@ export function selfCheck({ site, origin }) {
         continue;
       }
       const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
-      if (!/<h1>[^<]*\S[^<]*(<em>[^<]*<\/em>)?[^<]*<\/h1>/.test(text)) fail(variant.key, 'kop ontbreekt');
+      if (!/<h1><span class="eyebrow">[^<]*\S[^<]*<\/span>\s*[^<\s]/.test(text)) fail(variant.key, 'kop ontbreekt');
       if (/\{(stad|provincie|functie)\}/.test(text)) fail(variant.key, 'een invulplek is niet ingevuld');
       if (!text.includes(landing.city)) fail(variant.key, 'de plaats staat niet op de pagina');
       const apply = /href="([^"]+)" data-t="cta_click" data-pos="hero"/.exec(text)?.[1]?.replaceAll('&amp;', '&');

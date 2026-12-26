@@ -18,6 +18,7 @@ const PHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKi
 // What is visible in the browser of a common phone, and of a small one, with the browser's own bars in place.
 const COMMON = { width: 390, height: 664 };
 const SMALL = { width: 360, height: 560 };
+const SMALLEST = { width: 320, height: 480 };
 const DESKTOP = { width: 1280, height: 800 };
 
 const fixture = join(mkdtempSync(join(tmpdir(), 'tcw-shots-')), 'fixture.json');
@@ -35,6 +36,8 @@ async function shot(name, path, viewport, fullPage) {
   const context = await browser.newContext({ viewport, userAgent: PHONE, deviceScaleFactor: 1 });
   const page = await context.newPage();
   await page.goto(base + path, { waitUntil: 'networkidle' });
+  // In a picture of the whole page the apply bar would be frozen halfway down; on a phone it sticks to the bottom.
+  if (fullPage) await page.addStyleTag({ content: '.sticky{display:none!important}' });
   await page.screenshot({ path: join(out, `${name}.png`), fullPage });
   await context.close();
   console.log(`${name}.png`);
@@ -47,10 +50,13 @@ for (const key of keys) {
   only(key);
   for (const role of rolesOf) await shot(`${role}-${key}-telefoon-eerste-scherm`, `/werk/${landing(role)}`, COMMON, false);
   await shot(`${rolesOf[1]}-${key}-kleine-telefoon-eerste-scherm`, `/werk/${landing(rolesOf[1])}`, SMALL, false);
+  await shot(`${rolesOf[2]}-${key}-kleinste-telefoon-eerste-scherm`, `/werk/${landing(rolesOf[2])}`, SMALLEST, false);
+  await shot(`${rolesOf[0]}-${key}-telefoon-hele-pagina`, `/werk/${landing(rolesOf[0])}`, COMMON, true);
 }
 only(keys[0]);
-await shot(`${rolesOf[0]}-${keys[0]}-telefoon-hele-pagina`, `/werk/${landing(rolesOf[0])}`, COMMON, true);
+await shot(`${rolesOf[2]}-${keys[0]}-telefoon-hele-pagina`, `/werk/${landing(rolesOf[2])}`, COMMON, true);
 await shot(`${rolesOf[0]}-${keys[0]}-desktop-hele-pagina`, `/werk/${landing(rolesOf[0])}`, DESKTOP, true);
+await shot('overzicht-telefoon-eerste-scherm', '/werk', COMMON, false);
 await shot('overzicht-telefoon', '/werk', COMMON, true);
 await shot('overzicht-desktop', '/werk', DESKTOP, false);
 
