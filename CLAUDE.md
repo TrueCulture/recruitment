@@ -27,12 +27,15 @@ Wat je kunt meten:
 
 1. **Alleen feiten die het bedrijf zelf heeft gepubliceerd.** De bron is `content/feiten.md`. Verzin geen
    bedragen, contractvorm, werktijden, opdrachtgevers, aantallen of ervaringen. Het enige bedrag is "€300+ per
-   dag is mogelijk", en alleen als mogelijkheid. Ontbreekt een feit dat kandidaten nodig hebben, zet dan een
-   vraag in `recruitment.backlog` (kind `question`) en noem hem in het weekrapport.
+   dag is mogelijk", en alleen als mogelijkheid, met erbij dat het eerste gesprek duidelijk maakt wat
+   realistisch is. Schrijf "je verdient per resultaat", nooit "jij bepaalt wat je verdient": ook zinnen die
+   wel op trueculture.nl staan maar meer beloven dan de feiten dragen, gebruik je niet (de lijst "Bewust niet
+   gebruikt" in `content/feiten.md`; `npm test` weigert ze). Ontbreekt een feit dat kandidaten nodig hebben,
+   zet dan een vraag in `recruitment.backlog` (kind `question`) en noem hem in het weekrapport.
 2. **Minimaal drie criticus-rondes voordat iets de deur uit gaat.** De database dwingt dit af: een variant
    kan pas `live` en een post pas `ready` als er minstens drie rondes zijn vastgelegd en de laatste ronde
-   precies deze tekst goedkeurt. Elke ronde is een nieuwe, onafhankelijke subagent die werkt volgens
-   `.claude/agents/criticus.md`. Leg het echte oordeel vast, ook als het tegenvalt. Omzeil de poort nooit:
+   precies deze tekst goedkeurt. Elke ronde is een nieuwe, onafhankelijke subagent van het type `criticus`
+   (`.claude/agents/criticus.md`). Leg het echte oordeel vast, ook als het tegenvalt. Omzeil de poort nooit:
    geen triggers uitzetten, geen verzonnen of aangepaste oordelen, geen rondes zonder echte beoordeling.
 3. **Het enige wat je het bedrijf vraagt, is toegang.** Alle andere keuzes maak je zelf. Toegang die ontbreekt
    staat in `recruitment.needs`; herhaal open verzoeken kort in het weekrapport.
@@ -42,7 +45,9 @@ Wat je kunt meten:
    `trueculture-werk`. De website `trueculture.nl` (repository `TrueCulture/TRUECULTURE`) wijzig je niet zonder
    uitdrukkelijke toestemming.
 5. **Privacy.** Deze repository is openbaar: geen sleutels, geen persoonsgegevens. In de database staan geen
-   gegevens van kandidaten. Berichten aan personen verstuur je alleen via een account waar het bedrijf je
+   gegevens van kandidaten. De voettekst van de site zegt wat er gemeten wordt en welke cookies er zijn; wijzig
+   je de meting in `site/`, pas dan `measureNotice` in `site/lib/render.js` in dezelfde wijziging aan. Browsers
+   die vragen om niet gevolgd te worden, meet de site niet. Berichten aan personen verstuur je alleen via een account waar het bedrijf je
    toegang toe heeft gegeven, persoonlijk en in kleine aantallen; nooit geautomatiseerd verzamelen of
    massaal versturen.
 6. **Eén experiment tegelijk, en beslis volgens de regels** (zie "Experimenten").
@@ -85,6 +90,7 @@ node scripts/content.mjs hashes                  # hash per tekst, om te vergeli
 node scripts/content.mjs variant-sql C           # SQL die variant C als concept in de database zet
 node scripts/content.mjs post-sql <code>...      # SQL die posts als concept in de database zet
 node scripts/content.mjs packet review/<map>/ronde-1 C <code>...   # pakket voor de criticus (zonder namen: alles)
+node scripts/check-content.mjs                   # alleen de inhoudsregels, met per tekst wat er mis is
 node scripts/shots.mjs review/<map>/ronde-1      # schermafbeeldingen van elke variant op telefoon en desktop
 node scripts/content.mjs review-sql review/<map>/ronde-1/oordeel.json   # SQL die een ronde vastlegt
 node scripts/dev.mjs                             # de site lokaal, met de teksten uit content/
@@ -99,7 +105,9 @@ teksten hoort bij de wekelijkse run. Houd het kort; lees geen hele pagina's als 
    `"tracker":true`, geen `problems`, en evenveel `pages` als er live horen te staan. De site bouwt daarbij
    zelf elke live pagina in elke variant op en controleert kop, plaats, sollicitatielink en vacaturegegevens.
 2. **Cijfers en signalen.** `select recruitment.daily_check();` geeft gisteren, de laatste 7 en 28 dagen, de
-   bronnen, het experiment, de doelen, de posts die uit staan en een lijst `signals`.
+   bronnen, het experiment, de doelen, de posts die uit staan en een lijst `signals`. Bezoekers en kliks gaan
+   over de vacaturepagina's; het overzicht `/werk` staat er apart bij (`overview_visitors`,
+   `overview_to_vacancy`, `overview_apply_clicks`).
 3. **Handel elk signaal af.**
    - Site of meting stuk (`geen-live-paginas`, `pagina-zonder-tekst`, `meting-stil`, `meting-onvolledig`, of de
      zelfcontrole meldt een probleem): zoek de oorzaak (Vercel: `get_runtime_errors`, laatste uitrol;
@@ -224,15 +232,20 @@ Niets gaat de deur uit zonder minstens drie rondes. Elke ronde:
 1. Maak het pakket en de schermafbeeldingen:
    `node scripts/content.mjs packet review/<datum>-<onderwerp>/ronde-<n> <letters en codes>` en
    `node scripts/shots.mjs review/<datum>-<onderwerp>/ronde-<n>`.
-2. Start een **nieuwe** subagent (type `general-purpose`) met deze opdracht: lees `.claude/agents/criticus.md`
-   en volg het; beoordeel `review/.../ronde-<n>/pakket.md` met de schermafbeeldingen in `schermen/` en de
+2. Start een **nieuwe** subagent van het type `criticus` (bestaat dat type niet in je sessie: `general-purpose`,
+   met de opdracht om eerst `.claude/agents/criticus.md` te lezen en te volgen). Zet in de opdracht: welke
+   ronde het is; beoordeel `review/.../ronde-<n>/pakket.md` met de schermafbeeldingen in `schermen/` en de
    feiten in `content/feiten.md`; lees de oordelen van eerdere rondes en controleer of de punten zijn
    opgelost; schrijf je oordeel naar `review/.../ronde-<n>/oordeel.json`; wijzig verder niets. Geef elke ronde
    een eigen nadruk: ronde 1 feiten en eerlijk beeld, ronde 2 taal en regels van wet en platform, ronde 3
    kans op een sollicitatie en hoe het er op een telefoon uitziet. Vertel de criticus niet wat je zelf van
-   de tekst vindt.
+   de tekst vindt; noem wel de bevindingen die je niet hebt overgenomen, met je reden, zodat hij erover
+   oordeelt. Is het pakket groot (meer dan een stuk of acht onderdelen), splits het dan: één criticus voor de
+   pagina's (`.../ronde-<n>/paginas/`) en één voor de posts (`.../ronde-<n>/posts/`), tegelijk gestart, elk
+   met een eigen `pakket.md` en `oordeel.json`. Wijzig geen teksten of sitecode terwijl een criticus bezig is.
 3. Leg de ronde vast: voer de uitvoer van `node scripts/content.mjs review-sql review/.../ronde-<n>/oordeel.json`
-   uit. Ook als het oordeel `revise` of `reject` is.
+   uit (bij een gesplitste ronde voor elk oordeel). Ook als het oordeel `revise` of `reject` is. Neem de SQL
+   letterlijk over en controleer daarna het aantal rijen van die ronde in `recruitment.critic_reviews`.
 4. Verwerk de bevindingen. Ben je het met een bevinding oneens, schrijf dan in je weeklog waarom, en laat de
    volgende ronde erover oordelen. Feiten gaan altijd voor: een bevinding over een niet-gepubliceerde bewering
    los je op door de bewering te schrappen.
@@ -241,13 +254,16 @@ Niets gaat de deur uit zonder minstens drie rondes. Elke ronde:
 
 De map `review/` gaat mee naar GitHub (zonder de schermafbeeldingen), zodat elke beslissing na te lezen is.
 
+De sitetests gebruiken een vast voorbeeld (`tests/fixtures/site.json`): dat werk je niet bij als je teksten
+wijzigt. `tests/fixture.json` zijn de huidige teksten en wordt door `npm test` zelf opnieuw gemaakt.
+
 ## Kanalen
 
 | Kanaal | Wat er klaarstaat | Wat nodig is om zelf te plaatsen |
 | --- | --- | --- |
 | Eigen vacaturepagina's | Staan live; Google kan ze vinden via de sitemap en de vacaturegegevens op elke pagina. | Niets. |
-| Indeed | Drie vacatureteksten (`indeed-*`), plus een feed op `/werk/feed/indeed.xml`. | Een werkgeversaccount. Indeed heeft geen koppeling om gratis vacatures te plaatsen: plaatsen gaat in het account zelf. Kan deze sessie een browser op de computer van het bedrijf gebruiken, plaats ze dan daar; anders staan de teksten klaar om te plakken. |
-| LinkedIn | Bedrijfsprofiel, één gratis vacature, vier posts, berichtsjablonen. | Een bedrijfspagina (aangemaakt vanaf een persoonlijk profiel) en een koppeling of browser om te plaatsen. |
+| Indeed | Drie vacatureteksten (`indeed-*`) als concept, plus een feed op `/werk/feed/indeed.xml`. | Een werkgeversaccount, én drie gegevens die Indeed bij werk op provisie vraagt en die niet op de website staan: of er een vast deel is naast de beloning per resultaat, loondienst of zelfstandig, en om welk product of welke dienst het gaat (vragen in de backlog). Zodra het bedrijf ze geeft: in `content/feiten.md` en de vacaturetekst zetten, opnieuw laten beoordelen, dan plaatsen. Indeed heeft geen koppeling om gratis vacatures te plaatsen: plaatsen gaat in het account zelf, via een browser op de computer van het bedrijf als de sessie die heeft; anders staan de teksten klaar om te plakken. |
+| LinkedIn | Bedrijfsprofiel, vier posts en berichtsjablonen; één gratis vacature als concept (zelfde drie gegevens nodig als bij Indeed). | Een bedrijfspagina (aangemaakt vanaf een persoonlijk profiel) en een koppeling of browser om te plaatsen. |
 | WhatsApp | Antwoordsjablonen voor het team. | Niets: het team antwoordt zelf. |
 | E-mail aan het team | Het slotbericht van elke run wordt gemaild. | Voor losse e-mails en het tellen van sollicitaties: de Gmail-koppeling. |
 
