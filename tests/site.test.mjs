@@ -40,7 +40,7 @@ test('a vacancy page shows the vacancy for that city', async () => {
   const html = await response.text();
   assert.match(html, /<title>Vacature promotor deur-aan-deur in Groningen \| True Culture<\/title>/);
   assert.match(html, /<h1>.+<\/h1>/);
-  assert.match(html, /in of rond Groningen woont/);
+  assert.match(html, /Bijbaan of fulltime in en rond Groningen\./);
   assert.doesNotMatch(html, /\{(stad|provincie|functie)\}/, 'every placeholder is filled in');
   assert.match(html, /<link rel="canonical" href="http:\/\/127\.0\.0\.1:\d+\/werk\/promotor-deur-aan-deur-groningen">/);
   assert.equal((html.match(/data-t="cta_click"/g) ?? []).length, 5, 'apply button in the top bar, hero, middle, bottom and sticky bar');
