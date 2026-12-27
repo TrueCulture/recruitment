@@ -168,12 +168,10 @@ het uurloon te kunnen noemen en omdat er onder de 18 wettelijke regels gelden. V
 
 - Schrijf over iemand alleen op wat je nodig hebt: welke dagen, het uurloon dat je noemde, afspraak en open vragen. Is iemand
   16 of 17, zet dat er dan bij: daarvoor gelden andere werktijden. Geen oordeel over hoe iemand klinkt.
-- Zet op een apart blaadje een streepje bij waar iemand de vacature zag: poster, status, Facebook-groep, via een collega of
-  ergens anders online. Zonder naam: het is alleen om te tellen, voor de mail hieronder.
+- Weet je waar iemand de vacature zag? Zet een streepje bij poster, status, Facebook-groep, via een collega of ergens anders
+  online. Zonder naam: het is alleen om te tellen.
 - Wordt het niets, gooi dan alles weg wat je van diegene hebt, uiterlijk vier weken later: je aantekeningen, het
   appgesprek, de mail met de sollicitatie en het nummer in je telefoon. Dat beloven we in onze privacyverklaring.
-- Beantwoord eens per week de mail "Vragen van kandidaten", die elke maandag bij info@trueculture.nl binnenkomt. Zet erin
-  hoeveel mensen er in de week ervoor appten, belden, solliciteerden en kwamen kennismaken, hoeveel jullie er aannamen, waar
-  ze de vacature zagen (poster, status, Facebook-groep, via een collega, ergens anders online), en welke vragen niet op de
-  vacaturepagina staan, met het antwoord erbij. Geen naam of nummer. De recruitment agent leest die mail: de antwoorden komen op de
-  pagina, en de aantallen laten zien wat de vacature echt oplevert.
+- Elke maandag komt er bij info@trueculture.nl een weekmail van de recruitment agent binnen. Die vraagt om twee getallen over de
+  week ervoor: hoeveel mensen er appten of belden, en hoeveel jullie er aannamen. Een schatting is genoeg. Kreeg je een vraag die
+  nog niet op de vacaturepagina staat, zet die er dan bij, met het antwoord: dan komt het op de pagina. Geen naam of nummer.

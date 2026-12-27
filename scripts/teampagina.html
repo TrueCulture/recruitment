@@ -48,7 +48,7 @@ footer{padding:28px 0 48px;color:var(--soft);font-size:15px}footer a{color:inher
 </style></head><body>
 <header class="top"><div class="w"><img src="%WORDMARK%" alt="True Culture">
 <h1>Klaar om te plaatsen</h1>
-<p>Elke tekst hier is goedgekeurd. Vul de vakjes boven een tekst in, tik op Kopieer en plak de tekst precies zo. Moet er iets anders staan, of wil je iets doorgeven aan de recruitment agent? Zet dat in een antwoord op de laatste mail "Vragen van kandidaten", in het postvak info@trueculture.nl.</p></div></header>
+<p>Elke tekst hier is goedgekeurd. Vul de vakjes boven een tekst in, tik op Kopieer en plak de tekst precies zo. Moet er iets anders staan, of wil je iets doorgeven aan de recruitment agent? Zet dat in een antwoord op de laatste weekmail ("Recruitment week ..."), in het postvak info@trueculture.nl.</p></div></header>
 <nav aria-label="Onderdelen"><div class="w" id="nav"></div></nav>
 <main>
 <section id="appen"><div class="w"><h2>Iemand appt ons</h2>
@@ -62,7 +62,7 @@ footer{padding:28px 0 48px;color:var(--soft);font-size:15px}footer a{color:inher
 <div class="sum" id="som" role="status"></div></div></div></section>
 <section id="planning"><div class="w"><h2>Wat we wanneer plaatsen</h2><p>Spreek af wie het doet. Tik op een regel, dan zie je de tekst en het beeld.</p><p>Eerste keer op dit toestel? Open dan eerst één keer <a id="stil" target="_blank" rel="noopener"></a>, in de browser die je altijd gebruikt. Dan tellen je eigen bezoeken aan de vacaturepagina's niet mee.</p><p id="eerder" hidden>Staat er "Eerder gepland"? Vraag dan eerst na of het al gedaan is.</p><ul class="plan" id="plan"></ul></div></section>
 <div id="groepen"></div>
-<section id="weekmail"><div class="w"><h2>Eén keer per week</h2><p>Elke maandag komt er bij info@trueculture.nl een mail binnen met deze vragen over de week ervoor. Beantwoord die mail vanuit dat postvak: van een ander adres neemt de agent niets over. Kun je er niet bij? Kopieer dit dan en stuur het ingevuld naar een collega die er wel bij kan. De agent telt de aantallen mee en vult met jullie antwoorden de vacaturepagina aan.</p><div class="card" id="week"></div></div></section>
+<section id="weekmail"><div class="w"><h2>Eén keer per week</h2><p>Elke maandag krijgen jullie bij info@trueculture.nl één mail van de recruitment agent: "Recruitment week ...". Er staan hooguit drie punten in die hij van jullie nodig heeft. Antwoord met het nummer en ja, nee of gedaan.</p><p>Hij vraagt ook om twee getallen over de week ervoor: hoeveel mensen er appten of belden, en hoeveel jullie er aannamen. Een schatting is genoeg.</p><p>Antwoord vanuit dat postvak: wat van een ander adres komt, voert de agent niet uit. Zet er geen namen of nummers van kandidaten in.</p></div></section>
 </main>
 <footer><div class="w"><p id="gemaakt"></p></div></footer>
 <script type="application/json" id="data">%DATA%</script>
@@ -181,7 +181,6 @@ ${x.copies.map((c, i) => block(c, `${x.code}-t${i}`)).join('')}
 ${x.answers ? `<details><summary>Antwoorden op vragen</summary>${x.answers.map((a, i) => `<h4 style="margin:12px 0 8px">${esc(a.question)}</h4>${block({ text: a.text }, `${x.code}-a${i}`)}`).join('')}</details>` : ''}
 </article>`;
 $('groepen').innerHTML = used.map(([id, title, intro, , items]) => `<section id="${id}"><div class="w"><h2>${title}</h2><p>${intro}</p>${/^(afspreken|kennismaken)$/.test(id) ? `<div class="pick" style="margin-top:14px">${items.map((x) => `<a class="btn" href="#${x.code}">${esc(x.title)}</a>`).join('')}</div>` : ''}${id === 'kennismaken' ? `<div class="card" id="gids2"><h3>Leidraad voor het gesprek</h3>${guide(data.meeting)}</div>` : ''}${items.map(card).join('')}</div></section>`).join('');
-$('week').innerHTML = block({ text: `${data.week.map((line) => `${line}: `).join('\n')}\n\nZet er geen namen of nummers in.` }, 'weekblok');
 $('nav').innerHTML = [['appen', 'Appje'], ['bellen', 'Bellen'], ['planning', 'Planning'], ...used.map((g) => [g[0], { afspreken: 'Afspreken', kennismaken: 'Kennismaken', delen: 'Delen', afwezig: 'Automatisch', linkedin: 'LinkedIn', indeed: 'Indeed' }[g[0]]]), ['weekmail', 'Weekmail']].map(([id, t]) => `<a href="#${id}">${t}</a>`).join('');
 const day = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('nl-NL', { weekday: 'short', day: 'numeric', month: 'short' });
 // What is still to come stands first. An older date stays, because the page cannot know whether it was done.

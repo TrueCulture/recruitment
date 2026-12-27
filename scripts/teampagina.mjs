@@ -8,7 +8,7 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { isAbsolute, join } from 'node:path';
 import { posts } from '../content/posts.mjs';
 import { settings } from '../content/vacatures.mjs';
-import { ANSWER_SPOT, JOB_MAIL, PAGE_IMAGES, PAGE_MAKER, UNDER_POST, WEEK_FORM, altText, fileLink, publicLink } from './content.mjs';
+import { ANSWER_SPOT, JOB_MAIL, PAGE_IMAGES, PAGE_MAKER, UNDER_POST, altText, fileLink, publicLink } from './content.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 /** Someone under 16 cannot start yet (content/feiten.md): no call, no application. */
@@ -166,7 +166,6 @@ export function teamPage(selection, today) {
     reply: reply(answers),
     guide: guideHtml(guides.call, cards.map((card) => card.code)),
     meeting: guideHtml(guides.meeting, cards.map((card) => card.code), 'Voor het gesprek'),
-    week: WEEK_FORM,
     items: cards,
   };
   return template.replace('%WORDMARK%', wordmark).replace('%DATA%', () => JSON.stringify(data).replace(/</g, '\\u003c'));

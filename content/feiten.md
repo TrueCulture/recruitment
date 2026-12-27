@@ -186,6 +186,8 @@ voor resultaat. Je durft mensen aan te spreken. Je spreekt goed Nederlands. Je h
 
 ## Solliciteren
 
+Dit staat op trueculture.nl. Hoe het op de vacaturepagina zelf werkt, staat onder deze lijst.
+
 1. Formulier van 2 minuten: naam, telefoonnummer, e-mailadres, woonplaats, aantal dagen per week. Geen cv
    of motivatiebrief. Het duurt 2 minuten. Onder de vragen op de site:
    "Staat je vraag er niet tussen? Stel hem gerust in het eerste belletje."
@@ -198,7 +200,13 @@ voor resultaat. Je durft mensen aan te spreken. Je spreekt goed Nederlands. Je h
 3. Kennismaking: "We spreken af om kennis te maken en kijken samen of het werk en het team bij je passen."
 4. Training en eerste dag: "Je krijgt een training en gaat daarna samen met je team" op pad.
 
-**Zolang de website niet zelf kan mailen** (gecontroleerd op 27 december 2026), is het formulier na de laatste knop nog
+**Het formulier op de vacaturepagina zelf** (werk.trueculture.nl; het staat aan zodra de sleutel van de maildienst in Vercel staat): naam en
+telefoonnummer, en wie wil zijn woonplaats en dagen per week. Geen cv, geen e-mailadres. De site mailt de sollicitatie direct naar
+info@trueculture.nl en bewaart haar zelf niet; alleen dat er een sollicitatie was, met de herkomst, telt mee in de cijfers. "Je sollicitatie is
+binnen" klopt dus op het moment dat iemand het leest, en de 24 uur gaan dan in. Lukt het versturen niet, dan zegt de pagina dat
+en staat er een appje klaar met wat iemand heeft ingevuld.
+
+**Zolang trueculture.nl niet zelf kan mailen** (gecontroleerd op 27 december 2026), is het formulier daar na de laatste knop nog
 niet verstuurd. De bezoeker ziet dan "Nog één tik" en "Je gegevens staan klaar, maar zijn nog niet verstuurd. Stuur ze
 naar ons door en we bellen je binnen 24 uur", met knoppen voor WhatsApp en e-mail. De belofte van 24 uur geldt dus vanaf
 het moment dat de gegevens bij het bedrijf binnen zijn. Een tekst die het formulier noemt, moet in allebei de gevallen

@@ -6,10 +6,10 @@ import { campaignPage, pathOf, regions, roles, settings, variantContent, variant
 import { DEFAULTS, SHARE, renderIndex, selfCheck } from '../site/lib/render.js';
 import { checkPost, checkSettings, checkVariant } from '../scripts/check-content.mjs';
 import { contentHash, pgJsonbText } from '../scripts/pgjson.mjs';
-import { REPLY_CODE, WEEK_FORM, buildSite, handout, linksSql, nowCalled, publicLink, shortLinks } from '../scripts/content.mjs';
+import { REPLY_CODE, buildSite, handout, linksSql, nowCalled, publicLink, shortLinks } from '../scripts/content.mjs';
 import { posts } from '../content/posts.mjs';
 import { esc, teamPage } from '../scripts/teampagina.mjs';
-import { weekMail } from '../scripts/weekmail.mjs';
+import { pointsSql, weekMail } from '../scripts/weekmail.mjs';
 
 test('every vacancy text passes the content rules', () => {
   for (const role of roles) for (const key of variantKeys) assert.deepEqual(checkVariant(variantContent(role, key)), [], `${role.slug} ${key}`);
@@ -441,15 +441,43 @@ test('the words under a shared link say what the work is, and follow the content
   assert.deepEqual(checkVariant(withText(variantContent(roles[0], controlKey), SHARE.about)).filter((problem) => !problem.startsWith('lengte:')), []);
 });
 
-test('the weekly mail holds the approved texts in full, in the order of the week, and lines to fill in', () => {
-  const team = 'https://voorbeeld.nl/team';
-  const { subject, html } = weekMail({ week: '1', team, selection: ['li-post-09-start@2027-01-07', 'li-profiel-3@2027-01-04', 'li-job-promotor-groningen-2@2027-01-05'] });
-  assert.equal(subject, 'Vragen van kandidaten (week 1)');
-  const read = html.replace(/<br>|<\/(p|li|h2)>/g, '\n').replace(/<li>/g, '- ').replace(/<[^>]+>/g, '');
-  const lines = new Set(read.split('\n').map((l) => l.replace(/^- /, '').trim()));
+const WEEK = { week: 1, team: 'https://voorbeeld.nl/team', stand: 'Vorige week bekeken 40 mensen de vacature.', zelf: 'Ik test een kortere pagina.' };
+const readable = (html) => html.replace(/<br>|<\/(p|li|h2|h3)>/g, '\n').replace(/<li[^>]*>/g, '- ').replace(/<[^>]+>/g, '');
+
+test('the weekly mail starts with what the company has to do, and says it when there is nothing', () => {
+  const ask = (n) => Array.from({ length: n }, (_, i) => ({ vraag: `Vraag ${i + 1}?`, bij_ja: `Doe ${i + 1}` }));
+  const quiet = weekMail(WEEK);
+  assert.equal(quiet.subject, 'Recruitment week 1: niets nodig');
+  assert.match(quiet.html, /Ik heb deze week niets van jullie nodig/);
+  assert.doesNotMatch(quiet.html, /<ol>|De teksten van deze week|undefined|null/);
+  const one = weekMail({ ...WEEK, nodig: ask(1) });
+  assert.equal(one.subject, 'Recruitment week 1: 1 punt voor jullie');
+  const { subject, html } = weekMail({ ...WEEK, nodig: ask(2), teksten: ['li-post-09-start@2027-01-07'] });
+  assert.equal(subject, 'Recruitment week 1: 2 punten voor jullie');
+  assert.match(html, /<ol><li[^>]*>Vraag 1\?<\/li><li[^>]*>Vraag 2\?<\/li><\/ol>/);
+  // No answer is not a yes, and only the company's own mailbox counts (see the run-book).
+  assert.match(html, /met het nummer en ja, nee of gedaan.+Krijg ik geen antwoord, dan doe ik er niets mee/);
+  assert.match(html, /Antwoord vanuit info@trueculture\.nl: wat van een ander adres komt, voer ik niet uit/);
+  // What the company has to read fits on one or two screens of a telephone; the texts to copy stand below it.
+  const top = readable(html.slice(0, html.indexOf('De teksten van deze week')));
+  assert.ok(top.split(/\s+/).length < 190, `${top.split(/\s+/).length} woorden`);
+  assert.match(top, /Hoeveel mensen appten of belden er, en hoeveel mensen namen jullie aan\? Een schatting is genoeg/);
+  assert.match(top, /Zet er geen namen of nummers in/);
+  assert.doesNotMatch(weekMail({ ...WEEK, getallen: false }).html, /Twee getallen/);
+  // What the agent does with a yes is for the agent: it is remembered with the point, not mailed.
+  assert.doesNotMatch(html, /Doe 1/);
+  assert.match(pointsSql({ week: 1, nodig: ask(1) }), /'agent\.nodig', \$nodig\$\{"week":1,"punten":\[\{"nr":1,"vraag":"Vraag 1\?","bij_ja":"Doe 1","antwoord":null\}\]\}\$nodig\$::jsonb\).+settings\.value \|\| excluded\.value/);
+  assert.throws(() => weekMail({ ...WEEK, nodig: ask(4) }), /Hooguit 3 punten/);
+  assert.throws(() => weekMail({ ...WEEK, nodig: [{ vraag: 'Mag het?' }] }), /bij_ja/);
+  assert.throws(() => weekMail({ ...WEEK, stand: '' }), /"stand" ontbreekt/);
+  assert.throws(() => weekMail({ ...WEEK, zelf: 'a'.repeat(500) }), /te lang/);
+  assert.throws(() => weekMail({ ...WEEK, week: undefined }), /weeknummer/);
+});
+
+test('the weekly mail holds the texts of the week in full, in the order of the week', () => {
+  const { html } = weekMail({ ...WEEK, teksten: ['li-post-09-start@2027-01-07', 'li-profiel-3@2027-01-04', 'li-job-promotor-groningen-2@2027-01-05'] });
+  const lines = new Set(readable(html).split('\n').map((l) => l.replace(/^- /, '').trim()));
   const content = (code) => posts.find((p) => p.code === code).content;
-  // What the team has to send back stands above the texts: below them, a telephone shows it after thirteen screens.
-  assert.ok(html.indexOf('Vul dit in en stuur het terug') < html.indexOf('<h2>Maandag 4 januari'));
   for (const text of [content('li-post-09-start').text, content('li-profiel-3').about, content('li-job-promotor-groningen-2').description]) {
     for (const line of text.split('\n').filter(Boolean)) assert.ok(lines.has(esc(line.replace(/^- /, '')).trim()), line);
   }
@@ -460,33 +488,28 @@ test('the weekly mail holds the approved texts in full, in the order of the week
   // The same vacancy with another paragraph stays on the team page, and the mail says where it is.
   assert.equal(html.split('Over True Culture Marketing<br>').length, 2);
   assert.match(html, /laatste tekst bij deze vacature op de teampagina/);
-  const order = ['Maandag 4 januari', 'Dinsdag 5 januari', 'Donderdag 7 januari'].map((day) => html.indexOf(`<h2>${day}`));
+  const order = ['Maandag 4 januari', 'Dinsdag 5 januari', 'Donderdag 7 januari'].map((day) => html.indexOf(`<h3>${day}`));
   assert.ok(order.every((at, n) => at > (order[n - 1] ?? 0)), String(order));
-  for (const line of [...WEEK_FORM.map((l) => `${l}:`), 'Zet er geen namen of nummers in.']) assert.ok(read.includes(line), line);
-  // The applications are added to the week they belong to, and as a total: otherwise the most important number is wrong.
-  assert.match(read, /Het gaat om vorige week, van maandag tot en met zondag/);
-  assert.ok(WEEK_FORM.some((l) => /^Sollicitaties, alles bij elkaar/.test(l)));
-  // The run-book leaves an answer from another address alone, so whoever answers has to know that.
-  assert.match(read, /vanuit info@trueculture\.nl: van een ander adres neem ik niets over/);
-  const quiet = weekMail({ week: '2', team, selection: [] }).html;
-  assert.match(quiet, /geen nieuwe teksten/);
-  assert.match(quiet, /Planning/, 'a text that was mailed before can still be planned for this week');
   // The fixed answers are too many for a mail: it says that they changed, not a heading with nothing under it.
-  assert.match(weekMail({ week: '2', team, selection: [`${REPLY_CODE}@2027-01-11`] }).html, /Vaste antwoorden voor WhatsApp<\/h2>\n<p>Deze zijn vernieuwd/);
-  assert.match(quiet, /Appjes:/);
+  assert.match(weekMail({ ...WEEK, teksten: [`${REPLY_CODE}@2027-01-11`] }).html, /Vaste antwoorden voor WhatsApp<\/h3>\n<p>Deze zijn vernieuwd/);
   // A message to a candidate has no day of its own: "Dinsdag 29 december: Ja: de eerste training" reads as an appointment.
-  const message = weekMail({ week: '53', team, selection: ['wa-welkom-1@2026-12-29', 'li-post-09-start@2026-12-31'] }).html;
+  const message = weekMail({ ...WEEK, teksten: ['wa-welkom-1@2026-12-29', 'li-post-09-start@2026-12-31'] }).html;
   assert.doesNotMatch(message, /29 december/);
-  assert.match(message, /<li>Donderdag 31 december: /);
-  assert.match(message, /Stuur ze als het zover is:<\/p>\n<ul><li>Ja: de eerste training<\/li><\/ul>/);
-  assert.match(message, /<h2>Ja: de eerste training<\/h2>\n<p><i>Nadat je hebt gebeld/);
-  assert.doesNotMatch(weekMail({ week: '53', team, selection: ['wa-welkom-1'] }).html, /deze week plaatsen|undefined|null/);
-  // Without a date the team does not know when, and a text that does not exist is a typing error.
+  assert.match(message, /<h3>Donderdag 31 december: /);
+  assert.match(message, /<h3>Ja: de eerste training<\/h3>\n<p><i>Nadat je hebt gebeld/);
   // Whatever a colleague puts online has a day, also a status with another subject. What goes to one candidate says where the remarks are.
   for (const { code } of posts.filter((p) => /^wa-(status|bijbaan|werkdag|doorsturen|automatisch)/.test(p.code))) {
-    assert.match(weekMail({ week: '53', team, selection: [`${code}@2026-12-29`] }).html, /deze week plaatsen:<\/p>\n<ul><li>Dinsdag 29 december: /, code);
+    assert.match(weekMail({ ...WEEK, teksten: [`${code}@2026-12-29`] }).html, /<h3>Dinsdag 29 december: /, code);
   }
-  assert.match(weekMail({ week: '53', team, selection: ['wa-afwijzing-1'] }).html, /een nee\.<\/i> Lees eerst <a href="[^"]+">de aanwijzingen op de teampagina<\/a>\./);
-  assert.throws(() => weekMail({ week: '1', team, selection: ['li-post-09-start'] }), /datum/);
-  assert.throws(() => weekMail({ week: '1', team, selection: ['bestaat-niet@2027-01-05'] }), /Onbekende post/);
+  assert.match(weekMail({ ...WEEK, teksten: ['wa-afwijzing-1'] }).html, /een nee\.<\/i> Lees eerst <a href="[^"]+">de aanwijzingen op de teampagina<\/a>\./);
+  // Without a date the team does not know when, and a text that does not exist is a typing error.
+  assert.throws(() => weekMail({ ...WEEK, teksten: ['li-post-09-start'] }), /datum/);
+  assert.throws(() => weekMail({ ...WEEK, teksten: ['bestaat-niet@2027-01-05'] }), /Onbekende post/);
+});
+
+test('an approved text that still uses an old name gets the new one on the way to the team', () => {
+  // These texts are frozen in the database: the weekly mail was called "Vragen van kandidaten" when they were approved.
+  assert.equal(nowCalled('Zet in de wekelijkse mail "Vragen van kandidaten" in welke groepen de post staat.'), 'Zet in de weekmail in welke groepen de post staat.');
+  assert.equal(nowCalled("Beantwoord daarom elke week de mail 'Vragen van kandidaten': hoeveel mensen er appten"), 'Beantwoord daarom elke week de weekmail: hoeveel mensen er appten');
+  assert.doesNotMatch(handout(posts.map((p) => p.code)), /Vragen van kandidaten/);
 });

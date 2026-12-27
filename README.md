@@ -5,7 +5,7 @@ meet wat ze opleveren, controleert elke dag of alles werkt en verbetert elke wee
 zonder minimaal drie rondes van een onafhankelijke criticus.
 
 - Vacaturesite: https://trueculture-werk.vercel.app/werk
-- Draaiboek van de agent: [`CLAUDE.md`](CLAUDE.md)
+- Draaiboek van de agent: [`CLAUDE.md`](CLAUDE.md), met een hoofdstuk per taak in [`draaiboek/`](draaiboek)
 - Wat over het bedrijf beweerd mag worden: [`content/feiten.md`](content/feiten.md)
 
 ## Hoe het werkt
@@ -18,7 +18,8 @@ zonder minimaal drie rondes van een onafhankelijke criticus.
 | Criticus | `.claude/agents/criticus.md` | De rol en de beoordelingspunten van de criticus. Elke ronde staat in `review/`. |
 | Tests | `tests/` | De inhoudsregels, de site en een echte browser op telefoonformaat. |
 
-De agent draait op een vast schema: elke dag een controle en analyse, elke maandag een verbeterronde. Wat hij
+De agent draait op een vast schema: elke dag een controle en analyse, elke maandag een verbeterronde. Hij beslist zelf en vraagt het
+bedrijf hooguit drie dingen per week, in één mail. Wat hij
 doet en besluit staat in het logboek in de database (`recruitment.runs`) en in `review/`.
 
 ## Zelf draaien
@@ -34,5 +35,5 @@ overgeslagen.
 ## Privacy
 
 Deze repository is openbaar en bevat geen sleutels en geen persoonsgegevens. De site meet anoniem (geen naam,
-e-mailadres of IP-adres) en meet niets bij browsers die vragen om niet gevolgd te worden. Gegevens van
-kandidaten komen alleen op het sollicitatieformulier van trueculture.nl terecht, niet hier.
+e-mailadres of IP-adres) en meet niets bij browsers die vragen om niet gevolgd te worden. Wat een
+kandidaat op het formulier van een vacaturepagina invult, mailt de site direct naar het bedrijf; de site en de database bewaren het niet.

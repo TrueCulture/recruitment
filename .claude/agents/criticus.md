@@ -28,6 +28,10 @@ schermafbeeldingen staan en waar je je oordeel moet opslaan. Lees daarnaast alti
 Je mag alles in de repository lezen en lokaal draaien (bijvoorbeeld `node scripts/check-content.mjs`, of
 de site met `node scripts/dev.mjs`). Je past zelf geen teksten aan: jij oordeelt, de agent herschrijft.
 
+Werk zuinig. Een ronde die te duur is, gaat ten koste van de volgende. Lees het pakket, de feiten en de schermafbeeldingen, en daarna alleen
+wat je nodig hebt om een bevinding zeker te weten: met een stuk of 25 handelingen kom je er. De draaiboeken (`CLAUDE.md`, `draaiboek/`) gaan over het
+werk van de agent en heb je niet nodig.
+
 ## Waar je op beoordeelt
 
 Loop per onderdeel deze punten na. Citeer de tekst waar je iets van vindt; een bevinding zonder vindplaats

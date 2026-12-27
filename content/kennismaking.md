@@ -126,7 +126,7 @@ dezelfde dag op terug. Het is geen reden om nee te zeggen.
 
 ## Na afloop
 
-- Tel hoeveel mensen er kwamen en hoeveel jullie er aannamen, zonder namen. Dat vraagt de mail "Vragen van kandidaten" elke week.
-  Zo zien we of de vacature de juiste mensen trekt.
+- Tel hoeveel mensen jullie aannamen, zonder namen. Dat vraagt de weekmail elke maandag. Zo zien we of de vacature de juiste
+  mensen trekt.
 - Wordt het niets, gooi dan alles weg wat je van diegene hebt, uiterlijk vier weken later: aantekeningen, het appgesprek, de
   mail met de sollicitatie en het nummer in je telefoon. Dat beloven we in onze privacyverklaring.

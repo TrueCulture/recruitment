@@ -24,7 +24,7 @@ export const settings = {
   },
   'site.apply': {
     // Does trueculture.nl ever stop working (as on 27 December 2026, when it had no DNS record): the same website
-    // is on https://trueculture-wheat.vercel.app. Change this address here and in the database (CLAUDE.md).
+    // is on https://trueculture-wheat.vercel.app. Change this address here and in the database (draaiboek/dagelijks.md).
     url: 'https://trueculture.nl/solliciteren',
     whatsapp_text: 'Hoi! Ik zag de vacature {functie} in {stad} en wil graag meer weten.',
   },

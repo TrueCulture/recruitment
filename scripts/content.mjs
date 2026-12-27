@@ -1,7 +1,7 @@
 // Turns the working copy of the texts (content/vacatures.mjs, content/posts.mjs) into what the other parts need.
 //
 //   node scripts/content.mjs fixture               tests/fixture.json: the site's content for local runs and tests
-//   node scripts/content.mjs hashes                the content hash of every variant, post and site setting, to compare with the database
+//   node scripts/content.mjs hashes [som]          the content hash of every variant, post and site setting, to compare with the database (som: one line)
 //   node scripts/content.mjs links [code...]       the short address of every link of a post, and the page it opens
 //   node scripts/content.mjs handout [code[@date]...]
 //                                                  content/klaar-om-te-plaatsen.md: the approved texts for the team, ready to copy
@@ -131,9 +131,11 @@ export function postLinks(codes = []) {
   return out;
 }
 
-/** The fixed answers for WhatsApp. Approved texts mention them by name and cannot change any more, so a new version takes over the name. */
+/** The fixed answers for WhatsApp. Approved texts mention them by name and cannot change any more, so a new version takes over the name.
+ *  The same goes for the weekly mail, which used to be called "Vragen van kandidaten". */
 export const REPLY_CODE = posts.find((p) => /^wa-antwoord-\d+$/.test(p.code)).code;
-export const nowCalled = (text) => text.replace(/\bwa-antwoord-\d+(?!-?\w)/g, REPLY_CODE);
+export const nowCalled = (text) => text.replace(/\bwa-antwoord-\d+(?!-?\w)/g, REPLY_CODE)
+  .replace(/(?:de |wekelijkse )*mail ["']Vragen van kandidaten["']/g, (found) => (found.startsWith('de ') ? 'de weekmail' : 'weekmail'));
 
 /** What a colleague answers under a post: as public as the post itself, so nothing here is left to improvise. */
 export const UNDER_POST =
@@ -145,13 +147,9 @@ export const JOB_MAIL = {
   linkedin_job: 'Solliciteren mensen via LinkedIn zelf, vul dan info@trueculture.nl in als adres voor de meldingen. Kan dat niet, zet dan in de weekmail hoeveel mensen er via LinkedIn solliciteerden.',
 };
 
-/** What a colleague counts once a week. The weekly mail and the team page ask the same, so every answer fits. The applications are
- *  a total: the agent compares it with what was recorded for that week, and only adds the difference. */
-export const WEEK_FORM = [
-  'Appjes', 'Telefoontjes', 'Sollicitaties, alles bij elkaar (formulier, WhatsApp, Indeed, LinkedIn)', 'Kennismakingen, en hoeveel mensen jullie aannamen',
-  'Waar ze de vacature zagen (poster, status, Facebook-groep, via een collega, ergens anders online)',
-  'Geplaatst of opgehangen, en waar', 'Vragen die nog niet op de pagina staan, met jullie antwoord',
-];
+/** What only the company knows. Two numbers, once a week: applications by the form, Indeed and LinkedIn are counted in the mailbox. */
+export const WEEK_NUMBERS =
+  'Hoeveel mensen appten of belden er, en hoeveel mensen namen jullie aan? Een schatting is genoeg. Weet je waar ze de vacature zagen, of kregen jullie een vraag die nog niet op de vacaturepagina staat? Zet het erbij, met jullie antwoord. Zet er geen namen of nummers in.';
 
 /** What has to be there before the LinkedIn page can be made. On its card, so it disappears from the team page once the page exists. */
 export const PAGE_MAKER = 'Maak de pagina vanaf een LinkedIn-profiel op je eigen naam. Een profiel op de naam van het bedrijf mag niet van LinkedIn, en twee profielen ook niet. Zet True Culture Marketing in je profiel bij je werk. Heb je nog geen profiel? Maak het dan nu aan en voeg een paar bekenden toe. LinkedIn laat een nieuw profiel soms een week wachten: dan schuift de rest van de planning mee.';
@@ -482,9 +480,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     // With the short addresses: a post without its link in the setting would send people to an error page.
     console.log([...postSql(args), linksSql()].join('\n'));
   } else if (command === 'hashes') {
-    for (const i of items()) console.log(`${i.item.padEnd(40)} ${i.id}  ${i.hash}`);
     // The texts of the overview page and the footer live in settings: no critic gate, so compare them too.
-    for (const [key, value] of Object.entries(settings)) console.log(`${`setting:${key}`.padEnd(40)} ${'-'.padEnd(36)}  ${contentHash(value)}`);
+    const all = [...items(), ...Object.entries(settings).map(([key, value]) => ({ item: `setting:${key}`, id: '-', hash: contentHash(value) }))];
+    // With "som": one line, to compare with the same sum in the database (draaiboek/wekelijks.md).
+    if (args[0] === 'som') console.log(`${all.length} ${createHash('md5').update(all.map((i) => `${i.item} ${i.hash}`).sort().join('\n')).digest('hex')}`);
+    else for (const i of all) console.log(`${i.item.padEnd(40)} ${i.id.padEnd(36)}  ${i.hash}`);
   } else if (command === 'links') {
     console.log(postLinks(args).join('\n'));
   } else if (command === 'handout') {

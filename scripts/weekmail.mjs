@@ -1,9 +1,11 @@
-// Makes the weekly mail to the team from the approved texts: what to post or send this week, in full, and a few lines a
-// colleague fills in by answering the mail. The texts come from content/, so the mail can never say something else than the
-// approved text. The mail only goes to the company's own address and holds nothing about candidates.
+// Makes the one mail a week to the company. It is read in a minute: how it goes, at most three points that need a yes, a no or
+// "done", two numbers only the company knows, and what the agent does by itself. Below that the approved texts the team places
+// itself this week, in full: they come from content/, so the mail can never say something else than the approved text. The
+// mail only goes to the company's own address and holds nothing about candidates.
 //
-//   node scripts/weekmail.mjs <weeknummer> <adres van de teampagina> [<code@datum>...]    -> the subject, then the mail as HTML
-import { WEEK_FORM, dutchDate, fileLink } from './content.mjs';
+//   node scripts/weekmail.mjs <week.json> <adres van de teampagina>    -> the subject, the mail as HTML, and the SQL that remembers the points
+import { readFileSync } from 'node:fs';
+import { WEEK_NUMBERS, dutchDate, fileLink } from './content.mjs';
 import { entry, esc } from './teampagina.mjs';
 
 /** A text as mail: every paragraph and every line stays where it is, a list becomes a list, an address a link. A long address
@@ -26,7 +28,30 @@ const quote = (html) => `<blockquote style="margin:6px 0 16px;padding:0 0 0 12px
 /** What goes to one candidate has no day of its own: "Dinsdag 29 december: Ja: de eerste training" reads as an appointment. */
 const TO_CANDIDATE = /^wa-(?!status|bijbaan|werkdag|doorsturen|automatisch)/;
 
-export function weekMail({ week, team, selection }) {
+/** What does not fit here belongs in the log: nobody reads a long mail. */
+const MOST = { points: 3, text: 420, point: 420 };
+
+function checkWeek({ week, stand, zelf, nodig = [] }) {
+  if (!/^\d+$/.test(String(week ?? ''))) throw new Error('Geef het weeknummer mee ("week").');
+  for (const [name, text] of [['stand', stand], ['zelf', zelf]]) {
+    if (!text?.trim()) throw new Error(`"${name}" ontbreekt.`);
+    if (text.length > MOST.text) throw new Error(`"${name}" is te lang (${text.length} tekens, hooguit ${MOST.text}): zet de rest in het logboek.`);
+  }
+  if (nodig.length > MOST.points) throw new Error(`Hooguit ${MOST.points} punten: kies wat deze week het meeste oplevert, en zet de rest in "wachtrij".`);
+  for (const { vraag, bij_ja: then } of nodig) {
+    if (!vraag?.trim() || !then?.trim()) throw new Error('Elk punt heeft een "vraag" en een "bij_ja": wie het antwoord leest, weet anders niet wat er dan gebeurt.');
+    if (vraag.length > MOST.point) throw new Error(`Dit punt is te lang (${vraag.length} tekens, hooguit ${MOST.point}): ${vraag.slice(0, 60)}...`);
+  }
+}
+
+/** Remembers what was asked, for the run that reads the answer. What waits for a later week ("wachtrij") stays as it is. */
+export const pointsSql = ({ week, nodig = [] }) => {
+  const value = { week: Number(week), punten: nodig.map(({ vraag, bij_ja }, i) => ({ nr: i + 1, vraag, bij_ja, antwoord: null })) };
+  return `insert into recruitment.settings (key, value) values ('agent.nodig', $nodig$${JSON.stringify(value)}$nodig$::jsonb) on conflict (key) do update set value = recruitment.settings.value || excluded.value, updated_at = now();`;
+};
+
+export function weekMail({ week, team, stand, zelf, nodig = [], getallen = true, teksten: selection = [] }) {
+  checkWeek({ week, stand, zelf, nodig });
   const all = selection.map((e) => entry(...e.split('@')));
   const personal = all.filter((i) => TO_CANDIDATE.test(i.code)), items = all.filter((i) => !personal.includes(i));
   const undated = items.filter((i) => !/^\d{4}-\d{2}-\d{2}$/.test(i.date ?? ''));
@@ -38,7 +63,7 @@ export function weekMail({ week, team, selection }) {
   const second = (c) => c.label?.startsWith('Dezelfde tekst');
   const inMail = (value) => value.replace('kopieer dan de laatste tekst hieronder', 'neem dan de laatste tekst bij deze vacature op de teampagina');
   const block = (i) => [
-    `<h2>${personal.includes(i) ? '' : `${day(i)}: `}${esc(i.plan)}</h2>`,
+    `<h3>${personal.includes(i) ? '' : `${day(i)}: `}${esc(i.plan)}</h3>`,
     i.answers && !i.copies.length && '<p>Deze zijn vernieuwd. Ze staan al op de teampagina: kies daar een vraag en kopieer het antwoord.</p>',
     personal.includes(i) && i.copies.length && i.when && `<p><i>${esc(i.when)}</i>${i.notes ? ` Lees eerst <a href="${esc(team)}">de aanwijzingen op de teampagina</a>.` : ''}</p>`,
     i.facts.length && i.when && `<p><b>Eerst regelen:</b> ${esc(i.when)}</p>`,
@@ -47,23 +72,31 @@ export function weekMail({ week, team, selection }) {
     i.print && `<p><b>Printen:</b> <a href="${i.print}">open de pdf</a></p>`,
     ...i.copies.filter((c) => !second(c)).map((c) => `<p><b>${esc(c.label)}</b>${c.when ? `<br><i>${esc(c.when)}</i>` : ''}</p>\n${quote(asHtml(c.text))}`),
   ].filter(Boolean).join('\n');
-  const list = (intro, lines) => (lines.length ? `<p>${intro}</p>\n<ul>${lines.map((line) => `<li>${esc(line)}</li>`).join('')}</ul>\n` : '');
+  const texts = [...items, ...personal];
+  const points = nodig.length === 1 ? '1 punt' : `${nodig.length} punten`;
   return {
-    subject: `Vragen van kandidaten (week ${week})`,
+    subject: `Recruitment week ${week}: ${nodig.length ? `${points} voor jullie` : 'niets nodig'}`,
     html: `<p>Hoi,</p>
-${all.length ? `${list('Dit kunnen jullie deze week plaatsen:', items.map((i) => `${day(i)}: ${i.plan}`))}${list('Deze berichten voor kandidaten zijn nieuw of aangepast. Stuur ze als het zover is:', personal.map((i) => i.plan))}<p>De teksten staan onderaan deze mail. Kopieer ze het liefst van <a href="${esc(team)}">de teampagina</a>. Daar staan ook de aanwijzingen die erbij horen: lees die eerst.` : `<p>Er zijn deze week geen nieuwe teksten.`} ${all.length ? 'Wat er nog meer gepland staat, zie je daar' : `Wat er gepland staat, zie je op <a href="${esc(team)}">de teampagina</a>`} onder "Planning".</p>
-<h2>Vul dit in en stuur het terug</h2>
-<p>Het gaat om vorige week, van maandag tot en met zondag. Antwoord op deze mail, het liefst vandaag. In je eigen woorden mag ook, en een ruwe telling is genoeg. Zet er geen namen of nummers in.</p>
-<p>Zo zie ik wat de vacature oplevert, en met jullie antwoorden vul ik de vacaturepagina aan. Antwoord wel vanuit info@trueculture.nl: van een ander adres neem ik niets over.</p>
-<p>${WEEK_FORM.map((line) => `${esc(line)}:`).join('<br><br>')}</p>
-${[...items, ...personal].map(block).join('\n')}
-<p>Groet,<br>de recruitment agent</p>`,
+<p>${esc(stand)}</p>
+${nodig.length ? `<h2>Wat ik van jullie nodig heb</h2>
+<ol>${nodig.map(({ vraag }) => `<li style="margin-bottom:8px">${esc(vraag)}</li>`).join('')}</ol>
+<p>Antwoord op deze mail met het nummer en ja, nee of gedaan. Bijvoorbeeld: ${nodig.length > 1 ? '"1 gedaan, 2 ja"' : '"1 ja"'}. Krijg ik geen antwoord, dan doe ik er niets mee.</p>` : '<p><b>Ik heb deze week niets van jullie nodig.</b></p>'}
+${getallen ? `<h2>Twee getallen over vorige week</h2>
+<p>${esc(WEEK_NUMBERS)}</p>
+` : ''}<h2>Wat ik zelf doe</h2>
+<p>${esc(zelf)}</p>
+<p>Antwoord vanuit info@trueculture.nl: wat van een ander adres komt, voer ik niet uit. Alle teksten en de planning staan op <a href="${esc(team)}">de teampagina</a>.</p>
+${texts.length ? `<h2>De teksten van deze week</h2>
+<p>Kopieer ze het liefst van <a href="${esc(team)}">de teampagina</a>: daar staan ook de aanwijzingen die erbij horen.</p>
+${texts.map(block).join('\n')}
+` : ''}<p>Groet,<br>de recruitment agent</p>`,
   };
 }
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
-  const [week, team, ...selection] = process.argv.slice(2);
-  if (!/^\d+$/.test(week ?? '') || !/^https:\/\//.test(team ?? '')) throw new Error('Gebruik: node scripts/weekmail.mjs <weeknummer> <adres van de teampagina> [<code@datum>...]');
-  const { subject, html } = weekMail({ week, team, selection });
-  console.log(`${subject}\n\n${html}`);
+  const [path, team] = process.argv.slice(2);
+  if (!path || !/^https:\/\//.test(team ?? '')) throw new Error('Gebruik: node scripts/weekmail.mjs <week.json> <adres van de teampagina>');
+  const week = JSON.parse(readFileSync(path, 'utf8'));
+  const { subject, html } = weekMail({ ...week, team });
+  console.log(`ONDERWERP\n${subject}\n\nMAIL\n${html}\n\nSQL\n${pointsSql(week)}`);
 }

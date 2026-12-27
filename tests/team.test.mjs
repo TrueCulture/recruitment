@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { posts } from '../content/posts.mjs';
-import { ANSWER_SPOT, REPLY_CODE, WEEK_FORM, publicLink } from '../scripts/content.mjs';
+import { ANSWER_SPOT, REPLY_CODE, publicLink } from '../scripts/content.mjs';
 import { teamPage } from '../scripts/teampagina.mjs';
 
 let chromium;
@@ -480,13 +480,15 @@ test('the page says from which account a post goes, also when the card about the
   await close();
 });
 
-test('once a week the page asks the same as the weekly mail, and says from which address it counts', options, async () => {
-  const { page, copied, close } = await open();
-  await copy(page.locator('#weekmail'));
-  assert.equal(await copied(), `${WEEK_FORM.map((line) => `${line}: `).join('\n')}\n\nZet er geen namen of nummers in.`);
-  assert.match(await page.locator('#weekmail').textContent(), /over de week ervoor.+van een ander adres neemt de agent niets over/);
+test('the page says what the weekly mail asks, and from which address an answer counts', options, async () => {
+  const { page, close } = await open();
+  const week = await page.locator('#weekmail').textContent();
+  assert.match(week, /"Recruitment week \.\.\."\. Er staan hooguit drie punten in.+het nummer en ja, nee of gedaan/);
+  assert.match(week, /hoeveel mensen er appten of belden, en hoeveel jullie er aannamen\. Een schatting is genoeg/);
+  assert.match(week, /wat van een ander adres komt, voert de agent niet uit\. Zet er geen namen of nummers van kandidaten in/);
   // Many remarks on the page say "geef het door aan de agent". The top of the page says how, in a way the run-book follows up.
-  assert.match(await page.locator('header').textContent(), /doorgeven aan de recruitment agent\? Zet dat in een antwoord op de laatste mail "Vragen van kandidaten", in het postvak info@trueculture\.nl/);
+  assert.match(await page.locator('header').textContent(), /doorgeven aan de recruitment agent\? Zet dat in een antwoord op de laatste weekmail \("Recruitment week \.\.\."\), in het postvak info@trueculture\.nl/);
+  assert.doesNotMatch(await page.locator('body').innerText(), /Vragen van kandidaten/);
   await close();
 });
 
