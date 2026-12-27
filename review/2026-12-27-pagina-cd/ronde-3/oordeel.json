@@ -1,0 +1,79 @@
+{
+  "round": 3,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "variant:promotor:C",
+      "content_hash": "3a642d8d9bea3f854f16369161c73e63",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Kan zo live: elke bewering staat in feiten.md, ronde 2 is opgelost en niets is slechter dan wat er nu staat. Wat nog ontbreekt, moet van het bedrijf komen.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "sections[1].body[1] (Wat je verdient)",
+          "problem": "\"bij 4 nieuwe klanten op een dag is dat €320\" mist \"bijvoorbeeld\". Mag mee met een volgende versie: niet vóór de uitrol, geen ronde 4. Op trueculture.nl staat nu: \"Bijvoorbeeld: bij 4 klanten op een dag zit je op €320.\" (volgens de opdracht gelezen op 27 december 2026; ik kon het zelf niet nalezen). Zonder dat woord wringt de zin een beetje met de regel eronder, \"Je uurloon hangt af van je leeftijd\": zit het uurloon in de €320, dan kan het bedrag niet voor iedereen gelijk zijn. Het kan om drie redenen wachten. (1) Dezelfde zin staat nu live in A en B, dus C en D maken het niet erger. (2) De zin komt van het bedrijf, en direct ervoor staat al dat het geen vast bedrag is en van je resultaat afhangt. (3) Zodra het bedrijf zegt of het uurloon erin zit, verandert deze zin toch. Dan is het één nieuwe versie in plaats van twee.",
+          "fix": "Volgende versie: \"Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat bijvoorbeeld €320.\" Staat klaar in tmp-criticus/voorstel-volgende-versie.diff: alleen in pagePay, niet in payText, want die tekst zit ook in vier goedgekeurde vacatures. C telt dan 697 woorden en D 698 (de grens is 700); check-content en alle 84 tests slagen. Neem het woord ook mee in de volgende versie van de acht posts en berichten met dit voorbeeld. Het goedkoopste moment is zolang de nieuwe test nog geen bezoekers heeft: dan mag je beide versies tegelijk vervangen."
+        },
+        {
+          "severity": "minor",
+          "where": "sections[0].body[0] en sections[7].items[1].a en items[2].a",
+          "problem": "Twee zinnen zijn lastig voor wie Nederlands leert: \"dan help je diegene om klant te worden\" en \"Op wat voor plekken je aan de slag gaat\". \"Diegene\" is schrijftaal en \"aan de slag gaan\" is een uitdrukking. Live staat het ook zo, en de bedoeling blijft duidelijk.",
+          "fix": "Volgende versie: \"Wil iemand klant worden, dan help je daarbij.\" en \"Op wat voor plekken je werkt en waar je team verzamelt, vertellen we je in het eerste gesprek, aan de telefoon.\" Getoetst met check-content: samen met \"bijvoorbeeld\" telt C dan 694 woorden en D 695. De eerste zin staat ook in de vacatures en de vaste antwoorden, dus doe die bij hun volgende versie mee. Niet in een patch."
+        },
+        {
+          "severity": "minor",
+          "where": "hele pagina op een telefoon, tegenover live",
+          "problem": "Ik vond geen punt waarop C slechter is dan live. In het eerste scherm staan de knoppen in A, B, C en D op dezelfde plek, op acht telefoonmaten. Tijdens het scrollen is er steeds een knop of de balk in beeld, met hooguit 24 px ertussen, net als nu. Beter is dat de twijfel in de tekst nu eindigt in woorden die je kunt aantikken: bij het uurloon, de plekken, wat realistisch is en de werktijden. De pagina wordt ongeveer 2% langer. De vraag \"Heb ik een cv nodig?\" is weg, maar dat je geen cv nodig hebt, staat nog op vier plekken, ook direct onder de grote knop.",
+          "fix": "Geen actie nodig."
+        },
+        {
+          "severity": "minor",
+          "where": "stand van ronde 2",
+          "problem": "Alles wat is overgenomen, is echt opgelost: de 24 uur in het slotblok, \"het eerste telefoongesprek\", \"Je kunt €300+ op een dag verdienen\", welke gegevens je appt en \"Laat ons weten hoeveel dagen\". Met wat niet is overgenomen ben ik het eens. Door de twee nieuwe feiten vervallen wel twee redenen: die voor \"bijvoorbeeld\" (zie boven) en die voor de privacyzin.",
+          "fix": "Zet de privacyzin nu in de voettekst: zie site.md, bevinding 1. Dat verandert geen hash."
+        },
+        {
+          "severity": "minor",
+          "where": "hele pagina, idee voor een latere test",
+          "problem": "De pagina herhaalt zich. Met de antwoorden meegeteld staat er acht keer \"vast uurloon\", acht keer dat niet iedereen ja zegt en zeven keer het eerste gesprek. Op een telefoon van 390 px breed is ze 8.216 px lang, ruim twaalf schermen. Onder de grens van 700 woorden is ook bijna geen ruimte meer.",
+          "fix": "Geen actie nu. Idee voor de backlog: voeg \"Wat je doet\" en \"Zo ziet je werkdag eruit\" samen, en test of dan meer bezoekers tot de helft lezen en contact zoeken."
+        }
+      ]
+    },
+    {
+      "item": "variant:promotor:D",
+      "content_hash": "671a6be37961fcde1076083c17f89409",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Kan zo live: D verschilt alleen waar de hypothese dat zegt, de regel onder de knop is waar, en niets is slechter dan in B, dat nu live staat.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "gedeeld met variant:promotor:C",
+          "problem": "De punten bij C gelden ook hier, ook \"bijvoorbeeld €320\": mee met een volgende versie, niet vóór de uitrol en geen ronde 4.",
+          "fix": "Zie C. Met dat woord erbij telt D 698 woorden."
+        },
+        {
+          "severity": "minor",
+          "where": "het klaargezette appje (whatsapp_text)",
+          "problem": "Wie meteen op de grote knop tikt, stuurt alleen: \"Hoi! Ik zag de vacature Promotor in Groningen en wil graag meer weten.\" Naam, woonplaats en dagen staan er niet in, dus de 24 uur gaan dan nog niet in. De pagina belooft dat ook niet: onder de knop staat \"Je bericht staat al klaar. Geen cv nodig.\" Het risico zit erna. Een klik op appen kost minder moeite dan een sollicitatie, en de test telt ze even zwaar.",
+          "fix": "Geen actie vóór de uitrol: wa-antwoord-2 vraagt al om naam, woonplaats en dagen. Leg bij de uitslag de appjes en sollicitaties uit de weekmail naast de kliks, voordat je D de nieuwe controle maakt."
+        },
+        {
+          "severity": "minor",
+          "where": "verschillen met C en met B",
+          "problem": "Alleen lead_contact, hero.whatsapp, hero.cta_note en closing.text verschillen van C, en dat past bij de hypothese. Tegenover B is van die vier alleen de regel onder de knop anders: \"Je bericht staat al klaar. Geen cv nodig.\" Dat is waar, want de knop opent WhatsApp met de tekst erin, en het maakt de drempel lager.",
+          "fix": "Geen actie nodig."
+        }
+      ]
+    }
+  ],
+  "overall": "Beide versies kunnen live: ze zijn eerlijk over het werk en het loon, en op geen punt slechter dan wat er nu staat. Het grootste risico zit na de klik: wie in D op de grote knop tikt, stuurt een appje zonder gegevens, en hoe snel het team antwoordt, is nog niet bekend. De grootste kans zijn de antwoorden die nog bij het bedrijf liggen (uurloon in de €320, werktijden, leeftijd): die halen de laatste twijfels weg.",
+  "questions_for_company": [
+    "Zit het vaste uurloon in de €320 van het voorbeeld? Deze vraag staat al uit. Met het antwoord kan de zin in één keer goed, met \"bijvoorbeeld\" erbij.",
+    "Wat doen jullie met het nummer en de berichten van iemand die alleen iets vraagt, en hoe lang bewaren jullie die? Het stuk uit de privacyverklaring dat ik kreeg, gaat over wie solliciteert.",
+    "Wanneer is iemands Nederlands goed genoeg? De pagina zegt: \"Je spreekt goed Nederlands\". Iemand met Nederlands als tweede taal weet dan niet of hij kan solliciteren. Met jullie antwoord kan daar een zin bij.",
+    "Hoe snel antwoorden jullie op een appje? Deze vraag staat al uit. In D is appen de hoofdweg, dus daar telt het antwoord het zwaarst."
+  ]
+}
