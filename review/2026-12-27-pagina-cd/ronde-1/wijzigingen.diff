@@ -1,0 +1,210 @@
+diff --git a/CLAUDE.md b/CLAUDE.md
+index 8417182..ce2ed6b 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -147,6 +147,7 @@ node scripts/content.mjs handout <code[@datum]>...  # content/klaar-om-te-plaats
+ node scripts/teampagina.mjs <map> <code[@datum]>...  # de teampagina: dezelfde teksten met kopieerknoppen (zie "Teampagina")
+ node scripts/weekmail.mjs <week> <adres teampagina> <code@datum>...   # de weekmail: onderwerp en tekst, met het invulblok
+ node scripts/visuals.mjs [<map> <code>...]       # de beelden bij de posts, de poster en het logo en de omslag voor LinkedIn
++node scripts/visuals.mjs site/public/werk/_ deelbeeld   # het beeld bij een gedeelde link; hoort bij de site
+ node scripts/content.mjs variant-sql C           # SQL die variant C als concept in de database zet
+ node scripts/content.mjs structure-sql           # SQL voor functies, pagina's en experiment (nieuw is concept)
+ node scripts/content.mjs settings-sql            # SQL voor de site-instellingen; staat meteen live, dus eerst de criticus
+@@ -302,6 +303,12 @@ Schrijf de hypothese zo dat hij fout kan zijn: "Als X, dan nemen meer bezoekers
+ De kop "€300+ per dag" en de uitleg eronder zijn een keuze van het bedrijf. Test dus geen versie zonder die kop of
+ zonder die uitleg; wat je wel kunt testen, is wat erachter of eronder komt, de volgorde en de manier van contact.
+ 
++Wie een link naar een vacature doorstuurt, stuurt een beeld en een zin mee. Het beeld (`site/public/werk/_/deelbeeld-<woorden>.jpg`)
++heeft de kop van de pagina met de uitleg eronder, de zin zegt wat je doet. Beide staan in `SHARE` in `site/lib/render.js`. Verandert
++de kop of de uitleg op de pagina, pas dan ook `SHARE` aan en maak het beeld opnieuw; `npm test` weigert een beeld dat iets anders
++zegt dan de pagina. De woorden bepalen de naam van het bestand, want WhatsApp en Facebook bewaren een beeld dat al is gedeeld.
++Komt er een functie bij met een andere kop, geef die dan een eigen beeld.
++
+ ## Een nieuwe variant
+ 
+ Een variant is de controle plus een paar benoemde wijzigingen. Zo kan een test nooit meer veranderen dan de
+@@ -322,7 +329,16 @@ hypothese zegt.
+ Een uitdager verschilt alleen waar zijn hypothese dat zegt. Kleine verbeteringen aan de controle die daar
+ los van staan (de ideeën van het soort `page` in de backlog) neem je er dus niet ongemerkt in mee: maak er
+ tussen twee tests een nieuwe controle van (nieuwe letter, eigen criticus-rondes, daarna
+-`control: true`), of noem ze uitdrukkelijk in de hypothese van de uitdager.
++`control: true`), of noem ze uitdrukkelijk in de hypothese van de uitdager. Heeft de lopende test nog geen
++bezoekers, dan mag je beide varianten op dezelfde manier vervangen. Doe het in één opdracht, dan ziet een bezoeker altijd een
++pagina (`db/tests/gate_and_rules.sql`, stap 36, bewijst deze volgorde):
++```sql
++select recruitment.close_experiment('<lopende test>', '<oude controle>', '<waarom>');
++update recruitment.variants set status = 'retired' where role_slug = 'promotor' and key = '<oude controle>';
++update recruitment.variants set status = 'live' where role_slug = 'promotor' and key = '<nieuwe controle>';
++update recruitment.variants set status = 'live' where role_slug = 'promotor' and key = '<nieuwe uitdager>';
++select recruitment.start_experiment('<nieuwe test>');
++```
+ 
+ De pagina's zijn per provincie (Groningen, Friesland, Drenthe): dat is het werkgebied dat het bedrijf noemt. Het
+ kantoor is in Groningen. Een pagina voor een plaats maak je pas als het bedrijf heeft bevestigd dat het team daar op
+@@ -428,8 +444,8 @@ wijzigt. `tests/fixture.json` zijn de huidige teksten en wordt door `npm test` z
+ | Kanaal | Wat er klaarstaat | Wat nodig is om zelf te plaatsen |
+ | --- | --- | --- |
+ | Eigen vacaturepagina's | Staan live; Google kan ze vinden via de sitemap en de vacaturegegevens op elke pagina. | Niets. |
+-| Indeed | Drie vacatureteksten (`indeed-*`), klaar om te plaatsen, plus een feed op `/werk/feed/indeed.xml` die uit staat (aanzetten: instelling `site.feeds` op `{"indeed": true}` in `recruitment.settings`, pas als de vacatures geplaatst mogen worden). | Inloggen in het werkgeversaccount: dat heeft het bedrijf, de agent niet. Indeed heeft geen koppeling om gratis vacatures te plaatsen. Plaatsen gaat in het account zelf, via een browser op de computer van het bedrijf als de sessie die heeft; anders plakt het team de teksten. Vraagt Indeed om welk product of welke dienst het gaat, leg dat dan aan het bedrijf voor (vraag 12): het bedrijf noemt het liever niet. |
+-| LinkedIn | Bedrijfsprofiel met logo en omslag, vier posts met beeld (`node scripts/visuals.mjs` maakt de beelden in `content/beelden/`), berichtsjablonen en één gratis vacature. | Een bedrijfspagina (aangemaakt vanaf een persoonlijk profiel) en een koppeling of browser om te plaatsen. Berichten en uitnodigingen aan personen verstuurt een collega zelf, met de hand, vanaf het eigen profiel: LinkedIn staat geautomatiseerd versturen niet toe. Jij levert de tekst en zegt wie in aanmerking komt (regio en het signaal dat iemand openstaat voor werk; nooit foto, naam of leeftijd). |
++| Indeed | Drie vacatureteksten (`indeed-*`), klaar om te plaatsen, plus een feed op `/werk/feed/indeed.xml` die uit staat (aanzetten: instelling `site.feeds` op `{"indeed": true}` in `recruitment.settings`, pas als de vacatures geplaatst mogen worden). | Inloggen in het werkgeversaccount: dat heeft het bedrijf, de agent niet. Indeed heeft geen koppeling om gratis vacatures te plaatsen. Plaatsen gaat in het account zelf, via een browser op de computer van het bedrijf als de sessie die heeft; anders plakt het team de teksten. Vraagt Indeed om welk product of welke dienst het gaat, leg dat dan aan het bedrijf voor (vraag 12): het bedrijf noemt het liever niet. Een vacature wordt pas zichtbaar als Indeed het account en de vacature heeft gecontroleerd: volgens Indeed meestal binnen 24 tot 48 uur, en er komt een mail als hij online staat. Vraagt Indeed in een mail om een document of een telefoontje, geef dat dan dezelfde dag door aan het team. |
++| LinkedIn | Bedrijfsprofiel met logo en omslag, vier posts met beeld (`node scripts/visuals.mjs` maakt de beelden in `content/beelden/`), berichtsjablonen en één gratis vacature. | Een bedrijfspagina en een koppeling of browser om te plaatsen. Een collega maakt de pagina vanaf een profiel op de eigen naam: een profiel op bedrijfsnaam mag niet van LinkedIn en kan worden geblokkeerd. Dat profiel heeft een paar contacten nodig en True Culture Marketing als huidig werk; een nieuw profiel moet volgens LinkedIn één tot zeven dagen wachten. De gratis vacature hoort bij de bedrijfspagina en komt van zo'n eigen profiel. Berichten en uitnodigingen aan personen verstuurt een collega zelf, met de hand, vanaf het eigen profiel: LinkedIn staat geautomatiseerd versturen niet toe. Jij levert de tekst en zegt wie in aanmerking komt (regio en het signaal dat iemand openstaat voor werk; nooit foto, naam of leeftijd). |
+ | WhatsApp en telefoon | Vaste antwoorden (`wa-antwoord-2`), een bericht na een gemiste oproep, een bevestiging en herinnering voor de kennismaking (`wa-afspraak-1`, `wa-herinnering-1`), een automatisch antwoord en een voicemailtekst voor als niemand kan antwoorden (`wa-automatisch-1`) en het belleidraad `content/belscript.md` voor het eerste gesprek. | Niets: het team antwoordt en belt zelf, en stelt het automatische antwoord één keer in. Het belleidraad heeft geen poort in de database: leg een wijziging daarin wel aan de criticus voor. |
+ | Collega's en eigen kring | Een beeld voor een status of verhaal (`wa-status-1`), een tekst om door te sturen (`wa-doorsturen-1`), een post voor Facebook-groepen (`fb-groep-1`) en een A4-poster met QR-code (`poster-1`, ook als pdf). Alle vier hebben een eigen code in de link. | Niets: een collega plaatst, stuurt door of hangt op. Een beloning voor wie iemand aandraagt, noem je pas als het bedrijf die heeft. |
+ | E-mail aan het team | Het slotbericht van elke run wordt gemaild. Nieuwe vacatures en posts mail je ook los, met de volledige tekst, alleen naar het eigen adres van het bedrijf. | De Gmail-koppeling (staat in alle taken). Verstuur nooit een e-mail aan een kandidaat of iemand anders. |
+diff --git a/content/vacatures.mjs b/content/vacatures.mjs
+index 0a17e72..6b31fd3 100644
+--- a/content/vacatures.mjs
++++ b/content/vacatures.mjs
+@@ -72,7 +72,7 @@ const steps = {
+   kicker: 'Solliciteren',
+   heading: 'Zo ga je aan de slag',
+   items: [
+-    { title: 'Solliciteer, app of bel', text: 'Solliciteren duurt 2 minuten en kan zonder cv. Je vult je naam, telefoonnummer, e-mailadres, woonplaats en het aantal dagen per week in. Liever eerst een vraag stellen? App of bel ons.' },
++    { title: 'Solliciteer, app of bel', text: 'Solliciteren duurt 2 minuten en kan zonder cv. Je vult je naam, telefoonnummer, e-mailadres, woonplaats en het aantal dagen per week in. Liever appen of bellen? Geef dan je naam, je woonplaats en het aantal dagen per week door.' },
+     // The 24 hours are promised to who applied, counted from the moment the details have reached the company.
+     { title: 'Het eerste gesprek', text: 'Zodra we je sollicitatie hebben, bellen we je binnen 24 uur. We vertellen hoe het werk eruitziet, op wat voor plekken je komt en wat je verdient. Je kunt al je vragen stellen.' },
+     { title: 'Kennismaken', text: 'We spreken af en kijken samen of het werk bij je past. Eerlijk en zonder verplichtingen.' },
+@@ -120,16 +120,17 @@ const questions = {
+   },
+   where: {
+     q: 'Waar ga ik werken?',
+-    a: 'Op verschillende locaties in {stad}, altijd met je team. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je aan de slag gaat en waar je team verzamelt, vertellen we je in het eerste gesprek.',
++    a: 'Op verschillende locaties in {stad}, altijd met je team. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je aan de slag gaat en waar je team verzamelt, vertellen we je in het eerste gesprek. Wil je het nu al weten? App of bel ons.',
+   },
+   sideJob: {
+     q: 'Kan ik dit als bijbaan doen?',
+     a: 'Ja, ook naast je studie of een andere baan. Geef in je sollicitatie aan hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past.',
+   },
++  // The doubt behind the headline: does it work out like that every day? A plain no, and then what is certain.
++  daily: { q: 'Verdien ik elke dag hetzelfde?', a: 'Nee. Je vaste uurloon krijg je altijd, maar je provisie hangt af van je resultaat. €300+ per dag is dus geen vast bedrag. Wil je weten wat voor jou realistisch is? App of bel ons, dan rekenen we het samen uit.' },
+   employed: { q: 'Krijg ik een vast uurloon?', a: 'Ja. Je bent in loondienst en krijgt een vast uurloon, ook op een dag waarop niemand ja zegt. Daarbovenop kun je provisie en een bonus krijgen: die hangen af van je resultaat. Hoe hoog je uurloon is, hangt af van je leeftijd: bel of app ons, dan vertellen we wat het voor jou is.' },
+   clients: { q: 'Voor welke opdrachtgevers werk ik?', a: 'We werken voor verschillende opdrachtgevers. Welke projecten er nu lopen, hoor je in het eerste gesprek.' },
+   no: { q: 'Wat als mensen nee zeggen?', a: 'Dat hoort erbij. Je leert om een nee niet persoonlijk op te vatten en je team houdt je scherp en gemotiveerd.' },
+-  cv: { q: 'Heb ik een cv nodig?', a: 'Nee. Je vult je naam, telefoonnummer, e-mailadres en woonplaats in en geeft aan hoeveel dagen per week je beschikbaar bent. De rest bespreken we in het eerste gesprek.' },
+   speed: { q: 'Hoe snel hoor ik iets?', a: 'Zodra we je sollicitatie hebben, bellen we je binnen 24 uur op het nummer dat je hebt opgegeven.' },
+ };
+ 
+@@ -200,7 +201,7 @@ function basePage(role) {
+       {
+         type: 'faq',
+         heading: 'Goed om te weten',
+-        items: ['experience', 'work', 'where', 'employed', 'no', 'sideJob', 'clients', 'cv', 'speed'].map((name) => questions[name]),
++        items: ['experience', 'work', 'where', 'daily', 'employed', 'no', 'sideJob', 'clients', 'speed'].map((name) => questions[name]),
+         note: 'Staat je vraag er niet tussen, bijvoorbeeld over werktijden of wanneer je wordt uitbetaald? App of bel ons, of stel hem in het eerste gesprek. Je zit nergens aan vast.',
+       },
+     ],
+@@ -209,32 +210,33 @@ function basePage(role) {
+ }
+ 
+ /**
+- * The variants. Each one is the control page (A) with the changes listed here, written as
++ * The variants. Each one is the control page with the changes listed here, written as
+  * "place on the page": new value, for example 'hero.h1' or 'sections[4].items'. Keeping a variant to the
+  * few places that belong to its hypothesis is what makes a test readable: a difference in results can
+  * then only come from those places.
+  *
+  * The company chose the headline "€300+ per dag" (27 December 2026), so every variant opens with it.
+  *
+- * Experiment 2 (grote-knop-appen-vs-formulier): the goal of a page is contact, and the form, a message and a
+- * call count the same. Which of them should be the large yellow button? A: the form, with messaging and calling
+- * directly under it. B: messaging, with the form and calling directly under it. The rest of the page is the
+- * same. (Experiment 1 was about the old texts and was stopped before it had visitors.)
++ * The test (grote-knop-appen-vs-formulier-2): the goal of a page is contact, and the form, a message and a call
++ * count the same. Which of them should be the large yellow button? C: the form, with messaging and calling
++ * directly under it. D: messaging, with the form and calling directly under it. The rest of the page is the
++ * same. (A and B were the same test on an earlier text. On 27 December 2026, before there was a visitor, C and D
++ * took their place: more places on the page where a doubt ends in a message or a call.)
+  */
+ export const variants = {
+-  A: {
++  C: {
+     control: true,
+-    experiment: 'grote-knop-appen-vs-formulier',
++    experiment: 'grote-knop-appen-vs-formulier-2',
+     hypothesis: 'Controle: de grote gele knop opent het sollicitatieformulier; appen en bellen staan er direct onder.',
+     changes: () => ({}),
+   },
+-  B: {
+-    experiment: 'grote-knop-appen-vs-formulier',
++  D: {
++    experiment: 'grote-knop-appen-vs-formulier-2',
+     hypothesis: 'Als de grote gele knop een appje start in plaats van het formulier te openen, nemen meer bezoekers contact op (formulier, appen of bellen), omdat een appje minder moeite kost dan een formulier. De gele knop in de bovenbalk en de tekst bij de knoppen gaan mee. Het formulier en bellen staan er steeds direct onder.',
+     changes: () => ({
+       lead_contact: 'app',
+       'hero.whatsapp': 'Stuur ons een appje',
+-      'hero.cta_note': 'Vraag wat je wilt weten. Een cv is niet nodig.',
++      'hero.cta_note': 'Je bericht staat al klaar. Geen cv nodig.',
+       // "Binnen 24 uur" is promised to who applies, not to who sends a message.
+       'closing.text': 'Stuur ons een appje en vraag wat je wilt weten. Of solliciteer in 2 minuten, zonder cv: dan bellen we je binnen 24 uur.',
+     }),
+@@ -260,9 +262,9 @@ export const variantKeys = Object.keys(variants);
+ export const hypothesisOf = (key) => variants[key].hypothesis;
+ 
+ export const experiment = {
+-  slug: 'grote-knop-appen-vs-formulier',
+-  name: 'De grote knop: het formulier (A) tegenover een appje (B)',
+-  hypothesis: variants.B.hypothesis,
++  slug: 'grote-knop-appen-vs-formulier-2',
++  name: 'De grote knop: het formulier (C) tegenover een appje (D)',
++  hypothesis: variants.D.hypothesis,
+   // Applying, a message and a call count the same (content/feiten.md, "Contact").
+   metric: 'contact_rate',
+ };
+diff --git a/db/tests/gate_and_rules.sql b/db/tests/gate_and_rules.sql
+index 4dfe2a3..d30b302 100644
+--- a/db/tests/gate_and_rules.sql
++++ b/db/tests/gate_and_rules.sql
+@@ -19,6 +19,7 @@
+ -- EXPECT {"30_week": {"visitors": 800, "read_half": 0, "apply_clicks": 112, "apply_click_rate": 14, "whatsapp_clicks": 0, "contact_clicks": 112, "contact_rate": 14, "applications": 1, "overview_visitors": 0, "overview_to_vacancy": 0, "overview_apply_clicks": 0, "overview_contact_clicks": 0}}
+ -- EXPECT {"31_next_test": {"decision": "wait", "arms": [{"key": "T2", "control": true, "visitors": 0}, {"key": "T3", "control": false, "visitors": 0}]}}
+ -- EXPECT {"35_application_outside_the_site": {"recorded": ["recorded", "duplicate", "recorded"], "post": 3, "goal_went_up_by": 2, "no_page": true}}
++-- EXPECT {"36_new_control": {"next_to_the_old_one": "blocked", "first_test": "stopped", "decision": "wait", "live": [{"key": "T5", "control": true}, {"key": "T6", "control": false}], "page_shows": ["T5", "T6"], "visitors": 0}}
+ -- EXPECT {"32_contact_counts_form_message_and_call": 5, "33_form_metric_counts_the_form_only": 2, "34_contact_goal": 14.4}
+ do $$
+ declare
+@@ -29,9 +30,14 @@ declare
+   v_p uuid := gen_random_uuid();
+   v_ex uuid;
+   v_ex2 uuid;
++  v_ex3 uuid;
++  v_d uuid := gen_random_uuid();
++  v_e uuid := gen_random_uuid();
+   c jsonb := '{"hero":{"h1":"Test","intro":"Test"},"sections":[],"facts":[],"seo":{}}'::jsonb;
+   c2 jsonb := '{"hero":{"h1":"Test twee","intro":"Test"},"sections":[],"facts":[],"seo":{}}'::jsonb;
+   c3 jsonb := '{"hero":{"h1":"Test drie","intro":"Test"},"sections":[],"facts":[],"seo":{}}'::jsonb;
++  c5 jsonb := '{"hero":{"h1":"Test vijf","intro":"Test"},"sections":[],"facts":[],"seo":{}}'::jsonb;
++  c6 jsonb := '{"hero":{"h1":"Test zes","intro":"Test"},"sections":[],"facts":[],"seo":{}}'::jsonb;
+   pc jsonb := '{"title":"Test"}'::jsonb;
+   d jsonb;
+   page text := (select l.slug from recruitment.landings l where l.role_slug = 'deur-aan-deur' order by l.slug limit 1);
+@@ -229,5 +235,29 @@ begin
+     'goal_went_up_by', (select (g ->> 'value')::numeric from jsonb_array_elements(recruitment.goal_progress()) g where g ->> 'metric' like 'applications%' limit 1) - (d ->> 'value')::numeric,
+     'no_page', (select bool_and(e.landing_slug is null and e.variant_id is null and e.visitor is null) from recruitment.events e where e.meta ->> 'ref' like 'zz-mail-1%')));
+ 
++  -- A better text for both arms between two tests: the running test closes, and in the same statement block the old
++  -- control retires and the new pair goes live, so a visitor always gets a page. The new test starts counting at zero.
++  d := recruitment.close_experiment('zz-test-2', 'T2', 'nieuwe tekst voor beide varianten');
++  insert into recruitment.experiments (slug, name, hypothesis, metric) values ('zz-test-3', 'Test', 'Test', 'contact_rate') returning id into v_ex3;
++  insert into recruitment.variants (id, role_slug, key, experiment_id, hypothesis, content, is_control) values
++    (v_d, 'deur-aan-deur', 'T5', v_ex3, 'test', c5, true), (v_e, 'deur-aan-deur', 'T6', v_ex3, 'test', c6, false);
++  insert into recruitment.critic_reviews (item_type, item_id, round, content_hash, score, verdict, summary, findings, reviewer)
++  select 'variant', v.id, g, v.content_hash, 9, 'approve', 't', '[]', 'test' from recruitment.variants v, generate_series(1, 3) g where v.id in (v_d, v_e);
++  begin
++    update recruitment.variants set status = 'live' where id = v_d;
++    res := res || jsonb_build_object('36_new_control', jsonb_build_object('next_to_the_old_one', 'ALLOWED'));
++  exception when unique_violation then res := res || jsonb_build_object('36_new_control', jsonb_build_object('next_to_the_old_one', 'blocked'));
++  end;
++  update recruitment.variants set status = 'retired' where id = v_b;
++  update recruitment.variants set status = 'live' where id = v_d;
++  update recruitment.variants set status = 'live' where id = v_e;
++  d := recruitment.start_experiment('zz-test-3');
++  res := jsonb_set(res, '{36_new_control}', (res -> '36_new_control') || jsonb_build_object(
++    'first_test', (select x.status from recruitment.experiments x where x.id = v_ex2),
++    'decision', d -> 'decision',
++    'live', (select jsonb_agg(jsonb_build_object('key', v.key, 'control', v.is_control) order by v.key) from recruitment.variants v where v.role_slug = 'deur-aan-deur' and v.status = 'live'),
++    'page_shows', (select jsonb_agg(v ->> 'key' order by v ->> 'key') from jsonb_array_elements(public.rec_site() -> 'variants') v where v ->> 'role_slug' = 'deur-aan-deur'),
++    'visitors', (select sum((r ->> 'visitors')::int) from jsonb_array_elements(d -> 'report') r)));
++
+   raise exception 'TESTRESULT %', res;
+ end $$;

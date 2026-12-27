@@ -128,8 +128,24 @@ function callButton({ settings, pos, label, round = false, size = '' }) {
 function passOn({ site, landing, role, origin }) {
   const code = Object.keys(site.settings?.['site.links'] ?? {}).find((name) => name.startsWith('deel-') && shortLink(site, `/${name}`)?.startsWith(`/werk/${landing.slug}?`));
   if (!code) return '';
-  const message = `Is dit iets voor jou? ${role.job_title} in ${landing.city}, als bijbaan of fulltime: ${origin}/${code}`;
+  // Whose vacancy it is stands in the message itself: a bare link with an amount in the preview looks like a scam.
+  const message = `Is dit iets voor jou? ${role.job_title} bij ${settingsOf(site).company.short} in ${landing.city}, als bijbaan of fulltime: ${origin}/${code}`;
   return `<p class="pass">Ken je iemand die dit leuk vindt? <a href="${esc(`https://wa.me/?text=${encodeURIComponent(message)}`)}" target="_blank" rel="noopener">${ICON.whatsapp}Stuur het door via WhatsApp</a></p>`;
+}
+
+/**
+ * "App of bel ons" in a text or an answer can be tapped: the word starts a message or a call. On a wide screen there
+ * is no bar at the bottom, so the question that makes someone hesitate would otherwise end without a button in view.
+ * "ons" belongs to the second link: more to tap, and a screen reader does not say it twice. The number is written out on
+ * a wide screen only, as on the buttons: there you dial it on your phone.
+ */
+function talkLinks(html, { settings, whatsapp, pos }) {
+  const { phone, phone_display: number } = settings.company;
+  const link = (words) =>
+    /app/i.test(words)
+      ? `<a class="nb" href="${esc(whatsapp)}" target="_blank" rel="noopener" data-t="wa_click" data-pos="${pos}" aria-label="App ons via WhatsApp">${words}</a>`
+      : `<a class="nb" href="tel:${esc(phone)}" data-t="wa_click" data-pos="bel-${pos}" aria-label="Bel ons: ${esc(number)}">${words}<span class="num"> (${esc(number)})</span></a>`;
+  return html.replace(/\b(app|bel) of ((?:app|bel) ons)\b/gi, (_, first, second) => `${link(first)} of ${link(second)}`);
 }
 
 /** The vacancy text as plain HTML, used for search engines and the Indeed feed. */
@@ -248,17 +264,18 @@ const eyebrowHtml = (text) => {
 };
 
 export const measureNotice = (company) =>
-  `We meten hoe deze pagina's worden gebruikt, zodat we ze kunnen verbeteren: welke pagina je bekijkt, hoe ver je leest, op welke knoppen en vragen je klikt, of je een telefoon of computer gebruikt en via welke link je kwam. Je ziet één van de versies van een pagina die we met elkaar vergelijken. Daarvoor plaatsen we twee cookies: één met een willekeurig nummer (90 dagen) en één die onthoudt via welke link je kwam (tot je de browser sluit). In die meting staat geen naam, e-mailadres of IP-adres, en er zijn geen advertentie- of volgcookies van andere partijen. Vraagt je browser om niet gevolgd te worden, dan meten we niets en plaatsen we geen cookies. Je kunt de meting ook zelf uitzetten met de link hieronder: dan onthouden we alleen die keuze, in één cookie (1 jaar). We bewaren deze metingen 12 maanden. Solliciteer je, dan geven we aan het sollicitatieformulier door via welke pagina, versie en link je kwam. Op deze pagina's vul je geen gegevens in: dat doe je pas op het sollicitatieformulier van ${company.short || company.name}. App of bel je ons, dan zien we je telefoonnummer. Vragen over deze meting? Mail of app ons.`;
+  `We meten hoe deze pagina's worden gebruikt, zodat we ze kunnen verbeteren: welke pagina je bekijkt, hoe ver je leest, op welke knoppen, links en vragen je klikt, of je een telefoon of computer gebruikt en via welke link je kwam. Je ziet één van de versies van een pagina die we met elkaar vergelijken. Daarvoor plaatsen we twee cookies: één met een willekeurig nummer (90 dagen) en één die onthoudt via welke link je kwam (tot je de browser sluit). In die meting staat geen naam, e-mailadres of IP-adres, en er zijn geen advertentie- of volgcookies van andere partijen. Vraagt je browser om niet gevolgd te worden, dan meten we niets en plaatsen we geen cookies. Je kunt de meting ook zelf uitzetten met de link hieronder: dan onthouden we alleen die keuze, in één cookie (1 jaar). We bewaren deze metingen 12 maanden. Solliciteer je, dan geven we aan het sollicitatieformulier door via welke pagina, versie en link je kwam. Op deze pagina's vul je geen gegevens in: dat doe je pas op het sollicitatieformulier van ${company.short || company.name}. App of bel je ons, dan zien we je telefoonnummer. Wat we met de gegevens van je sollicitatie doen, staat in onze privacyverklaring. Vragen over deze meting? Mail of app ons.`;
 
 function footer(settings) {
   const c = settings.company;
+  const privacy = `${esc(websiteOf(settings))}/privacy`;
   return `<footer><div class="wrap">
 <div class="cols">
 <div><strong>${esc(c.name)}</strong><p>${esc(c.tagline)}</p></div>
 <div><strong>Contact</strong><p><a href="mailto:${esc(c.email)}">${esc(c.email)}</a><br><a href="tel:${esc(c.phone)}" data-t="wa_click" data-pos="bel-footer">${esc(c.phone_display)}</a></p></div>
-<div><strong>Meer weten</strong><p><a href="/werk">Alle vacatures</a><br><a href="${esc(websiteOf(settings))}">Website van ${esc(c.short || c.name)}</a><br><a href="${esc(websiteOf(settings))}/privacy">Privacyverklaring</a></p></div>
+<div><strong>Meer weten</strong><p><a href="/werk">Alle vacatures</a><br><a href="${esc(websiteOf(settings))}">Website van ${esc(c.short || c.name)}</a><br><a href="${privacy}">Privacyverklaring</a></p></div>
 </div>
-<p class="fine">${body(measureNotice(c))}</p>
+<p class="fine">${body(measureNotice(c)).replace('privacyverklaring', `<a href="${privacy}">$&</a>`)}</p>
 <p class="fine"><a href="/werk/niet-meten" rel="nofollow">Zet de meting uit</a></p>
 <p class="fine">© ${new Date().getFullYear()} ${esc(c.name)}</p>
 </div></footer>`;
@@ -297,6 +314,7 @@ export function renderLanding({ site, landing, role, variant, attribution, origi
   const appFirst = content.lead_contact === 'app';
   const applySmall = (pos) => `<a class="btn btn-ghost" href="${esc(apply)}" data-t="cta_click" data-pos="${pos}">${ICON.pencil}Solliciteer</a>`;
   const lead = (pos, cls = 'btn-primary', extra = '') => (appFirst ? appButton({ whatsapp, pos, label: hero.whatsapp, cls, extra }) : applyButton(pos, `btn ${cls}`, extra));
+  const linked = (html, pos) => talkLinks(html, { settings, whatsapp, pos });
   const others = (pos) => `<div class="talk">${appFirst ? applySmall(pos) : appButton({ whatsapp, pos, label: hero.whatsapp })}${callButton({ settings, pos, label: hero.call })}</div>`;
   /** The three ways to get in touch, the same at the top, halfway and (without the note) at the bottom of the page. */
   const contact = (pos, cls, place = '', extra = '') =>
@@ -327,7 +345,7 @@ ${contact('mid', 'btn-dark', 'mid')}
       const box = section.style === 'box';
       blocks.push(`<section class="${[afterLists ? 'dark2' : '', box ? 'boxed' : ''].filter(Boolean).join(' ')}"><div class="wrap">${box ? '<div class="box">' : ''}
 <h2>${esc(section.heading)}</h2>
-<div class="prose sub">${(section.body ?? []).map((p) => `<p>${body(p)}</p>`).join('')}</div>
+<div class="prose sub">${(section.body ?? []).map((p) => `<p>${linked(body(p), 'text')}</p>`).join('')}</div>
 ${box ? '</div>' : ''}</div></section>`);
     } else if (section.type === 'steps') {
       blocks.push(`<section${steps++ % 2 ? ' class="dark2"' : ''}><div class="wrap">
@@ -341,9 +359,9 @@ ${section.intro ? `<p class="sub">${esc(section.intro)}</p>` : ''}
 <p class="kicker">Veelgestelde vragen</p>
 <h2>${esc(section.heading)}</h2>
 <div class="faq">${(section.items ?? [])
-        .map((f, n) => `<details data-q="${n + 1}"><summary>${esc(f.q)}</summary><p>${body(f.a)}</p></details>`)
+        .map((f, n) => `<details data-q="${n + 1}"><summary>${esc(f.q)}</summary><p>${linked(body(f.a), 'faq')}</p></details>`)
         .join('')}</div>
-${section.note ? `<p class="faq-note">${esc(section.note)}</p>` : ''}
+${section.note ? `<p class="faq-note">${linked(esc(section.note), 'faq')}</p>` : ''}
 </div></section>`);
     }
   }

@@ -114,6 +114,8 @@ test('pay is told in full: the fixed wage always, commission never on its own, a
     ['Je krijgt een vast uurloon, en provisie. Samen is dat €320: het hangt af van je resultaat, bij 4 nieuwe klanten op een dag.', /zegt dat het uurloon erin zit/],
     ['Je krijgt een vast uurloon, met provisie erbovenop.\n\nEen gezellig team.\n\nZo verdien je €300+ op een dag. Het hangt af van je resultaat.', /in dezelfde alinea de provisie/],
     ['Wat je verdient, hangt af van je resultaat: €1.600 per week.', /bedrag €1\.600/], ['Je leeftijd bepaalt of je kunt solliciteren.', /leeftijd/], ['Een gegarandeerd inkomen', /gegarandeerd/],
+    // Whether the wage is paid during the training is not known, so no text may promise it.
+    ['Je vaste uurloon krijg je altijd.', /tijdens de training/], ['Je vaste uurloon krijg je ook tijdens de training.', /tijdens de training/], ['Tijdens je training word je betaald.', /tijdens de training/],
   ];
   for (const [text, why] of refused) assert.match(checkVariant(withText(base, text)).join('\n'), why, text);
   for (const text of ['Een vast uurloon, met provisie erbovenop.', 'Met een vast uurloon plus provisie kun je op een dag €300+ verdienen. Hoeveel het wordt, hangt af van je resultaat.', 'Vast uurloon plus provisie. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is het €320.', 'Je uurloon hangt af van je leeftijd.', 'Een bonus als je je doel haalt.']) {

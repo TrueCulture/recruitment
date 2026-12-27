@@ -13,7 +13,8 @@ const NINETY_DAYS = 60 * 60 * 24 * 90;
 const ONE_YEAR = 60 * 60 * 24 * 365;
 const EVENTS = new Set(['view', 'scroll50', 'cta_click', 'wa_click', 'faq_open', 'nav_click']);
 const SEARCH_ENGINES = new Set(['google', 'bing', 'duckduckgo']);
-const AD_CLICKS = { gclid: 'google', fbclid: 'meta', ttclid: 'tiktok', li_fat_id: 'linkedin' };
+// Codes that networks put behind the link in an ad. Not `fbclid`: Facebook and Instagram put that behind every link.
+const AD_CLICKS = { gclid: 'google', ttclid: 'tiktok', li_fat_id: 'linkedin' };
 
 /** The address this request came in on. */
 function originOf(req) {
@@ -72,11 +73,16 @@ function attributionOf(url, cookies, req, ownHost) {
   for (const [param, network] of Object.entries(AD_CLICKS)) {
     if (q.has(param)) return { fresh: true, source: network, medium: 'paid', campaign: '', content: '' };
   }
+  const referrer = sourceFromReferrer(req.headers.referer, ownHost);
+  if (q.has('fbclid')) {
+    // Without a referrer the app of Instagram still names itself.
+    const instagram = referrer?.source === 'instagram' || /Instagram/.test(req.headers['user-agent'] ?? '');
+    return { fresh: true, source: instagram ? 'instagram' : 'facebook', medium: 'referral', campaign: '', content: '' };
+  }
   if (cookies[SOURCE_COOKIE]) {
     const [source, medium, campaign, content] = cookies[SOURCE_COOKIE].split('|').map((part) => cleanTag(part));
     if (source) return { fresh: false, source, medium, campaign, content };
   }
-  const referrer = sourceFromReferrer(req.headers.referer, ownHost);
   if (referrer) {
     return { fresh: true, source: referrer.source, medium: SEARCH_ENGINES.has(referrer.source) ? 'organic' : 'referral', campaign: '', content: '' };
   }

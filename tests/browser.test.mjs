@@ -335,7 +335,7 @@ test('at the bottom a visitor can forward the vacancy: easy to tap, on one line,
     // On a wide screen the question and the link stand on one line: then their middles are level.
     if (width > 800) assert.ok(Math.abs((await page.locator('.pass').evaluate((p) => { const r = document.createRange(); r.selectNode(p.firstChild); const b = r.getBoundingClientRect(); return b.y + b.height / 2; })) - (box.y + box.height / 2)) <= 1);
     const text = new URL(await share.getAttribute('href')).searchParams.get('text');
-    assert.match(text, /^Is dit iets voor jou\? Promotor in Friesland, als bijbaan of fulltime: https?:\/\/[^ ]+\/deel-friesland$/);
+    assert.match(text, /^Is dit iets voor jou\? Promotor bij True Culture in Friesland, als bijbaan of fulltime: https?:\/\/[^ ]+\/deel-friesland$/);
     await context.close();
   }
 });
@@ -370,4 +370,30 @@ test('the contact buttons on the overview keep their text on one line', { skip: 
     assert.deepEqual(heights, [56, 56, 56], `${width}px wide`);
     await context.close();
   }));
+});
+
+test('"App of bel ons" in a text or an answer starts a message or a call, and counts as contact', { skip: !chromium }, async () => {
+  for (const [viewport, agent] of [[{ width: 1280, height: 800 }, DESKTOP], [{ width: 390, height: 664 }, PHONE]]) {
+    const { context, page } = await open(viewport, agent);
+    await fetch(`${base}/__events`, { method: 'DELETE' });
+    await page.locator('summary', { hasText: 'Waar ga ik werken?' }).click();
+    // The box about pay, an answer, and the line under the questions: the places where someone hesitates.
+    for (const [place, pos] of [['.box', 'text'], ['details[open]', 'faq'], ['.faq-note', 'faq']]) {
+      const [app, call] = [page.locator(`${place} a[data-pos="${pos}"]`), page.locator(`${place} a[data-pos="bel-${pos}"]`)];
+      assert.match(await app.getAttribute('href'), /^https:\/\/wa\.me\/\d+\?text=Hoi/, place);
+      assert.match(await call.getAttribute('href'), /^tel:\+31\d+$/, place);
+      // Two short words next to each other: large enough to tap, and never on top of each other.
+      const [a, b] = [await app.boundingBox(), await call.boundingBox()];
+      for (const box of [a, b]) assert.ok(box.height >= 24 && box.width >= 24, `${place}: ${Math.round(box.width)}x${Math.round(box.height)}`);
+      assert.ok(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y, `${place}: apart`);
+      // "ons" belongs to the second link, and on a wide screen the number is written out: there you dial it on your phone.
+      assert.match(await page.locator(`${place} a[data-pos$="${pos}"]`).last().innerText(), / ons/, place);
+      assert.equal(await call.locator('.num').isVisible(), viewport.width > 800, `${place}: the number`);
+    }
+    await page.locator('details[open] a[data-pos="faq"]').click();
+    await page.locator('details[open] a[data-pos="bel-faq"]').click();
+    for (let i = 0; i < 40 && (await events()).filter((e) => e.e === 'wa_click').length < 2; i++) await new Promise((resolve) => setTimeout(resolve, 50));
+    assert.deepEqual((await events()).filter((e) => e.e === 'wa_click').map((e) => e.m.pos), ['faq', 'bel-faq']);
+    await context.close();
+  }
 });

@@ -1,0 +1,122 @@
+{
+  "round": 2,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "variant:promotor:C",
+      "content_hash": "449f6cc4ff7432bd850db09b914793c7",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Kan zo de deur uit: elke bewering staat in feiten.md, de harde fout uit ronde 1 is weg en direct onder de kop staat hoe het met het loon zit. Er blijven alleen kleine punten over.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "closing.text en hero.cta_note, tegenover sections[6].items[1].text (stap 2)",
+          "problem": "De belofte van 24 uur is niet overal even precies. Stap 2 en de vraag \"Hoe snel hoor ik iets?\" zeggen: \"Zodra we je gegevens hebben, bellen we je binnen 24 uur.\" Het slotblok en de regel onder de grote knop zeggen alleen \"We bellen je binnen 24 uur.\" Die regel staat ook nog recht boven \"App ons\" en \"Bel ons\", terwijl niet bekend is hoe snel iemand antwoord krijgt die alleen iets vraagt. Volgens feiten.md gaan de 24 uur in als de gegevens binnen zijn, en moet een tekst over het formulier ook kloppen zolang de website niet zelf mailt. In de posts was ditzelfde punt een grote bevinding; daar is het opgelost. Hier weegt het lichter: het bedrijf heeft de belofte zelf gepubliceerd, de voorwaarde staat twee keer op de pagina, en het laatste scherm van het formulier zegt volgens feiten.md dat de gegevens nog niet verstuurd zijn.",
+          "fix": "Slotblok van C, zoals D het al doet: \"Solliciteer in 2 minuten, zonder cv of motivatiebrief: dan bellen we je binnen 24 uur. Liever eerst een vraag stellen? App of bel ons.\" Eén woord erbij, C komt op 699. Zit in de patch (tmp-criticus/voorstel.diff in de kopie van deze ronde; alleen C en D veranderen erdoor). De regel onder de knop zou ik laten staan. \"Geen cv nodig. We bellen je binnen 24 uur na je sollicitatie.\" is preciezer, maar wordt op elke telefoon twee regels (21 tot 24 px meer, gemeten van 320 tot 412 px breed), op de plek waar ruimte het meest telt. Zodra trueculture.nl zelf mailt, is het verschil weg."
+        },
+        {
+          "severity": "minor",
+          "where": "sections[0].body[2] en sections[7].items[2].a (de vraag \"Waar ga ik werken?\")",
+          "problem": "\"Het eerste gesprek\" staat zeven keer op de pagina. Dat je dan wordt gebeld, staat alleen in stap 2 en in een antwoord dat je eerst moet openklappen. Wie de woorden voor het eerst leest, onder \"Over de functie\", denkt aan een sollicitatiegesprek op kantoor. En \"Dat is een telefoontje.\" kan iemand die Nederlands leert ook lezen als een klein toestel.",
+          "fix": "Over de functie: \"Op wat voor plekken je mensen aanspreekt en welke projecten er nu lopen, vertellen we je in het eerste telefoongesprek. Je zit dan nog nergens aan vast.\" De vraag: \"Op wat voor plekken je aan de slag gaat en waar je team verzamelt, vertellen we je in het eerste gesprek, aan de telefoon. Wil je het nu al weten? App of bel ons.\" De pagina wordt er niet langer van. Zit in de patch."
+        },
+        {
+          "severity": "minor",
+          "where": "sections[1].body[1] (Wat je verdient)",
+          "problem": "\"Op een dag kun je €300+ verdienen\" kan ook \"ooit\" betekenen. Ik vermoed dat een vertaalapp er \"one day\" van maakt; dat heb ik niet kunnen testen.",
+          "fix": "\"Je kunt €300+ op een dag verdienen, maar dat is geen vast bedrag.\" Evenveel woorden en niet sterker. Let op: verander dit niet in payText zelf. Die tekst zit ook in vier goedgekeurde vacatures (indeed-promotor-groningen, indeed-promotor-friesland, indeed-promotor-drenthe en li-job-promotor-groningen); hun hash verandert dan mee en geen test merkt dat. De patch past daarom alleen de pagina aan. Neem de zin in die vier, in wa-antwoord-2 en in wa-doorsturen-1 mee bij hun volgende versie."
+        },
+        {
+          "severity": "minor",
+          "where": "sections[7].items[8].a (de vraag \"Hoe snel hoor ik iets?\")",
+          "problem": "\"Dat geldt ook als je ze hebt geappt.\": wie alleen dit antwoord opent, weet niet welke gegevens dat zijn, en in het klaargezette appje staan ze niet. De redenering achter de zin klopt volgens mij: de website van het bedrijf belooft het zelf, met een knop voor WhatsApp. Maar in feiten.md staat die bron onder \"Zolang de website niet zelf kan mailen\". Gaat de website mailen, dan verdwijnt dat stuk en heeft deze zin geen bron meer.",
+          "fix": "\"Zodra we je gegevens hebben, bellen we je binnen 24 uur. Dat geldt ook als je ze appt: je naam, je woonplaats en hoeveel dagen per week je kunt werken.\" Zit in de patch. Zet daarnaast in feiten.md, onder \"Solliciteren\" bij punt 2: \"De 24 uur gelden ook voor wie zijn gegevens appt (laatste scherm van het formulier op trueculture.nl, 27 december 2026: 'Stuur ze naar ons door en we bellen je binnen 24 uur', met een knop voor WhatsApp).\""
+        },
+        {
+          "severity": "minor",
+          "where": "site/lib/render.js (talkLinks) en site/assets/styles.css",
+          "problem": "De links \"App\" en \"bel\" werken. In Chromium heb ik ze alle tien per versie getikt op een telefoonscherm en geklikt op een breed scherm: steeds het goede doel, steeds geteld op de goede plek. Van 320 tot 1280 px breed raken ze elkaar nergens (28 tot 37 px breed, 30 tot 35 px hoog, 51 tot 55 px van midden tot midden). Drie dingen kunnen beter. Een schermlezer krijgt \"App ons via WhatsApp of Bel ons: +31 6 42787443 ons\", met een los \"ons\" erachter. Op een computer staat het nummer er niet bij, terwijl \"bel\" daar zonder belprogramma niets doet en wel als contact telt. En met het toetsenbord loopt de rand om de link over de woorden ernaast.",
+          "fix": "In de patch: \"ons\" hoort bij de tweede link (61 tot 71 px breed in plaats van 28 tot 31), op een breed scherm staat er \"App of bel ons (+31 6 42787443)\", en de rand blijft binnen de link. De browsertest kijkt mee. Doe dit voordat C en D live gaan: daarna zijn de kliks van ervoor en erna niet meer te vergelijken."
+        },
+        {
+          "severity": "minor",
+          "where": "sections[7].items[6].a (de vraag \"Kan ik dit als bijbaan doen?\")",
+          "problem": "\"Geef in je sollicitatie aan hoeveel dagen per week je beschikbaar bent\" past alleen bij het formulier. Wie appt of belt, kan denken dat hij alsnog moet solliciteren.",
+          "fix": "\"Ja, ook naast je studie of een andere baan. Laat ons weten hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past.\" Zit in de patch."
+        },
+        {
+          "severity": "minor",
+          "where": "sections[1].body[1] en body[2] (€320 en je leeftijd)",
+          "problem": "\"Bij 4 nieuwe klanten op een dag is dat €320\" staat vlak boven \"Je uurloon hangt af van je leeftijd.\" Zit het uurloon in de €320, dan kan dat bedrag niet voor iedereen kloppen. De zin is van het bedrijf zelf en de vraag staat al bij het bedrijf uit. Daarom houdt dit niets tegen.",
+          "fix": "Wacht op het antwoord. Blijft dat uit, dan is dit de veilige vorm: \"bij 4 nieuwe klanten op een dag is dat bijvoorbeeld €320\". Maak dan van \"Je werkt nooit alleen en je krijgt coaching.\" de zin \"Je werkt nooit alleen en krijgt coaching.\", anders komt D boven de 700 woorden. Getoetst, niet in de patch. Ook hier geldt: niet in payText zelf."
+        },
+        {
+          "severity": "minor",
+          "where": "scripts/check-content.mjs, regel 60",
+          "problem": "De nieuwe regel weigert \"Je vaste uurloon krijg je altijd\", maar laat \"Je vaste uurloon krijg je ook tijdens de training\" door. Dat is precies het feit dat niet bekend is.",
+          "fix": "In de patch: de regel weigert ook een zin met \"tijdens de training\" samen met \"uurloon\" of \"betaald\", met drie proefzinnen in tests/content.test.mjs. Bevestigt het bedrijf dat de training wordt betaald, haal de regel dan weg."
+        },
+        {
+          "severity": "minor",
+          "where": "voettekst, measureNotice in site/lib/render.js",
+          "problem": "De uitleg klopt met wat ik heb gemeten: twee cookies (90 dagen, en tot je de browser sluit). Wie in zijn browser vraagt om niet gevolgd te worden, krijgt geen cookie en wordt niet gemeten. Wie de meting uitzet, raakt die twee cookies kwijt en houdt alleen het cookie met die keuze (1 jaar). Eén ding is veranderd: stap 1 vraagt nu om je naam, woonplaats en dagen te appen, en de voettekst noemt bij appen alleen je telefoonnummer. Of de privacyverklaring op trueculture.nl ook over appjes gaat, kon ik niet lezen.",
+          "fix": "Laat het bedrijf de privacyverklaring nalezen op appjes van kandidaten, hoe lang die bewaard worden, en de cookies van werk.trueculture.nl. Staat dat erin, zet dan na \"dan zien we je telefoonnummer.\": \"In onze privacyverklaring staat wat we met je gegevens doen.\" Getoetst, maar niet in de patch: het moet eerst kloppen."
+        },
+        {
+          "severity": "minor",
+          "where": "taal, kleine punten (mag blijven staan)",
+          "problem": "Hardop gelezen loopt de pagina goed: 128 zinnen van gemiddeld 8,5 woord, waarvan 11 langer dan 17 woorden. Op twee plekken kan iemand met Nederlands als tweede taal haperen: \"Wat je wel meeneemt: energie, ...\" klinkt als spullen, en \"van een van onze opdrachtgevers\" staat er drie keer. De langste zin is \"Aan het eind van de dag kijk je met je team terug: ...\" (23 woorden).",
+          "fix": "\"Wat je wel nodig hebt: energie, een open houding en zin om te leren.\" en \"Aan het eind kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?\" Getoetst, niet in de patch. \"van één van onze opdrachtgevers\" leest makkelijker, maar de pagina deelt die woorden met de vier goedgekeurde vacatures: doe dat pas bij hun volgende versie."
+        },
+        {
+          "severity": "minor",
+          "where": "wet en regels (uit het hoofd, zonder internet)",
+          "problem": "Ik zie geen regel die publicatie tegenhoudt. Gelijke behandeling, zeker: niemand wordt uitgesloten, \"(m/v/x)\" staat erbij, de taaleis hoort bij het werk en leeftijd komt alleen voor bij het uurloon. Vermoeden: verschil in uurloon op leeftijd heeft boven de 21 een goede reden nodig. Reclame, zeker: de Nederlandse Reclame Code rekent ook het vragen van diensten tot reclame. Vermoeden: deze pagina valt daaronder, en dan moet het bedrijf kunnen laten zien dat dagen van €300+ voorkomen. Loon, zeker: de Europese richtlijn 2023/970 (artikel 5) geeft sollicitanten vooraf recht op het aanvangsloon of een bandbreedte. Vermoeden: de Nederlandse wet gaat op 1 januari 2027 in. Cookies, zeker: artikel 11.7a van de Telecommunicatiewet kent een uitzondering op toestemming voor meten met weinig gevolgen voor de privacy. Vermoeden: deze meting valt daaronder. De vacaturegegevens voor Google zijn in orde: alleen de functienaam als titel, geen apart loonbedrag, en in de omschrijving staat de uitleg bij €300+.",
+          "fix": "Geen andere tekst nodig. Leg de vragen onder questions_for_company voor aan het bedrijf; bij de eerste kan een datum horen: 1 januari 2027."
+        },
+        {
+          "severity": "minor",
+          "where": "stand van ronde 1",
+          "problem": "Alles uit ronde 1 is echt opgelost: \"altijd\" is weg in C en D en een regel houdt het tegen, stap 1 en stap 2 zijn aangepast, de antwoorden eindigen in een link die werkt, en de test die faalde, slaagt weer. Op de bevroren kopie slagen 56 van 56 snelle tests, 14 van 14 browsertests en alle 54 stappen op de wegwerpdatabase. Met de drie punten die niet zijn overgenomen ben ik het eens. De zin in de intro is een wens van het bedrijf, en \"Je spreekt mensen aan\" staat in de tweede zin onder \"Over de functie\". \"Vaak\" wacht terecht op het bedrijf; \"een dag waarop niemand ja zegt\" geeft intussen een eerlijk beeld. En de 24 uur na een appje klopt (zie de vraag \"Hoe snel hoor ik iets?\").",
+          "fix": "Geen actie nodig."
+        }
+      ]
+    },
+    {
+      "item": "variant:promotor:D",
+      "content_hash": "5951df38571d3d28c442dd030db67bdb",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Kan zo de deur uit: D verschilt alleen waar de hypothese dat zegt, de regel onder de knop is waar, en wat D met C deelt, staat in feiten.md.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "hero.cta_note en de vraag \"Hoe snel hoor ik iets?\" (sections[7].items[8].a)",
+          "problem": "In D is appen de hoofdweg. Wie meteen op de grote knop tikt, heeft stap 1 nog niet gelezen en stuurt alleen dat hij de vacature zag en graag meer wil weten. Zijn naam, woonplaats en dagen staan daar niet in. De regel onder de knop belooft terecht niets over 24 uur. Juist daarom moet het antwoord op \"Hoe snel hoor ik iets?\" zeggen welke gegevens nodig zijn. Nu staat er: \"Dat geldt ook als je ze hebt geappt.\"",
+          "fix": "Dezelfde tekst als bij C: \"Zodra we je gegevens hebben, bellen we je binnen 24 uur. Dat geldt ook als je ze appt: je naam, je woonplaats en hoeveel dagen per week je kunt werken.\" Zit in de patch."
+        },
+        {
+          "severity": "minor",
+          "where": "gedeeld met variant:promotor:C",
+          "problem": "De andere kleine punten bij C gelden ook hier, behalve die over het slotblok en de regel onder de knop. \"Of solliciteer in 2 minuten, zonder cv: dan bellen we je binnen 24 uur.\" hoort al duidelijk bij solliciteren. D staat op precies 700 woorden, dus elk woord erbij in de gedeelde tekst moet er ergens weer af.",
+          "fix": "Zie C. Met de patch blijft D op 700 woorden."
+        },
+        {
+          "severity": "minor",
+          "where": "de verschillen tussen C en D",
+          "problem": "Alleen lead_contact, hero.whatsapp, hero.cta_note en closing.text verschillen, en dat past bij de hypothese. \"Je bericht staat al klaar. Geen cv nodig.\" is waar: de knop opent WhatsApp met de tekst erin.",
+          "fix": "Geen actie nodig."
+        }
+      ]
+    }
+  ],
+  "overall": "Beide versies mogen naar ronde 3: elke bewering staat in feiten.md, de harde fout uit ronde 1 is weg en de taal is gewoon en kort. Het grootste risico ligt niet in de tekst maar bij het bedrijf: kan het laten zien dat dagen van €300+ voorkomen, en hoe laat het sollicitanten het uurloon weten als de wet over loontransparantie ingaat? De grootste kans is meteen zeggen dat het eerste gesprek een telefoongesprek is, want dat haalt een drempel weg.",
+  "questions_for_company": [
+    "Laat snel iemand met kennis van arbeidsrecht nakijken wanneer de wet over loontransparantie voor jullie ingaat (mogelijk al op 1 januari 2027), en of \"bel of app ons, dan vertellen we wat het voor jou is\" dan genoeg is. Dat de Europese regel bestaat, weet ik zeker; de datum voor Nederland niet.",
+    "Hangt het uurloon ook boven de 21 nog van de leeftijd af? Zo ja, wat is de reden? Een sollicitant kan ernaar vragen.",
+    "Gaat de privacyverklaring op trueculture.nl ook over wat kandidaten appen (naam, woonplaats, dagen per week), hoe lang jullie dat bewaren, en de cookies op werk.trueculture.nl?",
+    "Bellen jullie ook in het weekend en rond oud en nieuw binnen 24 uur? De pagina belooft het zonder uitzondering.",
+    "Staat al bij jullie uit en helpt deze pagina het meest: krijg je tijdens de training je uurloon (training die een werkgever wettelijk moet geven, telt als werktijd), hoe vaak komt een dag van €300 of meer voor, en zit het uurloon in de €320?"
+  ]
+}

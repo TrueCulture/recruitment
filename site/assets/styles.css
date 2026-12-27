@@ -104,6 +104,9 @@ section{padding:3.5rem 0}
 .faq summary::after{content:"+";flex:none;font-size:1.5rem;font-weight:400;line-height:1}
 .faq details[open] summary::after{content:"–"}
 .faq p{padding:0 0 1.25rem;max-width:42rem;color:#33332f}
+/* "App of bel ons" in a sentence: two short words, so the area to tap is larger than the word. */
+.prose a,.faq p a,.faq-note a{margin:0 -.15rem;padding:.45rem .15rem;font-weight:700;text-underline-offset:.2em}
+.prose a:focus-visible,.faq p a:focus-visible,.faq-note a:focus-visible{outline-offset:-3px}
 .cta-band{background:var(--accent);color:var(--ink);text-align:left}
 .cta-band p{margin-top:1rem;max-width:36rem;font-size:1.125rem;font-weight:500}
 .cta-band .actions{max-width:26rem}

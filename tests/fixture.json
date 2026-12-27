@@ -138,9 +138,9 @@
   ],
   "variants": [
     {
-      "id": "a4ce00fb-ae0d-4cee-8206-dbf8cdbb74a7",
+      "id": "9c5cf6e6-17d5-469f-82b2-542f366049fa",
       "role_slug": "promotor",
-      "key": "A",
+      "key": "C",
       "is_control": true,
       "weight": 1,
       "status": "live",
@@ -194,7 +194,7 @@
             "body": [
               "Als promotor ga je met je team op pad naar verschillende locaties. Je spreekt mensen aan, maakt ze nieuwsgierig en vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden.",
               "Je werkt nooit alleen en je krijgt coaching. Niet iedereen zegt ja, en dat is normaal.",
-              "We zijn een marketingbureau uit Groningen en werken in Groningen, Friesland en Drenthe. Op wat voor plekken je mensen aanspreekt en welke projecten er nu lopen, vertellen we je in het eerste gesprek. Je zit dan nog nergens aan vast."
+              "We zijn een marketingbureau uit Groningen en werken in Groningen, Friesland en Drenthe. Op wat voor plekken je mensen aanspreekt en welke projecten er nu lopen, vertellen we je in het eerste telefoongesprek. Je zit dan nog nergens aan vast."
             ]
           },
           {
@@ -203,7 +203,7 @@
             "heading": "Wat je verdient",
             "body": [
               "Je bent in loondienst en krijgt een vast uurloon, ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie: extra geld dat afhangt van hoeveel mensen er via jou klant worden. Haal je je doel, dan komt er een bonus bij.",
-              "Op een dag kun je €300+ verdienen, maar dat is geen vast bedrag. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat €320. In het eerste gesprek rekenen we samen uit wat voor jou realistisch is, met je vaste uurloon en provisie.",
+              "Je kunt €300+ op een dag verdienen, maar dat is geen vast bedrag. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat €320. In het eerste gesprek rekenen we samen uit wat voor jou realistisch is, met je vaste uurloon en provisie.",
               "Je uurloon hangt af van je leeftijd. Bel of app ons, dan vertellen we wat het voor jou is."
             ]
           },
@@ -255,7 +255,7 @@
               },
               {
                 "title": "Samen afsluiten",
-                "text": "Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?"
+                "text": "Aan het eind kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?"
               }
             ]
           },
@@ -266,11 +266,11 @@
             "items": [
               {
                 "title": "Solliciteer, app of bel",
-                "text": "Solliciteren duurt 2 minuten en kan zonder cv. Je vult je naam, telefoonnummer, e-mailadres, woonplaats en het aantal dagen per week in. Liever eerst een vraag stellen? App of bel ons."
+                "text": "Solliciteren duurt 2 minuten en kan zonder cv. Je vult je naam, telefoonnummer, e-mailadres, woonplaats en dagen per week in. Appen of bellen mag ook: noem dan je naam, je woonplaats en hoeveel dagen per week je kunt werken."
               },
               {
                 "title": "Het eerste gesprek",
-                "text": "Zodra we je sollicitatie hebben, bellen we je binnen 24 uur. We vertellen hoe het werk eruitziet, op wat voor plekken je komt en wat je verdient. Je kunt al je vragen stellen."
+                "text": "Zodra we je gegevens hebben, bellen we je binnen 24 uur. We vertellen hoe het werk eruitziet, op wat voor plekken je komt en wat je verdient. Je kunt al je vragen stellen."
               },
               {
                 "title": "Kennismaken",
@@ -288,7 +288,7 @@
             "items": [
               {
                 "q": "Heb ik ervaring nodig?",
-                "a": "Nee. Je krijgt een gratis training over gesprekken voeren en over het project waar je aan werkt. Onderweg krijg je tips van ervaren collega's. Wat je wel meeneemt: energie, een open houding en zin om te leren."
+                "a": "Nee. Je krijgt een gratis training over gesprekken voeren en over het project waar je aan werkt. Onderweg krijg je tips van ervaren collega's. Wat je wel nodig hebt: energie, een open houding en zin om te leren."
               },
               {
                 "q": "Wat voor werk is het?",
@@ -296,7 +296,11 @@
               },
               {
                 "q": "Waar ga ik werken?",
-                "a": "Op verschillende locaties in {stad}, altijd met je team. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je aan de slag gaat en waar je team verzamelt, vertellen we je in het eerste gesprek."
+                "a": "Op verschillende locaties in {stad}, altijd met je team. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je aan de slag gaat en waar je team verzamelt, vertellen we je in het eerste gesprek, aan de telefoon. Wil je het nu al weten? App of bel ons."
+              },
+              {
+                "q": "Verdien ik elke dag hetzelfde?",
+                "a": "Nee. Je vaste uurloon krijg je ook op een dag waarop niemand ja zegt, maar je provisie hangt af van je resultaat. €300+ per dag is dus geen vast bedrag. Wil je weten wat voor jou realistisch is? App of bel ons, dan rekenen we het samen uit."
               },
               {
                 "q": "Krijg ik een vast uurloon?",
@@ -308,19 +312,15 @@
               },
               {
                 "q": "Kan ik dit als bijbaan doen?",
-                "a": "Ja, ook naast je studie of een andere baan. Geef in je sollicitatie aan hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past."
+                "a": "Ja, ook naast je studie of een andere baan. Laat ons weten hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past."
               },
               {
                 "q": "Voor welke opdrachtgevers werk ik?",
                 "a": "We werken voor verschillende opdrachtgevers. Welke projecten er nu lopen, hoor je in het eerste gesprek."
               },
               {
-                "q": "Heb ik een cv nodig?",
-                "a": "Nee. Je vult je naam, telefoonnummer, e-mailadres en woonplaats in en geeft aan hoeveel dagen per week je beschikbaar bent. De rest bespreken we in het eerste gesprek."
-              },
-              {
                 "q": "Hoe snel hoor ik iets?",
-                "a": "Zodra we je sollicitatie hebben, bellen we je binnen 24 uur op het nummer dat je hebt opgegeven."
+                "a": "Zodra we je gegevens hebben, bellen we je binnen 24 uur. Dat geldt ook als je ze appt: je naam, je woonplaats en hoeveel dagen per week je kunt werken."
               }
             ],
             "note": "Staat je vraag er niet tussen, bijvoorbeeld over werktijden of wanneer je wordt uitbetaald? App of bel ons, of stel hem in het eerste gesprek. Je zit nergens aan vast."
@@ -328,14 +328,14 @@
         ],
         "closing": {
           "heading": "Zin om te beginnen?",
-          "text": "Solliciteer in 2 minuten, zonder cv of motivatiebrief. We bellen je binnen 24 uur. Liever eerst een vraag stellen? App of bel ons."
+          "text": "Solliciteer in 2 minuten, zonder cv of motivatiebrief: dan bellen we je binnen 24 uur. Liever eerst een vraag stellen? App of bel ons."
         }
       }
     },
     {
-      "id": "0a059d33-43a0-4c82-8464-78f2b3337a9e",
+      "id": "74f43546-7f8a-4ec3-8fe7-0bee21958164",
       "role_slug": "promotor",
-      "key": "B",
+      "key": "D",
       "is_control": false,
       "weight": 1,
       "status": "live",
@@ -353,7 +353,7 @@
           "h1": "€300+ per dag *als promotor*",
           "intro": "*Je krijgt een vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.* Met je team ga je op pad naar verschillende locaties in {stad}. Je voert gesprekken en helpt mensen om klant te worden.",
           "cta": "Solliciteer in 2 minuten",
-          "cta_note": "Vraag wat je wilt weten. Een cv is niet nodig.",
+          "cta_note": "Je bericht staat al klaar. Geen cv nodig.",
           "whatsapp": "Stuur ons een appje",
           "call": "Bel ons"
         },
@@ -389,7 +389,7 @@
             "body": [
               "Als promotor ga je met je team op pad naar verschillende locaties. Je spreekt mensen aan, maakt ze nieuwsgierig en vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden.",
               "Je werkt nooit alleen en je krijgt coaching. Niet iedereen zegt ja, en dat is normaal.",
-              "We zijn een marketingbureau uit Groningen en werken in Groningen, Friesland en Drenthe. Op wat voor plekken je mensen aanspreekt en welke projecten er nu lopen, vertellen we je in het eerste gesprek. Je zit dan nog nergens aan vast."
+              "We zijn een marketingbureau uit Groningen en werken in Groningen, Friesland en Drenthe. Op wat voor plekken je mensen aanspreekt en welke projecten er nu lopen, vertellen we je in het eerste telefoongesprek. Je zit dan nog nergens aan vast."
             ]
           },
           {
@@ -398,7 +398,7 @@
             "heading": "Wat je verdient",
             "body": [
               "Je bent in loondienst en krijgt een vast uurloon, ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie: extra geld dat afhangt van hoeveel mensen er via jou klant worden. Haal je je doel, dan komt er een bonus bij.",
-              "Op een dag kun je €300+ verdienen, maar dat is geen vast bedrag. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat €320. In het eerste gesprek rekenen we samen uit wat voor jou realistisch is, met je vaste uurloon en provisie.",
+              "Je kunt €300+ op een dag verdienen, maar dat is geen vast bedrag. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat €320. In het eerste gesprek rekenen we samen uit wat voor jou realistisch is, met je vaste uurloon en provisie.",
               "Je uurloon hangt af van je leeftijd. Bel of app ons, dan vertellen we wat het voor jou is."
             ]
           },
@@ -450,7 +450,7 @@
               },
               {
                 "title": "Samen afsluiten",
-                "text": "Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?"
+                "text": "Aan het eind kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?"
               }
             ]
           },
@@ -461,11 +461,11 @@
             "items": [
               {
                 "title": "Solliciteer, app of bel",
-                "text": "Solliciteren duurt 2 minuten en kan zonder cv. Je vult je naam, telefoonnummer, e-mailadres, woonplaats en het aantal dagen per week in. Liever eerst een vraag stellen? App of bel ons."
+                "text": "Solliciteren duurt 2 minuten en kan zonder cv. Je vult je naam, telefoonnummer, e-mailadres, woonplaats en dagen per week in. Appen of bellen mag ook: noem dan je naam, je woonplaats en hoeveel dagen per week je kunt werken."
               },
               {
                 "title": "Het eerste gesprek",
-                "text": "Zodra we je sollicitatie hebben, bellen we je binnen 24 uur. We vertellen hoe het werk eruitziet, op wat voor plekken je komt en wat je verdient. Je kunt al je vragen stellen."
+                "text": "Zodra we je gegevens hebben, bellen we je binnen 24 uur. We vertellen hoe het werk eruitziet, op wat voor plekken je komt en wat je verdient. Je kunt al je vragen stellen."
               },
               {
                 "title": "Kennismaken",
@@ -483,7 +483,7 @@
             "items": [
               {
                 "q": "Heb ik ervaring nodig?",
-                "a": "Nee. Je krijgt een gratis training over gesprekken voeren en over het project waar je aan werkt. Onderweg krijg je tips van ervaren collega's. Wat je wel meeneemt: energie, een open houding en zin om te leren."
+                "a": "Nee. Je krijgt een gratis training over gesprekken voeren en over het project waar je aan werkt. Onderweg krijg je tips van ervaren collega's. Wat je wel nodig hebt: energie, een open houding en zin om te leren."
               },
               {
                 "q": "Wat voor werk is het?",
@@ -491,7 +491,11 @@
               },
               {
                 "q": "Waar ga ik werken?",
-                "a": "Op verschillende locaties in {stad}, altijd met je team. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je aan de slag gaat en waar je team verzamelt, vertellen we je in het eerste gesprek."
+                "a": "Op verschillende locaties in {stad}, altijd met je team. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je aan de slag gaat en waar je team verzamelt, vertellen we je in het eerste gesprek, aan de telefoon. Wil je het nu al weten? App of bel ons."
+              },
+              {
+                "q": "Verdien ik elke dag hetzelfde?",
+                "a": "Nee. Je vaste uurloon krijg je ook op een dag waarop niemand ja zegt, maar je provisie hangt af van je resultaat. €300+ per dag is dus geen vast bedrag. Wil je weten wat voor jou realistisch is? App of bel ons, dan rekenen we het samen uit."
               },
               {
                 "q": "Krijg ik een vast uurloon?",
@@ -503,19 +507,15 @@
               },
               {
                 "q": "Kan ik dit als bijbaan doen?",
-                "a": "Ja, ook naast je studie of een andere baan. Geef in je sollicitatie aan hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past."
+                "a": "Ja, ook naast je studie of een andere baan. Laat ons weten hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past."
               },
               {
                 "q": "Voor welke opdrachtgevers werk ik?",
                 "a": "We werken voor verschillende opdrachtgevers. Welke projecten er nu lopen, hoor je in het eerste gesprek."
               },
               {
-                "q": "Heb ik een cv nodig?",
-                "a": "Nee. Je vult je naam, telefoonnummer, e-mailadres en woonplaats in en geeft aan hoeveel dagen per week je beschikbaar bent. De rest bespreken we in het eerste gesprek."
-              },
-              {
                 "q": "Hoe snel hoor ik iets?",
-                "a": "Zodra we je sollicitatie hebben, bellen we je binnen 24 uur op het nummer dat je hebt opgegeven."
+                "a": "Zodra we je gegevens hebben, bellen we je binnen 24 uur. Dat geldt ook als je ze appt: je naam, je woonplaats en hoeveel dagen per week je kunt werken."
               }
             ],
             "note": "Staat je vraag er niet tussen, bijvoorbeeld over werktijden of wanneer je wordt uitbetaald? App of bel ons, of stel hem in het eerste gesprek. Je zit nergens aan vast."

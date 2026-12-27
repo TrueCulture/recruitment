@@ -114,6 +114,19 @@ test('a visitor who arrives from a search engine or another site is labelled by 
   assert.equal(indeed.searchParams.get('utm_medium'), 'referral');
 });
 
+test('a click in an ordinary Facebook post is not counted as an ad', async () => {
+  // Facebook and Instagram put `fbclid` behind every link; Google puts `gclid` only behind an ad.
+  const from = async (path, headers) => {
+    const { searchParams } = applyLink(await (await get(path, headers)).text());
+    return [searchParams.get('utm_source'), searchParams.get('utm_medium')];
+  };
+  assert.deepEqual(await from(`${PAGE}?fbclid=abc`), ['facebook', 'referral']);
+  assert.deepEqual(await from(`${PAGE}?fbclid=abc`, { referer: 'https://l.instagram.com/' }), ['instagram', 'referral']);
+  assert.deepEqual(await from(`${PAGE}?fbclid=abc`, { 'user-agent': IN_APP[2] }), ['instagram', 'referral'], 'the app of Instagram, without a referrer');
+  assert.deepEqual(await from(`${PAGE}?utm_source=facebook&utm_medium=paid&fbclid=abc`), ['facebook', 'paid']);
+  assert.deepEqual(await from(`${PAGE}?gclid=abc`), ['google', 'paid']);
+});
+
 test('a visitor keeps the same variant, on every vacancy', async () => {
   const seen = new Set();
   for (let i = 0; i < 12; i++) {
@@ -227,6 +240,8 @@ test('the footer says what is measured, and matches the cookies the site sets', 
   assert.match(html, /twee cookies: één met een willekeurig nummer \(90 dagen\) en één die onthoudt via welke link je kwam \(tot je de browser sluit\)/);
   assert.match(html, /Vraagt je browser om niet gevolgd te worden, dan meten we niets/);
   assert.match(html, /dan onthouden we alleen die keuze, in één cookie \(1 jaar\)/);
+  // Whoever applies by message sends more than a number: the footer says where to read what happens with it.
+  assert.match(html, /dan zien we je telefoonnummer\. Wat we met de gegevens van je sollicitatie doen, staat in onze <a href="https:\/\/trueculture\.nl\/privacy">privacyverklaring<\/a>\. Vragen over deze meting\?/);
 });
 
 test('the page describes one vacancy in one city to search engines', async () => {
@@ -562,7 +577,7 @@ test('a visitor can forward the vacancy, with an address that says so in the num
     const share = new URL(link(await (await get(PAGE)).text()));
     // Without a number WhatsApp asks whom to send it to.
     assert.equal(`${share.origin}${share.pathname}`, 'https://wa.me/');
-    assert.equal(share.searchParams.get('text'), `Is dit iets voor jou? ${site.roles.find((r) => r.slug === 'deur-aan-deur').job_title} in Groningen, als bijbaan of fulltime: https://werk.voorbeeld.nl/deel-groningen`);
+    assert.equal(share.searchParams.get('text'), `Is dit iets voor jou? ${site.roles.find((r) => r.slug === 'deur-aan-deur').job_title} bij True Culture in Groningen, als bijbaan of fulltime: https://werk.voorbeeld.nl/deel-groningen`);
     // Whoever opens it is counted as someone who got the vacancy forwarded, up to and including the application.
     const page = await get((await get('/deel-groningen')).headers.get('location'));
     assert.equal(page.status, 200);
@@ -604,6 +619,7 @@ test('the links to the company website follow the address of the application for
     const footer = (await (await get(PAGE)).text()).split('<footer>')[1];
     assert.match(footer, /href="https:\/\/website\.voorbeeld\.nl">Website van True Culture</);
     assert.match(footer, /href="https:\/\/website\.voorbeeld\.nl\/privacy">Privacyverklaring</);
+    assert.match(footer, /in onze <a href="https:\/\/website\.voorbeeld\.nl\/privacy">privacyverklaring</);
   } finally {
     writeFileSync(fixturePath, original);
   }

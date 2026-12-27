@@ -1,0 +1,170 @@
+--- /tmp/claude-0/s/941740714951/scratchpad/p1-pagina/content/vacatures.mjs	2026-12-27 14:44:14.000000000 +0000
++++ content/vacatures.mjs	2026-12-27 15:11:22.137487189 +0000
+@@ -72,9 +72,9 @@
+   kicker: 'Solliciteren',
+   heading: 'Zo ga je aan de slag',
+   items: [
+-    { title: 'Solliciteer, app of bel', text: 'Solliciteren duurt 2 minuten en kan zonder cv. Je vult je naam, telefoonnummer, e-mailadres, woonplaats en het aantal dagen per week in. Liever appen of bellen? Geef dan je naam, je woonplaats en het aantal dagen per week door.' },
++    { title: 'Solliciteer, app of bel', text: 'Solliciteren duurt 2 minuten en kan zonder cv. Je vult je naam, telefoonnummer, e-mailadres, woonplaats en dagen per week in. Appen of bellen mag ook: noem dan je naam, je woonplaats en hoeveel dagen per week je kunt werken.' },
+     // The 24 hours are promised to who applied, counted from the moment the details have reached the company.
+-    { title: 'Het eerste gesprek', text: 'Zodra we je sollicitatie hebben, bellen we je binnen 24 uur. We vertellen hoe het werk eruitziet, op wat voor plekken je komt en wat je verdient. Je kunt al je vragen stellen.' },
++    { title: 'Het eerste gesprek', text: 'Zodra we je gegevens hebben, bellen we je binnen 24 uur. We vertellen hoe het werk eruitziet, op wat voor plekken je komt en wat je verdient. Je kunt al je vragen stellen.' },
+     { title: 'Kennismaken', text: 'We spreken af en kijken samen of het werk bij je past. Eerlijk en zonder verplichtingen.' },
+     { title: 'Je eerste dag', text: 'Je begint met een training over gesprekken voeren en over het project waar je aan werkt. Daarna ga je met je team op pad.' },
+   ],
+@@ -120,18 +120,18 @@
+   },
+   where: {
+     q: 'Waar ga ik werken?',
+-    a: 'Op verschillende locaties in {stad}, altijd met je team. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je aan de slag gaat en waar je team verzamelt, vertellen we je in het eerste gesprek. Wil je het nu al weten? App of bel ons.',
++    a: 'Op verschillende locaties in {stad}, altijd met je team. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je aan de slag gaat en waar je team verzamelt, vertellen we je in het eerste gesprek. Dat is een telefoontje. Wil je het nu al weten? App of bel ons.',
+   },
+   sideJob: {
+     q: 'Kan ik dit als bijbaan doen?',
+     a: 'Ja, ook naast je studie of een andere baan. Geef in je sollicitatie aan hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past.',
+   },
+   // The doubt behind the headline: does it work out like that every day? A plain no, and then what is certain.
+-  daily: { q: 'Verdien ik elke dag hetzelfde?', a: 'Nee. Je vaste uurloon krijg je altijd, maar je provisie hangt af van je resultaat. €300+ per dag is dus geen vast bedrag. Wil je weten wat voor jou realistisch is? App of bel ons, dan rekenen we het samen uit.' },
++  daily: { q: 'Verdien ik elke dag hetzelfde?', a: 'Nee. Je vaste uurloon krijg je ook op een dag waarop niemand ja zegt, maar je provisie hangt af van je resultaat. €300+ per dag is dus geen vast bedrag. Wil je weten wat voor jou realistisch is? App of bel ons, dan rekenen we het samen uit.' },
+   employed: { q: 'Krijg ik een vast uurloon?', a: 'Ja. Je bent in loondienst en krijgt een vast uurloon, ook op een dag waarop niemand ja zegt. Daarbovenop kun je provisie en een bonus krijgen: die hangen af van je resultaat. Hoe hoog je uurloon is, hangt af van je leeftijd: bel of app ons, dan vertellen we wat het voor jou is.' },
+   clients: { q: 'Voor welke opdrachtgevers werk ik?', a: 'We werken voor verschillende opdrachtgevers. Welke projecten er nu lopen, hoor je in het eerste gesprek.' },
+   no: { q: 'Wat als mensen nee zeggen?', a: 'Dat hoort erbij. Je leert om een nee niet persoonlijk op te vatten en je team houdt je scherp en gemotiveerd.' },
+-  speed: { q: 'Hoe snel hoor ik iets?', a: 'Zodra we je sollicitatie hebben, bellen we je binnen 24 uur op het nummer dat je hebt opgegeven.' },
++  speed: { q: 'Hoe snel hoor ik iets?', a: 'Zodra we je gegevens hebben, bellen we je binnen 24 uur. Dat geldt ook als je ze hebt geappt.' },
+ };
+ 
+ /** One role: the kinds of work the website lists are the same job in different places. */
+--- /tmp/claude-0/s/941740714951/scratchpad/p1-pagina/site/lib/render.js	2026-12-27 14:33:13.000000000 +0000
++++ site/lib/render.js	2026-12-27 15:12:08.692949007 +0000
+@@ -120,6 +120,31 @@
+   return `<a class="btn ${round ? 'btn-call' : 'btn-ghost'}${size}" href="tel:${esc(phone)}" data-t="wa_click" data-pos="bel-${pos}" aria-label="${esc(text)}: ${esc(number)}">${ICON.phone}${round ? `<span class="lbl">${esc(text)}</span>` : `${esc(text)}<span class="num">${esc(number)}</span>`}</a>`;
+ }
+ 
++/**
++ * For whom this is not a job often knows someone who would like it. The message carries a short address of its own (a
++ * code that starts with "deel-" in the setting 'site.links'), so the numbers show how many people come in this way.
++ * Without such an address the line is not there.
++ */
++function passOn({ site, landing, role, origin }) {
++  const code = Object.entries(site.settings?.['site.links'] ?? {}).find(([name, path]) => name.startsWith('deel-') && String(path).startsWith(`/werk/${landing.slug}?`))?.[0];
++  if (!code) return '';
++  const message = `Is dit iets voor jou? ${role.job_title} in ${landing.city}, als bijbaan of fulltime: ${origin}/${code}`;
++  return `<p class="pass">Ken je iemand die dit leuk vindt? <a href="${esc(`https://wa.me/?text=${encodeURIComponent(message)}`)}" target="_blank" rel="noopener" aria-label="Stuur de vacature door via WhatsApp">${ICON.whatsapp}Stuur de vacature door</a></p>`;
++}
++
++/**
++ * "App of bel ons" in a text or an answer can be tapped: the word starts a message or a call. On a wide screen there
++ * is no bar at the bottom, so the question that makes someone hesitate would otherwise end without a button in view.
++ */
++function talkLinks(html, { settings, whatsapp, pos }) {
++  const { phone, phone_display: number } = settings.company;
++  const link = (word) =>
++    /app/i.test(word)
++      ? `<a href="${esc(whatsapp)}" target="_blank" rel="noopener" data-t="wa_click" data-pos="${pos}" aria-label="App ons via WhatsApp">${word}</a>`
++      : `<a href="tel:${esc(phone)}" data-t="wa_click" data-pos="bel-${pos}" aria-label="Bel ons: ${esc(number)}">${word}</a>`;
++  return html.replace(/\b(app|bel) of (app|bel) ons\b/gi, (_, first, second) => `${link(first)} of ${link(second)} ons`);
++}
++
+ /** The vacancy text as plain HTML, used for search engines and the Indeed feed. */
+ export function jobDescriptionHtml(content) {
+   const parts = [];
+@@ -177,7 +202,7 @@
+   sub: 'Vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.',
+   // Under or next to the image, in the letters of the app itself. First what you do, because the image does not say it; then
+   // how you are paid, because in a small preview the explanation on the image cannot be read.
+-  about: 'Op pad met je team: je spreekt mensen aan en helpt ze om klant te worden. Vast uurloon plus provisie, bijbaan of fulltime, geen ervaring of cv nodig.',
++  about: 'Op pad met je team: je spreekt mensen aan en helpt ze om klant te worden. Vast uurloon plus provisie, geen ervaring of cv nodig (m/v/x).',
+ };
+ 
+ /** The words are part of the name: change them and the old image no longer counts, not here and not in an app that remembers it. */
+@@ -236,7 +261,7 @@
+ };
+ 
+ export const measureNotice = (company) =>
+-  `We meten hoe deze pagina's worden gebruikt, zodat we ze kunnen verbeteren: welke pagina je bekijkt, hoe ver je leest, op welke knoppen en vragen je klikt, of je een telefoon of computer gebruikt en via welke link je kwam. Je ziet één van de versies van een pagina die we met elkaar vergelijken. Daarvoor plaatsen we twee cookies: één met een willekeurig nummer (90 dagen) en één die onthoudt via welke link je kwam (tot je de browser sluit). In die meting staat geen naam, e-mailadres of IP-adres, en er zijn geen advertentie- of volgcookies van andere partijen. Vraagt je browser om niet gevolgd te worden, dan meten we niets en plaatsen we geen cookies. Je kunt de meting ook zelf uitzetten met de link hieronder: dan onthouden we alleen die keuze, in één cookie (1 jaar). We bewaren deze metingen 12 maanden. Solliciteer je, dan geven we aan het sollicitatieformulier door via welke pagina, versie en link je kwam. Op deze pagina's vul je geen gegevens in: dat doe je pas op het sollicitatieformulier van ${company.short || company.name}. App of bel je ons, dan zien we je telefoonnummer. Vragen over deze meting? Mail of app ons.`;
++  `We meten hoe deze pagina's worden gebruikt, zodat we ze kunnen verbeteren: welke pagina je bekijkt, hoe ver je leest, op welke knoppen, links en vragen je klikt, of je een telefoon of computer gebruikt en via welke link je kwam. Je ziet één van de versies van een pagina die we met elkaar vergelijken. Daarvoor plaatsen we twee cookies: één met een willekeurig nummer (90 dagen) en één die onthoudt via welke link je kwam (tot je de browser sluit). In die meting staat geen naam, e-mailadres of IP-adres, en er zijn geen advertentie- of volgcookies van andere partijen. Vraagt je browser om niet gevolgd te worden, dan meten we niets en plaatsen we geen cookies. Je kunt de meting ook zelf uitzetten met de link hieronder: dan onthouden we alleen die keuze, in één cookie (1 jaar). We bewaren deze metingen 12 maanden. Solliciteer je, dan geven we aan het sollicitatieformulier door via welke pagina, versie en link je kwam. Op deze pagina's vul je geen gegevens in: dat doe je pas op het sollicitatieformulier van ${company.short || company.name}. App of bel je ons, dan zien we je telefoonnummer. Vragen over deze meting? Mail of app ons.`;
+ 
+ function footer(settings) {
+   const c = settings.company;
+@@ -285,6 +310,7 @@
+   const appFirst = content.lead_contact === 'app';
+   const applySmall = (pos) => `<a class="btn btn-ghost" href="${esc(apply)}" data-t="cta_click" data-pos="${pos}">${ICON.pencil}Solliciteer</a>`;
+   const lead = (pos, cls = 'btn-primary', extra = '') => (appFirst ? appButton({ whatsapp, pos, label: hero.whatsapp, cls, extra }) : applyButton(pos, `btn ${cls}`, extra));
++  const linked = (html, pos) => talkLinks(html, { settings, whatsapp, pos });
+   const others = (pos) => `<div class="talk">${appFirst ? applySmall(pos) : appButton({ whatsapp, pos, label: hero.whatsapp })}${callButton({ settings, pos, label: hero.call })}</div>`;
+   /** The three ways to get in touch, the same at the top, halfway and (without the note) at the bottom of the page. */
+   const contact = (pos, cls, place = '', extra = '') =>
+@@ -315,7 +341,7 @@
+       const box = section.style === 'box';
+       blocks.push(`<section class="${[afterLists ? 'dark2' : '', box ? 'boxed' : ''].filter(Boolean).join(' ')}"><div class="wrap">${box ? '<div class="box">' : ''}
+ <h2>${esc(section.heading)}</h2>
+-<div class="prose sub">${(section.body ?? []).map((p) => `<p>${body(p)}</p>`).join('')}</div>
++<div class="prose sub">${(section.body ?? []).map((p) => `<p>${linked(body(p), 'text')}</p>`).join('')}</div>
+ ${box ? '</div>' : ''}</div></section>`);
+     } else if (section.type === 'steps') {
+       blocks.push(`<section${steps++ % 2 ? ' class="dark2"' : ''}><div class="wrap">
+@@ -329,9 +355,9 @@
+ <p class="kicker">Veelgestelde vragen</p>
+ <h2>${esc(section.heading)}</h2>
+ <div class="faq">${(section.items ?? [])
+-        .map((f, n) => `<details data-q="${n + 1}"><summary>${esc(f.q)}</summary><p>${body(f.a)}</p></details>`)
++        .map((f, n) => `<details data-q="${n + 1}"><summary>${esc(f.q)}</summary><p>${linked(body(f.a), 'faq')}</p></details>`)
+         .join('')}</div>
+-${section.note ? `<p class="faq-note">${esc(section.note)}</p>` : ''}
++${section.note ? `<p class="faq-note">${linked(esc(section.note), 'faq')}</p>` : ''}
+ </div></section>`);
+     }
+   }
+@@ -367,6 +393,7 @@
+ <h2>${esc(closing.heading || 'Zin om te beginnen?')}</h2>
+ <p>${esc(closing.text || '')}</p>
+ <div class="actions">${lead('bottom', 'btn-dark')}${others('bottom')}</div>
++${passOn({ site, landing, role, origin })}
+ </div></section>
+ </main>
+ ${footer(settings)}
+@@ -408,7 +435,8 @@
+     })
+     .join('');
+ 
+-  return `${head({ title: index.seo.title, description: index.seo.description, canonical: `${origin}/werk`, origin, vacancy: roles.length > 0 })}
++  const none = 'Er staan op dit moment geen vacatures open. Kijk binnenkort nog eens.';
++  return `${head({ title: index.seo.title, description: roles.length ? index.seo.description : none, canonical: `${origin}/werk`, origin, vacancy: roles.length > 0 })}
+ <body>
+ <a class="skip" href="#inhoud">Naar inhoud</a>
+ ${topBar(settings, `<div class="top-talk">${talk({ pos: 'index-top', round: true, size: ' btn-sm' })}</div>`)}
+@@ -418,7 +446,7 @@
+ <h1>${rich(index.h1)}</h1>
+ <p class="lead">${rich(index.intro)}</p>
+ ${cards && index.jump ? `<p class="jump"><a href="#solliciteer">${esc(index.jump)}</a></p>` : ''}
+-${cards ? (roles.length === 1 ? `<div class="regions">${tiles(roles[0])}</div>` : `<div class="roles">${cards}</div>`) : '<p class="lead">Er staan op dit moment geen vacatures open. Kijk binnenkort nog eens.</p>'}
++${cards ? (roles.length === 1 ? `<div class="regions">${tiles(roles[0])}</div>` : `<div class="roles">${cards}</div>`) : `<p class="lead">${none}</p>`}
+ ${cards ? `<div class="undecided" id="solliciteer"><h2>${esc(index.apply_heading || 'Liever meteen solliciteren?')}</h2>
+ <p class="sub">${esc(index.apply_text || 'Solliciteer in 2 minuten. In het eerste gesprek kijken we samen wat bij je past.')}</p>
+ <div class="actions"><a class="btn btn-primary" href="${esc(apply)}" data-t="cta_click" data-pos="index">${esc(index.cta || 'Solliciteer in 2 minuten')} ${ICON.arrow}</a><p class="note">${esc(index.cta_note || 'Geen cv nodig. We bellen je binnen 24 uur.')}</p><div class="talk">${talk({ pos: 'index' })}</div></div></div>` : ''}
+--- /tmp/claude-0/s/941740714951/scratchpad/p1-pagina/site/assets/styles.css	2026-12-27 13:48:23.000000000 +0000
++++ site/assets/styles.css	2026-12-27 15:12:08.693234622 +0000
+@@ -104,9 +104,13 @@
+ .faq summary::after{content:"+";flex:none;font-size:1.5rem;font-weight:400;line-height:1}
+ .faq details[open] summary::after{content:"–"}
+ .faq p{padding:0 0 1.25rem;max-width:42rem;color:#33332f}
++/* "App of bel ons" in a sentence: two short words, so the area to tap is larger than the word. */
++.prose a,.faq p a,.faq-note a{margin:0 -.15rem;padding:.45rem .15rem;font-weight:700;text-underline-offset:.2em}
+ .cta-band{background:var(--accent);color:var(--ink);text-align:left}
+ .cta-band p{margin-top:1rem;max-width:36rem;font-size:1.125rem;font-weight:500}
+ .cta-band .actions{max-width:26rem}
++.cta-band .pass{display:flex;flex-wrap:wrap;align-items:center;column-gap:.5rem;margin-top:1.75rem;font-size:1rem}
++.pass a{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+ .light .btn-ghost,.cta-band .btn-ghost{border-color:rgba(5,5,5,.35);color:var(--ink)}
+ .light .btn-ghost:hover,.cta-band .btn-ghost:hover{border-color:var(--ink)}
+ 
+--- /tmp/claude-0/s/941740714951/scratchpad/p1-pagina/scripts/check-content.mjs	2026-12-27 13:22:04.000000000 +0000
++++ scripts/check-content.mjs	2026-12-27 15:11:22.137740629 +0000
+@@ -57,6 +57,7 @@
+   [/(meeste|gewone|andere) bijban/i, 'geen vergelijking met andere bijbanen'],
+   [/kies\w* (je |jij )?zelf|zelf (je )?(dagen|uren|tijden|rooster)/i, 'je geeft aan hoeveel dagen je kunt; dat je zelf kiest is niet gepubliceerd'],
+   [/ook bij de besten|je hele carrière|hele leven/i, 'overdrijving zonder onderbouwing'],
++  [/uurloon (krijg|heb|houd) (je|jij) altijd|altijd (je|een) (vaste? )?uurloon/i, 'of je tijdens de training je uurloon krijgt, is niet bekend: schrijf "ook op een dag waarop niemand ja zegt"'],
+ ];
+ const SECTION_TYPES = new Set(['text', 'list', 'steps', 'faq']);
+ 

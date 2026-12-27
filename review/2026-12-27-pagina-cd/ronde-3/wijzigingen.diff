@@ -1,0 +1,382 @@
+diff --git a/content/feiten.md b/content/feiten.md
+index 71ca77f..2fa392f 100644
+--- a/content/feiten.md
++++ b/content/feiten.md
+@@ -147,6 +147,10 @@ Je houdt van drukte en afwisseling. Geen ervaring of cv nodig.
+    "Staat je vraag er niet tussen? Stel hem gerust in het eerste belletje."
+ 2. Binnen 24 uur belt het bedrijf: "We vertellen je hoe het werk eruitziet, hoe je verdient en welke
+    projecten er lopen. Je kunt al je vragen stellen."
++   De 24 uur gaan in als de gegevens bij het bedrijf binnen zijn, en gelden ook voor wie ze appt: het laatste scherm van het
++   formulier op trueculture.nl zei op 27 december 2026 "Stuur ze naar ons door en we bellen je binnen 24 uur", met een knop voor
++   WhatsApp. Het gaat dan om naam, woonplaats en dagen per week. Hoe snel iemand antwoord krijgt die alleen iets vraagt, is niet
++   bekend.
+ 3. Kennismaking: "We spreken af om kennis te maken en kijken samen of het werk en het team bij je passen."
+    "Eerlijk en zonder verplichtingen."
+ 4. Training en eerste dag: "Je krijgt een training en gaat daarna samen met je team" op pad.
+diff --git a/content/vacatures.mjs b/content/vacatures.mjs
+index 0a17e72..8feeec0 100644
+--- a/content/vacatures.mjs
++++ b/content/vacatures.mjs
+@@ -72,9 +72,9 @@ const steps = {
+   kicker: 'Solliciteren',
+   heading: 'Zo ga je aan de slag',
+   items: [
+-    { title: 'Solliciteer, app of bel', text: 'Solliciteren duurt 2 minuten en kan zonder cv. Je vult je naam, telefoonnummer, e-mailadres, woonplaats en het aantal dagen per week in. Liever eerst een vraag stellen? App of bel ons.' },
++    { title: 'Solliciteer, app of bel', text: 'Solliciteren duurt 2 minuten en kan zonder cv. Je vult je naam, telefoonnummer, e-mailadres, woonplaats en dagen per week in. Appen of bellen mag ook: noem dan je naam, je woonplaats en hoeveel dagen per week je kunt werken.' },
+     // The 24 hours are promised to who applied, counted from the moment the details have reached the company.
+-    { title: 'Het eerste gesprek', text: 'Zodra we je sollicitatie hebben, bellen we je binnen 24 uur. We vertellen hoe het werk eruitziet, op wat voor plekken je komt en wat je verdient. Je kunt al je vragen stellen.' },
++    { title: 'Het eerste gesprek', text: 'Zodra we je gegevens hebben, bellen we je binnen 24 uur. We vertellen hoe het werk eruitziet, op wat voor plekken je komt en wat je verdient. Je kunt al je vragen stellen.' },
+     { title: 'Kennismaken', text: 'We spreken af en kijken samen of het werk bij je past. Eerlijk en zonder verplichtingen.' },
+     { title: 'Je eerste dag', text: 'Je begint met een training over gesprekken voeren en over het project waar je aan werkt. Daarna ga je met je team op pad.' },
+   ],
+@@ -87,7 +87,7 @@ const workday = {
+   items: [
+     { title: 'Samen van start', text: 'Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan is.' },
+     { title: 'In gesprek', text: 'Op locatie spreek je mensen aan en maak je een praatje. Een nee hoort erbij.' },
+-    { title: 'Samen afsluiten', text: 'Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?' },
++    { title: 'Samen afsluiten', text: 'Aan het eind kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?' },
+   ],
+ };
+ 
+@@ -110,27 +110,31 @@ export const payText = [
+   'Op een dag kun je €300+ verdienen, maar dat is geen vast bedrag. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat €320. In het eerste gesprek rekenen we samen uit wat voor jou realistisch is, met je vaste uurloon en provisie.',
+   'Je uurloon hangt af van je leeftijd. Bel of app ons, dan vertellen we wat het voor jou is.',
+ ];
+-const pay = { type: 'text', style: 'box', heading: 'Wat je verdient', body: payText };
++// At the start of a sentence "Op een dag" also reads as "one day". The listings in posts.mjs share payText and are approved as
++// they are: they get this order of words in their next version.
++const pagePay = [payText[0], payText[1].replace('Op een dag kun je €300+ verdienen', 'Je kunt €300+ op een dag verdienen'), payText[2]];
++const pay = { type: 'text', style: 'box', heading: 'Wat je verdient', body: pagePay };
+ 
+ const questions = {
+-  experience: { q: 'Heb ik ervaring nodig?', a: "Nee. Je krijgt een gratis training over gesprekken voeren en over het project waar je aan werkt. Onderweg krijg je tips van ervaren collega's. Wat je wel meeneemt: energie, een open houding en zin om te leren." },
++  experience: { q: 'Heb ik ervaring nodig?', a: "Nee. Je krijgt een gratis training over gesprekken voeren en over het project waar je aan werkt. Onderweg krijg je tips van ervaren collega's. Wat je wel nodig hebt: energie, een open houding en zin om te leren." },
+   work: {
+     q: 'Wat voor werk is het?',
+     a: 'Je gaat op pad en spreekt mensen aan. Je vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden. Het werk is op locatie, niet online. Hoe dat precies gaat, vertellen we je in het eerste gesprek.',
+   },
+   where: {
+     q: 'Waar ga ik werken?',
+-    a: 'Op verschillende locaties in {stad}, altijd met je team. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je aan de slag gaat en waar je team verzamelt, vertellen we je in het eerste gesprek.',
++    a: 'Op verschillende locaties in {stad}, altijd met je team. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je aan de slag gaat en waar je team verzamelt, vertellen we je in het eerste gesprek, aan de telefoon. Wil je het nu al weten? App of bel ons.',
+   },
+   sideJob: {
+     q: 'Kan ik dit als bijbaan doen?',
+-    a: 'Ja, ook naast je studie of een andere baan. Geef in je sollicitatie aan hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past.',
++    a: 'Ja, ook naast je studie of een andere baan. Laat ons weten hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past.',
+   },
++  // The doubt behind the headline: does it work out like that every day? A plain no, and then what is certain.
++  daily: { q: 'Verdien ik elke dag hetzelfde?', a: 'Nee. Je vaste uurloon krijg je ook op een dag waarop niemand ja zegt, maar je provisie hangt af van je resultaat. €300+ per dag is dus geen vast bedrag. Wil je weten wat voor jou realistisch is? App of bel ons, dan rekenen we het samen uit.' },
+   employed: { q: 'Krijg ik een vast uurloon?', a: 'Ja. Je bent in loondienst en krijgt een vast uurloon, ook op een dag waarop niemand ja zegt. Daarbovenop kun je provisie en een bonus krijgen: die hangen af van je resultaat. Hoe hoog je uurloon is, hangt af van je leeftijd: bel of app ons, dan vertellen we wat het voor jou is.' },
+   clients: { q: 'Voor welke opdrachtgevers werk ik?', a: 'We werken voor verschillende opdrachtgevers. Welke projecten er nu lopen, hoor je in het eerste gesprek.' },
+   no: { q: 'Wat als mensen nee zeggen?', a: 'Dat hoort erbij. Je leert om een nee niet persoonlijk op te vatten en je team houdt je scherp en gemotiveerd.' },
+-  cv: { q: 'Heb ik een cv nodig?', a: 'Nee. Je vult je naam, telefoonnummer, e-mailadres en woonplaats in en geeft aan hoeveel dagen per week je beschikbaar bent. De rest bespreken we in het eerste gesprek.' },
+-  speed: { q: 'Hoe snel hoor ik iets?', a: 'Zodra we je sollicitatie hebben, bellen we je binnen 24 uur op het nummer dat je hebt opgegeven.' },
++  speed: { q: 'Hoe snel hoor ik iets?', a: 'Zodra we je gegevens hebben, bellen we je binnen 24 uur. Dat geldt ook als je ze appt: je naam, je woonplaats en hoeveel dagen per week je kunt werken.' },
+ };
+ 
+ /** One role: the kinds of work the website lists are the same job in different places. */
+@@ -146,7 +150,7 @@ export const roles = [
+     about: [
+       'Als promotor ga je met je team op pad naar verschillende locaties. Je spreekt mensen aan, maakt ze nieuwsgierig en vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden.',
+       'Je werkt nooit alleen en je krijgt coaching. Niet iedereen zegt ja, en dat is normaal.',
+-      'We zijn een marketingbureau uit Groningen en werken in Groningen, Friesland en Drenthe. Op wat voor plekken je mensen aanspreekt en welke projecten er nu lopen, vertellen we je in het eerste gesprek. Je zit dan nog nergens aan vast.',
++      'We zijn een marketingbureau uit Groningen en werken in Groningen, Friesland en Drenthe. Op wat voor plekken je mensen aanspreekt en welke projecten er nu lopen, vertellen we je in het eerste telefoongesprek. Je zit dan nog nergens aan vast.',
+     ],
+     tasks: [
+       'Met je team op pad naar verschillende locaties',
+@@ -200,41 +204,42 @@ function basePage(role) {
+       {
+         type: 'faq',
+         heading: 'Goed om te weten',
+-        items: ['experience', 'work', 'where', 'employed', 'no', 'sideJob', 'clients', 'cv', 'speed'].map((name) => questions[name]),
++        items: ['experience', 'work', 'where', 'daily', 'employed', 'no', 'sideJob', 'clients', 'speed'].map((name) => questions[name]),
+         note: 'Staat je vraag er niet tussen, bijvoorbeeld over werktijden of wanneer je wordt uitbetaald? App of bel ons, of stel hem in het eerste gesprek. Je zit nergens aan vast.',
+       },
+     ],
+-    closing: { heading: 'Zin om te beginnen?', text: 'Solliciteer in 2 minuten, zonder cv of motivatiebrief. We bellen je binnen 24 uur. Liever eerst een vraag stellen? App of bel ons.' },
++    closing: { heading: 'Zin om te beginnen?', text: 'Solliciteer in 2 minuten, zonder cv of motivatiebrief: dan bellen we je binnen 24 uur. Liever eerst een vraag stellen? App of bel ons.' },
+   };
+ }
+ 
+ /**
+- * The variants. Each one is the control page (A) with the changes listed here, written as
++ * The variants. Each one is the control page with the changes listed here, written as
+  * "place on the page": new value, for example 'hero.h1' or 'sections[4].items'. Keeping a variant to the
+  * few places that belong to its hypothesis is what makes a test readable: a difference in results can
+  * then only come from those places.
+  *
+  * The company chose the headline "€300+ per dag" (27 December 2026), so every variant opens with it.
+  *
+- * Experiment 2 (grote-knop-appen-vs-formulier): the goal of a page is contact, and the form, a message and a
+- * call count the same. Which of them should be the large yellow button? A: the form, with messaging and calling
+- * directly under it. B: messaging, with the form and calling directly under it. The rest of the page is the
+- * same. (Experiment 1 was about the old texts and was stopped before it had visitors.)
++ * The test (grote-knop-appen-vs-formulier-2): the goal of a page is contact, and the form, a message and a call
++ * count the same. Which of them should be the large yellow button? C: the form, with messaging and calling
++ * directly under it. D: messaging, with the form and calling directly under it. The rest of the page is the
++ * same. (A and B were the same test on an earlier text. On 27 December 2026, before there was a visitor, C and D
++ * took their place: more places on the page where a doubt ends in a message or a call.)
+  */
+ export const variants = {
+-  A: {
++  C: {
+     control: true,
+-    experiment: 'grote-knop-appen-vs-formulier',
++    experiment: 'grote-knop-appen-vs-formulier-2',
+     hypothesis: 'Controle: de grote gele knop opent het sollicitatieformulier; appen en bellen staan er direct onder.',
+     changes: () => ({}),
+   },
+-  B: {
+-    experiment: 'grote-knop-appen-vs-formulier',
++  D: {
++    experiment: 'grote-knop-appen-vs-formulier-2',
+     hypothesis: 'Als de grote gele knop een appje start in plaats van het formulier te openen, nemen meer bezoekers contact op (formulier, appen of bellen), omdat een appje minder moeite kost dan een formulier. De gele knop in de bovenbalk en de tekst bij de knoppen gaan mee. Het formulier en bellen staan er steeds direct onder.',
+     changes: () => ({
+       lead_contact: 'app',
+       'hero.whatsapp': 'Stuur ons een appje',
+-      'hero.cta_note': 'Vraag wat je wilt weten. Een cv is niet nodig.',
++      'hero.cta_note': 'Je bericht staat al klaar. Geen cv nodig.',
+       // "Binnen 24 uur" is promised to who applies, not to who sends a message.
+       'closing.text': 'Stuur ons een appje en vraag wat je wilt weten. Of solliciteer in 2 minuten, zonder cv: dan bellen we je binnen 24 uur.',
+     }),
+@@ -260,9 +265,9 @@ export const variantKeys = Object.keys(variants);
+ export const hypothesisOf = (key) => variants[key].hypothesis;
+ 
+ export const experiment = {
+-  slug: 'grote-knop-appen-vs-formulier',
+-  name: 'De grote knop: het formulier (A) tegenover een appje (B)',
+-  hypothesis: variants.B.hypothesis,
++  slug: 'grote-knop-appen-vs-formulier-2',
++  name: 'De grote knop: het formulier (C) tegenover een appje (D)',
++  hypothesis: variants.D.hypothesis,
+   // Applying, a message and a call count the same (content/feiten.md, "Contact").
+   metric: 'contact_rate',
+ };
+diff --git a/scripts/check-content.mjs b/scripts/check-content.mjs
+index c4cf84b..fa362e9 100644
+--- a/scripts/check-content.mjs
++++ b/scripts/check-content.mjs
+@@ -57,6 +57,7 @@ const OVERSTATED = [
+   [/(meeste|gewone|andere) bijban/i, 'geen vergelijking met andere bijbanen'],
+   [/kies\w* (je |jij )?zelf|zelf (je )?(dagen|uren|tijden|rooster)/i, 'je geeft aan hoeveel dagen je kunt; dat je zelf kiest is niet gepubliceerd'],
+   [/ook bij de besten|je hele carrière|hele leven/i, 'overdrijving zonder onderbouwing'],
++  [/uurloon (krijg|heb|houd) (je|jij) altijd|altijd (je|een) (vaste? )?uurloon|uurloon[^.!?]*tijdens (de|je) training|tijdens (de|je) training[^.!?]*(uurloon|betaald)/i, 'of je tijdens de training je uurloon krijgt, is niet bekend: schrijf "ook op een dag waarop niemand ja zegt"'],
+ ];
+ const SECTION_TYPES = new Set(['text', 'list', 'steps', 'faq']);
+ 
+diff --git a/scripts/content.mjs b/scripts/content.mjs
+index efa24ce..b82129e 100644
+--- a/scripts/content.mjs
++++ b/scripts/content.mjs
+@@ -393,7 +393,7 @@ export function packet(selection = []) {
+     '[lead_contact] welke knop de grote gele is: "form" = het sollicitatieformulier (daaronder appen en bellen), "app" = WhatsApp (daaronder "Solliciteer" en bellen). Zo ook halverwege de pagina, in het slotblok en in de plakbalk',
+     '[plakbalk onderaan op een telefoon] bij "form": knop "Solliciteer" en twee ronde pictogrammen, WhatsApp (voorgelezen als "App ons via WhatsApp") en telefoon ("Bel ons: +31 6 42787443"). Bij "app": knop "App ons", knop "Solliciteer" en het pictogram van de telefoon',
+     `[vooringevuld WhatsApp-bericht] ${settings['site.apply'].whatsapp_text} / ${settings['site.index'].whatsapp_text}`,
+-    '[slotblok, onder de drie knoppen, alleen als site.links een adres deel-<regio> heeft] Ken je iemand die dit leuk vindt? [link met het pictogram van WhatsApp] Stuur het door via WhatsApp   [bericht dat dan klaarstaat] Is dit iets voor jou? Promotor in Groningen, als bijbaan of fulltime: https://werk.trueculture.nl/deel-groningen',
++    '[slotblok, onder de drie knoppen, alleen als site.links een adres deel-<regio> heeft] Ken je iemand die dit leuk vindt? [link met het pictogram van WhatsApp] Stuur het door via WhatsApp   [bericht dat dan klaarstaat] Is dit iets voor jou? Promotor bij True Culture in Groningen, als bijbaan of fulltime: https://werk.trueculture.nl/deel-groningen',
+     `[voorbeeld bij een gedeelde link, op elke pagina gelijk] op het beeld: ${SHARE.headline} ${SHARE.accent}. ${SHARE.sub}   [zin onder het beeld] ${SHARE.about}`,
+     '[pagina bestaat niet] Deze pagina bestaat niet. De vacature die je zoekt is er niet (meer). Bekijk de vacatures die nu openstaan.',
+     '[geen vacatures] Er staan op dit moment geen vacatures open. Kijk binnenkort nog eens.',
+diff --git a/site/api/app.js b/site/api/app.js
+index f79f0d5..37627ad 100644
+--- a/site/api/app.js
++++ b/site/api/app.js
+@@ -13,7 +13,8 @@ const NINETY_DAYS = 60 * 60 * 24 * 90;
+ const ONE_YEAR = 60 * 60 * 24 * 365;
+ const EVENTS = new Set(['view', 'scroll50', 'cta_click', 'wa_click', 'faq_open', 'nav_click']);
+ const SEARCH_ENGINES = new Set(['google', 'bing', 'duckduckgo']);
+-const AD_CLICKS = { gclid: 'google', fbclid: 'meta', ttclid: 'tiktok', li_fat_id: 'linkedin' };
++// Codes that networks put behind the link in an ad. Not `fbclid`: Facebook and Instagram put that behind every link.
++const AD_CLICKS = { gclid: 'google', ttclid: 'tiktok', li_fat_id: 'linkedin' };
+ 
+ /** The address this request came in on. */
+ function originOf(req) {
+@@ -72,11 +73,14 @@ function attributionOf(url, cookies, req, ownHost) {
+   for (const [param, network] of Object.entries(AD_CLICKS)) {
+     if (q.has(param)) return { fresh: true, source: network, medium: 'paid', campaign: '', content: '' };
+   }
++  const referrer = sourceFromReferrer(req.headers.referer, ownHost);
++  if (q.has('fbclid')) {
++    return { fresh: true, source: referrer?.source === 'instagram' ? 'instagram' : 'facebook', medium: 'referral', campaign: '', content: '' };
++  }
+   if (cookies[SOURCE_COOKIE]) {
+     const [source, medium, campaign, content] = cookies[SOURCE_COOKIE].split('|').map((part) => cleanTag(part));
+     if (source) return { fresh: false, source, medium, campaign, content };
+   }
+-  const referrer = sourceFromReferrer(req.headers.referer, ownHost);
+   if (referrer) {
+     return { fresh: true, source: referrer.source, medium: SEARCH_ENGINES.has(referrer.source) ? 'organic' : 'referral', campaign: '', content: '' };
+   }
+diff --git a/site/assets/styles.css b/site/assets/styles.css
+index 48288df..8efbee3 100644
+--- a/site/assets/styles.css
++++ b/site/assets/styles.css
+@@ -104,6 +104,9 @@ section{padding:3.5rem 0}
+ .faq summary::after{content:"+";flex:none;font-size:1.5rem;font-weight:400;line-height:1}
+ .faq details[open] summary::after{content:"–"}
+ .faq p{padding:0 0 1.25rem;max-width:42rem;color:#33332f}
++/* "App of bel ons" in a sentence: two short words, so the area to tap is larger than the word. */
++.prose a,.faq p a,.faq-note a{margin:0 -.15rem;padding:.45rem .15rem;font-weight:700;text-underline-offset:.2em}
++.prose a:focus-visible,.faq p a:focus-visible,.faq-note a:focus-visible{outline-offset:-3px}
+ .cta-band{background:var(--accent);color:var(--ink);text-align:left}
+ .cta-band p{margin-top:1rem;max-width:36rem;font-size:1.125rem;font-weight:500}
+ .cta-band .actions{max-width:26rem}
+diff --git a/site/lib/render.js b/site/lib/render.js
+index 2f672bc..7f9db91 100644
+--- a/site/lib/render.js
++++ b/site/lib/render.js
+@@ -128,10 +128,26 @@ function callButton({ settings, pos, label, round = false, size = '' }) {
+ function passOn({ site, landing, role, origin }) {
+   const code = Object.keys(site.settings?.['site.links'] ?? {}).find((name) => name.startsWith('deel-') && shortLink(site, `/${name}`)?.startsWith(`/werk/${landing.slug}?`));
+   if (!code) return '';
+-  const message = `Is dit iets voor jou? ${role.job_title} in ${landing.city}, als bijbaan of fulltime: ${origin}/${code}`;
++  // Whose vacancy it is stands in the message itself: a bare link with an amount in the preview looks like a scam.
++  const message = `Is dit iets voor jou? ${role.job_title} bij ${settingsOf(site).company.short} in ${landing.city}, als bijbaan of fulltime: ${origin}/${code}`;
+   return `<p class="pass">Ken je iemand die dit leuk vindt? <a href="${esc(`https://wa.me/?text=${encodeURIComponent(message)}`)}" target="_blank" rel="noopener">${ICON.whatsapp}Stuur het door via WhatsApp</a></p>`;
+ }
+ 
++/**
++ * "App of bel ons" in a text or an answer can be tapped: the word starts a message or a call. On a wide screen there
++ * is no bar at the bottom, so the question that makes someone hesitate would otherwise end without a button in view.
++ * "ons" belongs to the second link: more to tap, and a screen reader does not say it twice. The number is written out on
++ * a wide screen only, as on the buttons: there you dial it on your phone.
++ */
++function talkLinks(html, { settings, whatsapp, pos }) {
++  const { phone, phone_display: number } = settings.company;
++  const link = (words) =>
++    /app/i.test(words)
++      ? `<a class="nb" href="${esc(whatsapp)}" target="_blank" rel="noopener" data-t="wa_click" data-pos="${pos}" aria-label="App ons via WhatsApp">${words}</a>`
++      : `<a class="nb" href="tel:${esc(phone)}" data-t="wa_click" data-pos="bel-${pos}" aria-label="Bel ons: ${esc(number)}">${words}<span class="num"> (${esc(number)})</span></a>`;
++  return html.replace(/\b(app|bel) of ((?:app|bel) ons)\b/gi, (_, first, second) => `${link(first)} of ${link(second)}`);
++}
++
+ /** The vacancy text as plain HTML, used for search engines and the Indeed feed. */
+ export function jobDescriptionHtml(content) {
+   const parts = [];
+@@ -248,7 +264,7 @@ const eyebrowHtml = (text) => {
+ };
+ 
+ export const measureNotice = (company) =>
+-  `We meten hoe deze pagina's worden gebruikt, zodat we ze kunnen verbeteren: welke pagina je bekijkt, hoe ver je leest, op welke knoppen en vragen je klikt, of je een telefoon of computer gebruikt en via welke link je kwam. Je ziet één van de versies van een pagina die we met elkaar vergelijken. Daarvoor plaatsen we twee cookies: één met een willekeurig nummer (90 dagen) en één die onthoudt via welke link je kwam (tot je de browser sluit). In die meting staat geen naam, e-mailadres of IP-adres, en er zijn geen advertentie- of volgcookies van andere partijen. Vraagt je browser om niet gevolgd te worden, dan meten we niets en plaatsen we geen cookies. Je kunt de meting ook zelf uitzetten met de link hieronder: dan onthouden we alleen die keuze, in één cookie (1 jaar). We bewaren deze metingen 12 maanden. Solliciteer je, dan geven we aan het sollicitatieformulier door via welke pagina, versie en link je kwam. Op deze pagina's vul je geen gegevens in: dat doe je pas op het sollicitatieformulier van ${company.short || company.name}. App of bel je ons, dan zien we je telefoonnummer. Vragen over deze meting? Mail of app ons.`;
++  `We meten hoe deze pagina's worden gebruikt, zodat we ze kunnen verbeteren: welke pagina je bekijkt, hoe ver je leest, op welke knoppen, links en vragen je klikt, of je een telefoon of computer gebruikt en via welke link je kwam. Je ziet één van de versies van een pagina die we met elkaar vergelijken. Daarvoor plaatsen we twee cookies: één met een willekeurig nummer (90 dagen) en één die onthoudt via welke link je kwam (tot je de browser sluit). In die meting staat geen naam, e-mailadres of IP-adres, en er zijn geen advertentie- of volgcookies van andere partijen. Vraagt je browser om niet gevolgd te worden, dan meten we niets en plaatsen we geen cookies. Je kunt de meting ook zelf uitzetten met de link hieronder: dan onthouden we alleen die keuze, in één cookie (1 jaar). We bewaren deze metingen 12 maanden. Solliciteer je, dan geven we aan het sollicitatieformulier door via welke pagina, versie en link je kwam. Op deze pagina's vul je geen gegevens in: dat doe je pas op het sollicitatieformulier van ${company.short || company.name}. App of bel je ons, dan zien we je telefoonnummer. Vragen over deze meting? Mail of app ons.`;
+ 
+ function footer(settings) {
+   const c = settings.company;
+@@ -297,6 +313,7 @@ export function renderLanding({ site, landing, role, variant, attribution, origi
+   const appFirst = content.lead_contact === 'app';
+   const applySmall = (pos) => `<a class="btn btn-ghost" href="${esc(apply)}" data-t="cta_click" data-pos="${pos}">${ICON.pencil}Solliciteer</a>`;
+   const lead = (pos, cls = 'btn-primary', extra = '') => (appFirst ? appButton({ whatsapp, pos, label: hero.whatsapp, cls, extra }) : applyButton(pos, `btn ${cls}`, extra));
++  const linked = (html, pos) => talkLinks(html, { settings, whatsapp, pos });
+   const others = (pos) => `<div class="talk">${appFirst ? applySmall(pos) : appButton({ whatsapp, pos, label: hero.whatsapp })}${callButton({ settings, pos, label: hero.call })}</div>`;
+   /** The three ways to get in touch, the same at the top, halfway and (without the note) at the bottom of the page. */
+   const contact = (pos, cls, place = '', extra = '') =>
+@@ -327,7 +344,7 @@ ${contact('mid', 'btn-dark', 'mid')}
+       const box = section.style === 'box';
+       blocks.push(`<section class="${[afterLists ? 'dark2' : '', box ? 'boxed' : ''].filter(Boolean).join(' ')}"><div class="wrap">${box ? '<div class="box">' : ''}
+ <h2>${esc(section.heading)}</h2>
+-<div class="prose sub">${(section.body ?? []).map((p) => `<p>${body(p)}</p>`).join('')}</div>
++<div class="prose sub">${(section.body ?? []).map((p) => `<p>${linked(body(p), 'text')}</p>`).join('')}</div>
+ ${box ? '</div>' : ''}</div></section>`);
+     } else if (section.type === 'steps') {
+       blocks.push(`<section${steps++ % 2 ? ' class="dark2"' : ''}><div class="wrap">
+@@ -341,9 +358,9 @@ ${section.intro ? `<p class="sub">${esc(section.intro)}</p>` : ''}
+ <p class="kicker">Veelgestelde vragen</p>
+ <h2>${esc(section.heading)}</h2>
+ <div class="faq">${(section.items ?? [])
+-        .map((f, n) => `<details data-q="${n + 1}"><summary>${esc(f.q)}</summary><p>${body(f.a)}</p></details>`)
++        .map((f, n) => `<details data-q="${n + 1}"><summary>${esc(f.q)}</summary><p>${linked(body(f.a), 'faq')}</p></details>`)
+         .join('')}</div>
+-${section.note ? `<p class="faq-note">${esc(section.note)}</p>` : ''}
++${section.note ? `<p class="faq-note">${linked(esc(section.note), 'faq')}</p>` : ''}
+ </div></section>`);
+     }
+   }
+diff --git a/tests/browser.test.mjs b/tests/browser.test.mjs
+index b9eda37..52832fb 100644
+--- a/tests/browser.test.mjs
++++ b/tests/browser.test.mjs
+@@ -335,7 +335,7 @@ test('at the bottom a visitor can forward the vacancy: easy to tap, on one line,
+     // On a wide screen the question and the link stand on one line: then their middles are level.
+     if (width > 800) assert.ok(Math.abs((await page.locator('.pass').evaluate((p) => { const r = document.createRange(); r.selectNode(p.firstChild); const b = r.getBoundingClientRect(); return b.y + b.height / 2; })) - (box.y + box.height / 2)) <= 1);
+     const text = new URL(await share.getAttribute('href')).searchParams.get('text');
+-    assert.match(text, /^Is dit iets voor jou\? Promotor in Friesland, als bijbaan of fulltime: https?:\/\/[^ ]+\/deel-friesland$/);
++    assert.match(text, /^Is dit iets voor jou\? Promotor bij True Culture in Friesland, als bijbaan of fulltime: https?:\/\/[^ ]+\/deel-friesland$/);
+     await context.close();
+   }
+ });
+@@ -371,3 +371,29 @@ test('the contact buttons on the overview keep their text on one line', { skip:
+     await context.close();
+   }));
+ });
++
++test('"App of bel ons" in a text or an answer starts a message or a call, and counts as contact', { skip: !chromium }, async () => {
++  for (const [viewport, agent] of [[{ width: 1280, height: 800 }, DESKTOP], [{ width: 390, height: 664 }, PHONE]]) {
++    const { context, page } = await open(viewport, agent);
++    await fetch(`${base}/__events`, { method: 'DELETE' });
++    await page.locator('summary', { hasText: 'Waar ga ik werken?' }).click();
++    // The box about pay, an answer, and the line under the questions: the places where someone hesitates.
++    for (const [place, pos] of [['.box', 'text'], ['details[open]', 'faq'], ['.faq-note', 'faq']]) {
++      const [app, call] = [page.locator(`${place} a[data-pos="${pos}"]`), page.locator(`${place} a[data-pos="bel-${pos}"]`)];
++      assert.match(await app.getAttribute('href'), /^https:\/\/wa\.me\/\d+\?text=Hoi/, place);
++      assert.match(await call.getAttribute('href'), /^tel:\+31\d+$/, place);
++      // Two short words next to each other: large enough to tap, and never on top of each other.
++      const [a, b] = [await app.boundingBox(), await call.boundingBox()];
++      for (const box of [a, b]) assert.ok(box.height >= 24 && box.width >= 24, `${place}: ${Math.round(box.width)}x${Math.round(box.height)}`);
++      assert.ok(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y, `${place}: apart`);
++      // "ons" belongs to the second link, and on a wide screen the number is written out: there you dial it on your phone.
++      assert.match(await page.locator(`${place} a[data-pos$="${pos}"]`).last().innerText(), / ons/, place);
++      assert.equal(await call.locator('.num').isVisible(), viewport.width > 800, `${place}: the number`);
++    }
++    await page.locator('details[open] a[data-pos="faq"]').click();
++    await page.locator('details[open] a[data-pos="bel-faq"]').click();
++    for (let i = 0; i < 40 && (await events()).filter((e) => e.e === 'wa_click').length < 2; i++) await new Promise((resolve) => setTimeout(resolve, 50));
++    assert.deepEqual((await events()).filter((e) => e.e === 'wa_click').map((e) => e.m.pos), ['faq', 'bel-faq']);
++    await context.close();
++  }
++});
+diff --git a/tests/content.test.mjs b/tests/content.test.mjs
+index 0b56534..5c4f809 100644
+--- a/tests/content.test.mjs
++++ b/tests/content.test.mjs
+@@ -114,6 +114,8 @@ test('pay is told in full: the fixed wage always, commission never on its own, a
+     ['Je krijgt een vast uurloon, en provisie. Samen is dat €320: het hangt af van je resultaat, bij 4 nieuwe klanten op een dag.', /zegt dat het uurloon erin zit/],
+     ['Je krijgt een vast uurloon, met provisie erbovenop.\n\nEen gezellig team.\n\nZo verdien je €300+ op een dag. Het hangt af van je resultaat.', /in dezelfde alinea de provisie/],
+     ['Wat je verdient, hangt af van je resultaat: €1.600 per week.', /bedrag €1\.600/], ['Je leeftijd bepaalt of je kunt solliciteren.', /leeftijd/], ['Een gegarandeerd inkomen', /gegarandeerd/],
++    // Whether the wage is paid during the training is not known, so no text may promise it.
++    ['Je vaste uurloon krijg je altijd.', /tijdens de training/], ['Je vaste uurloon krijg je ook tijdens de training.', /tijdens de training/], ['Tijdens je training word je betaald.', /tijdens de training/],
+   ];
+   for (const [text, why] of refused) assert.match(checkVariant(withText(base, text)).join('\n'), why, text);
+   for (const text of ['Een vast uurloon, met provisie erbovenop.', 'Met een vast uurloon plus provisie kun je op een dag €300+ verdienen. Hoeveel het wordt, hangt af van je resultaat.', 'Vast uurloon plus provisie. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is het €320.', 'Je uurloon hangt af van je leeftijd.', 'Een bonus als je je doel haalt.']) {
+diff --git a/tests/site.test.mjs b/tests/site.test.mjs
+index 4d7e7bc..871aa84 100644
+--- a/tests/site.test.mjs
++++ b/tests/site.test.mjs
+@@ -114,6 +114,18 @@ test('a visitor who arrives from a search engine or another site is labelled by
+   assert.equal(indeed.searchParams.get('utm_medium'), 'referral');
+ });
+ 
++test('a click in an ordinary Facebook post is not counted as an ad', async () => {
++  // Facebook and Instagram put `fbclid` behind every link; Google puts `gclid` only behind an ad.
++  const from = async (path, headers) => {
++    const { searchParams } = applyLink(await (await get(path, headers)).text());
++    return [searchParams.get('utm_source'), searchParams.get('utm_medium')];
++  };
++  assert.deepEqual(await from(`${PAGE}?fbclid=abc`), ['facebook', 'referral']);
++  assert.deepEqual(await from(`${PAGE}?fbclid=abc`, { referer: 'https://l.instagram.com/' }), ['instagram', 'referral']);
++  assert.deepEqual(await from(`${PAGE}?utm_source=facebook&utm_medium=paid&fbclid=abc`), ['facebook', 'paid']);
++  assert.deepEqual(await from(`${PAGE}?gclid=abc`), ['google', 'paid']);
++});
++
+ test('a visitor keeps the same variant, on every vacancy', async () => {
+   const seen = new Set();
+   for (let i = 0; i < 12; i++) {
+@@ -562,7 +574,7 @@ test('a visitor can forward the vacancy, with an address that says so in the num
+     const share = new URL(link(await (await get(PAGE)).text()));
+     // Without a number WhatsApp asks whom to send it to.
+     assert.equal(`${share.origin}${share.pathname}`, 'https://wa.me/');
+-    assert.equal(share.searchParams.get('text'), `Is dit iets voor jou? ${site.roles.find((r) => r.slug === 'deur-aan-deur').job_title} in Groningen, als bijbaan of fulltime: https://werk.voorbeeld.nl/deel-groningen`);
++    assert.equal(share.searchParams.get('text'), `Is dit iets voor jou? ${site.roles.find((r) => r.slug === 'deur-aan-deur').job_title} bij True Culture in Groningen, als bijbaan of fulltime: https://werk.voorbeeld.nl/deel-groningen`);
+     // Whoever opens it is counted as someone who got the vacancy forwarded, up to and including the application.
+     const page = await get((await get('/deel-groningen')).headers.get('location'));
+     assert.equal(page.status, 200);

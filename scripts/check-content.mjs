@@ -57,6 +57,7 @@ const OVERSTATED = [
   [/(meeste|gewone|andere) bijban/i, 'geen vergelijking met andere bijbanen'],
   [/kies\w* (je |jij )?zelf|zelf (je )?(dagen|uren|tijden|rooster)/i, 'je geeft aan hoeveel dagen je kunt; dat je zelf kiest is niet gepubliceerd'],
   [/ook bij de besten|je hele carrière|hele leven/i, 'overdrijving zonder onderbouwing'],
+  [/uurloon (krijg|heb|houd) (je|jij) altijd|altijd (je|een) (vaste? )?uurloon|uurloon[^.!?]*tijdens (de|je) training|tijdens (de|je) training[^.!?]*(uurloon|betaald)/i, 'of je tijdens de training je uurloon krijgt, is niet bekend: schrijf "ook op een dag waarop niemand ja zegt"'],
 ];
 const SECTION_TYPES = new Set(['text', 'list', 'steps', 'faq']);
 

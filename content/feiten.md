@@ -71,7 +71,10 @@ zijn even waardevol: zet het formulier, appen en bellen alle drie duidelijk in b
 - Contact: info@trueculture.nl, telefoon en WhatsApp +31 6 42787443.
 - Gegevens van sollicitanten (privacyverklaring op trueculture.nl, gelezen op 27 december 2026): "We bewaren je
   sollicitatie tot uiterlijk vier weken na afloop van de sollicitatieprocedure." Langer alleen met toestemming, hooguit
-  een jaar. Dat geldt ook voor appjes, mails en aantekeningen van het team.
+  een jaar. Dat geldt ook voor appjes, mails en aantekeningen van het team: "Stuur je je sollicitatie via WhatsApp of e-mail,
+  dan ontvangen we dezelfde gegevens daar." Dat gaat over wie solliciteert, niet over wie alleen iets vraagt. Verwijst een
+  tekst naar de privacyverklaring, schrijf dan "de gegevens van je sollicitatie". De verklaring beschrijft ook de meting en
+  de cookies op werk.trueculture.nl.
 
 ## De functie: promotor
 
@@ -119,8 +122,10 @@ Je houdt van drukte en afwisseling. Geen ervaring of cv nodig.
     een vast uurloon met provisie krijgt en dat wat je verdient van je resultaat afhangt. Het bedrag staat
     nergens zonder die uitleg in dezelfde of de eerstvolgende zin.
   - Het enige rekenvoorbeeld: "Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat €320"
-    (website en het bedrijf, 27 december 2026). Noem de €320 alleen samen met het aantal klanten en met dat het van je
-    resultaat afhangt. Reken er niet mee door naar een week of een maand. Een ander bedrag noemt de agent niet.
+    (website en het bedrijf, 27 december 2026). De website zegt het ook als voorbeeld: "Bijvoorbeeld: bij 4 klanten op een dag
+    zit je op €320." "Is dat bijvoorbeeld €320" mag dus ook: een volgende versie van de pagina neemt dat woord mee. Noem de
+    €320 alleen samen met het aantal klanten en met dat het van je resultaat afhangt. Reken er niet mee door naar een week of
+    een maand. Een ander bedrag noemt de agent niet.
   - "In het eerste gesprek rekenen we samen uit wat realistisch is voor jou" (website).
   - Noem provisie altijd samen met het vaste uurloon. "Verdienen per resultaat", zoals het op de website
     stond, gebruikt de agent niet meer: het klinkt alsof er geen vast loon is.
@@ -147,6 +152,10 @@ Je houdt van drukte en afwisseling. Geen ervaring of cv nodig.
    "Staat je vraag er niet tussen? Stel hem gerust in het eerste belletje."
 2. Binnen 24 uur belt het bedrijf: "We vertellen je hoe het werk eruitziet, hoe je verdient en welke
    projecten er lopen. Je kunt al je vragen stellen."
+   De 24 uur gaan in als de gegevens bij het bedrijf binnen zijn, en gelden ook voor wie ze appt: het laatste scherm van het
+   formulier op trueculture.nl zei op 27 december 2026 "Stuur ze naar ons door en we bellen je binnen 24 uur", met een knop voor
+   WhatsApp. Het gaat dan om naam, woonplaats en dagen per week. Hoe snel iemand antwoord krijgt die alleen iets vraagt, is niet
+   bekend.
 3. Kennismaking: "We spreken af om kennis te maken en kijken samen of het werk en het team bij je passen."
    "Eerlijk en zonder verplichtingen."
 4. Training en eerste dag: "Je krijgt een training en gaat daarna samen met je team" op pad.

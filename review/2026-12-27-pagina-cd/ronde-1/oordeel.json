@@ -1,0 +1,106 @@
+{
+  "round": 1,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "variant:promotor:C",
+      "content_hash": "9e14a001f7e8a3bf80ede753447a30ae",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Eén zin houdt dit tegen: \"Je vaste uurloon krijg je altijd\" in het nieuwe antwoord over verdienen belooft meer dan in feiten.md staat; de andere wijzigingen zijn verbeteringen.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "sections[7].items[3].a, de vraag \"Verdien ik elke dag hetzelfde?\"",
+          "problem": "\"Je vaste uurloon krijg je altijd\" is sterker dan het feit. feiten.md zegt: een vast uurloon, \"ook op een dag waarop niemand ja zegt\". Of je tijdens de training je uurloon krijgt, staat daar onder \"Wat NIET bekend is\". Volgens stap 4 van de pagina begint je eerste dag met een training. Een kandidaat leest dus: de training is betaald. Het belleidraad verbiedt de collega om dat te zeggen zolang het niet zeker is. Dit gaat over loon, dus het bedrijf kan erop worden aangesproken. Geen enkele andere goedgekeurde tekst zegt \"altijd\" bij het uurloon. Voor wie denkt \"haal ik dat wel?\" blijft bovendien weg wat je verdient op een dag waarop het niet lukt.",
+          "fix": "\"Nee. Zegt er op een dag niemand ja, dan krijg je alleen je vaste uurloon. Worden er wel mensen via jou klant, dan komt daar provisie bovenop. Wat je verdient, hangt af van je resultaat: €300+ per dag is dus geen vast bedrag. Wil je weten wat voor jou realistisch is? App of bel ons, dan rekenen we het samen uit.\" Getoetst met check-content: geen meldingen, en het woordental verandert niet, want de vragen tellen niet mee. Vind je \"alleen\" te kaal, dan is dit het minimum: \"Nee. Je vaste uurloon krijg je ook op een dag waarop niemand ja zegt, maar je provisie hangt af van je resultaat.\", en de rest zoals nu. Zet ook deze regel bij OVERSTATED in scripts/check-content.mjs, dan komt het niet terug: [/uurloon (krijg|heb|houd) (je|jij) altijd|altijd (je|een) (vaste? )?uurloon/i, 'of je tijdens de training je uurloon krijgt, is niet bekend: schrijf \"ook op een dag waarop niemand ja zegt\"'],   Uitgeprobeerd: hij raakt alleen dit antwoord, in C en D, en geen enkele goedgekeurde tekst."
+        },
+        {
+          "severity": "minor",
+          "where": "sections[6].items[0].text (stap 1)",
+          "problem": "Wie denkt \"moet ik echt een formulier invullen?\", vindt hier nu een antwoord. Dat is winst. De zin zelf loopt stroef: \"Geef dan je naam, je woonplaats en het aantal dagen per week door.\" Tussen \"Geef\" en \"door\" staan elf woorden, zodat je eindigt op \"per week door\", en \"het aantal dagen per week\" staat er voor de tweede keer. \"Liever appen of bellen?\" klinkt ook alsof het formulier de gewone weg is, terwijl in D het appje de grote knop is.",
+          "fix": "\"Solliciteren duurt 2 minuten en kan zonder cv. Je vult je naam, telefoonnummer, e-mailadres, woonplaats en dagen per week in. Appen of bellen mag ook: noem dan je naam, je woonplaats en hoeveel dagen per week je kunt werken.\" Evenveel woorden: C blijft op 698 en D op 700. Past ook op 320 px."
+        },
+        {
+          "severity": "minor",
+          "where": "sections[6].items[1].text (stap 2) en de vraag \"Hoe snel hoor ik iets?\"",
+          "problem": "De pagina vraagt nu om je naam, woonplaats en dagen te appen, maar zegt niet wat er daarna gebeurt. Stap 2 begint met \"Zodra we je sollicitatie hebben, bellen we je binnen 24 uur\": telt een appje dan ook? De goedgekeurde teksten voor het team gaan daar al van uit. wa-automatisch-1 zegt: \"Heb je net je sollicitatie geappt? Dan bellen we je binnen 24 uur.\" En in feiten.md lopen de 24 uur vanaf het moment dat iemand zijn nummer heeft achtergelaten.",
+          "fix": "Stap 2, alleen de eerste zin: \"Zodra we je gegevens hebben, bellen we je binnen 24 uur.\" De vraag \"Hoe snel hoor ik iets?\": \"Zodra we je gegevens hebben, bellen we je binnen 24 uur. Dat geldt ook als je ze hebt geappt.\" Wie alleen een vraag appt, krijgt hiermee geen belofte. De eerste zin kan nu al. Laat het bedrijf de zin over het appje bevestigen en zet dat eerst in feiten.md; tot die tijd laat je die zin weg. Getoetst: geen meldingen, evenveel woorden."
+        },
+        {
+          "severity": "minor",
+          "where": "sections[7].items[2].a, de vraag \"Waar ga ik werken?\"",
+          "problem": "De nieuwe slotzin \"Wil je het nu al weten? App of bel ons.\" is goed: het team heeft het eerlijke antwoord klaar (wa-antwoord-2, \"Waar werk ik?\"). Eén drempel blijft. \"Het eerste gesprek\" staat op zeven plekken, en alleen stap 2 zegt dat je dan wordt gebeld. Wie hier leest, kan denken dat hij eerst ergens naartoe moet om te horen waar hij komt te staan.",
+          "fix": "\"Op verschillende locaties in {stad}, altijd met je team. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je aan de slag gaat en waar je team verzamelt, vertellen we je in het eerste gesprek. Dat is een telefoontje. Wil je het nu al weten? App of bel ons.\" Dit staat zo in feiten.md (\"Het eerste gesprek is het belletje\"). Getoetst: geen meldingen, telt niet mee voor de 700 woorden."
+        },
+        {
+          "severity": "minor",
+          "where": "hero.intro, de laatste zin",
+          "problem": "Op het eerste scherm staat \"Je voert gesprekken en helpt mensen om klant te worden.\" Dat je zelf op mensen afstapt, lees je pas onder \"Over de functie\". De zin bij een gedeelde link zegt het wel (\"je spreekt mensen aan\"), dus de voorvertoning is nu eerlijker dan de pagina erachter. Straks loopt de test weken en kan dit niet meer.",
+          "fix": "\"Je spreekt mensen aan en helpt ze om klant te worden.\" Dat is één woord meer. Maak daarom van sections[0].body[1]: \"Je werkt nooit alleen en krijgt coaching. Niet iedereen zegt ja, en dat is normaal.\" Dan blijft D op 700. Gemeten op tien telefoonmaten van 320x480 tot 430x740: de knoppen blijven op precies dezelfde plek. Neem de zin ook mee in site.index.intro en in DEFAULTS in site/lib/render.js."
+        },
+        {
+          "severity": "minor",
+          "where": "sections[7].items[5].a, de vraag \"Wat als mensen nee zeggen?\"",
+          "problem": "Nergens op de pagina staat dat je vaak nee hoort. Er staat \"Niet iedereen zegt ja\" en \"Een nee hoort erbij\", en dat klinkt als af en toe. Het belleidraad laat de collega het in elk eerste gesprek wel zeggen: \"dat je ook vaak nee hoort\".",
+          "fix": "\"Dat gebeurt vaak, en het hoort erbij. Je leert om een nee niet persoonlijk op te vatten en je team houdt je scherp en gemotiveerd.\" \"Vaak\" staat nog niet in feiten.md: laat het bedrijf het bevestigen en zet het daar eerst in."
+        },
+        {
+          "severity": "minor",
+          "where": "site/lib/render.js, de antwoorden onder \"Goed om te weten\" op een computer of tablet",
+          "problem": "Drie antwoorden en de regel eronder zeggen \"App of bel ons\". Op een telefoon staan die knoppen dan in de balk onderaan. Op 1280 en 800 px breed is er geen balk, en in C is dan alleen het gele \"Solliciteer\" in beeld. De volgende stap ontbreekt precies waar iemand twijfelt. Je kunt nu ook niet zien of de nieuwe antwoorden contact opleveren.",
+          "fix": "Maak van \"App\" en \"bel\" in de antwoorden een link. Zet dit boven jobDescriptionHtml:\n/** \"App of bel ons\" in an answer can be tapped: on a wide screen no other button to message or call is in view there. */\nconst talkLinks = (html, whatsapp, phone) =>\n  html.replace(/\\b(app|bel) of (app|bel) ons\\b/gi, (_, ...words) => {\n    const [first, second] = words.slice(0, 2).map((word) => (/app/i.test(word) ? `<a href=\"${esc(whatsapp)}\" target=\"_blank\" rel=\"noopener\" data-t=\"wa_click\" data-pos=\"faq\">${word}</a>` : `<a href=\"tel:${esc(phone)}\" data-t=\"wa_click\" data-pos=\"bel-faq\">${word}</a>`));\n    return `${first} of ${second} ons`;\n  });\nVervang in het blok van de vragen ${body(f.a)} door ${talkLinks(body(f.a), whatsapp, settings.company.phone)} en ${esc(section.note)} door ${talkLinks(esc(section.note), whatsapp, settings.company.phone)}. Een klik telt dan als contact, met plek faq of bel-faq; de database hoeft niet te veranderen. Test voor tests/browser.test.mjs, die zonder deze wijziging faalt:\ntest('\"App of bel ons\" in an answer opens a message or a call, and counts as contact', { skip: !chromium }, async () => {\n  for (const [viewport, agent] of [[{ width: 1280, height: 800 }, DESKTOP], [{ width: 390, height: 664 }, PHONE]]) {\n    const { context, page } = await open(viewport, agent);\n    await fetch(`${base}/__events`, { method: 'DELETE' });\n    await page.locator('summary', { hasText: 'Waar ga ik werken?' }).click();\n    const [app, call] = [page.locator('details[open] a[data-pos=\"faq\"]'), page.locator('details[open] a[data-pos=\"bel-faq\"]')];\n    assert.match(await app.getAttribute('href'), /^https:\\/\\/wa\\.me\\/\\d+\\?text=Hoi/);\n    assert.match(await call.getAttribute('href'), /^tel:\\+31\\d+$/);\n    await app.click();\n    await call.click();\n    for (let i = 0; i < 40 && (await events()).filter((e) => e.e === 'wa_click').length < 2; i++) await new Promise((resolve) => setTimeout(resolve, 50));\n    assert.deepEqual((await events()).filter((e) => e.e === 'wa_click').map((e) => e.m.pos), ['faq', 'bel-faq']);\n    await context.close();\n  }\n});\nUitgeprobeerd samen met alle tekstvoorstellen: 77 van 77 tests slagen. Doe dit voor de test begint of niet, want het verandert wat er wordt gemeten."
+        },
+        {
+          "severity": "minor",
+          "where": "tests/content.test.mjs, regel 340, en de reden bij punt 4 in achtergrond.md",
+          "problem": "In de bevroren kopie faalt npm test op 1 van de 76 tests: \"the words under a shared link say what the work is, and follow the content rules\". Die test zet de zin van een gedeelde link in het slot van C. C heeft nu 698 woorden en komt dan op 703. De pagina zelf blijft binnen de grens: C 698, D precies 700. Verder klopt de reden voor het schrappen van \"Heb ik een cv nodig?\" niet: check-content telt de vragen niet mee, dus het scheelt geen woorden. Het schrappen zelf is goed, want \"geen cv\" staat nog onder de knop, in stap 1, bij \"Wat we vragen\" en in het slot.",
+          "fix": "Vervang de regel door: assert.deepEqual(checkVariant(withText(variantContent(roles[0], controlKey), SHARE.about)).filter((p) => !p.startsWith('lengte')), []);   Uitgeprobeerd: alle tests slagen. De zin van een gedeelde link staat niet op de pagina en hoeft dus niet mee te tellen."
+        },
+        {
+          "severity": "minor",
+          "where": "stand van ronde 3 van de vorige beoordeling, en de omwisseling",
+          "problem": "Opgelost en nagekeken in de code: de knoppen op /werk op 360 px, het ingezoomde scherm, de tikfout in een kort adres, de uitdraai over de meting, de slotzin bij \"Waar ga ik werken?\" en de regel onder de knop in D. Nog open, en terecht, want ze liggen bij het bedrijf: hoe snel iemand antwoord krijgt op een appje, en of het uurloon in de €320 zit. Of de derde cookie al in de privacyverklaring op trueculture.nl staat, kon ik zonder internet niet nakijken. De omwisseling klopt: npm run test:db geeft 36 van 36 en 18 van 18 stappen zoals verwacht.",
+          "fix": "Geen tekstwijziging. Kijk vlak voor de omwisseling nog eens of A en B echt nul bezoekers hebben. Laat scripts/shots.mjs voor ronde 2 ook een beeld maken met de vragen opengeklapt: twee van de vijf wijzigingen staan in een antwoord dat op geen enkele schermafbeelding te zien is."
+        }
+      ]
+    },
+    {
+      "item": "variant:promotor:D",
+      "content_hash": "d043cd835e76f0c4fb16d14d1f41ad08",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Zelfde blocker als C, want het antwoord over verdienen is gedeeld; de eigen wijziging van D, \"Je bericht staat al klaar. Geen cv nodig.\", is goed en kan zo blijven.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "sections[7].items[3].a, de vraag \"Verdien ik elke dag hetzelfde?\" (gedeeld met C)",
+          "problem": "\"Je vaste uurloon krijg je altijd\" is sterker dan feiten.md: daar staat \"ook op een dag waarop niemand ja zegt\", en of je tijdens de training je uurloon krijgt, is niet bekend. Zie de eerste bevinding bij variant:promotor:C.",
+          "fix": "\"Nee. Zegt er op een dag niemand ja, dan krijg je alleen je vaste uurloon. Worden er wel mensen via jou klant, dan komt daar provisie bovenop. Wat je verdient, hangt af van je resultaat: €300+ per dag is dus geen vast bedrag. Wil je weten wat voor jou realistisch is? App of bel ons, dan rekenen we het samen uit.\" Getoetst: geen meldingen, D blijft op 700 woorden."
+        },
+        {
+          "severity": "minor",
+          "where": "na het appje: stap 2 en de vraag \"Hoe snel hoor ik iets?\"",
+          "problem": "In D is appen de hoofdweg, maar nergens staat wat er na je appje gebeurt. Waar C onder de knop zegt \"We bellen je binnen 24 uur\", zegt D niets over daarna, en stap 2 gaat alleen over \"je sollicitatie\". Onder de knop is dat nu terecht: hoe snel iemand antwoord krijgt op een vraag, is niet bekend.",
+          "fix": "Gebruik in stap 2 en bij \"Hoe snel hoor ik iets?\" de teksten van de derde bevinding bij variant:promotor:C. Laat hero.cta_note zoals hij is. Zegt het bedrijf hoe snel het antwoordt, dan hoort dat onder de knop, op de plek van \"Geen cv nodig.\""
+        },
+        {
+          "severity": "minor",
+          "where": "gedeeld met variant:promotor:C, en de verschillen tussen C en D",
+          "problem": "De andere kleine punten bij C gelden hier ook. De verschillen kloppen met de hypothese: alleen lead_contact, hero.whatsapp, hero.cta_note en closing.text. \"Je bericht staat al klaar. Geen cv nodig.\" is waar (de knop opent WhatsApp met de tekst erin) en past op alle tien gemeten telefoonmaten op één regel. D telt precies 700 woorden: elk extra woord op de pagina moet er ergens anders af.",
+          "fix": "Voor D hoeft er niets extra te veranderen. Met alle voorstellen bij C samen blijft D op 700 woorden, zonder meldingen."
+        }
+      ]
+    }
+  ],
+  "overall": "Voor wie twijfelt is dit een betere pagina. \"Waar sta ik dan?\" en \"Moet ik echt een formulier invullen?\" krijgen een eerlijk antwoord en een volgende stap. \"Haal ik dat wel?\" krijgt een eerlijk nee, maar daar zit ook het grootste risico: \"Je vaste uurloon krijg je altijd\" is een belofte die het bedrijf niet heeft gedaan. De grootste kans is vertellen wat er gebeurt nadat iemand zijn gegevens appt, want in D is dat de hoofdweg.",
+  "questions_for_company": [
+    "Krijg je tijdens de training je vaste uurloon? Zo ja, dan mag de pagina dat zeggen, en dat haalt een grote twijfel weg.",
+    "Hoe vaak haalt een promotor 4 nieuwe klanten op een dag, en wat verdient iemand gemiddeld op een dag in de eerste maand? Het nieuwe antwoord nodigt uit om dit te vragen. Met deze cijfers kunnen jullie de kop ook onderbouwen als iemand erover klaagt: naar mijn weten valt een vacature onder de Nederlandse Reclame Code.",
+    "Wordt iemand die zijn naam, woonplaats en dagen appt ook binnen 24 uur gebeld, ook in het weekend en rond oud en nieuw? En hoe snel krijgt iemand antwoord die alleen een vraag appt?",
+    "Zit het vaste uurloon in de €320, en klopt dat bedrag voor elke leeftijd?",
+    "Klopt het dat je vaak nee hoort, en hoeveel mensen spreek je ongeveer op een dag aan?",
+    "Wat zijn de werktijden, wanneer word je uitbetaald, hoe kom je op de locatie en vanaf welke leeftijd kun je beginnen?",
+    "Wie beantwoordt de appjes en telefoontjes, en mogen die voornaam en een foto op de pagina?"
+  ]
+}
