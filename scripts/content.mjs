@@ -127,6 +127,10 @@ export function postLinks(codes = []) {
   return out;
 }
 
+/** What a colleague answers under a post: as public as the post itself, so nothing here is left to improvise. */
+export const UNDER_POST =
+  'Antwoord je onder de post op een vraag, zet er dan geen link bij: de link staat al in de eerste reactie. Vraagt iemand op wat voor plekken je werkt, antwoord dan meteen en eerlijk met het vaste antwoord op "Waar werk ik?" uit wa-antwoord-2. Vraagt iemand hoe vaak je €300+ haalt, schrijf dan: "Dat kunnen we je niet beloven: het hangt af van je resultaat. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou." Vraagt iemand vanaf welke leeftijd het kan, noem dan geen grens: vraag het na in het team en kom er dezelfde dag op terug.';
+
 const block = (text) => ['```text', text, '```'];
 const asSentence = (line) => (/[.?!]$/.test(line) ? line : `${line}.`);
 /** What a screen reader says about the image: the headline runs over two lines but is one sentence. */
@@ -143,6 +147,8 @@ const EXTRA_MESSAGES = {
 export const ANSWER_SPOT = '[antwoord op de vraag: zie de vaste antwoorden]';
 /** Where a colleague opens an image or the poster on a telephone. The repository is public, and this is its main branch. */
 export const fileLink = (name) => `https://raw.githubusercontent.com/TrueCulture/recruitment/claude/laughing-noether-060xnj/content/beelden/${name}`;
+/** What the LinkedIn page needs besides its text: made by scripts/visuals.mjs. */
+export const PAGE_IMAGES = [['Logo', 'li-logo.png'], ['Omslag', 'li-omslag.png']];
 const dutchDate = (date) => new Date(`${date}T12:00:00Z`).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const CHANNELS = { linkedin_page: 'LinkedIn-bedrijfspagina', linkedin_personal: 'LinkedIn, vanaf je eigen profiel', linkedin_job: 'LinkedIn-vacature', indeed: 'Indeed', whatsapp: 'WhatsApp', facebook: 'Facebook, vanaf je eigen profiel', other: 'Op papier' };
 
@@ -176,6 +182,7 @@ export function handout(selection = []) {
     out.push('---', '', `## ${post.code}`, '', `Waar: ${CHANNELS[post.channel] ?? post.channel}${date ? `   Wanneer: ${dutchDate(date)}` : ''}`, '');
     if (post.kind === 'profile') {
       out.push('Naam', ...block(c.name), '', 'Slogan', ...block(c.tagline), '', 'Over ons', ...block(c.about), '');
+      for (const [name, file] of PAGE_IMAGES) out.push(`${name}: open dit adres en bewaar het beeld`, ...block(fileLink(file)), '');
       out.push(`Branche: ${c.industry}`, '', `Specialismen: ${c.specialties.join(', ')}`, '', `Knop "${c.button}", met dit adres`, ...block(publicLink(c.link_path)), '');
     } else if (c.type === 'poster') {
       out.push('Printen: open dit bestand', ...block(fileLink(`${post.code}.pdf`)), '', `Wanneer: ${c.when_to_use}`, '');
@@ -186,9 +193,10 @@ export function handout(selection = []) {
     } else if (c.type === 'group') {
       out.push('Tekst van de post', ...block(c.text.replace('[link]', publicLink(c.link_path))), '', 'Beeld: open dit adres en bewaar het beeld', ...block(fileLink(`${post.code}.png`)), '', `Wanneer: ${c.when_to_use}`, '');
     } else if (post.kind === 'organic_post') {
-      out.push('Tekst van de post', ...block(c.text), '', 'Eerste reactie, direct na het plaatsen', ...block(c.first_comment.replace('[link]', publicLink(c.link_path))), '');
-      out.push('Beeld: open dit adres en bewaar het beeld', ...block(fileLink(`${post.code}.png`)), '', 'Alt-tekst van het beeld', ...block(altText(c.visual)), '');
-      out.push('Antwoord je onder de post op een vraag, zet er dan geen link bij: de link staat al in de eerste reactie.', '');
+      out.push('Tekst van de post', ...block(c.text), '');
+      out.push('Beeld: open dit adres en bewaar het beeld', ...block(fileLink(`${post.code}.png`)), '', 'Beschrijving van het beeld (LinkedIn noemt dit alt-tekst)', ...block(altText(c.visual)), '');
+      out.push('Eerste reactie, direct na het plaatsen', ...block(c.first_comment.replace('[link]', publicLink(c.link_path))), '');
+      out.push(UNDER_POST, '');
     } else if (post.kind === 'message_template') {
       const text = (value) => block(c.link_path && !c.links ? value.replace('[link]', publicLink(c.link_path)) : value);
       const [begin, end] = c.text.split(ANSWER_SPOT).map((part) => part.trim());

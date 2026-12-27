@@ -1,0 +1,108 @@
+{
+  "round": 4,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:indeed-promotor-groningen",
+      "content_hash": "a91f01a6d3bb7b677c2917e23917fa79",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Kan de deur uit zodra het bedrijf de twee plekken tussen haken heeft ingevuld: beide punten uit ronde 3 zijn echt opgelost, de ingevulde tekst leest goed (getest met één product en met drie producten, en met het eigen voorbeeld voor de plekken), en \"Wat je verdient\" is nu twee korte blokken van 7 en 8 regels, met de uitleg in dezelfde alinea als het bedrag.",
+      "findings": []
+    },
+    {
+      "item": "post:indeed-promotor-friesland",
+      "content_hash": "79e2df99532dba59775a25dbd099b3d3",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Op de provincie na dezelfde tekst als Groningen en net zo goed; plaatsen mag pas als het bedrijf de plaats en de twee invulplekken heeft gegeven, en dat staat duidelijk boven de titel.",
+      "findings": []
+    },
+    {
+      "item": "post:indeed-promotor-drenthe",
+      "content_hash": "8359ebb02a8fb52e75c8aac9ea85379b",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Op de provincie na dezelfde tekst als Groningen en net zo goed; plaatsen mag pas als het bedrijf de plaats en de twee invulplekken heeft gegeven, en dat staat duidelijk boven de titel.",
+      "findings": []
+    },
+    {
+      "item": "post:li-job-promotor-groningen",
+      "content_hash": "0ca6872a611a9fb459d4ed3bede3c282",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Kan de deur uit: alle drie de punten uit ronde 3 zijn opgelost en de korte link opent (lokaal getest) de goede pagina met de code van deze vacature in de sollicitatieknop; alleen staat de nieuwe zin over appen en bellen op een plek waar bijna niemand hem leest.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "description, Solliciteren (laatste twee zinnen) en apply_method",
+          "problem": "De toegevoegde zin \"Liever eerst een vraag stellen? Op onze vacaturepagina kun je ons ook appen of bellen.\" is het slot van het langste blok van de vacature: 14 tot 18 regels op een telefoon van 360 px, afhankelijk van het lettertype. \"Wat je verdient\" is deze ronde juist geknipt omdat het met 13 regels te lang was. Ook staat er niet hoe je op die vacaturepagina komt: wie de vacature op LinkedIn leest, weet niet dat de sollicitatieknop daarheen gaat.",
+          "fix": "Voor de volgende versie, als eigen alinea na een witregel: \"Liever eerst een vraag stellen? De knop om te solliciteren opent onze vacaturepagina. Daar kun je ons ook appen of bellen.\" Het zijn dan twee alinea's, dus pas ook apply_method aan, anders blijft de tweede staan als mensen via LinkedIn zelf solliciteren: \"Kan dat bij een gratis vacature niet, vervang dan alles tussen de kopjes \"Solliciteren\" en \"Over True Culture Marketing\" door de andere alinea hieronder.\" Haal dan ook een dubbele aanwijzing weg: het verplichte telefoonnummer staat nu ook in when_to_use_solliciteren_via_linkedin. In posting_notes kan \"Kan iemand via LinkedIn zelf solliciteren, maak het telefoonnummer dan verplicht; de agent telt die sollicitaties uit de meldingen, met deze code.\" worden: \"Solliciteren mensen via LinkedIn zelf, dan telt de agent die sollicitaties uit de meldingen, met deze code.\" Alles uitgeprobeerd in een kopie: de vraag wordt een eigen blok van 3 regels, check-content.mjs en alle 17 tests in content.test.mjs slagen."
+        }
+      ]
+    },
+    {
+      "item": "post:li-profiel-2",
+      "content_hash": "6bba08f300a62f8e3776ebb342cd29f0",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd zoals het er staat: elke zin staat in feiten.md, \"een product of dienst\" is duidelijker dan \"het aanbod\", en appen, bellen en solliciteren staan alle drie in de laatste alinea; slogan (114 van 120 tekens) en tekst (1864 van 2000) passen.",
+      "findings": []
+    },
+    {
+      "item": "post:li-post-05-start",
+      "content_hash": "b2427de0347d601ec94feb4c8a2a5ffa",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd zoals het er staat: alle drie de punten uit ronde 3 zijn opgelost, en boven \"meer\" staan op 360 en 390 px steeds het bedrag, het vaste uurloon en de provisie, met de volledige uitleg op het beeld er direct onder.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "posting_notes, alle vier de posts (het zwaarst bij 05 en 08, waar €300+ in staat)",
+          "problem": "De aanwijzingen geven een antwoord op vragen over het uurloon, over deur-aan-deur en verkoop, en op \"Interesse!\". Drie vragen die onder deze post voor de hand liggen, ontbreken: \"Hoe vaak haal je die €300?\", \"Op wat voor plekken dan?\" en \"Vanaf welke leeftijd?\". De aanwijzing bij fb-groep-1 heeft ze alle drie wel. Een antwoord onder een post is net zo openbaar als de post zelf: wie hier op gevoel antwoordt, belooft al snel te veel of ontwijkt de vraag.",
+          "fix": "Dit kan zonder nieuwe ronde, want de hash blijft gelijk. Vervang in handout() in scripts/content.mjs, bij organic_post, de regel \"Antwoord je onder de post op een vraag, ...\" door: Antwoord je onder de post op een vraag, zet er dan geen link bij: de link staat al in de eerste reactie. Vraagt iemand op wat voor plekken je werkt, antwoord dan meteen en eerlijk met het vaste antwoord op \"Waar werk ik?\" uit wa-antwoord-2. Vraagt iemand hoe vaak je €300+ haalt, schrijf dan: \"Dat kunnen we je niet beloven: het hangt af van je resultaat. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.\" Vraagt iemand vanaf welke leeftijd het kan, noem dan geen grens: vraag het na in het team en kom er dezelfde dag op terug. Uitgeprobeerd in een kopie: de hashes van de posts blijven gelijk en alle 17 tests in content.test.mjs slagen. Zet het in een volgende versie in posting_notes."
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-06-werkdag",
+      "content_hash": "32d0637fe5ef577dd17bf6b8e49c30b1",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd zoals het er staat, en duidelijk beter dan in ronde 3: de eerste drie regels noemen nu bijbaan, fulltime en het vaste uurloon, en bijna altijd ook de provisie, het beeld noemt uurloon en provisie ook, en het slot vertelt dat je binnen 24 uur wordt gebeld.",
+      "findings": []
+    },
+    {
+      "item": "post:li-post-07-nee",
+      "content_hash": "9219312f1dbe27fa2e710480921d9345",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd zoals het er staat, en nog steeds de sterkste en eerlijkste van de vier: het slot is nu compleet, en als eerste post (5 januari) geeft hij een nieuwe pagina meer vertrouwen dan een post die met een bedrag opent.",
+      "findings": []
+    },
+    {
+      "item": "post:li-post-08-bijbaan",
+      "content_hash": "25b685a751e300d9b1faa2d14fb5db66",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd zoals het er staat: beide punten uit ronde 3 zijn opgelost en de derde zichtbare regel geeft nu meteen antwoord op \"hoeveel dagen\"; door het weghalen van het kopje is wel één zin minder duidelijk geworden.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text, regel 2",
+          "problem": "\"Weet je het nog niet? Zeg dat gerust.\" sloeg op het kopje \"Hoeveel dagen werk je?\". Dat kopje is weg, dus \"het\" verwijst nergens meer naar: je kunt nu ook lezen dat je nog niet weet of je de baan wilt.",
+          "fix": "Voor de volgende versie: \"1 à 2 dagen per week, 3 à 4 dagen of fulltime. Weet je nog niet hoeveel? Dan kijken we samen wat past.\" Uitgeprobeerd in een kopie: de derde zichtbare regel blijft gelijk, de post wordt 1487 tekens (was 1495, maximum 1500), check-content.mjs en alle 17 tests in content.test.mjs slagen."
+        }
+      ]
+    }
+  ],
+  "overall": "Alle negen teksten kunnen de deur uit. Alle punten uit ronde 3 zijn echt opgelost, er is niets onjuist geworden, en de volgorde 07, 05, 06, 08 klopt: post 05 en 08 volgen niet op elkaar. Het grootste risico zit nu in de uitdraai. In deze kopie stonden in content/klaar-om-te-plaatsen.md nog de oude teksten (deur-aan-deur, \"Je verdient per resultaat\", oude links), met erboven dat ze zijn goedgekeurd. Maak hem opnieuw voordat het team hem krijgt, neem wa-antwoord-2 erin op omdat alle vier de posts daarnaar verwijzen, en push eerst de nieuwe beelden: de uitdraai haalt ze van de hoofdtak, en die van post 06 en 08 zijn veranderd. De grootste kans is dat appen nu in elke post en in de eerste reactie staat. In mijn nabouw staat \"Liever appen?\" op regel 3 of 4 als LinkedIn de links inkort, en op regel 3 tot 5 als het dat niet doet; kijk dat na bij de eerste post. LinkedIn, Indeed en de adressen van de beelden kon ik zonder internet niet openen.",
+  "questions_for_company": [
+    "Hoe vaak haalt een promotor 4 nieuwe klanten op een dag, en hoeveel haalt een beginner in de eerste weken? Post 05 opent met €300+ per dag. Die vraag komt vrijwel zeker onder de post, en voor zover ik weet moeten jullie zo'n bedrag volgens de Nederlandse Reclame Code aannemelijk kunnen maken. (Open sinds 26 december.)",
+    "Op welke dagen en tijden werk je, ook 's avonds of in het weekend? Is eigen vervoer nodig, en vanaf welke leeftijd kun je beginnen? Een kandidaat wil dit weten voordat hij solliciteert, en het staat in geen van de negen teksten. (Open sinds ronde 1.)",
+    "Alleen voor Indeed: welk product of welke dienst promoot het team nu, op wat voor plekken spreken jullie mensen aan, en in welke plaats in Friesland en in Drenthe? Zonder die antwoorden gaan de drie vacatures niet op Indeed.",
+    "Zit het vaste uurloon in de €320 bij 4 nieuwe klanten, en klopt dat bedrag voor elke leeftijd? (Open sinds ronde 2.)",
+    "Hangt het uurloon alleen onder de 21 van de leeftijd af? Iemand van 45 leest \"Dat hangt af van je leeftijd\" ook, en kan denken dat jullie liever jonge mensen willen. (Open sinds ronde 1.)",
+    "Wie beantwoordt op 5, 7, 12 en 14 januari de reacties, appjes en gemiste oproepen, ook 's avonds? En bellen jullie ook in het weekend binnen 24 uur?"
+  ]
+}

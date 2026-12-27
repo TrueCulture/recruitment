@@ -1,0 +1,275 @@
+--- a/scripts/teampagina.html
++++ b/scripts/teampagina.html
+@@ -28,7 +28,7 @@
+ .go{background:var(--y);border-color:var(--y);color:#050505;font-weight:700}
+ :focus-visible{outline:3px solid light-dark(#050505,var(--y));outline-offset:2px}
+ .msg{background:var(--msg);border-radius:14px;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+-.msg.cut{max-height:15em;overflow:hidden;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
++.msg{-webkit-user-select:all;user-select:all}.msg.cut{max-height:15em;overflow:hidden;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+ .msg mark{background:var(--gap);color:inherit;border-radius:4px;padding:0 3px}
+ .do{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.say{font-size:15px;color:var(--soft)}
+ .say:empty{display:none}
+@@ -38,30 +38,30 @@
+ details{border-top:1px solid var(--line);padding-top:4px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-left:auto;font-size:22px;line-height:1}details[open]>summary::after{content:"–"}
+ details ul,.tip ul{margin:4px 0 10px;padding-left:20px}details li+li,.tip li+li{margin-top:6px}main a:not(.btn){color:inherit}
+ blockquote{margin:12px 0;padding:14px 16px;background:var(--msg);border-radius:14px}
+-.plan{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:1px;background:#333;border-radius:14px;overflow:hidden}.plan a{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:12px 14px;background:#161616;color:#fff;text-decoration:none}.plan b{color:var(--y)}.plan a:hover{background:#222}
++.plan{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:1px;background:#333;border-radius:14px;overflow:hidden}.plan li a{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:12px 14px;background:#161616;color:#fff;text-decoration:none}.plan b{color:var(--y)}.plan a:hover{background:#222}
+ .sum{display:grid;gap:8px}.sum div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px}.sum b{white-space:nowrap}
+ footer{padding:28px 0 48px;color:var(--soft);font-size:15px}footer a{color:inherit;overflow-wrap:anywhere}
+ @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+ </style></head><body>
+ <header class="top"><div class="w"><img src="%WORDMARK%" alt="True Culture">
+ <h1>Klaar om te plaatsen</h1>
+-<p>Elke tekst hier is goedgekeurd. Vul in wat geel is, tik op Kopieer en plak de tekst precies zo. Wil je iets anders zeggen, geef het dan door aan de recruitment agent.</p>
+-<ul class="plan" id="plan"></ul></div></header>
++<p>Elke tekst hier is goedgekeurd. Vul de vakjes boven een tekst in, tik op Kopieer en plak de tekst precies zo. Moet er iets anders staan? Mail dat naar info@trueculture.nl, met als onderwerp "Vragen van kandidaten". De recruitment agent leest die mail.</p></div></header>
+ <nav aria-label="Onderdelen"><div class="w" id="nav"></div></nav>
+ <main>
+ <section id="appen"><div class="w"><h2>Iemand appt ons</h2>
+ <p>Kies de vraag, dan staat het hele antwoord klaar. Antwoord binnen een paar uur, vanaf het nummer van het bedrijf.</p>
+-<div class="card"><div class="pick" id="soort" role="group" aria-label="Soort bericht"></div><div class="pick" id="vragen" role="group" aria-label="Vraag van de kandidaat"></div><div id="antwoord"></div></div>
++<div class="card"><h3 id="k1">1. Wat voor appje is het?</h3><div class="pick" id="soort" role="group" aria-labelledby="k1"></div><h3 id="k2">2. Wat vraagt diegene?</h3><div class="pick" id="vragen" role="group" aria-labelledby="k2"></div><div id="antwoord"></div></div>
+ <div class="card"><h3>De link naar de vacature</h3><p class="when">Wil iemand de vacature nalezen, stuur dan de link van zijn regio. Weet je die niet, kies dan heel Noord-Nederland.</p><div class="pick" id="links"></div><p class="say" id="linksay" role="status"></p></div>
+ <div class="card" id="regels"></div></div></section>
+-<section id="bellen"><div class="w"><h2>Bellen</h2><p>Een leidraad voor het eerste gesprek, geen tekst om voor te lezen. Bel binnen 24 uur.</p><div class="card" id="gids"></div>
+-<div class="card" id="reken"><h3>Reken een dag uit</h3><p class="when">Reken met een gewone dag, geen topdag. De pagina rekent alleen met wat jij invult en bewaart niets.</p>
++<section id="bellen"><div class="w"><h2>Bellen</h2><p>Een leidraad voor het eerste gesprek, geen tekst om voor te lezen. Bel binnen 24 uur. Belt iemand ons? Beantwoord eerst de vraag, noteer naam en nummer en ga verder bij stap 2.</p><div class="card" id="gids"></div>
++<div class="card" id="reken"><h3>Reken een dag uit</h3><p class="when">Reken met een gewone dag, geen topdag. Is iemand jonger dan 18, reken dan nog niets uit. De pagina rekent alleen met wat jij invult en bewaart niets.</p>
+ <div class="fields"><label>Uren op een dag<input id="r-uren" inputmode="decimal" autocomplete="off"></label><label>Uurloon voor deze leeftijd<input id="r-loon" inputmode="decimal" autocomplete="off"></label><label>Provisie per nieuwe klant<input id="r-prov" inputmode="decimal" autocomplete="off"></label><label>Nieuwe klanten op een gewone dag<input id="r-klant" inputmode="decimal" autocomplete="off"></label></div>
+ <div class="sum" id="som" role="status"></div></div></div></section>
++<section id="planning"><div class="w"><h2>Wat we wanneer plaatsen</h2><p>Spreek af wie het doet. Tik op een regel, dan zie je de tekst en het beeld.</p><p>Eerste keer op dit toestel? Open dan eerst één keer <a id="stil"></a>. Dan tellen je eigen bezoeken aan de vacaturepagina's niet mee.</p><ul class="plan" id="plan"></ul></div></section>
+ <div id="groepen"></div>
+ <section id="weekmail"><div class="w"><h2>Eén keer per week</h2><p>Mail dit naar info@trueculture.nl, met als onderwerp "Vragen van kandidaten". De agent zet de antwoorden op de vacaturepagina en telt de aantallen mee.</p><div class="card" id="week"></div></div></section>
+ </main>
+-<footer><div class="w"><p>Open dit adres één keer op je telefoon en op je computer, dan tellen je eigen bezoeken aan de vacaturepagina's niet mee: <a id="stil"></a></p><p id="gemaakt"></p></div></footer>
++<footer><div class="w"><p id="gemaakt"></p></div></footer>
+ <script type="application/json" id="data">%DATA%</script>
+ <script>
+ {
+@@ -69,20 +69,24 @@
+ const data = JSON.parse($('data').textContent);
+ const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+ const GAP = /\[([^\]]+)\]/g;
+-const LABELS = { naam: 'Jouw naam', voornaam: 'Voornaam', tijd: 'Tijd', 'dag en datum': 'Dag en datum', adres: 'Adres', duur: 'Hoe lang het duurt', regio: 'Regio' };
++const LABELS = { naam: 'Jouw naam', voornaam: 'Voornaam', tijd: 'Tijd', 'dag en datum': 'Dag en datum', adres: 'Adres', duur: 'Hoe lang het duurt', regio: 'Regio', 'één eigen zin: waarom je aan diegene denkt': 'Waarom je aan diegene denkt (één zin, zonder punt)' };
++const HINTS = { 'dag en datum': 'donderdag 7 januari', tijd: '16.00 uur', duur: 'een half uur', 'soort product of dienst': 'krantenabonnementen', 'op wat voor plekken': 'bij hen thuis, op straat en op evenementen' };
+ const OPTIONS = { regio: ['Groningen', 'Friesland', 'Drenthe'] };
+ const store = { get: (k) => { try { return localStorage.getItem(k) ?? ''; } catch { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* the page works without it */ } } };
+ const start = (saved) => {
+ const state = { v: { naam: store.get('tc-naam') }, q: 0, first: true, ...saved };
+-const texts = []; // every text on the page that can be copied
++const texts = [], cards = []; // every text on the page that can be copied, and the card it stands on
++/** Only what is the same for everyone goes along to the other texts. The rest belongs to the card where it was typed. */
++const SHARED = ['naam', 'adres', 'duur'];
++const at = (k, card) => (SHARED.includes(k) ? k : `${card}|${k}`);
+ const gaps = (t) => [...new Set([...t.matchAll(GAP)].map((m) => m[1]))];
+-const fill = (t) => t.replace(GAP, (all, k) => state.v[k]?.trim() || all);
+-const shown = (t) => esc(t).replace(GAP, (all, k) => { const raw = k.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&'); const v = state.v[raw]?.trim(); return `<mark>${v ? esc(v) : all}</mark>`; });
+-const field = (k, id) => `<label for="${id}">${esc(LABELS[k] ?? k[0].toUpperCase() + k.slice(1))}${OPTIONS[k] ? `<select id="${id}" data-f="${esc(k)}"><option value="">Kies</option>${OPTIONS[k].map((o) => `<option>${o}</option>`).join('')}</select>` : `<input id="${id}" data-f="${esc(k)}" autocomplete="off" value="${esc(state.v[k])}">`}</label>`;
++const fill = (n) => texts[n].replace(GAP, (all, k) => state.v[at(k, cards[n])]?.trim() || all);
++const shown = (n) => esc(texts[n]).replace(GAP, (all, k) => { const raw = k.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&'); const v = state.v[at(raw, cards[n])]?.trim(); return `<mark>${v ? esc(v) : all}</mark>`; });
++const field = (k, id, card) => `<label for="${id}">${esc(LABELS[k] ?? k[0].toUpperCase() + k.slice(1))}${OPTIONS[k] ? `<select id="${id}" data-f="${esc(at(k, card))}"><option value="">Kies</option>${OPTIONS[k].map((o) => `<option>${o}</option>`).join('')}</select>` : `<input id="${id}" data-f="${esc(at(k, card))}" autocomplete="off"${HINTS[k] ? ` placeholder="bijvoorbeeld ${esc(HINTS[k])}"` : ''} value="${esc(state.v[at(k, card)])}">`}</label>`;
+ /** A code means nothing to a colleague: every text that is mentioned becomes a link with the name it has on this page. */
+ const named = (t) => esc(t).replace(/\b[a-z]+(?:-[a-z]+)+-\d\b/g, (code) => {
+   const [id, name] = code === data.reply.code ? ['appen', 'Iemand appt ons'] : [code, data.items.find((x) => x.code === code)?.title];
+-  return name ? `<a href="#${id}">"${esc(name)}"</a>` : code;
++  return name ? `<a href="#${id}">"${esc(name)}"</a>${id === 'appen' ? ' (kies daar "Een vervolgvraag")' : ''}` : code;
+ });
+ /** Remarks as lists: a line per sentence, a list per paragraph. What a colleague has to say word for word stays in one piece. */
+ const sentences = (t) => t.split(/\n{2,}/).map((part) => {
+@@ -97,61 +101,89 @@
+ }).join('');
+ /** A text with its fields, the text itself and the buttons. */
+ const block = (c, id) => {
+-  const n = texts.push(c.text) - 1, long = c.text.length > 700;
++  const n = texts.push(c.text) - 1, long = c.text.length > 700 && !gaps(c.text).length, card = id.replace(/-[ta]\d+$/, '');
++  cards[n] = card;
+   return `<div class="txt" id="${id}">${c.label ? `<h4 style="margin:0 0 8px;font-size:16px">${esc(c.label)}</h4>` : ''}${c.when ? `<p class="when" style="margin-bottom:10px">${named(c.when)}</p>` : ''}
+-${gaps(c.text).length ? `<div class="fields" style="margin-bottom:12px">${gaps(c.text).map((k, i) => field(k, `${id}-f${i}`)).join('')}</div>` : ''}
+-<div class="msg${long ? ' cut' : ''}" data-n="${n}">${shown(c.text)}</div>
+-<div class="do" style="margin-top:10px"><button class="go" data-copy="${n}">Kopieer</button>${long ? '<button data-open>Toon alles</button>' : ''}${c.whatsapp ? `<a class="btn" data-wa="${n}" target="_blank" rel="noopener">Open in WhatsApp</a>` : ''}<span class="say" role="status"></span></div></div>`;
++${gaps(c.text).length ? `<div class="fields" style="margin-bottom:12px">${gaps(c.text).map((k, i) => field(k, `${id}-f${i}`, card)).join('')}</div>` : ''}
++<div class="msg${long ? ' cut' : ''}" data-n="${n}">${shown(n)}</div>
++<div class="do" style="margin-top:10px"><button class="go" data-copy="${n}" aria-label="Kopieer${c.label ? `: ${esc(c.label)}` : ''}">Kopieer</button>${long ? '<button data-open>Toon alles</button>' : ''}${c.whatsapp ? `<a class="btn" data-wa="${n}" target="_blank" rel="noopener">Open in WhatsApp</a>` : ''}<span class="say" role="status"></span></div></div>`;
+ };
+ const paint = () => {
+-  for (const el of document.querySelectorAll('.msg[data-n]')) el.innerHTML = shown(texts[el.dataset.n]);
++  for (const el of document.querySelectorAll('.msg[data-n]')) el.innerHTML = shown(el.dataset.n);
+   for (const el of document.querySelectorAll('[data-f]')) if (el !== document.activeElement && el.value !== (state.v[el.dataset.f] ?? '')) el.value = state.v[el.dataset.f] ?? '';
+-  for (const a of document.querySelectorAll('[data-wa]')) { const t = fill(texts[a.dataset.wa]); if (gaps(t).length) a.removeAttribute('href'); else a.href = `https://wa.me/?text=${encodeURIComponent(t)}`; a.style.opacity = gaps(t).length ? .45 : 1; }
++  for (const a of document.querySelectorAll('[data-wa]')) { const t = fill(a.dataset.wa); if (gaps(t).length) a.removeAttribute('href'); else a.href = `https://wa.me/?text=${encodeURIComponent(t)}`; a.style.opacity = gaps(t).length ? .45 : 1; }
+ };
+ const R = data.reply;
+ const answer = () => {
+   const applied = state.first === 'ja', a = R.answers[state.q];
+-  $('soort').innerHTML = [[true, 'Eerste antwoord'], [false, 'Volgende vraag'], ['ja', 'Iemand solliciteert per appje']].map(([v, t]) => `<button data-first="${v}" aria-pressed="${state.first === v}">${t}</button>`).join('');
++  $('soort').innerHTML = [[true, 'Het eerste appje'], [false, 'Een vervolgvraag'], ['ja', 'Een sollicitatie']].map(([v, t]) => `<button data-first="${v}" aria-pressed="${state.first === v}">${t}</button>`).join('');
++  $('k2').hidden = applied;
+   $('vragen').innerHTML = applied ? '' : R.answers.map((x, i) => `<button data-q="${i}" aria-pressed="${i === state.q}">${esc(x.question)}</button>`).join('');
+-  const text = applied ? R.applied : a.text ? (state.first ? [R.begin, a.text, R.end].join('\n\n') : a.text) : '';
++  const text = applied ? R.applied : a.text ? (state.first ? [R.begin, a.text, a.alone ? '' : R.end].filter(Boolean).join('\n\n') : a.text) : '';
+   const notes = applied ? [R.applied_when] : a.notes;
+   texts.length = Math.max(texts.length, 1); // place 0 belongs to this tool
+   const made = text ? block({ text, whatsapp: false }, 'antw').replace(/data-(n|copy)="\d+"/g, 'data-$1="0"') : '';
+   if (text) { texts.pop(); texts[0] = text; }
+-  $('antwoord').innerHTML = made.replace(' cut"', '"').replace('<button data-open>Toon alles</button>', '') + (notes.length ? `<div class="tip" style="margin-top:12px">${applied || !a.text ? '' : '<b>Let op</b>'}${sentences(notes.join(' '))}</div>` : '');
++  const young = applied || a.alone ? '' : `<div class="tip" style="margin-bottom:12px"><b>Is iemand jonger dan 18?</b> Stuur dan alleen dit:<br><button data-q="${R.answers.findIndex((x) => x.alone)}" style="margin-top:8px">Antwoord voor onder de 18</button></div>`;
++  $('antwoord').innerHTML = young + made.replace(' cut"', '"').replace('<button data-open>Toon alles</button>', '') + (notes.length ? `<div class="tip" style="margin-top:12px">${applied || !a.text ? '' : '<b>Let op</b>'}${sentences(notes.join(' '))}</div>` : '');
+   paint();
+ };
+-texts.push('');
++texts.push(''); cards.push('antw');
+ $('links').innerHTML = R.links.map(([name, url]) => `<button data-link="${esc(url)}">${esc(name)}</button>`).join('');
+ $('regels').innerHTML = `<details><summary>Afspraken bij het appen</summary>${sentences(`${R.when} ${R.notes}`)}</details>`;
+ $('gids').innerHTML = data.guide.map((g, i) => `<details${i ? '' : ' open'}><summary>${esc(g.title)}</summary>${g.html}</details>`).join('');
+ const GROUPS = [['kennismaken', 'Na het belletje', 'Voor na een gemiste oproep en rond de kennismaking.', /^wa-(geen|afspraak|herinnering)/], ['delen', 'Delen met je eigen kring', 'Delen is vrijwillig. Elke tekst heeft een eigen link, zodat we zien wat werkt.', /^(wa-(status|doorsturen)|fb-|poster)/], ['linkedin', 'LinkedIn', 'Eerst moet de bedrijfspagina er zijn. Berichten verstuur je met de hand, vanaf je eigen profiel.', /^li-/], ['indeed', 'Indeed', 'Indeed wil weten wat je promoot en op wat voor plekken. Vul je dat niet in, plaats de vacature daar dan niet.', /^indeed-/]];
+ const used = GROUPS.map((g) => [...g, data.items.filter((x) => g[3].test(x.code))]).filter((g) => g[4].length);
+-const card = (x) => `<article class="card" id="${x.code}"><h3>${esc(x.title)}</h3>${x.when ? `<p class="when">${named(x.when)}</p>` : ''}
++const card = (x) => `<article class="card" id="${x.code}"><h3>${esc(x.title)}${x.facts.some(([k, v]) => k === 'Plaats' && v.includes('[')) ? ': nog niet plaatsen' : ''}</h3>${!x.when ? '' : x.when.length > 320 ? `<div class="tip"><b>Eerst regelen</b>${sentences(x.when)}</div>` : `<p class="when">${named(x.when)}</p>`}
++${x.notes ? `<details><summary>${/^wa-geen/.test(x.code) ? 'Als er geen reactie komt' : 'Lees dit voordat je begint'}</summary>${sentences(x.notes)}</details>` : ''}
++${x.print ? `<a class="btn go" href="${x.print}" target="_blank" rel="noopener">Open de poster om te printen</a>` : ''}
+ ${x.image ? `<div class="pic"><img class="shot" src="${x.image}" alt="Beeld bij: ${esc(x.title)}" loading="lazy"><button data-save="${x.image}" hidden>Bewaar het beeld</button><span class="say" data-hold>Houd het beeld ingedrukt om het te bewaren.</span></div>` : ''}
+ ${x.facts.length ? `<dl>${x.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
+ ${x.copies.map((c, i) => block(c, `${x.code}-t${i}`)).join('')}
+ ${x.answers ? `<details><summary>Antwoorden op vragen</summary>${x.answers.map((a, i) => `<h4 style="margin:12px 0 8px">${esc(a.question)}</h4>${block({ text: a.text }, `${x.code}-a${i}`)}`).join('')}</details>` : ''}
+-${x.notes ? `<details><summary>Lees dit voordat je begint</summary>${sentences(x.notes)}</details>` : ''}</article>`;
++</article>`;
+ $('groepen').innerHTML = used.map(([id, title, intro, , items]) => `<section id="${id}"><div class="w"><h2>${title}</h2><p>${intro}</p>${items.map(card).join('')}</div></section>`).join('');
+-$('week').innerHTML = block({ text: 'Appjes: \nTelefoontjes: \nKennismakingen: \nGeplaatst of opgehangen, en waar: \nVragen die nog niet op de pagina staan, met jullie antwoord: \n\nZet er geen namen of nummers in.' }, 'weekblok');
+-$('nav').innerHTML = [['appen', 'Appje'], ['bellen', 'Bellen'], ...used.map((g) => [g[0], { kennismaken: 'Kennismaken', delen: 'Delen', linkedin: 'LinkedIn', indeed: 'Indeed' }[g[0]]]), ['weekmail', 'Weekmail']].map(([id, t]) => `<a href="#${id}">${t}</a>`).join('');
++$('week').innerHTML = block({ text: 'Appjes: \nTelefoontjes: \nKennismakingen: \nWaar ze de vacature zagen (poster, status, via een collega, online): \nGeplaatst of opgehangen, en waar: \nVragen die nog niet op de pagina staan, met jullie antwoord: \n\nZet er geen namen of nummers in.' }, 'weekblok');
++$('nav').innerHTML = [['appen', 'Appje'], ['bellen', 'Bellen'], ['planning', 'Planning'], ...used.map((g) => [g[0], { kennismaken: 'Kennismaken', delen: 'Delen', linkedin: 'LinkedIn', indeed: 'Indeed' }[g[0]]]), ['weekmail', 'Weekmail']].map(([id, t]) => `<a href="#${id}">${t}</a>`).join('');
+ const day = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('nl-NL', { weekday: 'short', day: 'numeric', month: 'short' });
+ $('plan').innerHTML = data.items.filter((x) => x.date).sort((a, b) => a.date.localeCompare(b.date)).map((x) => `<li><a href="#${x.code}"><b>${day(x.date)}</b><span>${esc(x.title.replace(/^Post: /, ''))}${/^indeed/.test(x.code) ? ' (Indeed)' : /^li-post/.test(x.code) ? ' (post op LinkedIn)' : /^li-prof/.test(x.code) ? ' op LinkedIn aanmaken' : ''}</span></a></li>`).join('');
+ $('stil').href = data.quiet; $('stil').textContent = data.quiet;
+ $('gemaakt').textContent = `Bijgewerkt op ${new Date(`${data.made}T12:00:00`).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })}.`;
+ const sum = () => {
+-  const num = (id) => { const t = $(id).value.replace(/[€\s]/g, '').replace(',', '.'); return t === '' ? NaN : Number(t); };
+-  const euro = (n) => Number.isFinite(n) ? n.toLocaleString('nl-NL', { style: 'currency', currency: 'EUR' }) : 'nog invullen';
++  const num = (id) => { const t = $(id).value.replace(/[€\s]|uur|,-+$/g, '').replace(',', '.'); return t === '' || Number(t) < 0 ? NaN : Number(t); };
++  const euro = (n) => Number.isFinite(n) ? n.toLocaleString('nl-NL', { style: 'currency', currency: 'EUR' }) : 'vul een getal in';
+   const base = num('r-uren') * num('r-loon'), four = base + 4 * num('r-prov');
+-  $('som').innerHTML = `<div><span>Een dag zonder nieuwe klanten</span><b>${euro(base)}</b></div><div><span>Een gewone dag</span><b>${euro(base + num('r-klant') * num('r-prov'))}</b></div><div><span>Een dag met 4 nieuwe klanten</span><b>${euro(four)}</b></div>${Number.isFinite(four) && Math.abs(four - 320) >= .5 ? '<p class="say">In de vacature staat €320 bij 4 nieuwe klanten. Voor deze kandidaat komt er iets anders uit: noem het bedrag van hierboven en meld het in het team.</p>' : ''}<p class="say">Reken niets door naar een week of een maand.</p>`;
++  $('som').innerHTML = `<div><span>Een dag zonder nieuwe klanten</span><b>${euro(base)}</b></div><div><span>Een gewone dag</span><b>${euro(base + num('r-klant') * num('r-prov'))}</b></div><div><span>Een dag met 4 nieuwe klanten</span><b>${euro(four)}</b></div>${Number.isFinite(four) && Math.abs(four - 320) >= .5 ? '<p class="say">In de vacature staat €320 bij 4 nieuwe klanten. Voor deze kandidaat komt er iets anders uit: noem het bedrag van hierboven en meld het in het team.</p>' : ''}${four < 300 ? '<p class="say"><b>Dit is minder dan de €300+ uit de vacature. Zeg dat er ook bij.</b></p>' : ''}<p class="say">Reken niets door naar een week of een maand.</p>`;
+ };
+ answer(); sum(); paint();
+-const copy = async (text, say, el) => {
+-  try { await navigator.clipboard.writeText(text); say.textContent = 'Gekopieerd'; }
+-  catch { if (el) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } say.textContent = el ? 'De tekst is geselecteerd. Kopieer hem zelf.' : text; }
++/** What belongs to one candidate is gone as soon as the message is copied and the colleague leaves the page. */
++const PERSON = /^(voornaam|dag en datum|tijd|regio|één eigen zin)/;
++let sent = false;
++const leaves = (source) => { if (gaps(source).some((k) => PERSON.test(k))) sent = true; };
++document.addEventListener('visibilitychange', () => {
++  if (!document.hidden || !sent) return;
++  sent = false; document.activeElement?.blur();
++  for (const k of Object.keys(state.v)) if (PERSON.test(k.split('|').pop())) delete state.v[k];
++  paint();
++});
++const hush = () => { for (const s of document.querySelectorAll('.do .say')) s.textContent = ''; };
++/** Works where the clipboard is blocked, as in a frame: the browser copies what is selected in a hidden field. */
++const copyOld = (text) => {
++  const was = document.activeElement, t = document.createElement('textarea');
++  t.value = text; t.readOnly = true; t.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px'; document.body.append(t);
++  t.focus({ preventScroll: true }); t.setSelectionRange(0, text.length);
++  let ok = false; try { ok = document.execCommand('copy'); } catch { /* the message below helps */ }
++  t.remove(); was?.focus?.({ preventScroll: true });
++  return ok;
++};
++const copy = async (text, say, el, n) => {
++  hush();
++  let ok = true;
++  try { await navigator.clipboard.writeText(text); } catch { ok = copyOld(text); }
++  if (ok) { leaves(texts[n] ?? ''); const who = state.v[at('voornaam', cards[n])]?.trim(); say.textContent = who && texts[n]?.includes('[voornaam]') ? `Gekopieerd voor ${who}` : 'Gekopieerd'; }
++  else say.textContent = el ? 'Kopiëren lukte niet. Houd de tekst hierboven ingedrukt en kies Kopiëren.' : text;
+ };
+-addEventListener('input', (e) => { const k = e.target.dataset?.f; if (k) { state.v[k] = e.target.value; if (k === 'naam') store.set('tc-naam', e.target.value.trim()); paint(); } else if (e.target.id?.startsWith('r-')) sum(); });
++addEventListener('input', (e) => { const k = e.target.dataset?.f; if (k) { hush(); state.v[k] = e.target.value; if (k === 'naam') store.set('tc-naam', e.target.value.trim()); paint(); } else if (e.target.id?.startsWith('r-')) sum(); });
+ addEventListener('click', (e) => {
+   const b = e.target.closest('button,[data-wa]'); if (!b) return;
+   const d = b.dataset, box = b.closest('.txt'), say = box?.querySelector('.say');
+@@ -160,12 +192,12 @@
+   else if (d.link) copy(d.link, $('linksay'));
+   else if ('open' in d) { const m = box.querySelector('.msg'); m.classList.toggle('cut'); b.textContent = m.classList.contains('cut') ? 'Toon alles' : 'Toon minder'; }
+   else if (d.copy ?? d.wa) {
+-    const t = fill(texts[d.copy ?? d.wa]), left = gaps(t);
+-    if (left.length) { e.preventDefault(); say.textContent = `Vul eerst in: ${left.map((k) => (LABELS[k] ?? k).toLowerCase()).join(', ')}.`; [...box.querySelectorAll('[data-f]')].find((f) => f.dataset.f === left[0])?.focus(); }
+-    else if (d.copy) copy(t, say, box.querySelector('.msg'));
++    const n = d.copy ?? d.wa, t = fill(n), left = gaps(t);
++    if (left.length) { e.preventDefault(); say.textContent = `Vul eerst in: ${left.map((k) => (LABELS[k] ?? k).toLowerCase()).join(', ')}.`; [...box.querySelectorAll('[data-f]')].find((f) => f.dataset.f === at(left[0], cards[n]))?.focus(); }
++    else if (d.copy) copy(t, say, box.querySelector('.msg'), n); else leaves(texts[d.wa]);
+   }
+ });
+-window.claude?.hot?.snapshot(() => state);
++window.claude?.hot?.snapshot(() => ({ ...state, v: { naam: state.v.naam } }));
+ window.claude?.use?.('downloads').then((downloads) => {
+   if (!downloads) return;
+   for (const b of document.querySelectorAll('[data-save]')) {
+--- a/scripts/teampagina.mjs
++++ b/scripts/teampagina.mjs
+@@ -7,7 +7,7 @@
+ import { isAbsolute, join } from 'node:path';
+ import { posts } from '../content/posts.mjs';
+ import { settings } from '../content/vacatures.mjs';
+-import { ANSWER_SPOT, altText, publicLink } from './content.mjs';
++import { ANSWER_SPOT, altText, fileLink, publicLink } from './content.mjs';
+ 
+ const root = new URL('..', import.meta.url).pathname;
+ const esc = (text) => String(text ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+@@ -41,12 +41,17 @@
+       const at = parts.at(-1);
+       if (lines[0].startsWith('> ')) at.html += `<blockquote>${inline(lines.map((l) => l.replace(/^> ?/, '')).join(' '))}</blockquote>`;
+       else if (lines[0].startsWith('- ')) at.html += `<ul>${block.split(/\n(?=- )/).map((item) => `<li>${inline(item.replace(/^- /, '').replace(/\n\s*/g, ' '))}</li>`).join('')}</ul>`;
+-      else at.html += `<p>${inline(lines.join(' '))}</p>`;
++      else at.html += `<p>${inline(lines.join(' ')).replace('Reken daarna samen uit wat realistisch is.', 'Reken daarna samen uit wat realistisch is, <a href="#reken">met de rekenhulp</a>.')}</p>`;
+     }
+   }
+   return parts;
+ }
+ 
++/** The page gives whole messages and fields, where the texts speak of another opening, another paragraph or brackets. */
++const onPage = (text) => text?.replace('gebruik dan de andere openingszin', 'kopieer dan het tweede bericht hieronder')
++  .replace('vervang dan de alinea onder "Solliciteren" door de andere alinea hieronder', 'kopieer dan de laatste tekst hieronder')
++  .replace('Vul bij de tweede haken in je eigen woorden in', 'Vul in het tweede vakje in je eigen woorden in');
++
+ /** One post as the page needs it: texts to copy (with their links filled in), the image, when to use it and the remarks. */
+ export function entry(code, date) {
+   const post = posts.find((p) => p.code === code);
+@@ -64,7 +69,7 @@
+     for (const [name, path] of Object.entries(c.links ?? {}).filter(([, path]) => path !== c.link_path)) add(name, publicLink(path));
+   } else if (c.type === 'group') add('Tekst van de post', c.text);
+   else if (c.type !== 'poster' && post.kind === 'organic_post') {
+-    add('Tekst van de post', c.text); add('Eerste reactie, direct na het plaatsen', c.first_comment); add('Alt-tekst van het beeld', altText(c.visual));
++    add('Tekst van de post', c.text); add('Beschrijving van het beeld (LinkedIn noemt dit alt-tekst)', altText(c.visual)); add('Eerste reactie, direct na het plaatsen', c.first_comment);
+   } else if (post.kind === 'message_template' && !c.text.includes(ANSWER_SPOT)) {
+     add('Bericht', c.text, { whatsapp: post.channel === 'whatsapp' });
+     add('Na een reactie op een post', c.text_na_reactie, { when: c.when_to_use_na_reactie });
+@@ -78,11 +83,12 @@
+     add('Dezelfde tekst, als mensen via LinkedIn zelf solliciteren', c.solliciteren_via_linkedin && c.description.replace(/(?<=\nSolliciteren\n)[^\n]+/, () => c.solliciteren_via_linkedin), { when: c.when_to_use_solliciteren_via_linkedin });
+   }
+   const facts = post.kind === 'job_listing'
+-    ? [['Plaats', c.location], ['Dienstverband', c.job_type], ['Werkplek', c.workplace], ['Loon', c.pay_field], ['Solliciteren', c.apply_method]].filter(([, v]) => v)
++    ? [['Plaats', c.location], ['Dienstverband', c.job_type], ['Werkplek', c.workplace], ['Loon', c.pay_field], ['Solliciteren', onPage(c.apply_method)]].filter(([, v]) => v)
+     : post.kind === 'profile' ? [['Branche', c.industry], ['Specialismen', c.specialties.join(', ')]] : [];
+   return {
+-    code, title: titleOf(code, c), date: date ?? null, when: c.when_to_use ?? null, notes: c.posting_notes ?? null, copies, facts,
++    code, title: titleOf(code, c), date: date ?? null, when: onPage(c.when_to_use) ?? null, notes: c.posting_notes ?? null, copies, facts,
+     image: c.visual || c.type === 'poster' ? `beelden/${code}.png` : null,
++    print: c.type === 'poster' ? fileLink(`${code}.pdf`) : null,
+     answers: c.answers ? Object.entries(c.answers).map(([question, answer]) => {
+       const notes = [...answer.matchAll(/\[([^\]]+)\]/g)].map((m) => m[1]);
+       return { question, text: answer.replace(/\s*\[[^\]]+\]/g, '').trim(), notes };
+@@ -94,7 +100,11 @@
+ export function reply(code) {
+   const c = posts.find((p) => p.code === code).content;
+   const [begin, end] = c.text.split(ANSWER_SPOT).map((part) => part.trim());
+-  return { ...entry(code), begin, end, applied: c.bericht_na_doorgestuurde_sollicitatie, applied_when: c.when_to_use_na_doorgestuurde_sollicitatie ?? c.when_to_use_bericht_na_doorgestuurde_sollicitatie ?? null, links: Object.entries(c.links).map(([name, path]) => [name, publicLink(path)]) };
++  // The rule for someone under 18 stands in the remarks of the answers. It is an answer of its own here, so nobody has to type it.
++  const young = Object.values(c.answers).join(' ').match(/jonger dan 18[^']*'([^']+)'/)[1];
++  const own = entry(code);
++  own.answers.splice(-1, 0, { question: 'Ik ben jonger dan 18', text: young, alone: true, notes: ['Noem nog geen bedragen en maak nog geen afspraak. Vraag het na in het team en laat het vandaag nog weten.'] });
++  return { ...own, begin, end, applied: c.bericht_na_doorgestuurde_sollicitatie, applied_when: c.when_to_use_na_doorgestuurde_sollicitatie ?? c.when_to_use_bericht_na_doorgestuurde_sollicitatie ?? null, links: Object.entries(c.links).map(([name, path]) => [name, publicLink(path)]) };
+ }
+ 
+ export function teamPage(selection, today) {

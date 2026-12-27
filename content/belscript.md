@@ -16,8 +16,9 @@ op, stuur dan meteen `wa-geen-gehoor-2`.
 
 **Leg klaar voor je belt.** Weet je iets niet, vraag het dan eerst na in het team:
 
-- het uurloon per leeftijd, de provisie per nieuwe klant, en de bonus met het doel dat erbij hoort;
-- of het uurloon in het voorbeeld van €320 zit, en wat een dag met 4 nieuwe klanten per leeftijd oplevert;
+- het uurloon per leeftijd, de provisie per nieuwe klant, de bonus met het doel dat erbij hoort, en of die bedragen bruto
+  zijn;
+- of het uurloon in het voorbeeld van €320 zit;
 - hoeveel uur een werkdag duurt, en hoeveel nieuwe klanten iemand in de eerste weken gemiddeld op een dag haalt;
 - de drie dagbedragen uit stap 4, per leeftijd al uitgerekend: dan hoef je dat niet aan de telefoon te doen;
 - werktijden, vervoer, reiskosten, wanneer het loon komt en wat voor contract iemand krijgt;
@@ -80,7 +81,7 @@ maak nog geen afspraak. Zeg: "Ik zoek uit wat er voor jou kan en bel je vandaag 
 > Dan is je uurloon [bedrag]. Dat krijg je ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie, en een
 > bonus als je je doel haalt. Hoeveel dat is, hangt af van je resultaat.
 
-Reken daarna samen uit wat realistisch is. Neem een gewone dag, geen topdag:
+Zeg bij elk bedrag of het bruto is. Reken daarna samen uit wat realistisch is. Neem een gewone dag, geen topdag:
 
 - een dag zonder nieuwe klanten: [uren] x [uurloon];
 - een gewone dag in de eerste weken: dat bedrag, plus [nieuwe klanten] x [provisie per klant];
@@ -143,12 +144,12 @@ leeftijd verder nooit mee.
 ## Na het gesprek
 
 - Schrijf over iemand alleen op wat je nodig hebt: dagen, afspraak en open vragen. Geen oordeel over hoe iemand klinkt.
-- Zet op een apart blaadje een streepje bij waar iemand de vacature zag: poster, status, via een collega of online. Zonder
-  naam: het is alleen om te tellen, voor de mail hieronder.
+- Zet op een apart blaadje een streepje bij waar iemand de vacature zag: poster, status, Facebook-groep, via een collega of
+  ergens anders online. Zonder naam: het is alleen om te tellen, voor de mail hieronder.
 - Wordt het niets, gooi dan alles weg wat je van diegene hebt, uiterlijk vier weken later: je aantekeningen, het
   appgesprek, de mail met de sollicitatie en het nummer in je telefoon. Dat beloven we in onze privacyverklaring.
 - Mail eens per week naar info@trueculture.nl, met als onderwerp "Vragen van kandidaten", of beantwoord de mail met dat
   onderwerp. Zet erin hoeveel mensen er appten, belden en kwamen kennismaken, waar ze de vacature zagen (poster, status,
-  via een collega, online), en welke vragen niet op de vacaturepagina staan, met het antwoord erbij. Geen naam of
-  nummer. De recruitment agent leest die mail: de antwoorden komen op de pagina, en de aantallen laten zien wat
-  de vacature echt oplevert.
+  Facebook-groep, via een collega, ergens anders online), en welke vragen niet op de vacaturepagina staan, met het
+  antwoord erbij. Geen naam of nummer. De recruitment agent leest die mail: de antwoorden komen op de pagina, en de
+  aantallen laten zien wat de vacature echt oplevert.

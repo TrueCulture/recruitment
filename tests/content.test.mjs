@@ -308,5 +308,11 @@ test('the page for the team shows the approved texts and nothing else', () => {
   // Every message the call guide mentions is a link on the page, by its name.
   const guide = data.guide.map((g) => g.html).join('');
   assert.doesNotMatch(guide, /`|klaar-om-te-plaatsen/);
-  for (const [, code] of guide.matchAll(/href="#([^"]+)"/g)) assert.ok(codes.includes(code), code);
+  for (const [, code] of guide.matchAll(/href="#([^"]+)"/g)) assert.ok(code === 'reken' || codes.includes(code), code);
+  assert.match(guide, /href="#reken"/, 'the step about the wage opens the calculator');
+  // The remarks were written for the printed list; what the page does differently is said in the words of the page.
+  const remarks = data.items.map((x) => [x.when, x.notes, ...x.facts.map(([, v]) => v)].join(' ')).join(' ');
+  assert.doesNotMatch(remarks, /andere openingszin|andere alinea hieronder|tweede haken/);
+  // For someone under 18 there is one answer, and it is the only one that leaves out the closing.
+  assert.deepEqual(data.reply.answers.filter((a) => a.alone).map((a) => a.question), ['Ik ben jonger dan 18']);
 });

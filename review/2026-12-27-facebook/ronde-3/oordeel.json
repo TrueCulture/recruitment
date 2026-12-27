@@ -1,0 +1,28 @@
+{
+  "round": 3,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:fb-groep-1",
+      "content_hash": "4db25efadc8b1135818805559a502177",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: de grote bevinding uit ronde 2 is echt opgelost, want een collega vindt nu voor loon, werk en opdrachtgever een antwoord zonder vraag naar leeftijd en zonder telefoontje. Post en beeld zijn eerlijk, duidelijk en voor iedereen.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "posting_notes, tweede alinea (reacties onder de post)",
+          "problem": "Wat je antwoordt op \"voor welk bedrijf of welk product is het?\" staat alleen bij het privébericht. Onder een post in een groep komt die vraag waarschijnlijk juist snel, en daar leest iedereen mee. De collega moet daar \"kort en eerlijk\" antwoorden en noemt dan misschien de naam van een opdrachtgever. Het bedrijf wil dat liever niet (feiten.md, \"Wat NIET bekend is\").",
+          "fix": "Achter \"ja, dat hoort erbij.\": \"Vraagt iemand voor welk bedrijf of product het is, gebruik dan het antwoord op \"Voor wie werk ik?\" dat bij wa-doorsturen-1 staat.\" (Getest: komt door check-content.mjs en de inhoudstests. De hash verandert, dus neem dit mee in de volgende versie.)"
+        }
+      ]
+    }
+  ],
+  "overall": "De post kan zo de deur uit: elke bewering staat in feiten.md, het werk is meteen te herkennen, en op lastige vragen geeft een collega eerlijk antwoord zonder iets te beloven. Zet wa-doorsturen-1 en wa-antwoord-2 in dezelfde uitdraai, want de aanwijzing verwijst naar allebei. Ik had geen internet: open het adres van het beeld één keer op een telefoon zodra het bestand op de hoofdtak staat.",
+  "questions_for_company": [
+    "Mag een collega onder de post zeggen om wat voor product of dienst het gaat, zonder naam van de opdrachtgever? In een groep is dat waarschijnlijk een van de eerste vragen.",
+    "Is de €300+ bruto? Onder een post met een bedrag komt die vraag snel, en feiten.md heeft geen antwoord.",
+    "Hoe vaak haalt een promotor €300 of meer op een dag? (Open sinds eerdere rondes.)",
+    "Vanaf welke leeftijd kan iemand beginnen? (Open sinds eerdere rondes.)"
+  ]
+}

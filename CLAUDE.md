@@ -100,7 +100,8 @@ Berichten en posts krijgen een kort adres: `https://werk.trueculture.nl/<code>` 
 codes voor de meting erbij. `https://werk.trueculture.nl/groningen` (en `friesland`, `drenthe`, `noord-nederland`) opent
 de pagina van die regio: handig aan de telefoon. De korte adressen staan in de instelling `site.links`; `post-sql` zet
 ze er vanzelf bij en haalt er nooit een weg, want een oud bericht of een poster moet blijven werken. Verdwijnt een
-pagina, zet haar dan in `site.redirects`: de zelfcontrole meldt elke korte link die nergens meer uitkomt.
+pagina, zet haar dan in `site.redirects`: de zelfcontrole meldt elke korte link die nergens meer uitkomt. Een verkeerd
+getypt kort adres opent het overzicht `/werk`.
 
 De sollicitatieknop opent `https://trueculture.nl/solliciteren?vacature=...` met de pagina (`utm_campaign`) en
 de variant plus eventueel de post (`utm_content`) in de link. Zo is elke sollicitatie terug te voeren. Appen en
@@ -136,6 +137,8 @@ npm run test:db                                  # de regels in de database, op 
 node scripts/content.mjs hashes                  # hash per tekst en per site-instelling, om te vergelijken met de database
 node scripts/content.mjs links <code>...         # het korte adres van elke link van een post, en welke pagina het opent
 node scripts/content.mjs handout <code[@datum]>...  # content/klaar-om-te-plaatsen.md: de goedgekeurde teksten voor het team
+node scripts/teampagina.mjs <map> <code[@datum]>...  # de teampagina: dezelfde teksten met kopieerknoppen (zie "Teampagina")
+node scripts/visuals.mjs [<map> <code>...]       # de beelden bij de posts, de poster en het logo en de omslag voor LinkedIn
 node scripts/content.mjs variant-sql C           # SQL die variant C als concept in de database zet
 node scripts/content.mjs structure-sql           # SQL voor functies, pagina's en experiment (nieuw is concept)
 node scripts/content.mjs settings-sql            # SQL voor de site-instellingen; staat meteen live, dus eerst de criticus
@@ -226,16 +229,16 @@ Doel: elke week iets aantoonbaar beter maken. Werk in deze volgorde.
    - wat je hebt geleerd (met de aantallen erbij);
    - wat je hebt verbeterd en waarom, met links naar nieuwe pagina's;
    - nieuwe vacatures en posts: de volledige tekst, zodat het team ze kent (maak ook
-     `content/klaar-om-te-plaatsen.md` opnieuw met `handout` voor alles wat `ready` is: daaruit kopieert
-     het team de teksten en de links);
+     `content/klaar-om-te-plaatsen.md` opnieuw met `handout` voor alles wat `ready` is, en werk de teampagina bij:
+     daaruit kopieert het team de teksten en de links);
    - het plan voor volgende week;
    - open verzoeken om toegang, elk in één regel.
 
    Stuur daarna via Gmail één weekmail, alleen naar het eigen adres van het bedrijf, met onderwerp "Vragen van kandidaten
    (week <nummer>)": bovenaan wat het team deze week plaatst of verstuurt (volledige tekst, korte link, datum), daaronder
-   dit invulblok, dat een collega in een antwoord op de mail invult: "Appjes: / Telefoontjes: / Kennismakingen: / Geplaatst
-   of opgehangen, en waar: / Vragen die nog niet op de pagina staan, met jullie antwoord: / Zet er geen namen of nummers
-   in." Kwam er twee weken geen antwoord, meld dat dan één keer in het weekrapport en blijf het blok gewoon meesturen.
+   dit invulblok, dat een collega in een antwoord op de mail invult: "Appjes: / Telefoontjes: / Kennismakingen: / Waar ze
+   de vacature zagen (poster, status, Facebook-groep, via een collega, ergens anders online): / Geplaatst of opgehangen, en
+   waar: / Vragen die nog niet op de pagina staan, met jullie antwoord: / Zet er geen namen of nummers in." Kwam er twee weken geen antwoord, meld dat dan één keer in het weekrapport en blijf het blok gewoon meesturen.
 
 ## Experimenten
 
@@ -329,6 +332,26 @@ krijgt het korte adres (opdracht `links` of `handout`).
    daarin staat elke tekst in een blok dat letterlijk te kopiëren is, met de link erbij. Een
    berichtsjabloon blijft `ready`: het team gebruikt het telkens opnieuw.
 4. Een vacature op Indeed staat er 30 dagen. Zet hem daarna op `retired` en plaats een nieuwe versie.
+5. Werk de teampagina bij.
+
+## Teampagina
+
+Het team werkt met een eigen pagina op claude.ai, niet met de uitdraai: kies de vraag van een kandidaat en het hele
+antwoord staat klaar om te kopiëren, met het belleidraad, een rekenhulp, de planning en alle goedgekeurde teksten en beelden.
+De pagina is privé; alleen het bedrijf bepaalt wie hem nog meer ziet. Er staan geen gegevens van kandidaten op, en wat een
+collega invult, blijft op zijn eigen toestel.
+
+Werk hem bij als er een tekst is goedgekeurd, geplaatst of vervallen, of als het belleidraad verandert:
+1. `node scripts/teampagina.mjs <map> <code[@datum]>...` met alle codes die in de database `ready` staan (nooit een code
+   die nog langs de criticus moet), met hun `planned_for` als datum, en kopieer `content/beelden/*.png` naar `<map>/beelden/`.
+   Wat al geplaatst is, laat je weg uit de planning.
+2. Publiceer met `mcp__claude-artifacts__publish_files`: het nummer en de laatste versie staan in `recruitment.settings`,
+   sleutel `agent.teampagina`. Zet daar daarna de nieuwe versie en de datum in. Geef de pagina nooit vrij voor anderen.
+3. Heeft je sessie dat gereedschap niet, zet dan `"bijwerken": true` in `agent.teampagina`. Het vangnet publiceert hem dan.
+
+Verandert `scripts/teampagina.html` of `scripts/teampagina.mjs`, dan gaat de pagina langs de criticus (drie rondes bij een
+nieuwe opzet, één bij een kleine wijziging) voordat je hem publiceert. `tests/team.test.mjs` speelt op een telefoon na wat
+eerder misging: een kandidaat van 17, gegevens van de vorige kandidaat, een browser die kopiëren weigert.
 
 ## Criticus
 
@@ -380,9 +403,9 @@ wijzigt. `tests/fixture.json` zijn de huidige teksten en wordt door `npm test` z
 | --- | --- | --- |
 | Eigen vacaturepagina's | Staan live; Google kan ze vinden via de sitemap en de vacaturegegevens op elke pagina. | Niets. |
 | Indeed | Drie vacatureteksten (`indeed-*`), klaar om te plaatsen, plus een feed op `/werk/feed/indeed.xml` die uit staat (aanzetten: instelling `site.feeds` op `{"indeed": true}` in `recruitment.settings`, pas als de vacatures geplaatst mogen worden). | Inloggen in het werkgeversaccount: dat heeft het bedrijf, de agent niet. Indeed heeft geen koppeling om gratis vacatures te plaatsen. Plaatsen gaat in het account zelf, via een browser op de computer van het bedrijf als de sessie die heeft; anders plakt het team de teksten. Vraagt Indeed om welk product of welke dienst het gaat, leg dat dan aan het bedrijf voor (vraag 12): het bedrijf noemt het liever niet. |
-| LinkedIn | Bedrijfsprofiel, vier posts met beeld (`node scripts/visuals.mjs` maakt de beelden in `content/beelden/`), berichtsjablonen en één gratis vacature. | Een bedrijfspagina (aangemaakt vanaf een persoonlijk profiel) en een koppeling of browser om te plaatsen. Berichten en uitnodigingen aan personen verstuurt een collega zelf, met de hand, vanaf het eigen profiel: LinkedIn staat geautomatiseerd versturen niet toe. Jij levert de tekst en zegt wie in aanmerking komt (regio en het signaal dat iemand openstaat voor werk; nooit foto, naam of leeftijd). |
-| WhatsApp en telefoon | Vaste antwoorden (`wa-antwoord-2`), een bericht na een gemiste oproep, een bevestiging en herinnering voor de kennismaking (`wa-afspraak-1`, `wa-herinnering-1`) en het belleidraad `content/belscript.md` voor het eerste gesprek. | Niets: het team antwoordt en belt zelf. Het belleidraad heeft geen poort in de database: leg een wijziging daarin wel aan de criticus voor. |
-| Collega's en eigen kring | Een beeld voor een status of verhaal (`wa-status-1`), een tekst om door te sturen (`wa-doorsturen-1`) en een A4-poster met QR-code (`poster-1`, ook als pdf). Alle drie hebben een eigen code in de link. | Niets: een collega plaatst, stuurt door of hangt op. Een beloning voor wie iemand aandraagt, noem je pas als het bedrijf die heeft. |
+| LinkedIn | Bedrijfsprofiel met logo en omslag, vier posts met beeld (`node scripts/visuals.mjs` maakt de beelden in `content/beelden/`), berichtsjablonen en één gratis vacature. | Een bedrijfspagina (aangemaakt vanaf een persoonlijk profiel) en een koppeling of browser om te plaatsen. Berichten en uitnodigingen aan personen verstuurt een collega zelf, met de hand, vanaf het eigen profiel: LinkedIn staat geautomatiseerd versturen niet toe. Jij levert de tekst en zegt wie in aanmerking komt (regio en het signaal dat iemand openstaat voor werk; nooit foto, naam of leeftijd). |
+| WhatsApp en telefoon | Vaste antwoorden (`wa-antwoord-2`), een bericht na een gemiste oproep, een bevestiging en herinnering voor de kennismaking (`wa-afspraak-1`, `wa-herinnering-1`), een automatisch antwoord en een voicemailtekst voor als niemand kan antwoorden (`wa-automatisch-1`) en het belleidraad `content/belscript.md` voor het eerste gesprek. | Niets: het team antwoordt en belt zelf, en stelt het automatische antwoord één keer in. Het belleidraad heeft geen poort in de database: leg een wijziging daarin wel aan de criticus voor. |
+| Collega's en eigen kring | Een beeld voor een status of verhaal (`wa-status-1`), een tekst om door te sturen (`wa-doorsturen-1`), een post voor Facebook-groepen (`fb-groep-1`) en een A4-poster met QR-code (`poster-1`, ook als pdf). Alle vier hebben een eigen code in de link. | Niets: een collega plaatst, stuurt door of hangt op. Een beloning voor wie iemand aandraagt, noem je pas als het bedrijf die heeft. |
 | E-mail aan het team | Het slotbericht van elke run wordt gemaild. Nieuwe vacatures en posts mail je ook los, met de volledige tekst, alleen naar het eigen adres van het bedrijf. | De Gmail-koppeling (staat in alle taken). Verstuur nooit een e-mail aan een kandidaat of iemand anders. |
 
 Krijg je toegang tot een nieuw kanaal: lees eerst de regels van dat kanaal, plaats alleen goedgekeurde
@@ -451,6 +474,7 @@ de hoofdtak pusht. Het vraagt de database wat er vandaag nog moet gebeuren:
 ```sql
 select recruitment.run_due() as run,   -- due: none | daily | weekly, met de reden
   (select s.value ->> 'branch' from recruitment.settings s where s.key = 'agent.werkkopie') as werkkopie,
+  (select s.value ->> 'bijwerken' from recruitment.settings s where s.key = 'agent.teampagina') as teampagina,
   (select count(*) from recruitment.runs r where r.kind = 'weekly' and r.origin = 'taak' and r.status in ('ok', 'attention')) as weekruns_door_taak;
 ```
 - `none`: de run van vandaag is gedaan of nog bezig. Is er ook niets bij te werken, dan is één regel genoeg.
@@ -459,6 +483,7 @@ select recruitment.run_due() as run,   -- due: none | daily | weekly, met de red
   het gesprek en met een pushmelding.
 - `werkkopie` noemt een andere tak dan de hoofdtak: een run kon niet naar de hoofdtak pushen. Werk hem bij (zie
   onder).
+- `teampagina` is `true`: een run kon de teampagina niet bijwerken. Doe het nu (zie "Teampagina").
 - `retire_net` is `true` en `weekruns_door_taak` is 2 of meer: de geplande taken hebben zeven van de laatste
   acht dagen zelf gedraaid, ook de wekelijkse run is twee keer gelukt, en het vangnet was niet nodig, ook niet
   om de hoofdtak bij te werken. Het vangnet zet zichzelf dan uit (`update_trigger` met `enabled=false`) en zegt

@@ -1,0 +1,168 @@
+diff --git a/content/belscript.md b/content/belscript.md
+index 0ee8a12..db5ccad 100644
+--- a/content/belscript.md
++++ b/content/belscript.md
+@@ -16,8 +16,9 @@ op, stuur dan meteen `wa-geen-gehoor-2`.
+ 
+ **Leg klaar voor je belt.** Weet je iets niet, vraag het dan eerst na in het team:
+ 
+-- het uurloon per leeftijd, de provisie per nieuwe klant, en de bonus met het doel dat erbij hoort;
+-- of het uurloon in het voorbeeld van €320 zit, en wat een dag met 4 nieuwe klanten per leeftijd oplevert;
++- het uurloon per leeftijd, de provisie per nieuwe klant, de bonus met het doel dat erbij hoort, en of die bedragen bruto
++  zijn;
++- of het uurloon in het voorbeeld van €320 zit;
+ - hoeveel uur een werkdag duurt, en hoeveel nieuwe klanten iemand in de eerste weken gemiddeld op een dag haalt;
+ - de drie dagbedragen uit stap 4, per leeftijd al uitgerekend: dan hoef je dat niet aan de telefoon te doen;
+ - werktijden, vervoer, reiskosten, wanneer het loon komt en wat voor contract iemand krijgt;
+@@ -80,7 +81,7 @@ maak nog geen afspraak. Zeg: "Ik zoek uit wat er voor jou kan en bel je vandaag
+ > Dan is je uurloon [bedrag]. Dat krijg je ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie, en een
+ > bonus als je je doel haalt. Hoeveel dat is, hangt af van je resultaat.
+ 
+-Reken daarna samen uit wat realistisch is. Neem een gewone dag, geen topdag:
++Zeg bij elk bedrag of het bruto is. Reken daarna samen uit wat realistisch is. Neem een gewone dag, geen topdag:
+ 
+ - een dag zonder nieuwe klanten: [uren] x [uurloon];
+ - een gewone dag in de eerste weken: dat bedrag, plus [nieuwe klanten] x [provisie per klant];
+@@ -143,12 +144,12 @@ leeftijd verder nooit mee.
+ ## Na het gesprek
+ 
+ - Schrijf over iemand alleen op wat je nodig hebt: dagen, afspraak en open vragen. Geen oordeel over hoe iemand klinkt.
+-- Zet op een apart blaadje een streepje bij waar iemand de vacature zag: poster, status, via een collega of online. Zonder
+-  naam: het is alleen om te tellen, voor de mail hieronder.
++- Zet op een apart blaadje een streepje bij waar iemand de vacature zag: poster, status, Facebook-groep, via een collega of
++  ergens anders online. Zonder naam: het is alleen om te tellen, voor de mail hieronder.
+ - Wordt het niets, gooi dan alles weg wat je van diegene hebt, uiterlijk vier weken later: je aantekeningen, het
+   appgesprek, de mail met de sollicitatie en het nummer in je telefoon. Dat beloven we in onze privacyverklaring.
+ - Mail eens per week naar info@trueculture.nl, met als onderwerp "Vragen van kandidaten", of beantwoord de mail met dat
+   onderwerp. Zet erin hoeveel mensen er appten, belden en kwamen kennismaken, waar ze de vacature zagen (poster, status,
+-  via een collega, online), en welke vragen niet op de vacaturepagina staan, met het antwoord erbij. Geen naam of
+-  nummer. De recruitment agent leest die mail: de antwoorden komen op de pagina, en de aantallen laten zien wat
+-  de vacature echt oplevert.
++  Facebook-groep, via een collega, ergens anders online), en welke vragen niet op de vacaturepagina staan, met het
++  antwoord erbij. Geen naam of nummer. De recruitment agent leest die mail: de antwoorden komen op de pagina, en de
++  aantallen laten zien wat de vacature echt oplevert.
+diff --git a/content/posts.mjs b/content/posts.mjs
+index aadfd37..ef7d7ae 100644
+--- a/content/posts.mjs
++++ b/content/posts.mjs
+@@ -88,7 +88,9 @@ const viaBoard = (board) =>
+   `Solliciteer direct via ${board}. Een cv of motivatiebrief is niet nodig. Geef aan hoeveel dagen per week je beschikbaar bent: 1 à 2 dagen, 3 à 4 dagen of fulltime. Dan kijken we samen wat past. Zet je telefoonnummer erbij: we bellen je binnen 24 uur. ${firstCall}`;
+ 
+ const viaSite =
+-  `Solliciteren duurt 2 minuten. Je vult je naam, telefoonnummer, e-mailadres en woonplaats in en geeft aan hoeveel dagen per week je beschikbaar bent: 1 à 2 dagen, 3 à 4 dagen of fulltime. Een cv of motivatiebrief is niet nodig. Doe ook de laatste stap op het scherm. Dan zijn je gegevens bij ons binnen en bellen we je binnen 24 uur. ${firstCall} Liever eerst een vraag stellen? Op onze vacaturepagina kun je ons ook appen of bellen.`;
++  `Solliciteren duurt 2 minuten. Je vult je naam, telefoonnummer, e-mailadres en woonplaats in en geeft aan hoeveel dagen per week je beschikbaar bent: 1 à 2 dagen, 3 à 4 dagen of fulltime. Een cv of motivatiebrief is niet nodig. Doe ook de laatste stap op het scherm. Dan zijn je gegevens bij ons binnen en bellen we je binnen 24 uur. ${firstCall}
++
++Liever eerst een vraag stellen? De knop om te solliciteren opent onze vacaturepagina. Daar kun je ons ook appen of bellen.`;
+ 
+ // Indeed prescribes that the text says where you work and which product or service you promote (content/feiten.md,
+ // "Regels van Indeed"). The company would rather not name either, so it decides: it fills both in itself, or does not
+@@ -138,11 +140,11 @@ export const posts = [
+       pay_field: 'Vul geen loon in: het uurloon hangt af van de leeftijd.',
+       workplace: 'Op locatie',
+       description: listing('Groningen', viaSite),
+-      apply_method: 'Solliciteren op de website van het bedrijf (externe link). Kan dat bij een gratis vacature niet, vervang dan de alinea onder "Solliciteren" door de andere alinea hieronder.',
++      apply_method: 'Solliciteren op de website van het bedrijf (externe link). Kan dat bij een gratis vacature niet, vervang dan alles tussen de kopjes "Solliciteren" en "Over True Culture Marketing" door de andere alinea hieronder.',
+       solliciteren_via_linkedin: viaBoard('LinkedIn'),
+       when_to_use_solliciteren_via_linkedin: 'Alleen als mensen via LinkedIn zelf solliciteren. Stel dan bij LinkedIn in: een cv is niet verplicht, het telefoonnummer wel. Voeg ook de vraag toe: "Hoeveel dagen per week ben je beschikbaar?"',
+       link_path: linkTo('linkedin', 'job', 'li-job-promotor-groningen', 'promotor-groningen'),
+-      posting_notes: 'Open vlak voor het plaatsen de link op een telefoon, zonder wifi: openen de vacature en het formulier? Vraagt LinkedIn naar de soort beloning, kies dan: in loondienst, vast uurloon plus provisie en bonus. Maak de kopjes vet en de opsommingen tot lijstjes. Stelt LinkedIn vaardigheden voor, kies dan alleen wat in de tekst staat, zoals communicatie en samenwerken, en haal "sales" en "verkoop" weg. Kijk na het plaatsen, en een dag later nog eens, of LinkedIn zelf een bedrag toont: laat dat weghalen of haal de vacature offline. Vraagt LinkedIn om welk product of welke dienst het gaat, leg dat dan eerst aan het bedrijf voor: het bedrijf noemt dat liever niet. Kan iemand via LinkedIn zelf solliciteren, maak het telefoonnummer dan verplicht; de agent telt die sollicitaties uit de meldingen, met deze code. Plaats de tekst met de hand: een tekst die een koppeling zelf maakt, gaat eerst langs de criticus. Er kan één gratis vacature tegelijk openstaan. Een andere regio kan pas als daar een eigen, goedgekeurde tekst voor is.',
++      posting_notes: 'Open vlak voor het plaatsen de link op een telefoon, zonder wifi: openen de vacature en het formulier? Vraagt LinkedIn naar de soort beloning, kies dan: in loondienst, vast uurloon plus provisie en bonus. Maak de kopjes vet en de opsommingen tot lijstjes. Stelt LinkedIn vaardigheden voor, kies dan alleen wat in de tekst staat, zoals communicatie en samenwerken, en haal "sales" en "verkoop" weg. Kijk na het plaatsen, en een dag later nog eens, of LinkedIn zelf een bedrag toont: laat dat weghalen of haal de vacature offline. Vraagt LinkedIn om welk product of welke dienst het gaat, leg dat dan eerst aan het bedrijf voor: het bedrijf noemt dat liever niet. Solliciteren mensen via LinkedIn zelf, dan telt de agent die sollicitaties uit de meldingen, met deze code. Plaats de tekst met de hand: een tekst die een koppeling zelf maakt, gaat eerst langs de criticus. Er kan één gratis vacature tegelijk openstaan. Een andere regio kan pas als daar een eigen, goedgekeurde tekst voor is.',
+     },
+   },
+ 
+@@ -283,7 +285,7 @@ Stel je vraag gerust: bel of app ons op ${phone}. Liever meteen solliciteren? Da
+     kind: 'organic_post',
+     content: {
+       text: `Een bijbaan naast je studie of je andere baan? Als promotor (m/v/x) kan dat.
+-1 à 2 dagen per week, 3 à 4 dagen of fulltime. Weet je het nog niet? Zeg dat gerust. We kijken samen wat past.
++1 à 2 dagen per week, 3 à 4 dagen of fulltime. Weet je nog niet hoeveel? Dan kijken we samen wat past.
+ 
+ Wat doe je?
+ Je gaat met je team naar verschillende locaties in Noord-Nederland. Daar spreek je mensen aan en vertel je over een product of dienst van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden. Niet iedereen zegt ja, en dat is normaal. Op wat voor plekken je werkt, vertellen we je in het eerste gesprek. Dat is een telefoontje, en je zit dan nog nergens aan vast.
+@@ -342,7 +344,7 @@ Wil je eerst iets weten, bijvoorbeeld op wat voor plekken je werkt of wat je uur
+       opening_als_iemand_zelf_vroeg: 'Hoi [voornaam], leuk dat je meer wilt weten!',
+       link_path: linkTo('linkedin', 'bericht', 'li-bericht-2'),
+       when_to_use: 'Een collega verstuurt dit zelf, vanaf het eigen profiel. Nadat iemand de uitnodiging heeft geaccepteerd. Vroeg iemand zelf om informatie, gebruik dan de andere openingszin. Daarna alleen nog antwoorden op vragen, niet blijven aandringen.',
+-      posting_notes: 'Open vlak voor het versturen https://werk.trueculture.nl/werk op je telefoon, zonder wifi, en tik door tot het formulier. Opent er iets niet, verstuur dan niets en meld het. Open niet de link uit het bericht: dan tel je zelf mee in de cijfers van dit bericht. Vraagt iemand op wat voor plekken je werkt of wat het uurloon is, antwoord dan eerlijk en meteen; de vaste antwoorden staan in wa-antwoord-2.',
++      posting_notes: 'Open vlak voor het versturen https://werk.trueculture.nl/werk op je telefoon, zonder wifi, en tik door tot het formulier. Opent er iets niet, verstuur dan niets en meld het. Open niet de link uit het bericht: dan tel je zelf mee in de cijfers van dit bericht. Vraagt iemand op wat voor plekken je werkt of wat het uurloon is, antwoord dan eerlijk en meteen; de vaste antwoorden staan in wa-antwoord-2. Heb je de lijst met het uurloon per leeftijd niet, vraag dan niet naar een leeftijd en stuur het antwoord op "Wat verdien ik?" dat bij wa-doorsturen-1 staat.',
+     },
+   },
+   {
+@@ -363,13 +365,14 @@ Liever meteen solliciteren? App me dan je naam, je woonplaats en hoeveel dagen p
+         'Ik wil graag meer weten': 'Kort wat het werk is: je gaat met je team op pad naar verschillende locaties. Je spreekt mensen aan en vertelt over een product of dienst van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden. Niet iedereen zegt ja, en dat is normaal.\n\nJe bent in loondienst, met een vast uurloon. Daarbovenop krijg je provisie, en die hangt af van je resultaat. Ervaring heb je niet nodig: je krijgt gratis training.\n\nOp wat voor plekken je werkt en wat je uurloon is, vertel ik je graag: hier of aan de telefoon.',
+         'Wat verdien ik?': `${wagesAnswer} Wat realistisch is voor jou, rekenen we samen uit als ik je bel.
+ 
+-Je uurloon hangt af van je leeftijd: hoe oud ben je? Dan zeg ik je meteen wat het is. [Houd de lijst met het uurloon per leeftijd bij de hand, en zeg erbij of het bruto is. Staat de leeftijd al in het bericht, noem dan direct het uurloon. Haal de vraag naar de leeftijd dan weg. Zegt iemand zijn leeftijd liever niet, noem dan de bedragen per leeftijd. Is iemand jonger dan 18, maak dan nog geen afspraak: app 'Ik zoek uit wat er voor jou kan en laat het je vandaag weten' en vraag het na in het team. Voor wie 18 of ouder is, telt de leeftijd verder nooit mee.]`,
++Je uurloon hangt af van je leeftijd: hoe oud ben je? Dan zeg ik je meteen wat het is. [Houd de lijst met het uurloon per leeftijd bij de hand, en zeg erbij of het bruto is. Staat de leeftijd al in het bericht, noem dan direct het uurloon. Haal de vraag naar de leeftijd dan weg. Zegt iemand zijn leeftijd liever niet, noem dan de bedragen per leeftijd. Is iemand jonger dan 18, stuur dit dan niet, maar het antwoord op 'Ik ben jonger dan 18'. Voor wie 18 of ouder is, telt de leeftijd verder nooit mee.]`,
+         'Wat doe ik precies?': 'Je gaat met je team op pad en spreekt mensen aan. Je maakt een praatje, vertelt over een product of dienst van een van onze opdrachtgevers en beantwoordt vragen. Heeft iemand interesse, dan help je diegene om klant te worden. Niet iedereen zegt ja, en dat is normaal. Op wat voor plekken dat is, vertel ik je graag: hier of aan de telefoon.',
+         'Waar werk ik?': 'Op verschillende locaties in Groningen, Friesland en Drenthe: in woonwijken, in winkelstraten en op evenementen. Je gaat altijd met je team. We zitten zelf in Groningen. [Zeg ook waar het team in die regio verzamelt.]',
+         'Is dit deur-aan-deur?': 'Ja, dat hoort erbij. We gaan in woonwijken langs de deuren, en we staan ook in winkelstraten en op evenementen. Je gaat altijd met je team op pad, krijgt eerst een training en hebt een vast uurloon.',
+         'Is dit verkoop?': 'Ja, dat hoort erbij. Je vertelt over een product of dienst van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden. Je vaste uurloon krijg je ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie: extra geld dat afhangt van je resultaat.',
+         'Heb ik ervaring nodig?': 'Nee. Je krijgt gratis training over gesprekken voeren en over het project waar je aan werkt, en je gaat altijd met je team op pad.',
+-        'Kan het als bijbaan?': "Ja, ook naast je studie of een andere baan. Je kunt 1 à 2 dagen per week werken, 3 à 4 dagen of fulltime. We kijken samen wat past. [Is iemand jonger dan 18, stuur dit antwoord dan niet en maak nog geen afspraak: app 'Ik zoek uit wat er voor jou kan en laat het je vandaag weten' en vraag het na in het team. Dat geldt bij elke vraag.]",
++        'Kan het als bijbaan?': "Ja, ook naast je studie of een andere baan. Je kunt 1 à 2 dagen per week werken, 3 à 4 dagen of fulltime. We kijken samen wat past. [Is iemand jonger dan 18, stuur dit dan niet, maar het antwoord op 'Ik ben jonger dan 18'. Dat geldt bij elke vraag.]",
++        'Ik ben jonger dan 18': 'Ik zoek uit wat er voor jou kan en laat het je vandaag weten. [Laat het slot van het bericht weg. Noem nog geen uurloon en maak nog geen afspraak. Vraag het na in het team en laat het dezelfde dag weten.]',
+         'Moet ik goed Nederlands spreken?': 'Ja, dat vragen we wel. Je voert gesprekken met mensen en geeft ze uitleg.',
+         'Voor wie werk ik?': 'We werken voor verschillende opdrachtgevers, met verschillende producten en diensten. Welke projecten er nu lopen, vertel ik je graag als ik je bel.',
+         'Een andere vraag': '[Bijvoorbeeld over werktijden, reiskosten, het contract, of je tijdens de training betaald krijgt of wanneer het loon komt: beantwoord hem zelf, kort en eerlijk. Weet je het niet zeker, zeg dat dan, vraag het na in het team en kom er dezelfde dag op terug. Vraagt iemand vanaf welke leeftijd het kan, noem dan geen grens: vraag het eerst na.]',
+@@ -406,17 +409,20 @@ Terugbellen mag ook, op dit nummer. Liever eerst appen? Stel je vraag gerust hie
+     landing_slug: campaignPage,
+     content: {
+       type: 'automatic',
+-      // The number is also the one clients use, so the part about the job starts with a question.
+-      text: `Hoi! Dit is een automatisch bericht van True Culture. Je appje is binnen en we antwoorden zo snel we kunnen.
++      // The number is also the one clients use, so each part about the job starts with a question. The application itself
++      // can arrive here too: as long as the form cannot send mail, it asks people to forward their details in an app.
++      text: `Hoi! Dit is een automatisch bericht van True Culture. We zijn er nu even niet, maar je appje is binnen. We antwoorden zo snel we kunnen.
++
++Heb je net je sollicitatie geappt? Dan bellen we je binnen 24 uur. Je hoeft niets meer te doen.
+ 
+-Gaat het over werken als promotor? Hier lees je wat je doet en wat je verdient: [link]
++Gaat het over werken als promotor? Hier lees je alvast wat je doet en hoe je loon is opgebouwd: [link]
+ 
+-Liever gebeld worden? App dan je naam en wanneer het uitkomt.`,
+-      voicemail: 'Hoi, je belt met True Culture. We kunnen nu niet opnemen. App ons op dit nummer, of spreek na de piep in wie je bent en waar het over gaat. Dan bellen we je terug.',
++Liever gebeld worden? App dan je naam en wanneer het uitkomt. Dan spreken we een tijd af.`,
++      voicemail: 'Hoi, je belt met True Culture. We kunnen nu niet opnemen. App ons gerust op dit nummer. Of spreek na de piep je naam, je telefoonnummer en je vraag in, dan bellen we je terug.',
+       link_path: linkTo('whatsapp', 'automatisch', 'wa-automatisch-1'),
+-      when_to_use: "Eén keer instellen in WhatsApp Business. Zet eerst de tijden waarop jullie appjes beantwoorden in het bedrijfsprofiel. Kies daarna bij Tools, Afwezigheidsbericht: versturen buiten openingstijden. In de app kunnen de namen iets anders zijn.",
++      when_to_use: 'Eén keer instellen in WhatsApp Business, een gratis app. Gebruiken jullie nog de gewone WhatsApp? Maak dan eerst een back-up. Zet in het bedrijfsprofiel wanneer jullie appjes beantwoorden. Kies dan bij Tools, Afwezigheidsbericht: buiten openingstijden, aan iedereen die niet in je contacten staat.',
+       when_to_use_voicemail: 'Spreek dit zelf in als voicemail van 06 42787443, rustig en in je eigen stem. Bel daarna één keer met een andere telefoon om te horen hoe het klinkt.',
+-      posting_notes: "Kan alleen met WhatsApp Business, een gratis app. Gebruiken jullie de gewone WhatsApp, maak dan eerst een back-up voordat je overstapt. Zet het begroetingsbericht niet aan: dan krijgt iemand twee berichten achter elkaar en lijkt ook je eigen antwoord automatisch. Test het buiten de ingestelde tijden met een andere telefoon. Beantwoord elk appje daarna gewoon zelf, met de vaste antwoorden uit wa-antwoord-2, en bel een gemiste oproep dezelfde dag terug. Klopt een tekst niet meer, bijvoorbeeld door een ander nummer, geef het dan door aan de agent.",
++      posting_notes: "In de app kunnen de namen iets anders zijn. Opdrachtgevers, collega's en kandidaten die in je contacten staan, krijgen dit bericht zo niet. De tijden in het bedrijfsprofiel ziet iedereen die het opent. Laat de telefoon ook buiten die tijden aan staan, met internet: anders gaat het bericht niet weg. Zet het begroetingsbericht niet aan: dan krijgt iemand twee berichten achter elkaar en lijkt ook je eigen antwoord automatisch. Test het buiten de ingestelde tijden met een telefoon die niet in je contacten staat. Stuur daarmee twee appjes na elkaar: komt het bericht ook twee keer, geef dat dan door aan de agent. Beantwoord elk appje daarna gewoon zelf, met de vaste antwoorden uit wa-antwoord-2. Luister elke dag de voicemail af, bel dezelfde dag terug en wis het bericht daarna. Wie via deze link solliciteert, telt als bron 'whatsapp', ook als diegene ons via een post of poster vond. Klopt een tekst niet meer, bijvoorbeeld door een ander nummer, geef het dan door aan de agent.",
+     },
+   },
+   // Through the team's own network, and after someone has applied: channels that need no account.
+@@ -506,7 +512,7 @@ Bekijk de vacature en solliciteer in 2 minuten: [link]`,
+       when_to_use: "Voor collega's die al in een Facebook-groep over werk of hun eigen plaats zitten. Plaatsen is vrijwillig. Lees eerst de groepsregels: mag een vacature met provisie, en op welke dag? Twijfel je, vraag de beheerder. Eén keer per groep, ook als er meer collega's in zitten, en hooguit een paar per dag.",
+       posting_notes: `Mag een vacature voor deur-aan-deur of verkoop niet in de groep, of moet er een uurloon bij staan? Plaats de post daar dan niet. Vraag je het de beheerder, zeg dan eerlijk dat deur-aan-deur erbij hoort. Open de link eerst zelf op je telefoon, zonder wifi: openen de vacature en het formulier? Plaats dan het beeld en de tekst samen, onder je eigen naam. Is True Culture jouw bedrijf, schrijf dan "True Culture is mijn bedrijf" in plaats van "Ik werk bij True Culture".
+ 
+-Onder de post leest iedereen mee: antwoord kort en eerlijk, noem nooit een uurloon of wat je zelf verdient, en vraag niemand naar zijn leeftijd. Schrijf bij een vraag over het uurloon: "Dat hangt af van je leeftijd. App of bel ons op ${phone}, dan vertellen we wat het voor jou is." Vraagt iemand wat jij verdient, schrijf dan: "Dat zet ik liever niet online. Je krijgt een vast uurloon, en de provisie die erbij komt, hangt af van je resultaat." Vraagt iemand hoe vaak je €300+ haalt, schrijf dan: "Dat kan ik je niet beloven: het hangt af van je resultaat. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou." Vraagt iemand op wat voor plekken we werken, of het deur-aan-deur is of verkoop, antwoord dan meteen en eerlijk met het vaste antwoord uit wa-antwoord-2: ja, dat hoort erbij. Vraagt iemand vanaf welke leeftijd het kan, noem dan geen grens: vraag het na in het team en kom er dezelfde dag op terug. Laat kritische reacties staan: antwoord één keer en ga niet in discussie.
++Onder de post leest iedereen mee: antwoord kort en eerlijk, noem nooit een uurloon of wat je zelf verdient, en vraag niemand naar zijn leeftijd. Schrijf bij een vraag over het uurloon: "Dat hangt af van je leeftijd. App of bel ons op ${phone}, dan vertellen we wat het voor jou is." Vraagt iemand wat jij verdient, schrijf dan: "Dat zet ik liever niet online. Je krijgt een vast uurloon, en de provisie die erbij komt, hangt af van je resultaat." Vraagt iemand hoe vaak je €300+ haalt, schrijf dan: "Dat kan ik je niet beloven: het hangt af van je resultaat. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou." Vraagt iemand op wat voor plekken we werken, of het deur-aan-deur is of verkoop, antwoord dan meteen en eerlijk met het vaste antwoord uit wa-antwoord-2: ja, dat hoort erbij. Vraagt iemand voor welk bedrijf of product het is, gebruik dan het antwoord op "Voor wie werk ik?" dat bij wa-doorsturen-1 staat. Vraagt iemand vanaf welke leeftijd het kan, noem dan geen grens: vraag het na in het team en kom er dezelfde dag op terug. Laat kritische reacties staan: antwoord één keer en ga niet in discussie.
+ 
+ Stuur mensen die reageren geen bericht uit jezelf: vraag of ze willen appen of bellen. Stuurt iemand jou een privébericht, noem dan ook daar geen uurloon, vraag niet naar een leeftijd en beloof geen telefoontje. Wil diegene meer weten, stuur dan de link uit je post. Vraagt diegene wat voor werk het is, wat hij verdient of voor wie je werkt, stuur dan het antwoord dat bij wa-doorsturen-1 staat. Voor andere vragen gebruik je de vaste antwoorden uit wa-antwoord-2. Laat diegene daarna zelf appen, bellen of solliciteren. Geef een naam of nummer alleen door als diegene dat goedvindt.
+ 
+diff --git a/scripts/content.mjs b/scripts/content.mjs
+index e02a213..319dad7 100644
+--- a/scripts/content.mjs
++++ b/scripts/content.mjs
+@@ -127,6 +127,10 @@ export function postLinks(codes = []) {
+   return out;
+ }
+ 
++/** What a colleague answers under a post: as public as the post itself, so nothing here is left to improvise. */
++export const UNDER_POST =
++  'Antwoord je onder de post op een vraag, zet er dan geen link bij: de link staat al in de eerste reactie. Vraagt iemand op wat voor plekken je werkt, antwoord dan meteen en eerlijk met het vaste antwoord op "Waar werk ik?" uit wa-antwoord-2. Vraagt iemand hoe vaak je €300+ haalt, schrijf dan: "Dat kunnen we je niet beloven: het hangt af van je resultaat. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou." Vraagt iemand vanaf welke leeftijd het kan, noem dan geen grens: vraag het na in het team en kom er dezelfde dag op terug.';
++
+ const block = (text) => ['```text', text, '```'];
+ const asSentence = (line) => (/[.?!]$/.test(line) ? line : `${line}.`);
+ /** What a screen reader says about the image: the headline runs over two lines but is one sentence. */
+@@ -188,7 +192,7 @@ export function handout(selection = []) {
+     } else if (post.kind === 'organic_post') {
+       out.push('Tekst van de post', ...block(c.text), '', 'Eerste reactie, direct na het plaatsen', ...block(c.first_comment.replace('[link]', publicLink(c.link_path))), '');
+       out.push('Beeld: open dit adres en bewaar het beeld', ...block(fileLink(`${post.code}.png`)), '', 'Alt-tekst van het beeld', ...block(altText(c.visual)), '');
+-      out.push('Antwoord je onder de post op een vraag, zet er dan geen link bij: de link staat al in de eerste reactie.', '');
++      out.push(UNDER_POST, '');
+     } else if (post.kind === 'message_template') {
+       const text = (value) => block(c.link_path && !c.links ? value.replace('[link]', publicLink(c.link_path)) : value);
+       const [begin, end] = c.text.split(ANSWER_SPOT).map((part) => part.trim());

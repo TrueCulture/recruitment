@@ -1,0 +1,64 @@
+{
+  "round": 1,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:wa-automatisch-1",
+      "content_hash": "31567a3e3b6e193cd621b8d855b71eb5",
+      "score": 6,
+      "verdict": "revise",
+      "summary": "Goed idee, eerlijk (\"automatisch bericht\") en ook voor opdrachtgevers bruikbaar, maar het bericht gaat voorbij aan wie net zijn sollicitatie heeft geappt, stuurt mensen voor hun uurloon terug naar de pagina die ze juist liet appen, en vraagt om een beltijd op het moment dat niemand meeleest.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "text, ontbreekt: wie net zijn sollicitatie heeft geappt",
+          "problem": "Zolang trueculture.nl niet zelf kan mailen, stuurt een sollicitant zijn gegevens zelf door, onder meer via WhatsApp naar dit nummer. Het scherm van het formulier beloofde hem net: \"Stuur ze naar ons door en we bellen je binnen 24 uur\" (feiten.md, \"Solliciteren\"). Buiten openingstijden krijgt hij dan terug: \"Liever gebeld worden? App dan je naam en wanneer het uitkomt.\" Hij heeft zijn naam en nummer al gestuurd en het telefoontje was al beloofd. Nu lijkt het alsof de sollicitatie niet is aangekomen, of dat hij het telefoontje nog moet aanvragen. Dit is de meest waardevolle groep die appt.",
+          "fix": "Zet als tweede alinea: \"Heb je net je sollicitatie geappt? Dan bellen we je binnen 24 uur. Je hoeft niets meer te doen.\" De belofte van 24 uur is niet nieuw: ze geldt volgens feiten.md vanaf het moment dat de gegevens binnen zijn. \"Geappt\" is bewust gekozen: wie het formulier invulde maar niet doorstuurde, leest hier dus niet dat zijn sollicitatie binnen is. De hele tekst wordt dan (door check-content.mjs gehaald, 428 tekens; in mijn nabouw past het met het eigen appje erboven op één scherm van 360 x 640):\n\nHoi! Dit is een automatisch bericht van True Culture. We zijn er nu even niet, maar je appje is binnen. We antwoorden zo snel we kunnen.\n\nHeb je net je sollicitatie geappt? Dan bellen we je binnen 24 uur. Je hoeft niets meer te doen.\n\nGaat het over werken als promotor? Hier lees je alvast wat je doet en hoe je loon is opgebouwd: [link]\n\nLiever gebeld worden? App dan je naam en wanneer het uitkomt. Dan spreken we een tijd af."
+        },
+        {
+          "severity": "major",
+          "where": "text, tweede alinea: \"wat je verdient\"",
+          "problem": "\"Hier lees je wat je doet en wat je verdient: [link]\" klopt niet voor de vraag die hier het vaakst te verwachten is. Op de pagina achter de link staat geen uurloon, maar: \"Je uurloon hangt af van je leeftijd. Bel of app ons, dan vertellen we wat het voor jou is.\" Wie dat leest, 's avonds appt \"Wat is het uurloon?\" en dit antwoord krijgt, wordt teruggestuurd naar de pagina die hem liet appen. Dat is een rondje zonder antwoord, en een belofte over loon die de link niet nakomt.",
+          "fix": "Schrijf: \"Gaat het over werken als promotor? Hier lees je alvast wat je doet en hoe je loon is opgebouwd: [link]\" Dat staat er wel: vast uurloon, provisie, bonus en het voorbeeld van €320. \"Alvast\" maakt duidelijk dat het echte antwoord nog komt."
+        },
+        {
+          "severity": "major",
+          "where": "text, laatste alinea en eerste alinea: een beltijd zonder afspraak",
+          "problem": "\"Liever gebeld worden? App dan je naam en wanneer het uitkomt.\" Dit bericht gaat juist uit als niemand meeleest, en nergens staat dat er nu niemand is. Wie om half acht \"Sanne, vanavond kan\" terugappt, wacht die avond op een telefoontje dat niet komt. Zo belooft de tekst iets wat het team niet kan waarmaken. In wa-antwoord-2 is het wel goed geregeld: daar bevestigt een collega de tijd eerst (\"Top, dan bel ik je [dag] om [tijd]\").",
+          "fix": "Laatste alinea: \"Liever gebeld worden? App dan je naam en wanneer het uitkomt. Dan spreken we een tijd af.\" En in de eerste alinea, na \"Dit is een automatisch bericht van True Culture.\": \"We zijn er nu even niet, maar je appje is binnen. We antwoorden zo snel we kunnen.\""
+        },
+        {
+          "severity": "minor",
+          "where": "voicemail",
+          "problem": "\"spreek na de piep in wie je bent en waar het over gaat. Dan bellen we je terug.\" Er wordt niet om een nummer gevraagd. Wie anoniem belt of via een centrale, kun je dan niet terugbellen. Ook lijkt \"Dan bellen we je terug\" te gelden voor wie appt. \"Spreek in wie je bent\" is bovendien stroef om hardop te zeggen. Dat appen als eerste wordt genoemd is goed: veel mensen spreken liever niets in.",
+          "fix": "Hoi, je belt met True Culture. We kunnen nu niet opnemen. App ons gerust op dit nummer. Of spreek na de piep je naam, je telefoonnummer en je vraag in, dan bellen we je terug."
+        },
+        {
+          "severity": "minor",
+          "where": "when_to_use: volgorde en ontvangers",
+          "problem": "De eerste instructie is meteen instellen. Dat je eerst een back-up maakt, staat pas in de aanwijzingen: in de uitdraai helemaal onderaan, op de teampagina dichtgeklapt onder allebei de teksten. Wie van boven naar beneden werkt, is dan al overgestapt en kan gesprekken met kandidaten en opdrachtgevers kwijt zijn. Ook staat er niet wie het bericht krijgt. Voor zover ik weet staat dat standaard op iedereen, en kun je kiezen voor mensen die niet in je contacten staan. Zonder die keuze krijgen ook opdrachtgevers, collega's en eventueel vrienden van de eigenaar van de telefoon elke avond een bericht over werken als promotor. (Die keuze ken ik uit mijn geheugen en heb ik niet kunnen nakijken.)",
+          "fix": "Eén keer instellen in WhatsApp Business, een gratis app. Gebruiken jullie nog de gewone WhatsApp? Maak dan eerst een back-up. Zet in het bedrijfsprofiel wanneer jullie appjes beantwoorden. Kies dan bij Tools, Afwezigheidsbericht: buiten openingstijden, aan iedereen die niet in je contacten staat."
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes",
+          "problem": "Er ontbreken vier dingen. (1) \"bel een gemiste oproep dezelfde dag terug\" kan niet als iemand 's avonds belt, en daar is dit onderdeel juist voor. Nergens staat dat iemand de voicemail afluistert, terwijl die belooft terug te bellen, of dat het bericht daarna weg moet (feiten.md: gegevens van sollicitanten hooguit vier weken). (2) Voor zover ik weet gaat het bericht alleen uit als de telefoon aan staat en internet heeft: zet iemand hem 's nachts uit, dan werkt dit niet. (3) De tijden in het bedrijfsprofiel zijn openbaar; dat moet degene die ze invult weten. (4) Of het bericht bij elk nieuw appje opnieuw komt, weet ik niet. De tekst vraagt om terug te appen, dus dat moet de test laten zien. Punt 2 en 4 heb ik niet kunnen nakijken.",
+          "fix": "In de app kunnen de namen iets anders zijn. Opdrachtgevers, collega's en kandidaten die in je contacten staan, krijgen dit bericht zo niet. De tijden in het bedrijfsprofiel ziet iedereen die het opent. Laat de telefoon ook buiten die tijden aan staan, met internet: anders gaat het bericht niet weg. Zet het begroetingsbericht niet aan: dan krijgt iemand twee berichten achter elkaar en lijkt ook je eigen antwoord automatisch. Test het buiten de ingestelde tijden met een telefoon die niet in je contacten staat. Stuur daarmee twee appjes na elkaar: komt het bericht ook twee keer, geef dat dan door aan de agent. Beantwoord elk appje daarna gewoon zelf, met de vaste antwoorden uit wa-antwoord-2. Luister elke dag de voicemail af, bel dezelfde dag terug en wis het bericht daarna. Wie via deze link solliciteert, telt als bron 'whatsapp', ook als diegene ons via een post of poster vond. Klopt een tekst niet meer, bijvoorbeeld door een ander nummer, geef het dan door aan de agent."
+        },
+        {
+          "severity": "minor",
+          "where": "link_path: meting",
+          "problem": "De link zelf is goed: eigen code, eigen medium, kort adres. Maar op de site wint een nieuwe link altijd van de bron die al was onthouden (attributionOf in site/api/app.js). Wie via een LinkedIn-post komt, 's avonds appt en via dit bericht solliciteert, telt voortaan als \"whatsapp\". De posts lijken daardoor minder op te leveren dan ze doen. Bij wa-antwoord-2 staat dat erbij, hier niet.",
+          "fix": "Aan de link hoeft niets te veranderen. Zet in posting_notes: \"Wie via deze link solliciteert, telt als bron 'whatsapp', ook als diegene ons via een post of poster vond.\" (Staat al in de vervangende posting_notes hierboven.) Lees de cijfers per bron in het weekrapport ook zo."
+        }
+      ]
+    }
+  ],
+  "overall": "Het grootste risico is dat iemand die net heeft gesolliciteerd of om zijn uurloon vraagt, een antwoord krijgt dat niet bij zijn appje past en daarna wacht op een telefoontje dat niemand heeft afgesproken. De grootste kans is dat wie 's avonds appt of belt, meteen weet dat het is aangekomen en wat er nu gebeurt. Met één extra alinea en drie kleine aanpassingen in de tekst is dat geregeld; feiten, woordkeuze en de algemene opening voor opdrachtgevers en klanten zijn in orde.",
+  "questions_for_company": [
+    "Op welke dagen en tijden beantwoorden jullie appjes en de telefoon? Dan kan er in plaats van \"zo snel we kunnen\" staan wanneer iemand antwoord krijgt.",
+    "Bellen jullie sollicitanten ook in het weekend en op feestdagen binnen 24 uur? Dat staat op elke pagina, en dit bericht gaat juist uit als er niemand is. Zo niet, dan moet de belofte overal worden aangepast.",
+    "Is 06 42787443 een telefoon van het bedrijf of iemands eigen telefoon? En gebruiken jullie WhatsApp of WhatsApp Business? Bij een eigen telefoon krijgen anders ook vrienden en familie dit bericht.",
+    "Staat de voicemail van 06 42787443 aan, en wie luistert hem elke dag af?"
+  ]
+}

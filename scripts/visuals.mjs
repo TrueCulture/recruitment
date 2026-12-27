@@ -3,6 +3,7 @@
 //   (none)   a square for the LinkedIn feed
 //   story    upright, for a WhatsApp status or an Instagram story, with the three key points
 //   poster   A4 to print, with a QR code to the post's own link; also saved as PDF
+// The LinkedIn page itself needs a logo and a cover: li-logo.png and li-omslag.png, made along with the profile text.
 //
 //   node scripts/visuals.mjs                      -> content/beelden/<code>.png for every post with a visual
 //   node scripts/visuals.mjs <map> <code>...      -> the same, in another folder or for some posts
@@ -104,6 +105,16 @@ h2{font-family:Archivo,sans-serif;font-stretch:62%;font-variation-settings:"wdth
 <div class="bottom"><div class="qr">${qrSvg(publicLink(path))}</div><div><h2>${esc(visual.footer)}</h2><p class="how">${visual.contact.map(contact).join('<br>')}</p></div></div>
 </body></html>`;
 
+/** The logo and the cover of the LinkedIn page, in the sizes LinkedIn recommends (help article a563309): 400 x 400 and
+ *  4200 x 700. The page shows its logo over the bottom left of the cover, so nothing stands there. */
+const PAGE_IMAGES = {
+  'li-logo': { width: 400, height: 400, scale: 1, html: `<style>*{margin:0}img{display:block;width:400px;height:400px}</style><img src="${asset('favicon.png', 'image/png')}" alt="">` },
+  'li-omslag': { width: 2100, height: 350, scale: 2, html: `<style>*{margin:0;box-sizing:border-box}
+body{width:2100px;height:350px;position:relative;overflow:hidden;background:radial-gradient(70% 180% at 100% 0,#2f2b10 0,#050505 62%);border-bottom:12px solid #fece00}
+.ape{position:absolute;right:84px;top:-20px;height:435px;opacity:.13}.word{position:absolute;left:50%;top:50%;height:208px;transform:translate(-50%,-53%)}</style>
+<img class="ape" src="${asset('gorilla-mark.webp', 'image/webp')}" alt=""><img class="word" src="${asset('wordmark.png', 'image/png')}" alt="">` },
+};
+
 /** Per format: the page, its size, how dense the pixels are and how large the heading may get. */
 const FORMATS = {
   square: { html: square, width: SIZE, height: SIZE, scale: 1, largest: 200, smallest: 72, tallest: 560 },
@@ -141,5 +152,14 @@ for (const post of posts.filter((p) => p.content.visual && (!codes.length || cod
   if (post.content.visual.format === 'poster') await page.pdf({ path: join(out, `${post.code}.pdf`), format: 'A4', printBackground: true, preferCSSPageSize: true });
   await page.close();
   console.log(`${post.code}.png (kop ${size}px)`);
+}
+if (!codes.length || codes.some((code) => code.startsWith('li-profiel'))) {
+  for (const [name, { width, height, scale, html }] of Object.entries(PAGE_IMAGES)) {
+    const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: scale });
+    await page.setContent(`<!doctype html><html lang="nl"><head><meta charset="utf-8"></head><body>${html}</body></html>`, { waitUntil: 'load' });
+    await page.screenshot({ path: join(out, `${name}.png`) });
+    await page.close();
+    console.log(`${name}.png`);
+  }
 }
 await browser.close();

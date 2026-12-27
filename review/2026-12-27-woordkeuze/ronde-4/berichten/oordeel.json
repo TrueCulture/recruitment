@@ -1,0 +1,67 @@
+{
+  "round": 4,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:li-bericht-2",
+      "content_hash": "490b3cf553117fdef194a43d049b7e63",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: het punt uit ronde 3 is opgelost, en het bericht is eerlijk over aanspreken, nee horen en provisie, met vier manieren om verder te gaan.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "posting_notes, laatste zin",
+          "problem": "Het bericht nodigt uit om hier naar het uurloon te vragen. De aanwijzing stuurt de collega dan naar wa-antwoord-2, en daar staat: \"hoe oud ben je? Dan zeg ik je meteen wat het is.\" Dat kan alleen wie de lijst met het uurloon per leeftijd heeft. Een collega zonder die lijst vraagt vanaf zijn eigen LinkedIn-profiel naar iemands leeftijd en kan daarna geen bedrag noemen. Bij wa-status-1, wa-doorsturen-1 en fb-groep-1 is dit al opgelost met een eigen antwoord. Hier weegt het lichter: wie dit bericht stuurt, kiest zelf aan wie, en mag het uurloon wel noemen.",
+          "fix": "Achter \"de vaste antwoorden staan in wa-antwoord-2.\": \"Heb je de lijst met het uurloon per leeftijd niet, vraag dan niet naar een leeftijd en stuur het antwoord op \"Wat verdien ik?\" dat bij wa-doorsturen-1 staat.\" (Getest: komt door check-content.mjs en de inhoudstests. De hash verandert, dus neem dit mee in de volgende versie.)"
+        }
+      ]
+    },
+    {
+      "item": "post:wa-antwoord-2",
+      "content_hash": "7b8369ea35c558b7675e7aa3d9094359",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: de zes punten uit ronde 3 zijn opgelost, en elk vast antwoord loopt goed door in begin en slot, zonder dubbele zin. Alleen de aanwijzing voor wie jonger is dan 18 spreekt zichzelf nog tegen.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "answers: Wat verdien ik? en Kan het als bijbaan? (aanwijzing voor jonger dan 18)",
+          "problem": "Door de nieuwe aanwijzing botsen er twee dingen. (1) Bij \"Kan het als bijbaan?\" staat nu \"stuur dit antwoord dan niet ... Dat geldt bij elke vraag\", maar bij \"Wat verdien ik?\" staat nog \"Staat de leeftijd al in het bericht, noem dan direct het uurloon\". Op \"Ik ben 17, wat verdien ik?\" kan een collega dus twee kanten op. (2) Een eerste antwoord bestaat uit begin, antwoord en slot. Zet de collega 'Ik zoek uit wat er voor jou kan en laat het je vandaag weten' op de plek van het antwoord, dan volgt daaronder: \"Zal ik je even bellen? ... Wanneer komt het uit? Liever meteen solliciteren? App me dan je naam, je woonplaats ...\" Dat is de afspraak die hij juist nog niet mag maken. Er staat \"app\", dus de meeste collega's sturen alleen die ene zin, en het belleidraad vangt het aan de telefoon op. Daarom houdt dit de tekst niet tegen.",
+          "fix": "Bij \"Wat verdien ik?\" wordt de zin: \"Is iemand jonger dan 18, noem dan nog geen uurloon en maak nog geen afspraak: app alleen 'Ik zoek uit wat er voor jou kan en laat het je vandaag weten', zonder het slot van het bericht, en vraag het na in het team.\" Bij \"Kan het als bijbaan?\" wordt de aanwijzing: \"[Is iemand jonger dan 18, stuur dit antwoord en het slot van het bericht dan niet, en maak nog geen afspraak: app alleen 'Ik zoek uit wat er voor jou kan en laat het je vandaag weten' en vraag het na in het team. Dat geldt bij elke vraag.]\" (Getest: komt door check-content.mjs en de inhoudstests, en staat goed in de uitdraai. De hash verandert, dus neem dit mee in de volgende versie.)"
+        }
+      ]
+    },
+    {
+      "item": "post:wa-geen-gehoor-2",
+      "content_hash": "43414547af990a27c51865c1bc5facd6",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: allebei de punten uit ronde 3 zijn opgelost. Terugbellen, een tijd noemen en appen staan er alle drie in, ook met de andere opening klopt het bericht, en er staat wanneer het gesprek weg moet.",
+      "findings": []
+    },
+    {
+      "item": "post:wa-status-1",
+      "content_hash": "c6d69d50b004923758d1b76a4ed8b698",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: wie \"Vertel!\" terugstuurt, krijgt nu een antwoord dat bij een collega past, zonder uurloon of telefoontje, en in de uitdraai staat het volledige adres van het beeld.",
+      "findings": []
+    },
+    {
+      "item": "post:wa-doorsturen-1",
+      "content_hash": "4075662ac4394f6768cfee2c9046e971",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: het nieuwe antwoord op \"Wat voor werk is het?\" klopt met feiten.md en belooft niets, en wie naar de plekken wil vragen, kan dat gewoon bij de collega zelf doen.",
+      "findings": []
+    }
+  ],
+  "overall": "Alle vijf kunnen zo de deur uit: de punten uit ronde 3 zijn echt opgelost, elke bewering staat in feiten.md, en ik heb elk vast antwoord samen met begin en slot gelezen. Vier antwoorden in wa-antwoord-2 beloven een uurloon of een telefoontje; voor een collega die dat niet kan geven, staan daar nu drie eigen antwoorden tegenover bij wa-doorsturen-1. Het grootste risico is nog steeds iemand van onder de 18, omdat het bedrijf niet heeft gezegd vanaf welke leeftijd het kan. Ik had geen internet: open het adres van het beeld uit de uitdraai één keer op een telefoon zodra het bestand op de hoofdtak staat.",
+  "questions_for_company": [
+    "Vanaf welke leeftijd kan iemand beginnen, en wat kan iemand van 16 of 17 bij jullie doen? Dan kan er een echt antwoord komen in plaats van 'Ik zoek uit wat er voor jou kan'. (Open sinds ronde 1.)",
+    "Zijn het uurloon, de €300+ en de €320 bruto? De collega moet het er nu bij zeggen, maar feiten.md heeft het antwoord niet.",
+    "Wie verstuurt de LinkedIn-berichten, en heeft diegene de lijst met het uurloon per leeftijd? Het bericht zegt dat je er gerust naar mag vragen.",
+    "Krijg je tijdens de training je uurloon? \"Gratis training\" roept die vraag op. (Open sinds ronde 1.)"
+  ]
+}

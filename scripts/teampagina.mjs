@@ -7,9 +7,10 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { isAbsolute, join } from 'node:path';
 import { posts } from '../content/posts.mjs';
 import { settings } from '../content/vacatures.mjs';
-import { ANSWER_SPOT, altText, publicLink } from './content.mjs';
+import { ANSWER_SPOT, PAGE_IMAGES, UNDER_POST, altText, fileLink, publicLink } from './content.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
+const UNDER_18 = 'Ik ben jonger dan 18';
 const esc = (text) => String(text ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const wordmark = `data:image/png;base64,${readFileSync(join(root, 'site/public/werk/_/wordmark.png')).toString('base64')}`;
 const template = readFileSync(join(root, 'scripts/teampagina.html'), 'utf8');
@@ -41,11 +42,16 @@ export function guideHtml(markdown) {
       const at = parts.at(-1);
       if (lines[0].startsWith('> ')) at.html += `<blockquote>${inline(lines.map((l) => l.replace(/^> ?/, '')).join(' '))}</blockquote>`;
       else if (lines[0].startsWith('- ')) at.html += `<ul>${block.split(/\n(?=- )/).map((item) => `<li>${inline(item.replace(/^- /, '').replace(/\n\s*/g, ' '))}</li>`).join('')}</ul>`;
-      else at.html += `<p>${inline(lines.join(' '))}</p>`;
+      else at.html += `<p>${inline(lines.join(' ')).replace('Reken daarna samen uit wat realistisch is.', 'Reken daarna samen uit wat realistisch is, <a href="#reken">met de rekenhulp</a>.')}</p>`;
     }
   }
   return parts;
 }
+
+/** The page gives whole messages and fields, where the texts speak of another opening, another paragraph or brackets. */
+const onPage = (text) => text?.replace('gebruik dan de andere openingszin', 'kopieer dan het tweede bericht hieronder')
+  .replace('vervang dan alles tussen de kopjes "Solliciteren" en "Over True Culture Marketing" door de andere alinea hieronder', 'kopieer dan de laatste tekst hieronder')
+  .replace('Vul bij de tweede haken in je eigen woorden in', 'Vul in het tweede vakje in je eigen woorden in');
 
 /** One post as the page needs it: texts to copy (with their links filled in), the image, when to use it and the remarks. */
 export function entry(code, date) {
@@ -64,7 +70,7 @@ export function entry(code, date) {
     for (const [name, path] of Object.entries(c.links ?? {}).filter(([, path]) => path !== c.link_path)) add(name, publicLink(path));
   } else if (c.type === 'group') add('Tekst van de post', c.text);
   else if (c.type !== 'poster' && post.kind === 'organic_post') {
-    add('Tekst van de post', c.text); add('Eerste reactie, direct na het plaatsen', c.first_comment); add('Alt-tekst van het beeld', altText(c.visual));
+    add('Tekst van de post', c.text); add('Beschrijving van het beeld (LinkedIn noemt dit alt-tekst)', altText(c.visual)); add('Eerste reactie, direct na het plaatsen', c.first_comment);
   } else if (post.kind === 'message_template' && !c.text.includes(ANSWER_SPOT)) {
     add('Bericht', c.text, { whatsapp: post.channel === 'whatsapp' && c.type !== 'automatic' });
     add('Voicemail: spreek dit in', c.voicemail, { when: c.when_to_use_voicemail });
@@ -76,14 +82,15 @@ export function entry(code, date) {
   } else if (post.kind === 'job_listing') {
     add('Titel', c.title); add('Tekst van de vacature', c.description);
     if (link) add('Link naar de vacature', link);
-    add('Dezelfde tekst, als mensen via LinkedIn zelf solliciteren', c.solliciteren_via_linkedin && c.description.replace(/(?<=\nSolliciteren\n)[^\n]+/, () => c.solliciteren_via_linkedin), { when: c.when_to_use_solliciteren_via_linkedin });
+    add('Dezelfde tekst, als mensen via LinkedIn zelf solliciteren', c.solliciteren_via_linkedin && c.description.replace(/(?<=\nSolliciteren\n)[\s\S]+?(?=\n\nOver True Culture Marketing\n)/, () => c.solliciteren_via_linkedin), { when: c.when_to_use_solliciteren_via_linkedin });
   }
   const facts = post.kind === 'job_listing'
-    ? [['Plaats', c.location], ['Dienstverband', c.job_type], ['Werkplek', c.workplace], ['Loon', c.pay_field], ['Solliciteren', c.apply_method]].filter(([, v]) => v)
+    ? [['Plaats', c.location], ['Dienstverband', c.job_type], ['Werkplek', c.workplace], ['Loon', c.pay_field], ['Solliciteren', onPage(c.apply_method)]].filter(([, v]) => v)
     : post.kind === 'profile' ? [['Branche', c.industry], ['Specialismen', c.specialties.join(', ')]] : [];
   return {
-    code, title: titleOf(code, c), date: date ?? null, when: c.when_to_use ?? null, notes: c.posting_notes ?? null, copies, facts,
-    image: c.visual || c.type === 'poster' ? `beelden/${code}.png` : null,
+    code, title: titleOf(code, c), date: date ?? null, when: onPage(c.when_to_use) ?? null, notes: [c.posting_notes, /^li-post/.test(code) && UNDER_POST].filter(Boolean).join('\n\n') || null, copies, facts,
+    images: post.kind === 'profile' ? PAGE_IMAGES.map(([name, file]) => ({ name, src: `beelden/${file}` })) : c.visual || c.type === 'poster' ? [{ src: `beelden/${code}.png` }] : [],
+    print: c.type === 'poster' ? fileLink(`${code}.pdf`) : null,
     answers: c.answers ? Object.entries(c.answers).map(([question, answer]) => {
       const notes = [...answer.matchAll(/\[([^\]]+)\]/g)].map((m) => m[1]);
       return { question, text: answer.replace(/\s*\[[^\]]+\]/g, '').trim(), notes };
@@ -95,7 +102,10 @@ export function entry(code, date) {
 export function reply(code) {
   const c = posts.find((p) => p.code === code).content;
   const [begin, end] = c.text.split(ANSWER_SPOT).map((part) => part.trim());
-  return { ...entry(code), begin, end, applied: c.bericht_na_doorgestuurde_sollicitatie, applied_when: c.when_to_use_na_doorgestuurde_sollicitatie ?? c.when_to_use_bericht_na_doorgestuurde_sollicitatie ?? null, links: Object.entries(c.links).map(([name, path]) => [name, publicLink(path)]) };
+  const own = entry(code);
+  // For someone under 18 the closing (a call, an application) has to wait, and every other answer points here.
+  own.answers.find((a) => a.question === UNDER_18).alone = true;
+  return { ...own, begin, end, applied: c.bericht_na_doorgestuurde_sollicitatie, applied_when: c.when_to_use_na_doorgestuurde_sollicitatie ?? c.when_to_use_bericht_na_doorgestuurde_sollicitatie ?? null, links: Object.entries(c.links).map(([name, path]) => [name, publicLink(path)]) };
 }
 
 export function teamPage(selection, today) {
