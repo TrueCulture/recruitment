@@ -11,18 +11,24 @@ import { settings } from '../content/vacatures.mjs';
 import { ANSWER_SPOT, JOB_MAIL, PAGE_IMAGES, PAGE_MAKER, UNDER_POST, WEEK_FORM, altText, fileLink, publicLink } from './content.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
-const UNDER_18 = 'Ik ben jonger dan 18';
+/** Someone under 16 cannot start yet (content/feiten.md): no call, no application. */
+const UNDER_16 = 'Ik ben jonger dan 16';
 export const esc = (text) => String(text ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const wordmark = `data:image/png;base64,${readFileSync(join(root, 'site/public/werk/_/wordmark.png')).toString('base64')}`;
 const template = readFileSync(join(root, 'scripts/teampagina.html'), 'utf8');
+/** What a colleague needs next to the texts: the first call, and the meeting after it. */
+const guides = { call: readFileSync(join(root, 'content/belscript.md'), 'utf8'), meeting: readFileSync(join(root, 'content/kennismaking.md'), 'utf8') };
 
 /** What a colleague calls a text: the code means nothing to someone with a phone in his hand. */
 const TITLES = [
   [/^wa-antwoord/, 'Vaste antwoorden voor WhatsApp'],
-  [/^wa-geen-gehoor/, 'Iemand neemt niet op'], [/^wa-afspraak/, 'Kennismaking bevestigen'], [/^wa-herinnering/, 'Herinnering, een dag ervoor'], [/^wa-automatisch/, 'Automatisch antwoord en voicemail'],
+  [/^wa-geen-gehoor/, 'Iemand neemt niet op'], [/^wa-afspraak/, 'Kennismaking bevestigen'], [/^wa-herinnering/, 'Herinnering, een dag ervoor'],
+  [/^wa-niet-gekomen/, 'Iemand is niet gekomen'], [/^wa-welkom/, 'Ja: de eerste training'], [/^wa-eerste-dag/, 'Herinnering, de dag voor de eerste dag'], [/^wa-afwijzing/, 'Nee: jullie gaan niet verder'],
+  [/^wa-automatisch/, 'Automatisch antwoord en voicemail'],
+  [/^wa-bijbaan/, 'Status of story: bijbaan'], [/^wa-werkdag/, 'Status of story: een werkdag'],
   [/^wa-status/, 'Je WhatsApp-status of Instagram-story'], [/^wa-doorsturen/, 'Doorsturen aan iemand die je kent'], [/^fb-groep/, 'Post in een Facebook-groep'], [/^poster/, 'Poster ophangen'],
   [/^li-profiel/, 'De bedrijfspagina'], [/^li-job/, 'Vacature op LinkedIn'], [/^li-uitnodiging/, 'Uitnodiging aan iemand die werk zoekt'], [/^li-bericht/, 'Bericht nadat iemand je uitnodiging accepteert'],
-  [/^indeed-promotor-(.)(.*)$/, (_, a, b) => `Vacature ${a.toUpperCase()}${b}`],
+  [/^indeed-promotor-([a-z])([a-z]*)(?:-\d+)?$/, (_, a, b) => `Vacature ${a.toUpperCase()}${b}`],
 ];
 /** What it is called in the plan and in the weekly mail: with the place, so nobody has to guess where it goes. */
 const planName = (code, title) => `${title.replace(/^Post: /, '')}${/^indeed/.test(code) ? ' (Indeed)' : /^li-post/.test(code) ? ' (post op de LinkedIn-pagina)' : /^li-prof/.test(code) ? ' op LinkedIn aanmaken' : ''}`;
@@ -36,7 +42,7 @@ const titleOf = (code, c) => {
 const stem = (code) => code.replace(/-\d+$/, '');
 
 /** Where a card stands on the page, whatever order the codes come in. Within a place the planned date decides. */
-const PLACES = [/^wa-geen-gehoor/, /^wa-afspraak/, /^wa-herinnering/, /^wa-status/, /^wa-doorsturen/, /^fb-/, /^poster/, /^wa-automatisch/, /^li-profiel/, /^li-post/, /^li-job/, /^li-uitnodiging/, /^li-bericht/, /^indeed-/];
+const PLACES = [/^wa-geen-gehoor/, /^wa-afspraak/, /^wa-herinnering/, /^wa-niet-gekomen/, /^wa-welkom/, /^wa-eerste-dag/, /^wa-afwijzing/, /^wa-(status|bijbaan|werkdag)/, /^wa-doorsturen/, /^fb-/, /^poster/, /^wa-automatisch/, /^li-profiel/, /^li-post/, /^li-job/, /^li-uitnodiging/, /^li-bericht/, /^indeed-/];
 const placeOf = (code) => {
   const place = PLACES.findIndex((pattern) => pattern.test(code));
   // Without this a new kind of text would be missing on the page, and nobody would notice.
@@ -44,8 +50,8 @@ const placeOf = (code) => {
   return place;
 };
 
-/** The few marks the call guide uses, as HTML: headings, lists, quotes (what you say) and bold. */
-export function guideHtml(markdown, codes) {
+/** The few marks the guides use, as HTML: headings, lists, quotes (what you say) and bold. */
+export function guideHtml(markdown, codes, opening = 'Voor je belt') {
   // A message that is not on the page (yet) keeps its name, but is not a link to nowhere.
   const message = (code) => {
     const card = codes.find((c) => stem(c) === stem(code));
@@ -60,11 +66,11 @@ export function guideHtml(markdown, codes) {
     const lines = block.split('\n');
     if (lines[0].startsWith('## ')) parts.push({ title: lines[0].slice(3), html: '' });
     else {
-      if (!parts.length) parts.push({ title: 'Voor je belt', html: '' });
+      if (!parts.length) parts.push({ title: opening, html: '' });
       const at = parts.at(-1);
       if (lines[0].startsWith('> ')) at.html += `<blockquote>${inline(lines.map((l) => l.replace(/^> ?/, '')).join(' '))}</blockquote>`;
       else if (lines[0].startsWith('- ')) at.html += `<ul>${block.split(/\n(?=- )/).map((item) => `<li>${inline(item.replace(/^- /, '').replace(/\n\s*/g, ' '))}</li>`).join('')}</ul>`;
-      else at.html += `<p>${inline(lines.join(' ')).replace('Reken daarna samen uit wat realistisch is.', 'Reken daarna samen uit wat realistisch is, <a href="#reken">met de rekenhulp</a>.')}</p>`;
+      else at.html += `<p>${inline(lines.join(' ')).replace('Reken daarna een dag voor:', 'Reken daarna een dag voor, <a href="#reken">met de rekenhulp</a>:')}</p>`;
     }
   }
   return parts;
@@ -74,7 +80,10 @@ export function guideHtml(markdown, codes) {
 const onPage = (text) => text?.replace('gebruik dan de andere openingszin', 'kopieer dan het tweede bericht hieronder')
   .replace('vervang dan alles tussen de kopjes "Solliciteren" en "Over True Culture Marketing" door de andere alinea hieronder', 'kopieer dan de laatste tekst hieronder')
   .replace('Vul bij de tweede haken in je eigen woorden in', 'Vul in het tweede vakje in je eigen woorden in')
-  .replace('stuur dan het antwoord dat hierboven staat', 'stuur dan het antwoord dat hieronder staat, bij "Antwoorden op vragen"');
+  .replace('stuur dan het antwoord dat hierboven staat', 'stuur dan het antwoord dat hieronder staat, bij "Antwoorden op vragen"')
+  // The page has every message in both forms: with an introduction and without.
+  .replace(" Heb je al geantwoord, haal dan '[naam] van True Culture hier.' uit het volgende bericht.", '')
+  .replace(' Noemt iemand in zijn eerste appje al een leeftijd of een tijd? Stuur dan het begin, het antwoord op zijn vraag en dat eigen bericht, zonder het slot. Ging de vraag over het loon en staat de leeftijd erbij? Dan is het bericht na een leeftijd het antwoord. Noemt iemand allebei? Stuur dan de eerste alinea van het bericht na een leeftijd, met daaronder de zin bij een tijd.', '');
 
 /** One post as the page needs it: texts to copy (with their links filled in), the image, when to use it and the remarks. */
 export function entry(code, date) {
@@ -121,22 +130,28 @@ export function entry(code, date) {
   };
 }
 
-/** The first reply on WhatsApp: opening and closing, with the chosen answer in between. */
+/** What someone can send besides a question. Each has its own choice on the page, so a message that is missing here would leave
+ *  a choice without a text. */
+const MESSAGES = { age: 'na_een_leeftijd', time: 'bij_een_tijd', other: 'als_die_tijd_niet_lukt', applied: 'na_doorgestuurde_sollicitatie', wants: 'als_iemand_wil_solliciteren', lost: 'sollicitatie_niet_gevonden' };
+
+/** The first reply on WhatsApp: opening and closing, with the chosen answer in between, and the messages for anything else. */
 export function reply(code) {
   const c = posts.find((p) => p.code === code).content;
   const [begin, end] = c.text.split(ANSWER_SPOT).map((part) => part.trim());
   const own = entry(code);
-  // For someone under 18 the closing (a call, an application) has to wait, and every other answer points here. The page
-  // leaves the closing out by itself: a colleague who reads that he has to do it would cut the answer.
-  const young = own.answers.find((a) => a.question === UNDER_18);
+  // For someone under 16 there is no closing (a call, an application). The page leaves it out by itself: a colleague who
+  // reads that he has to do it would cut the answer.
+  const young = own.answers.find((a) => a.question === UNDER_16);
   young.alone = true;
   young.notes = young.notes.map((note) => note.replace('Laat het slot van het bericht weg. ', ''));
-  // The page shows both messages for an application, each under its own heading: what is left is how to recognise one and what to do.
-  const when = c.when_to_use_bericht_na_doorgestuurde_sollicitatie ?? '';
-  const sign = when.match(/zo'n (appje begint met '[^']+' en noemt [^.]+\.)/)?.[1];
-  // The page takes these sentences out of the approved remarks. In another wording a choice would be gone, and nobody would notice.
-  if (!sign || !/app dan terug: '[^']+'/.test(own.notes)) throw new Error(`${code}: de aanwijzingen over een beltijd of een sollicitatie zijn anders verwoord. Pas reply() (teampagina.mjs) en TIME (teampagina.html) aan.`);
-  return { ...own, begin, end, applied: c.bericht_na_doorgestuurde_sollicitatie, applied_sign: `Zo'n ${sign}`, applied_when: when.replace(/^.*? weg\. /, ''), links: Object.entries(c.links).map(([name, path]) => [name, publicLink(path)]) };
+  const messages = Object.fromEntries(Object.entries(MESSAGES).map(([name, field]) => {
+    if (!c[`bericht_${field}`]) throw new Error(`${code}: bericht_${field} ontbreekt, en de teampagina heeft daar een keuze voor (MESSAGES in teampagina.mjs).`);
+    // The page has a button for someone under 16, for 16 or 17, and for a time: the same remark next to it would only push the message down.
+    const tip = (c[`let_op_bericht_${field}`] ?? '').replace(' Noemde diegene al een tijd? Schrijf dan "Ik bel je [dag] om [tijd]." in plaats van de laatste twee zinnen.', '').replace(/ ?Is iemand jonger dan 16\? .*'?"?Ik ben jonger dan 16"?'?\.$/, '').replace('Zet dan de extra zin onder het uurloon, en zoek', 'Tik dan op "16 of 17 jaar", en zoek');
+    return [name, { text: c[`bericht_${field}`], when: c[`when_to_use_bericht_${field}`], tip }];
+  }));
+  if (!c.zin_bij_16_of_17) throw new Error(`${code}: zin_bij_16_of_17 ontbreekt, en de teampagina heeft daar een knop voor.`);
+  return { ...own, begin, end, messages, teen: c.zin_bij_16_of_17, links: Object.entries(c.links).map(([name, path]) => [name, publicLink(path)]) };
 }
 
 export function teamPage(selection, today) {
@@ -149,7 +164,8 @@ export function teamPage(selection, today) {
     made: today,
     quiet: `${settings['site.address'].url}/werk/niet-meten`,
     reply: reply(answers),
-    guide: guideHtml(readFileSync(join(root, 'content/belscript.md'), 'utf8'), cards.map((card) => card.code)),
+    guide: guideHtml(guides.call, cards.map((card) => card.code)),
+    meeting: guideHtml(guides.meeting, cards.map((card) => card.code), 'Voor het gesprek'),
     week: WEEK_FORM,
     items: cards,
   };
@@ -166,7 +182,7 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
   // Stops when an image has not been made yet (scripts/visuals.mjs), so the page never shows an empty frame.
   for (const [, image] of html.matchAll(/"src":"(beelden\/[^"]+)"/g)) copyFileSync(join(root, 'content', image), join(out, image));
   const given = codes.map((code) => stem(code.split('@')[0]));
-  const named = `${html} ${readFileSync(join(root, 'content/belscript.md'), 'utf8')}`.match(/\b(?:wa|li|fb)(?:-[a-z]+)+-\d\b/g);
+  const named = `${html} ${guides.call} ${guides.meeting}`.match(/\b(?:wa|li|fb)(?:-[a-z]+)+-\d\b/g);
   const missing = [...new Set(named)].filter((code) => !given.includes(stem(code)));
   console.log(`Teampagina gemaakt: ${join(out, 'index.html')}`);
   if (missing.length) console.log(`Let op: een tekst op de pagina verwijst naar ${missing.join(', ')}, maar die staat er niet op.`);

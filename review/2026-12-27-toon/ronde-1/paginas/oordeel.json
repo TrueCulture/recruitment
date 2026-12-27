@@ -1,0 +1,135 @@
+{
+  "round": 1,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "variant:promotor:E",
+      "content_hash": "967c11c7b7598742c9d0a853ea481a15",
+      "score": 6,
+      "verdict": "revise",
+      "summary": "Korter, directer en in de toon van het bedrijf, met de uitleg over het loon direct onder de kop. Maar één zin over een maximumleeftijd staat niet in de feiten en moet eruit, en er zijn drie grote punten: de ondergrens van 16 jaar, \"je durft mensen aan te spreken\" en het overzicht /werk.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "sections[7].items[6].a (vraag \"Hoe oud moet ik zijn?\")",
+          "problem": "\"Een maximum is er niet.\" staat niet in content/feiten.md. Daar staat alleen: in principe vanaf 16 jaar. Dit is een bewering over wie het bedrijf aanneemt, en het bedrijf heeft haar niet bevestigd.",
+          "fix": "Schrap de zin. Het antwoord wordt: \"In principe kun je vanaf 16 jaar bij ons beginnen. Tot je 18 bent, gelden er extra regels, vooral voor werktijden. Wat er voor jou kan, vertellen we je in het eerste gesprek.\" Bevestigt het bedrijf dat er geen maximum is, zet dat dan eerst in feiten.md. Daarna mag de zin terug: voor iemand van 45 of 60 is hij nuttig."
+        },
+        {
+          "severity": "major",
+          "where": "sections[4].items[4] en sections[7].items[6].a (ondergrens van 16 jaar)",
+          "problem": "\"Je bent 16 jaar of ouder\" is een harde eis, terwijl het bedrijf \"in principe\" zei. En nergens staat waarom de grens bij 16 ligt. Voor zover ik weet moet dat wel: volgens artikel 9 van de Wet gelijke behandeling op grond van leeftijd bij de arbeid staat bij een leeftijdsgrens in een vacature uitdrukkelijk de reden. Dat is uit mijn hoofd; ik kon de wettekst hier niet nalezen. Klopt het, dan is dit een blocker.",
+          "fix": "In de lijst: \"Je bent in principe 16 jaar of ouder\" (zit in de patch). Zoek artikel 9 na. Klopt het, laat het bedrijf dan de reden bevestigen en zet die met de bron in feiten.md. Het antwoord wordt daarna: \"In principe kun je vanaf 16 jaar bij ons beginnen: ben je jonger, dan mag je volgens de wet maar beperkt werken. Tot je 18 bent, gelden er extra regels, vooral voor werktijden. Wat er voor jou kan, vertellen we je in het eerste gesprek.\" Die reden zit niet in de patch, want hij staat nu nog niet in feiten.md."
+        },
+        {
+          "severity": "major",
+          "where": "sections[4].items[1] (\"Wat we vragen\")",
+          "problem": "\"Je durft mensen aan te spreken\" is verdwenen, samen met de helft van die zin over nee horen. Alleen die tweede helft moest weg. De eerste helft staat nog in feiten.md bij wat het bedrijf vraagt, en het belleidraad kiest er mensen op uit (stap 6). Nu staat er alleen \"Je vindt het leuk om met mensen in gesprek te gaan en ze te overtuigen\". Niets in deze lijst zegt nog dat het werk lef vraagt. Zo krijg je sollicitanten die in het belletje of na een week afhaken.",
+          "fix": "\"Je durft mensen aan te spreken en vindt het leuk om ze te overtuigen\", in plaats van het tweede punt. Op een telefoon is dat een regel korter."
+        },
+        {
+          "severity": "major",
+          "where": "/werk: apply_text in site.index (blok \"Solliciteer direct\")",
+          "problem": "Het overzicht heeft een eigen knop \"Solliciteer in 2 minuten\". Toch staat er nergens dat je zelf mensen aanspreekt, en ook niet dat je in het eerste gesprek hoort op wat voor plekken. Er staat alleen \"Je voert gesprekken, maakt mensen enthousiast en helpt ze om klant te worden.\" Volgens feiten.md hoort dat op elke pagina te staan. Wie op \"Maakt de regio je niet uit? Solliciteer direct\" tikt, solliciteert zonder het te weten.",
+          "fix": "De intro kan zo blijven. Maak van apply_text: \"Als promotor spreek je zelf mensen aan. Op wat voor plekken dat is, hoor je in het eerste gesprek. Solliciteren duurt 2 minuten: geef aan waar je woont en hoeveel dagen per week je beschikbaar bent. Liever eerst een vraag stellen? App of bel ons.\" Zet dezelfde tekst in DEFAULTS in site/lib/render.js: een test eist dat die twee gelijk zijn. Bekeken op 320 en 390 pixels breed: het past."
+        },
+        {
+          "severity": "minor",
+          "where": "sections[0].body[2] (\"Over de functie\")",
+          "problem": "Hier staat \"op wat voor plekken je komt\", terwijl de eerste alinea als voorbeeld alleen een winkelcentrum noemt. Wie de vragen niet opent, kan denken dat het daarbij blijft. Bij \"Waar ga ik werken?\" staat het wel goed: \"Op wat voor plekken je nog meer komt\".",
+          "fix": "\"In het eerste telefoongesprek vertellen we je op wat voor plekken je nog meer komt en welke projecten er nu lopen.\""
+        },
+        {
+          "severity": "minor",
+          "where": "facts[1] en sections[7].items[3].a (werktijden)",
+          "problem": "De pagina zegt dat het werk \"ook naast je studie of een andere baan\" kan. Maar van 9.00 tot 15.00 uur zitten scholieren en mensen met een baan overdag doordeweeks vast. Het antwoord zit verstopt in \"elke dag mogelijk\": het woord weekend valt alleen bij het terugbellen. Op telefoons van 360 tot en met 430 pixels breekt de regel ook onhandig af: \"9.00 tot 15.00 uur, elke / dag mogelijk\".",
+          "fix": "Kernpunt: \"9.00 tot 15.00 uur, weekend kan ook\". Antwoord: \"In principe kun je elke dag werken, dus ook in het weekend, van 9.00 tot 15.00 uur. Avonddiensten zijn eventueel ook mogelijk. Laat ons weten hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past.\" Dat volgt uit \"elke dag\" in feiten.md. Zet in site/assets/styles.css bij .facts dd ook text-wrap:balance. Dan breekt de regel op alle zes gemeten telefoonmaten na de komma."
+        },
+        {
+          "severity": "minor",
+          "where": "sections[5].items[1] (werkdag, \"In gesprek\")",
+          "problem": "Mensen aanspreken, enthousiast maken en helpen om klant te worden: dat staat bijna letterlijk in de intro, in \"Over de functie\", in \"Wat je doet\" en hier nog een keer. Hoe zo'n gesprek gaat, staat nergens. De werkdag is daar de plek voor.",
+          "fix": "\"Je spreekt mensen aan, maakt een praatje en vertelt over het aanbod. Wie enthousiast is, help je om klant te worden.\" Alles hierin staat in feiten.md. Met de hele patch wordt de pagina op een telefoon van 390 pixels niet langer."
+        },
+        {
+          "severity": "minor",
+          "where": "sections[6].items[1].text (stap 2, \"Het eerste gesprek\")",
+          "problem": "\"Je hoort (...) wat je verdient\" belooft meer dan het bedrijf wil zeggen: het laat sinds vandaag open wat iemand gaat verdienen. Wat de collega volgens feiten.md wel uit zichzelf vertelt, is het uurloon.",
+          "fix": "\"Zodra we je gegevens hebben, bellen we je binnen 24 uur, ook in het weekend. Je hoort hoe het werk eruitziet, op wat voor plekken je komt en wat je uurloon is.\""
+        },
+        {
+          "severity": "minor",
+          "where": "SHARE.about in site/lib/render.js (zin onder een gedeelde link)",
+          "problem": "Door \"maakt ze enthousiast\" schuift de uitleg over het loon naar achteren. \"Vast uurloon plus provisie\" staat nu op teken 96 tot 122; in de live versie op 74 tot 100. Volgens de eigen test toont WhatsApp twee of drie regels. In een kleine voorvertoning lees je dan wel \"€300+ per dag\" op het beeld, maar niet hoe je betaald wordt.",
+          "fix": "\"Je spreekt mensen aan, maakt ze enthousiast en helpt ze om klant te worden. Vast uurloon plus provisie. Altijd met je team, geen ervaring of cv nodig.\" De uitleg staat dan op teken 76 tot 102, en de bestaande test op deze zin slaagt."
+        },
+        {
+          "severity": "minor",
+          "where": "vacaturegegevens voor Google en de feed (jobDescriptionHtml in site/lib/render.js)",
+          "problem": "Van de kernpunten gaat alleen \"Verdienen\" mee, en de vragen gaan niet mee. Wie de vacature in Google leest, ziet dus geen werktijden en geen dagen per week, terwijl het bedrijf die nu juist heeft gegeven.",
+          "fix": "Vervang de twee regels met \"pay\" door: for (const f of content.facts ?? []) parts.push(`<p><strong>${esc(f.label)}:</strong> ${esc(f.value)}</p>`); Dit werkt in mijn kopie, maar het zit niet in de patch: ik heb de sitetests er niet op gedraaid."
+        },
+        {
+          "severity": "minor",
+          "where": "tests/content.test.mjs, regels 62, 86, 219 en 241 tot en met 243",
+          "problem": "Er falen zes inhoudstests, en vier daarvan niet door de posts. Die blijven dus falen als de posts klaar zijn. Regel 62 verwacht een lengtefout die niet meer komt. Regel 86 wil dat \"Verkopen kun je leren\" wordt geweigerd, maar het werkwoord mag nu. Regel 219 eist op elke pagina \"niet iedereen zegt ja\". Regels 242 en 243 eisen \"(m/v/x)\" op de pagina's en in de zin onder een gedeelde link.",
+          "fix": "Zet op regel 219 in plaats van de eis over nee zeggen wat volgens feiten.md altijd blijft staan: [/ook op een dag waarop je niks verkoopt/i, 'the fixed wage, also on a day without a customer']. Zo bewaakt een test nog steeds dat de tekst eerlijk is over een slechte dag. Vraag op regels 241 en 242 om /Iedereen is welkom: vrouw, man of x/ en schrap regel 243. Haal \"Verkopen kun je leren\" uit de lijst op regel 86 en laat op regel 62 een kortere pagina over."
+        },
+        {
+          "severity": "minor",
+          "where": "content/belscript.md, stap 3 (geen tekst van E, wel het gesprek waar de pagina naar verwijst)",
+          "problem": "De pagina zegt dat je in het eerste gesprek hoort op wat voor plekken je komt. In het belleidraad staat daar nog: \"In woonwijken bellen we bij mensen thuis aan, zonder afspraak.\" Volgens feiten.md klopt dat niet meer. Wie reageert op \"bijvoorbeeld een winkelcentrum\", krijgt dan een ander verhaal aan de telefoon.",
+          "fix": "Gebruik in stap 3 de woorden van het bedrijf: \"Het werk is voornamelijk op locatie, bijvoorbeeld in een winkelcentrum, op straat of op een event. Deur-aan-deur kan een keer voorkomen.\" Regel dit voordat E en F live gaan."
+        }
+      ]
+    },
+    {
+      "item": "variant:promotor:F",
+      "content_hash": "29ed16253c88ae349fa30a39cc6d4d95",
+      "score": 6,
+      "verdict": "revise",
+      "summary": "Dezelfde blocker en twee van de drie grote punten als E, want die tekst is gedeeld. Wat F zelf anders doet (de grote knop, de regel eronder en het slotblok) klopt en is goed te meten.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "sections[7].items[6].a (vraag \"Hoe oud moet ik zijn?\"), gedeeld met E",
+          "problem": "Zelfde tekst als E: \"Een maximum is er niet.\" staat niet in content/feiten.md.",
+          "fix": "Schrap de zin: \"In principe kun je vanaf 16 jaar bij ons beginnen. Tot je 18 bent, gelden er extra regels, vooral voor werktijden. Wat er voor jou kan, vertellen we je in het eerste gesprek.\""
+        },
+        {
+          "severity": "major",
+          "where": "sections[4].items[4] en sections[7].items[6].a (ondergrens van 16 jaar), gedeeld met E",
+          "problem": "\"Je bent 16 jaar of ouder\" is harder dan het \"in principe\" van het bedrijf, en de reden van de grens ontbreekt. Die hoort er voor zover ik weet bij (zie E).",
+          "fix": "In de lijst: \"Je bent in principe 16 jaar of ouder\". Zodra de reden is bevestigd en in feiten.md staat, wordt het antwoord: \"In principe kun je vanaf 16 jaar bij ons beginnen: ben je jonger, dan mag je volgens de wet maar beperkt werken. Tot je 18 bent, gelden er extra regels, vooral voor werktijden. Wat er voor jou kan, vertellen we je in het eerste gesprek.\""
+        },
+        {
+          "severity": "major",
+          "where": "sections[4].items[1] (\"Wat we vragen\"), gedeeld met E",
+          "problem": "\"Je durft mensen aan te spreken\" is verdwenen, terwijl het bedrijf dat nog steeds vraagt (zie E).",
+          "fix": "\"Je durft mensen aan te spreken en vindt het leuk om ze te overtuigen\""
+        },
+        {
+          "severity": "minor",
+          "where": "sections[6].items[0].text (stap 1)",
+          "problem": "\"Liever appen of bellen?\" gaat ervan uit dat het formulier de gewone weg is, maar in F is het appje de grote knop. In het bericht dat klaarstaat (\"Hoi! Ik zag de vacature Promotor in Groningen en wil graag meer weten.\") staan geen naam, woonplaats en dagen. Wie het zo verstuurt, kan denken dat hij klaar is. De 24 uur gaan pas in als die gegevens binnen zijn.",
+          "fix": "\"Solliciteren duurt 2 minuten en kan zonder cv. App of bel je ons? Noem dan je naam, je woonplaats en hoeveel dagen per week je kunt werken.\" Deze tekst is gedeeld. E verandert dus mee en de test blijft zuiver."
+        },
+        {
+          "severity": "minor",
+          "where": "gedeelde tekst: sections[0].body[2], facts[1], sections[5].items[1], sections[6].items[1] en sections[7].items[3]",
+          "problem": "De kleine punten bij E over de plekken, de werktijden, de werkdag en stap 2 gelden ook hier.",
+          "fix": "Zie E; ze zitten in de patch. Met de patch verschilt F nog steeds alleen op de vier plekken die bij de hypothese horen."
+        }
+      ]
+    }
+  ],
+  "overall": "De nieuwe toon werkt, en de uitleg onder de kop is duidelijk en op elke telefoon meteen zichtbaar. Het grootste risico is leeftijd: een bewering die het bedrijf niet heeft bevestigd en een ondergrens zonder reden. De grootste kans is concreter zijn over wat iemand zonder ervaring wil weten: dat het ook in het weekend kan, dat je moet durven en hoe zo'n gesprek gaat.",
+  "questions_for_company": [
+    "Is er een maximumleeftijd? Zo niet, dan mag \"Een maximum is er niet\" terug op de pagina.",
+    "Waarom ligt de ondergrens bij 16 jaar? Is dat omdat je daaronder volgens de wet maar beperkt mag werken? Voor zover ik weet hoort die reden in de vacature te staan.",
+    "Kan iemand ook alleen in het weekend werken? Dat is voor scholieren en voor mensen met een baan overdag de eerste vraag.",
+    "Werk je alleen in de provincie waarvoor je solliciteert, of ga je ook mee naar de andere twee? De pagina zegt nu \"Verschillende locaties in Groningen\". En is een rijbewijs nodig?",
+    "Geldt het voorbeeld van 4 nieuwe klanten en €320 ook voor iemand van 16 of 17? Het uurloon hangt af van de leeftijd, en \"16 jaar of ouder\" staat nu op dezelfde pagina.",
+    "De kop \"€300+ per dag\" vind ik met deze uitleg niet misleidend: direct eronder staat dat het van je resultaat afhangt, en verderop dat er dagen zijn waarop je niks verkoopt. Eén ding staat nergens, terwijl het bedrijf het zelf zegt: een beginner moet het nog leren. En de pagina zoekt juist mensen zonder ervaring. Voor zover ik weet valt een vacature onder de Nederlandse Reclame Code, en die verbiedt het weglaten van belangrijke informatie. Mag de collega dit in het eerste gesprek uit zichzelf vertellen, ook als niemand ernaar vraagt? Dan hoeft er op de pagina niets bij."
+  ]
+}

@@ -37,15 +37,17 @@ is niet te herstellen.
    verdiensten, contract, uren, werkplek, opdrachtgevers, doorgroeien en cijfers over het team. "€300+ per
    dag" staat nooit zonder uitleg: in dezelfde of de eerstvolgende zinnen staat dat je een vast uurloon met
    provisie krijgt en dat wat je verdient van je resultaat afhangt. Het enige andere bedrag is het voorbeeld uit
-   `content/feiten.md`: €320 bij 4 nieuwe klanten op een dag. Er staat geen bedrag per uur. Een verzonnen of
+   `content/feiten.md`: €320 bij 4 nieuwe klanten op een dag. Er staat geen bedrag per uur. Het bedrijf laat bewust
+   open hoe vaak iemand dat haalt: een tekst wekt daar ook geen verwachting over. Een verzonnen of
    opgerekte bewering is altijd een blocker, hoe goed hij ook klinkt.
-2. **Eerlijk beeld van het werk.** Dit is werk waarbij je de hele dag op locatie mensen aanspreekt, mensen
-   helpt om klant te worden en vaak nee hoort. Je hebt een vast uurloon; wat er aan provisie bovenop komt, hangt
-   af van je resultaat. Weet een kandidaat dat na het lezen van de hele pagina of post, ook dat hij zelf op mensen
-   af stapt? Een tekst die dat wegpoetst, levert mensen op die na een week stoppen. Op wat voor plekken het precies is, vertelt het bedrijf
-   in het eerste gesprek: staat dat er duidelijk bij, en wekt de tekst geen verkeerd beeld? Iets ontkennen of
-   een onjuiste indruk geven is een blocker. Druk, schaarste ("nog maar 2 plekken") en overdrijving horen er
-   niet in.
+2. **Eerlijk beeld van het werk.** Dit is verkoopwerk: je spreekt de hele dag op locatie mensen aan, maakt ze
+   enthousiast en helpt ze om klant te worden. Je hebt een vast uurloon; wat er aan provisie bovenop komt, hangt
+   af van je resultaat, en er zijn dagen waarop je niks verkoopt. Weet een kandidaat dat na het lezen van de hele
+   pagina of post, ook dat hij zelf op mensen af stapt? Een tekst die dat wegpoetst, levert mensen op die na een
+   week stoppen. Op wat voor plekken het precies is, vertelt het bedrijf in het eerste gesprek: staat dat er
+   duidelijk bij, en wekt de tekst geen verkeerd beeld? Iets ontkennen of een onjuiste indruk geven is een blocker,
+   en dat geldt ook voor beloven dat het altijd lukt. Druk, schaarste ("nog maar 2 plekken") en overdrijving horen
+   er niet in. Dat mensen ook nee zeggen, hoeft er niet uit zichzelf te staan: zie punt 11.
 3. **De kandidaat eerst.** De lezer is iemand zonder ervaring in dit werk, vaak op een telefoon, die in een
    paar seconden beslist of hij verder leest. Begrijpt hij na de eerste twee zinnen wat het werk is, waar
    het is en wat het hem oplevert? Staat wat hij wil weten (verdienen, uren, ervaring nodig of niet, hoe
@@ -59,7 +61,8 @@ is niet te herstellen.
    "passie voor sales"), geen onnodig Engels, geen spel- of stijlfouten.
 6. **Wet en platformregels.** Geen eisen of bewoordingen die mensen uitsluiten op leeftijd, geslacht,
    afkomst of iets anders dat niets met het werk te maken heeft (ook niet indirect: "jong team",
-   "studenten gezocht"). Op de pagina's: staat erbij wat er gemeten wordt? Indeed: alleen de functienaam
+   "studenten gezocht"). Staat er een leeftijdsgrens, dan staat de reden erbij (`content/feiten.md`, "Algemene
+   regels"). Op de pagina's: staat erbij wat er gemeten wordt? Indeed: alleen de functienaam
    als titel, geen contactgegevens of links in de tekst, geen dubbele vacatures. LinkedIn: de link in de
    eerste reactie, niet in de post; hooguit drie hashtags. Berichten aan personen: persoonlijk, één keer,
    zonder aandringen.
@@ -77,12 +80,18 @@ is niet te herstellen.
     Beoordeel twee dingen. Is de eerste indruk die van een promotor die met een team op verschillende locaties
     werkt, en niet die van een verkoopbureau dat langs de deuren gaat, ook zonder dat een van die woorden er
     staat? En is het werk ondanks de zachtere woorden nog te herkennen (punt 2)? Stel als oplossing nooit een
-    woord uit de lijst voor: beschrijf het werk in neutrale woorden. Het woord mag alleen voorkomen als een
-    kandidaat er zelf naar vraagt (de vaste antwoorden voor het team) en in aanwijzingen voor het team; daar
-    hoort een eerlijk "ja".
+    woord uit de lijst voor: beschrijf het werk in neutrale woorden. Het werkwoord "verkopen" mag wel, met mate. Een
+    woord uit de lijst mag alleen voorkomen als een kandidaat er zelf naar vraagt (de vaste antwoorden voor het team)
+    en in aanwijzingen voor het team. Daar hoort een eerlijk antwoord: ja, het is verkoop, en deur-aan-deur kan een
+    keer voorkomen.
+11. **Toon van het bedrijf.** Geschreven vanuit zin in het werk: mensen enthousiast maken, overtuigen, voor resultaat
+    gaan. Kort en direct. Een tekst gaat er niet van uit dat mensen nee zeggen, en zegt niet dat iemand nergens aan
+    vastzit; de lijst staat in `content/feiten.md` onder "Toon". Noem het ontbreken van zo'n zin dus niet als bevinding.
+    Klinkt een tekst nu als een belofte, als opdringerig of als een standaard verkoopbaan, dan is dat wel een bevinding.
 
-**Wat vaststaat.** Het bedrijf heeft op 27 december 2026 zelf gekozen voor de kop "€300+ per dag" en voor
-"op verschillende locaties" zonder opsomming. Stel daar geen andere kop of een opsomming voor in de plaats voor;
+**Wat vaststaat.** Het bedrijf heeft op 27 december 2026 zelf gekozen voor de kop "€300+ per dag", voor
+"op verschillende locaties" zonder opsomming en voor de toon van punt 11. Stel daar geen andere kop, een opsomming of een
+zin over nee horen voor in de plaats voor;
 beoordeel of de uitleg eronder duidelijk, zichtbaar en eerlijk is. Vind je dat zo'n keuze ook mét die uitleg
 iemand misleidt of tegen een wet of platformregel ingaat, zeg dat dan gewoon, met je reden en de regel: dan
 gaat het terug naar het bedrijf.

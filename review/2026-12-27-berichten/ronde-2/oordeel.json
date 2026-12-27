@@ -1,0 +1,121 @@
+{
+  "round": 2,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:wa-antwoord-3",
+      "content_hash": "c603a1c847f7e73a2f2f24f78553af2a",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: elke zin past bij de feiten, de gaten van ronde 1 zijn dicht en het samengestelde bericht met uurloon en beltijd leest goed; drie aanwijzingen voor de collega kunnen scherper.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "let_op_bericht_als_die_tijd_niet_lukt",
+          "problem": "\"Schrijf dan \"Sorry, ik zag je appje te laat.\" in plaats van de eerste zin.\" klopt alleen als dit bericht op zichzelf staat. In het samengestelde bericht is de eerste zin \"Voor jou is het vaste uurloon ...\", en in een eerste antwoord is het \"Hoi!\". Wie het letterlijk doet, stuurt: \"Sorry, ik zag je appje te laat. Daar komt provisie bovenop, en die hangt af van je resultaat.\" Het uurloon is dan weg. Een collega ziet dat waarschijnlijk zelf; daarom is het een klein punt.",
+          "fix": "Is die tijd al voorbij? Schrijf dan \"Sorry, ik zag je appje te laat.\" in plaats van \"Sorry, die tijd lukt me niet.\""
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes (uitdraai): een leeftijd in het eerste appje",
+          "problem": "\"Stuur dan het begin, het antwoord op zijn vraag en dat eigen bericht, zonder het slot.\" Bij \"Wat is het uurloon? Ik ben 22\" wordt dat: \"hoe oud ben je? Dan zeg ik je meteen wat het is\", met daaronder \"Voor jou is het vaste uurloon ...\". Je vraagt dan naar iets wat er al stond. Onder het antwoord zelf staat het goed (\"Gebruik dan het bericht na een leeftijd\"), dus de uitdraai spreekt zichzelf tegen. Op de teampagina gaat het goed.",
+          "fix": "Na \"zonder het slot.\" erbij: \"Ging de vraag over het loon en staat de leeftijd erbij? Dan is het bericht na een leeftijd het antwoord.\" De patch past ook de regel in scripts/teampagina.mjs aan die dit stuk op de pagina weglaat."
+        },
+        {
+          "severity": "minor",
+          "where": "let_op_bericht_na_een_leeftijd",
+          "problem": "Wie deze week naar het uurloon vraagt, begint waarschijnlijk pas in januari, en op 1 januari gaat het minimumuurloon omhoog. De aanwijzing zegt alleen \"Zoek het bedrag op in jullie lijst\", dus stuurt de collega het bedrag van december.",
+          "fix": "Zoek het bedrag op in jullie lijst met het uurloon per leeftijd, en zet erbij of het bruto is. Kies het bedrag dat geldt op de dag dat iemand begint."
+        }
+      ]
+    },
+    {
+      "item": "post:wa-niet-gekomen-1",
+      "content_hash": "61e7addb560de6b7e7412ccb2105918d",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: vriendelijk en kort, zonder verwijt, één keer, en iemand mag ook gewoon nee zeggen; de twee punten van ronde 1 zijn opgelost.",
+      "findings": []
+    },
+    {
+      "item": "post:wa-welkom-1",
+      "content_hash": "d93ec7ed381f542768b505f79f031151",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "De tekst is hartelijk en duidelijk, maar de aanwijzing zet het eerder genoemde uurloon in het contract, en dat kan vanaf 1 januari onder het wettelijk minimum liggen.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "posting_notes: het uurloon in het contract",
+          "problem": "\"Het uurloon in het contract is het bedrag dat jullie eerder noemden.\" Volgens de achtergrond gaat het wettelijk minimumuurloon op 1 januari 2027 naar €15,29 vanaf 21 jaar, en gaat het ook voor 16 tot en met 20 jaar omhoog. Nagespeeld: Lisa (22) krijgt op 29 december het bedrag uit de lijst van nu geappt en hoort op 5 januari dat ze is aangenomen. Volgens deze zin komt het oude bedrag in haar contract. Zit dat op of net boven het minimum, dan is haar loon te laag. Dat mag niet, zij is de dupe, en het kan al in de eerste week gebeuren dat dit bericht in gebruik is. Op elke 1 januari en 1 juli en bij een verjaardag komt het terug. Hoe hoog de lonen van het bedrijf zijn, weten we niet; daarom moet de zin altijd kloppen.",
+          "fix": "Zet in het contract het uurloon dat geldt op de dag dat iemand begint. Dat is nooit minder dan jullie eerder noemden, en na 1 januari, 1 juli of een verjaardag soms meer."
+        },
+        {
+          "severity": "minor",
+          "where": "text, derde alinea: \"Is het verlopen\"",
+          "problem": "\"Een rijbewijs is niet genoeg. Is het verlopen, of heb je het niet?\" Het laatste woord waar \"het\" op kan slaan, is het rijbewijs. Wie Nederlands als tweede taal heeft, kan dat zo lezen en appt dan dat hij geen rijbewijs heeft.",
+          "fix": "Is je document verlopen, of heb je er geen? Laat het me dan nu al weten."
+        },
+        {
+          "severity": "minor",
+          "where": "text, derde alinea: \"paspoort, ID-kaart of verblijfsdocument\"",
+          "problem": "Iemand van buiten de Europese Unie kan een paspoort én een verblijfsdocument hebben. Uit dit rijtje kiest hij dan misschien het paspoort. Daarop staat niet of hij hier mag werken: dat staat op de achterkant van het verblijfsdocument (zie de achtergrond). Dan kan hij die dag niet beginnen. Dat zo'n paspoort alleen niet genoeg is, zeg ik uit mijn hoofd: laat de agent het opzoeken.",
+          "fix": "Neem je paspoort of ID-kaart mee. Heb je een verblijfsdocument? Neem dan dat mee."
+        },
+        {
+          "severity": "minor",
+          "where": "text, derde alinea, en posting_notes: een foto van het document",
+          "problem": "Op \"Is het verlopen, of heb je het niet? Laat het me dan nu al weten\" ligt een foto met \"is deze goed?\" voor de hand. Dan staat er toch een kopie van een identiteitsbewijs in WhatsApp. Er staat nu alleen dat de collega er niet om mag vragen.",
+          "fix": "De hele alinea wordt: \"Neem je paspoort of ID-kaart mee. Heb je een verblijfsdocument? Neem dan dat mee. We bekijken het voordat je begint, dus een foto appen hoeft niet. Een rijbewijs is niet genoeg. Is je document verlopen, of heb je er geen? Laat het me dan nu al weten.\" In posting_notes na \"via WhatsApp.\": \"Stuurt iemand er toch een? Verwijder die dan meteen.\""
+        }
+      ]
+    },
+    {
+      "item": "post:wa-eerste-dag-1",
+      "content_hash": "83c8eec463a4d51ccd398973fde27347",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: tijd, adres, naar wie je vraagt en alle drie de documenten staan erin, en iedereen begrijpt het in één keer.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "posting_notes",
+          "problem": "Het contract moet getekend zijn voordat de training begint (wa-welkom-1 en de leidraad). Wie er klaarstaat, kan een andere collega zijn. Die hoort hier wel over het paspoort, maar niet over het contract.",
+          "fix": "Zeg ook tegen de collega die klaarstaat wie er komt, hoe laat, of het contract al is getekend, en of diegene nog een paspoort, ID-kaart of verblijfsdocument moet laten zien."
+        }
+      ]
+    },
+    {
+      "item": "post:wa-afwijzing-1",
+      "content_hash": "47aba620e21ac2e25bb7f8672d6d1c5c",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: een eerlijk nee met één echte reden, een volledige lijst van wat nooit een reden is, en een belofte over de gegevens die klopt; drie kleine punten.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "posting_notes: het tweede voorbeeld",
+          "problem": "'het oefenen lastig werd toen ik nee zei' staat als voorbeeld bij \"schrijf wat je zag of hoorde\", maar het zegt niet wat je zag. In het bericht wordt het: \"We gaan niet met je verder, omdat het oefenen lastig werd toen ik nee zei.\" Lastig voor wie, en wat ging er mis?",
+          "fix": "'je tijdens het oefenen stilviel toen ik nee zei'"
+        },
+        {
+          "severity": "minor",
+          "where": "text, derde alinea",
+          "problem": "\"Ik wens je veel succes met het vinden van werk dat wel bij je past.\" zegt tegen iedereen dat dit werk niet bij hem past. Bij de reden 'we geen plek hebben op de dagen dat jij kunt' is dat niet waar, en het haalt de eerlijke reden onderuit.",
+          "fix": "Ik wens je veel succes met het vinden van werk."
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes: toestemming om gegevens te bewaren",
+          "problem": "\"Vraag dan aan de telefoon of je de gegevens mag bewaren, hooguit een jaar.\" Van een ja aan de telefoon blijft niets over, terwijl het bedrijf moet kunnen laten zien dat iemand toestemming gaf (artikel 7 van de AVG, uit mijn hoofd). Zonder datum weet ook niemand wanneer het jaar om is.",
+          "fix": "Vraag dan aan de telefoon of je de gegevens mag bewaren, hooguit een jaar, en schrijf op wanneer diegene ja zei."
+        }
+      ]
+    }
+  ],
+  "overall": "Alle grote punten van ronde 1 zijn echt opgelost, en geen tekst voor een kandidaat belooft iets wat de feiten niet dragen. Het grootste risico zit in één aanwijzing bij wa-welkom-1: het minimumuurloon verandert op 1 januari, en die zin zet dan nog het oude bedrag in het contract. De grootste kans is dat iemand die al bijna binnen is, nu bij elke stap iets hoort. Alle voorstellen staan in tmp-criticus/voorstel.diff; daarmee slagen de inhoudsregels en de proeven in tests/content.test.mjs (24) en tests/team.test.mjs (21). De wetten en bronnen kon ik zelf niet openen: er was geen internet.",
+  "questions_for_company": [
+    "Welk uurloon noemen jullie aan iemand die nu appt en in januari begint? Vanaf 1 januari 2027 geldt een hoger minimumuurloon, dus de lijst van december klopt dan misschien niet meer.",
+    "Nemen jullie ook mensen aan voor wie eerst een werkvergunning nodig is, en wie vraagt die dan aan? Zonder antwoord hoort iemand pas na het ja dat hij nog niet kan beginnen."
+  ]
+}

@@ -101,7 +101,9 @@ test('a page that is zoomed in on a phone never scrolls sideways', { skip: !chro
             for (let node = walker.nextNode(); node; node = walker.nextNode()) {
               for (const match of node.data.matchAll(/[\p{L}\d]{4,}/gu)) {
                 const range = document.createRange();
-                range.setStart(node, match.index);
+                // After a soft hyphen ("doorgroei-mogelijkheden") a word may start on a new line. The browser still counts the
+                // end of the line before it as part of the first letter, so measure from the second.
+                range.setStart(node, match.index + (node.data[match.index - 1] === '\u00ad' ? 1 : 0));
                 range.setEnd(node, match.index + match[0].length);
                 if (new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1) found.push(match[0]);
               }

@@ -1,5 +1,5 @@
 // The vacancy pages as the agent writes them: the role, the regions and the page variants that are being
-// tested. Every fact comes from content/feiten.md, and so does the choice of words ("Woordkeuze"). Nothing
+// tested. Every fact comes from content/feiten.md, and so do the tone and the choice of words ("Toon", "Woordkeuze"). Nothing
 // about pay, hours, contract or locations may be added that the company has not published or confirmed.
 //
 // This file is the working copy. What visitors see is what is in the database (recruitment.variants);
@@ -35,10 +35,10 @@ export const settings = {
     },
     eyebrow: 'Vacatures in Noord-Nederland',
     h1: '€300+ per dag *als promotor*',
-    intro: '*Je krijgt een vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.* Met je team ga je op pad naar verschillende locaties in Noord-Nederland. Je voert gesprekken en helpt mensen om klant te worden.',
+    intro: '*Je krijgt een vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.* Met je team ga je op pad naar verschillende locaties in Noord-Nederland. Je voert gesprekken, maakt mensen enthousiast en helpt ze om klant te worden.',
     jump: 'Maakt de regio je niet uit? Solliciteer direct',
     apply_heading: 'Solliciteer direct',
-    apply_text: 'Dat duurt 2 minuten. Geef aan waar je woont en hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past. Liever eerst een vraag stellen? App of bel ons.',
+    apply_text: 'Als promotor spreek je zelf mensen aan. Op wat voor plekken dat is, hoor je in het eerste gesprek. Iedereen is welkom: vrouw, man of x. Solliciteren duurt 2 minuten: geef aan waar je woont en hoeveel dagen per week je beschikbaar bent. Liever eerst een vraag stellen? App of bel ons.',
     cta: 'Solliciteer in 2 minuten',
     cta_note: 'Geen cv nodig. We bellen je binnen 24 uur.',
     whatsapp: 'App ons',
@@ -72,11 +72,11 @@ const steps = {
   kicker: 'Solliciteren',
   heading: 'Zo ga je aan de slag',
   items: [
-    { title: 'Solliciteer, app of bel', text: 'Solliciteren duurt 2 minuten en kan zonder cv. Je vult je naam, telefoonnummer, e-mailadres, woonplaats en dagen per week in. Appen of bellen mag ook: noem dan je naam, je woonplaats en hoeveel dagen per week je kunt werken.' },
+    { title: 'Solliciteer, app of bel', text: 'Solliciteren duurt 2 minuten en kan zonder cv. App of bel je ons? Noem dan je naam, je woonplaats en hoeveel dagen per week je kunt werken.' },
     // The 24 hours are promised to who applied, counted from the moment the details have reached the company.
-    { title: 'Het eerste gesprek', text: 'Zodra we je gegevens hebben, bellen we je binnen 24 uur. We vertellen hoe het werk eruitziet, op wat voor plekken je komt en wat je verdient. Je kunt al je vragen stellen.' },
-    { title: 'Kennismaken', text: 'We spreken af en kijken samen of het werk bij je past. Eerlijk en zonder verplichtingen.' },
-    { title: 'Je eerste dag', text: 'Je begint met een training over gesprekken voeren en over het project waar je aan werkt. Daarna ga je met je team op pad.' },
+    { title: 'Het eerste gesprek', text: 'Zodra we je gegevens hebben, bellen we je binnen 24 uur, ook in het weekend. Je hoort hoe het werk eruitziet, op wat voor plekken je komt en wat je uurloon is.' },
+    { title: 'Kennismaken', text: 'We spreken af en kijken samen of het werk en het team bij je passen.' },
+    { title: 'Je eerste dag', text: 'Je begint met een training. Daarna ga je met je team op pad.' },
   ],
 };
 
@@ -86,55 +86,45 @@ const workday = {
   heading: 'Zo ziet je werkdag eruit',
   items: [
     { title: 'Samen van start', text: 'Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan is.' },
-    { title: 'In gesprek', text: 'Op locatie spreek je mensen aan en maak je een praatje. Een nee hoort erbij.' },
-    { title: 'Samen afsluiten', text: 'Aan het eind kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?' },
+    { title: 'In gesprek', text: 'Je spreekt mensen aan en maakt een praatje. Je vertelt over het aanbod, maakt ze enthousiast en helpt ze om klant te worden.' },
+    { title: 'Samen afsluiten', text: 'Aan het eind kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend? En natuurlijk een lekker drankje!' },
   ],
 };
 
-// What you get, in the order the company wants it seen (27 December 2026). The wage and the commission have their
-// own block ("Wat je verdient"), right above this list.
+// What you get. How the wage and the commission work stands in its own block ("Wat je verdient"), right above this list.
 export const offer = [
-  'Een baan in loondienst met een vast uurloon, als bijbaan of fulltime',
+  'Een baan in loondienst, als bijbaan of fulltime',
+  'Een vast uurloon, met provisie erbovenop',
   'Een bonus als je je doel haalt',
-  'Veel gratis training: goede gesprekken voeren en mensen overtuigen',
+  "Gratis training en coaching van ervaren collega's",
   'Een gezellig team, met bedrijfsuitjes en borrels',
-  "Coaching en tips van ervaren collega's",
-  'Kans om door te groeien naar teamleider',
+  'Doorgroeimogelijkheden',
 ];
 
 // What you earn is shown in full view, not behind a question: it is the first thing a candidate wants to
 // know. The fixed wage comes first, and the amount never stands without the sentence that it depends on results.
 // The sentence with €320 is the company's own. Whether the wage is part of it is not known, so no text adds the two up.
 export const payText = [
-  'Je bent in loondienst en krijgt een vast uurloon, ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie: extra geld dat afhangt van hoeveel mensen er via jou klant worden. Haal je je doel, dan komt er een bonus bij.',
-  'Op een dag kun je €300+ verdienen, maar dat is geen vast bedrag. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat €320. In het eerste gesprek rekenen we samen uit wat voor jou realistisch is, met je vaste uurloon en provisie.',
+  'Je bent in loondienst en krijgt een vast uurloon, met provisie erbovenop. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat bijvoorbeeld €320.',
+  'Je vaste uurloon krijg je ook op een dag waarop je niks verkoopt. Worden er via jou mensen klant, dan krijg je daar provisie voor. Haal je je doel, dan komt er een bonus bij.',
   'Je uurloon hangt af van je leeftijd. Bel of app ons, dan vertellen we wat het voor jou is.',
 ];
-// At the start of a sentence "Op een dag" also reads as "one day". The listings in posts.mjs share payText and are approved as
-// they are: they get this order of words in their next version.
-const pagePay = [payText[0], payText[1].replace('Op een dag kun je €300+ verdienen', 'Je kunt €300+ op een dag verdienen'), payText[2]];
-const pay = { type: 'text', style: 'box', heading: 'Wat je verdient', body: pagePay };
+const pay = { type: 'text', style: 'box', heading: 'Wat je verdient', body: payText };
 
 const questions = {
-  experience: { q: 'Heb ik ervaring nodig?', a: "Nee. Je krijgt een gratis training over gesprekken voeren en over het project waar je aan werkt. Onderweg krijg je tips van ervaren collega's. Wat je wel nodig hebt: energie, een open houding en zin om te leren." },
-  work: {
-    q: 'Wat voor werk is het?',
-    a: 'Je gaat op pad en spreekt mensen aan. Je vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden. Het werk is op locatie, niet online. Hoe dat precies gaat, vertellen we je in het eerste gesprek.',
-  },
+  experience: { q: 'Heb ik ervaring nodig?', a: 'Nee. Je krijgt gratis training over gesprekken voeren en over het project waar je aan werkt. Wat je wel nodig hebt: energie, een open houding en zin om te leren.' },
+  good: { q: 'Hoe word ik hier goed in?', a: "Je krijgt gratis training en coaching van ervaren collega's. Je leert hoe je mensen enthousiast maakt en overtuigt, ook als ze eerst twijfelen. En je team houdt je scherp en gemotiveerd." },
   where: {
     q: 'Waar ga ik werken?',
-    a: 'Op verschillende locaties in {stad}, altijd met je team. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je aan de slag gaat en waar je team verzamelt, vertellen we je in het eerste gesprek, aan de telefoon. Wil je het nu al weten? App of bel ons.',
+    a: 'Op verschillende locaties in {stad}, bijvoorbeeld in een winkelcentrum, en altijd met je team. Het is dus geen online marketing. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je nog meer komt en waar je team verzamelt, vertellen we je in het eerste gesprek. Wil je het nu al weten? App of bel ons.',
   },
-  sideJob: {
-    q: 'Kan ik dit als bijbaan doen?',
-    a: 'Ja, ook naast je studie of een andere baan. Laat ons weten hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past.',
-  },
+  when: { q: 'Op welke dagen en tijden werk ik?', a: 'In principe kun je elke dag werken, dus ook in het weekend, van 9.00 tot 15.00 uur. Avonddiensten zijn eventueel ook mogelijk. Laat ons weten hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past.' },
+  sideJob: { q: 'Kan ik dit als bijbaan doen?', a: 'Ja, ook naast je studie of een andere baan. Het kan vanaf 1 à 2 dagen per week.' },
   // The doubt behind the headline: does it work out like that every day? A plain no, and then what is certain.
-  daily: { q: 'Verdien ik elke dag hetzelfde?', a: 'Nee. Je vaste uurloon krijg je ook op een dag waarop niemand ja zegt, maar je provisie hangt af van je resultaat. €300+ per dag is dus geen vast bedrag. Wil je weten wat voor jou realistisch is? App of bel ons, dan rekenen we het samen uit.' },
-  employed: { q: 'Krijg ik een vast uurloon?', a: 'Ja. Je bent in loondienst en krijgt een vast uurloon, ook op een dag waarop niemand ja zegt. Daarbovenop kun je provisie en een bonus krijgen: die hangen af van je resultaat. Hoe hoog je uurloon is, hangt af van je leeftijd: bel of app ons, dan vertellen we wat het voor jou is.' },
+  daily: { q: 'Verdien ik elke dag hetzelfde?', a: 'Nee. Je vaste uurloon krijg je ook op een dag waarop je niks verkoopt. Je provisie hangt af van je resultaat, dus de ene dag verdien je meer dan de andere. Wil je weten wat jouw uurloon is? App of bel ons.' },
+  age: { q: 'Hoe oud moet ik zijn?', a: 'In principe kun je vanaf 16 jaar bij ons beginnen. Jonger mag je volgens de wet maar beperkt werken. Tot je 18 bent, gelden er extra regels, vooral voor werktijden. Wat er voor jou kan, vertellen we je in het eerste gesprek.' },
   clients: { q: 'Voor welke opdrachtgevers werk ik?', a: 'We werken voor verschillende opdrachtgevers. Welke projecten er nu lopen, hoor je in het eerste gesprek.' },
-  no: { q: 'Wat als mensen nee zeggen?', a: 'Dat hoort erbij. Je leert om een nee niet persoonlijk op te vatten en je team houdt je scherp en gemotiveerd.' },
-  speed: { q: 'Hoe snel hoor ik iets?', a: 'Zodra we je gegevens hebben, bellen we je binnen 24 uur. Dat geldt ook als je ze appt: je naam, je woonplaats en hoeveel dagen per week je kunt werken.' },
+  speed: { q: 'Hoe snel hoor ik iets?', a: 'Zodra we je gegevens hebben, bellen we je binnen 24 uur, ook in het weekend. Dat geldt ook als je ze appt: je naam, je woonplaats en hoeveel dagen per week je kunt werken.' },
 };
 
 /** One role: the kinds of work the website lists are the same job in different places. */
@@ -148,17 +138,17 @@ export const roles = [
     sort_order: 1,
     card: 'Met je team op pad naar verschillende locaties. Bijbaan of fulltime, met een vast uurloon.',
     about: [
-      'Als promotor ga je met je team op pad naar verschillende locaties. Je spreekt mensen aan, maakt ze nieuwsgierig en vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden.',
-      'Je werkt nooit alleen en je krijgt coaching. Niet iedereen zegt ja, en dat is normaal.',
-      'We zijn een marketingbureau uit Groningen en werken in Groningen, Friesland en Drenthe. Op wat voor plekken je mensen aanspreekt en welke projecten er nu lopen, vertellen we je in het eerste telefoongesprek. Je zit dan nog nergens aan vast.',
+      'Als promotor ga je met je team op pad naar verschillende locaties, bijvoorbeeld een winkelcentrum. Je spreekt mensen aan, maakt ze enthousiast voor een product of dienst van een van onze opdrachtgevers en helpt ze om klant te worden.',
+      'Vind je het leuk om mensen te overtuigen en ga je voor resultaat? Dan zit je hier goed. Je krijgt gratis training en coaching, en je werkt nooit alleen.',
+      'We zijn een marketingbureau uit Groningen. In het eerste telefoongesprek vertellen we je op wat voor plekken je nog meer komt en welke projecten er nu lopen. Iedereen is welkom: vrouw, man of x.',
     ],
     tasks: [
       'Met je team op pad naar verschillende locaties',
-      'Mensen aanspreken en nieuwsgierig maken',
+      'Mensen aanspreken en enthousiast maken',
       'Vertellen over het aanbod van een van onze opdrachtgevers en vragen beantwoorden',
-      'Mensen eerlijk informeren en helpen om klant te worden',
+      'Mensen overtuigen en helpen om klant te worden',
     ],
-    requirements: ['Energie, een open houding en zin om te leren', 'Je durft mensen aan te spreken en een nee neem je niet persoonlijk', 'Je vindt het leuk om met mensen in gesprek te gaan', 'Je spreekt goed Nederlands', 'Geen ervaring of cv nodig'],
+    requirements: ['Energie, een open houding en zin om te leren', 'Je durft mensen aan te spreken en vindt het leuk om ze te overtuigen', 'Je gaat voor resultaat', 'Je spreekt goed Nederlands', 'In principe ben je 16 jaar of ouder: jonger mag je volgens de wet maar beperkt werken', 'Geen ervaring of cv nodig'],
   },
 ];
 
@@ -178,15 +168,15 @@ function basePage(role) {
       // The headline and the line under it were chosen by the company on 27 December 2026: the amount never
       // stands without the fixed wage, the commission and "hangt af van je resultaat" directly under it.
       h1: '€300+ per dag *als promotor*',
-      intro: '*Je krijgt een vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.* Met je team ga je op pad naar verschillende locaties in {stad}. Je voert gesprekken en helpt mensen om klant te worden.',
+      intro: '*Je krijgt een vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.* Met je team ga je op pad naar verschillende locaties in {stad}. Je voert gesprekken, maakt mensen enthousiast en helpt ze om klant te worden.',
       cta: 'Solliciteer in 2 minuten',
       cta_note: 'Geen cv nodig. We bellen je binnen 24 uur.',
       whatsapp: 'App ons',
       call: 'Bel ons',
     },
     facts: [
-      { label: 'Functie', value: `${role.job_title} (m/v/x)` },
       { label: 'Waar', value: 'Verschillende locaties in {stad}' },
+      { label: 'Werktijden', value: '9.00 tot 15.00 uur, weekend kan ook' },
       { label: 'Dagen per week', value: '1 à 2, 3 à 4 of fulltime' },
       { label: 'Verdienen', value: 'Vast uurloon plus provisie' },
     ],
@@ -204,8 +194,8 @@ function basePage(role) {
       {
         type: 'faq',
         heading: 'Goed om te weten',
-        items: ['experience', 'work', 'where', 'daily', 'employed', 'no', 'sideJob', 'clients', 'speed'].map((name) => questions[name]),
-        note: 'Staat je vraag er niet tussen, bijvoorbeeld over werktijden of wanneer je wordt uitbetaald? App of bel ons, of stel hem in het eerste gesprek. Je zit nergens aan vast.',
+        items: ['experience', 'good', 'where', 'when', 'sideJob', 'daily', 'age', 'clients', 'speed'].map((name) => questions[name]),
+        note: 'Staat je vraag er niet tussen, bijvoorbeeld over vervoer of wanneer je wordt uitbetaald? App of bel ons, of stel hem in het eerste gesprek.',
       },
     ],
     closing: { heading: 'Zin om te beginnen?', text: 'Solliciteer in 2 minuten, zonder cv of motivatiebrief: dan bellen we je binnen 24 uur. Liever eerst een vraag stellen? App of bel ons.' },
@@ -220,21 +210,21 @@ function basePage(role) {
  *
  * The company chose the headline "€300+ per dag" (27 December 2026), so every variant opens with it.
  *
- * The test (grote-knop-appen-vs-formulier-2): the goal of a page is contact, and the form, a message and a call
- * count the same. Which of them should be the large yellow button? C: the form, with messaging and calling
- * directly under it. D: messaging, with the form and calling directly under it. The rest of the page is the
- * same. (A and B were the same test on an earlier text. On 27 December 2026, before there was a visitor, C and D
- * took their place: more places on the page where a doubt ends in a message or a call.)
+ * The test (grote-knop-appen-vs-formulier-3): the goal of a page is contact, and the form, a message and a call
+ * count the same. Which of them should be the large yellow button? E: the form, with messaging and calling
+ * directly under it. F: messaging, with the form and calling directly under it. The rest of the page is the
+ * same. (A to D were the same test on earlier texts. On 27 December 2026, before there was a visitor, E and F took
+ * their place: the tone the company asked for, shorter, and with the working hours and the minimum age on the page.)
  */
 export const variants = {
-  C: {
+  E: {
     control: true,
-    experiment: 'grote-knop-appen-vs-formulier-2',
+    experiment: 'grote-knop-appen-vs-formulier-3',
     hypothesis: 'Controle: de grote gele knop opent het sollicitatieformulier; appen en bellen staan er direct onder.',
     changes: () => ({}),
   },
-  D: {
-    experiment: 'grote-knop-appen-vs-formulier-2',
+  F: {
+    experiment: 'grote-knop-appen-vs-formulier-3',
     hypothesis: 'Als de grote gele knop een appje start in plaats van het formulier te openen, nemen meer bezoekers contact op (formulier, appen of bellen), omdat een appje minder moeite kost dan een formulier. De gele knop in de bovenbalk en de tekst bij de knoppen gaan mee. Het formulier en bellen staan er steeds direct onder.',
     changes: () => ({
       lead_contact: 'app',
@@ -265,9 +255,9 @@ export const variantKeys = Object.keys(variants);
 export const hypothesisOf = (key) => variants[key].hypothesis;
 
 export const experiment = {
-  slug: 'grote-knop-appen-vs-formulier-2',
-  name: 'De grote knop: het formulier (C) tegenover een appje (D)',
-  hypothesis: variants.D.hypothesis,
+  slug: 'grote-knop-appen-vs-formulier-3',
+  name: 'De grote knop: het formulier (E) tegenover een appje (F)',
+  hypothesis: variants.F.hypothesis,
   // Applying, a message and a call count the same (content/feiten.md, "Contact").
   metric: 'contact_rate',
 };

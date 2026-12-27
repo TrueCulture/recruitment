@@ -1,0 +1,310 @@
+{
+  "round": 1,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:indeed-promotor-friesland-2",
+      "content_hash": "d5569a7aa1179afa1ef6817b41944e4c",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "De vacature zelf klopt met de feiten en is eerlijk over het werk, maar de aanwijzing vooraf houdt plaatsing tegen in een situatie die volgens het bedrijf gewoon voorkomt.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "when_to_use",
+          "problem": "\"of gaat het team in Friesland ook langs de deuren? Plaats de vacature dan nog niet\". Het bedrijf zei op 27 december (17.10 uur) dat deur-aan-deur een keer kan voorkomen. Wie deze vraag eerlijk beantwoordt, zegt dus ja en plaatst niets. content/feiten.md legt de grens ergens anders: \"als het team vaker bij mensen thuis komt\".",
+          "fix": "\"of gaat het team in Friesland vaker dan een enkele keer langs de deuren? Plaats de vacature dan nog niet en meld het aan de agent: dan komt er een tekst die klopt.\""
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes",
+          "problem": "\"Voor Groningen hoeft er niets bij: die staat er al.\" Volgens content/feiten.md wacht die vacature nog op de controle van Indeed. Indeed schrijft voor dat de werkomgeving in de tekst staat; deze tekst noemt één voorbeeld en bewaart de rest voor het eerste gesprek. Dat is verdedigbaar, maar of Indeed het accepteert, blijkt pas bij Groningen. Drie afgekeurde vacatures op een nieuw account zijn erger dan twee dagen wachten.",
+          "fix": "\"Plaats hem net zo als jullie vacature voor Groningen, met de provincie als plaats, en pas als Indeed die heeft goedgekeurd. Keurt Indeed hem af, meld dat dan eerst aan de agent: deze tekst is in dezelfde stijl geschreven. Voor Groningen hoeft er niets bij.\""
+        },
+        {
+          "severity": "minor",
+          "where": "description: \"Over de functie\", \"Werktijden\" en \"Zo ziet je werkdag eruit\"",
+          "problem": "De kern staat er drie keer: in de eerste alinea, onder \"Wat je doet\" en onder \"Zo ziet je werkdag eruit\" (\"Op locatie spreek je mensen aan, maak je ze enthousiast en help je ze om klant te worden\"). Ook de vraag naar je dagen staat er twee keer. Het bedrijf vroeg om korter en directer en schreef voor Groningen zelf een kortere tekst.",
+          "fix": "Werkdag: \"Daarna ga je op locatie met mensen in gesprek.\" Werktijden, laatste zin: \"We kijken samen wat past.\" Over de functie: schrap \"Je maakt een praatje, vertelt over het aanbod en beantwoordt vragen.\" (staat in de lijst). Scheelt ruim 170 tekens en geen enkel feit; de gedeelde lijsten blijven zoals ze zijn."
+        }
+      ]
+    },
+    {
+      "item": "post:indeed-promotor-drenthe-2",
+      "content_hash": "860171deee487d51881d3bc21b1dee80",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Gelijk aan Friesland op de provincie na (met een script vergeleken: titel, plaats, tekst, aanwijzingen en code kloppen), dus met dezelfde bevindingen.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "when_to_use",
+          "problem": "\"of gaat het team in Drenthe ook langs de deuren? Plaats de vacature dan nog niet\". Het bedrijf zei op 27 december (17.10 uur) dat deur-aan-deur een keer kan voorkomen. Wie deze vraag eerlijk beantwoordt, zegt dus ja en plaatst niets. content/feiten.md legt de grens ergens anders: \"als het team vaker bij mensen thuis komt\".",
+          "fix": "\"of gaat het team in Drenthe vaker dan een enkele keer langs de deuren? Plaats de vacature dan nog niet en meld het aan de agent: dan komt er een tekst die klopt.\""
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes",
+          "problem": "\"Voor Groningen hoeft er niets bij: die staat er al.\" Volgens content/feiten.md wacht die vacature nog op de controle van Indeed. Indeed schrijft voor dat de werkomgeving in de tekst staat; deze tekst noemt één voorbeeld en bewaart de rest voor het eerste gesprek. Dat is verdedigbaar, maar of Indeed het accepteert, blijkt pas bij Groningen. Drie afgekeurde vacatures op een nieuw account zijn erger dan twee dagen wachten.",
+          "fix": "\"Plaats hem net zo als jullie vacature voor Groningen, met de provincie als plaats, en pas als Indeed die heeft goedgekeurd. Keurt Indeed hem af, meld dat dan eerst aan de agent: deze tekst is in dezelfde stijl geschreven. Voor Groningen hoeft er niets bij.\""
+        },
+        {
+          "severity": "minor",
+          "where": "description: \"Over de functie\", \"Werktijden\" en \"Zo ziet je werkdag eruit\"",
+          "problem": "De kern staat er drie keer: in de eerste alinea, onder \"Wat je doet\" en onder \"Zo ziet je werkdag eruit\" (\"Op locatie spreek je mensen aan, maak je ze enthousiast en help je ze om klant te worden\"). Ook de vraag naar je dagen staat er twee keer. Het bedrijf vroeg om korter en directer en schreef voor Groningen zelf een kortere tekst.",
+          "fix": "Werkdag: \"Daarna ga je op locatie met mensen in gesprek.\" Werktijden, laatste zin: \"We kijken samen wat past.\" Over de functie: schrap \"Je maakt een praatje, vertelt over het aanbod en beantwoordt vragen.\" (staat in de lijst). Scheelt ruim 170 tekens en geen enkel feit; de gedeelde lijsten blijven zoals ze zijn."
+        }
+      ]
+    },
+    {
+      "item": "post:li-job-promotor-groningen-2",
+      "content_hash": "4034af35a0a397dd9ea9d530f0a424a2",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Volledig en eerlijk: het product blijft ongenoemd, het bedrag staat bij zijn uitleg en de andere plekken volgen in het eerste gesprek. Alleen het stuk over solliciteren kan duidelijker.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "description: \"Solliciteren\"",
+          "problem": "\"Doe ook de laatste stap op het scherm.\" De lezer heeft dat scherm nog niet gezien en weet niet wat hij moet doen, terwijl zijn gegevens zonder die stap nergens aankomen. En pas een alinea later staat dat de knop eerst een vacaturepagina opent.",
+          "fix": "\"De knop om te solliciteren opent onze vacaturepagina. Daar solliciteer je in 2 minuten. Wil je eerst iets vragen, dan kun je ons daar ook appen of bellen.\" Daarna: \"Je vult je naam, telefoonnummer, e-mailadres en woonplaats in (...). Een cv of motivatiebrief is niet nodig. Doe ook wat er op het laatste scherm staat: dan zijn je gegevens bij ons binnen en bellen we je binnen 24 uur, ook in het weekend.\""
+        },
+        {
+          "severity": "minor",
+          "where": "description: \"Over de functie\", \"Werktijden\" en \"Zo ziet je werkdag eruit\"",
+          "problem": "De kern staat er drie keer: in de eerste alinea, onder \"Wat je doet\" en onder \"Zo ziet je werkdag eruit\" (\"Op locatie spreek je mensen aan, maak je ze enthousiast en help je ze om klant te worden\"). Ook de vraag naar je dagen staat er twee keer. Het bedrijf vroeg om korter en directer en schreef voor Groningen zelf een kortere tekst.",
+          "fix": "Werkdag: \"Daarna ga je op locatie met mensen in gesprek.\" Werktijden, laatste zin: \"We kijken samen wat past.\" Over de functie: schrap \"Je maakt een praatje, vertelt over het aanbod en beantwoordt vragen.\" (staat in de lijst). Scheelt ruim 170 tekens en geen enkel feit; de gedeelde lijsten blijven zoals ze zijn."
+        }
+      ]
+    },
+    {
+      "item": "post:li-profiel-3",
+      "content_hash": "622688963790a1ff49b09c18eef2658a",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Een rustig profiel dat klopt met de feiten en meteen zegt wat een promotor doet. Twee zinnen kunnen vollediger.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "about: \"Werken als promotor\", derde punt",
+          "problem": "\"Je bent in loondienst, met een vast uurloon en provisie erbovenop.\" Volgens \"Toon\" in content/feiten.md blijft altijd staan dat je het vaste uurloon ook krijgt op een dag waarop je niks verkoopt. Hier ontbreekt het, terwijl er ruimte genoeg is.",
+          "fix": "\"Je bent in loondienst, met een vast uurloon. Dat krijg je ook op een dag waarop je niks verkoopt. Daarbovenop krijg je provisie, en die hangt af van je resultaat. Haal je je doel, dan krijg je een bonus.\""
+        },
+        {
+          "severity": "minor",
+          "where": "about: laatste alinea",
+          "problem": "Een winkelcentrum is het enige voorbeeld van een plek, en nergens staat dat je ook op andere plekken komt en waar je dat hoort. De achtergrond bij deze ronde zegt dat de teksten dat vermelden; deze doet het niet.",
+          "fix": "Neem de zin over die li-post-09-start al heeft (bouwsteen askWage): \"Wil je eerst weten wat je uurloon is (dat hangt af van je leeftijd) of op wat voor plekken je nog meer komt? Bel of app ons: 06 42787443.\""
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-09-start",
+      "content_hash": "3cd027c89ba7365d4ace5883581ec429",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "De kop is meteen uitgelegd en het werk is herkenbaar, maar juist de post met de hoogste bedragen zegt niet dat er dagen zijn waarop je niks verkoopt.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "text: \"Wat je krijgt:\"",
+          "problem": "Hier staan €300+ en €320, maar nergens dat er dagen zijn waarop je niks verkoopt. Volgens \"Toon\" in content/feiten.md blijft altijd staan dat je het vaste uurloon ook krijgt op een dag waarop je niks verkoopt. De posts zonder bedrag (li-post-10 en li-post-11) hebben die zin wel, deze niet.",
+          "fix": "Extra regel na \"Werk in loondienst, als bijbaan of fulltime\": \"→ Je vaste uurloon, ook op een dag waarop je niks verkoopt\". De test \"softer words do not hide what the work is\" eist die zin nu alleen op pagina's en in vacatures: laat hem ook gelden voor een post die een bedrag noemt."
+        },
+        {
+          "severity": "minor",
+          "where": "text: regel 2",
+          "problem": "Tot en met \"hangt af van je resultaat\" telt regel 2 94 tekens. Op een telefoon staan er volgens de notitie in content/posts.mjs drie regels voor \"meer\". Op een smal scherm valt \"resultaat\" dan net weg, terwijl de kop wel in beeld blijft. Het beeld vangt dat op, de tekst nog niet.",
+          "fix": "\"Vast uurloon, met provisie erbovenop. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat bijvoorbeeld €320.\" (80 tekens tot en met \"resultaat\", en dezelfde woorden als op het beeld). In tests/content.test.mjs, regel 170, zoekt de test naar \"\\nJe krijgt een vast uurloon\": maak daar \"\\nVast uurloon\" van."
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes",
+          "problem": "Onder een post die opent met €300+ komt als eerste de vraag hoe vaak je dat haalt, of of het wel echt is. De aanwijzing noemt alleen het vaste antwoord op deur-aan-deur en verkoop.",
+          "fix": "\"Vraagt iemand hoe vaak je dat bedrag haalt, of twijfelt iemand of dit echt is? Antwoord dan met het vaste antwoord uit wa-antwoord-3.\" Die antwoorden bestaan al."
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-10-werkdag",
+      "content_hash": "02d5e4ed471425b8f82e2de249a3bfbf",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Laat een echte werkdag zien, met het vaste uurloon op een dag zonder verkoop en het drankje van het bedrijf. De tweede regel kan meer zeggen.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text: regel 2",
+          "problem": "\"Bijbaan of fulltime, met een vast uurloon en provisie erbovenop.\" Voor de knop \"meer\" staat zo nog niet wat een promotor doet. Wie dat woord niet kent, moet het uit het beeld halen.",
+          "fix": "\"Met je team op pad en mensen enthousiast maken. Bijbaan of fulltime, vast uurloon plus provisie.\""
+        },
+        {
+          "severity": "minor",
+          "where": "text: alinea met \"Wil je eerst weten wat je uurloon is?\"",
+          "problem": "Een winkelcentrum is het enige voorbeeld van een plek, en nergens staat dat je ook op andere plekken komt en waar je dat hoort. De achtergrond bij deze ronde zegt dat de teksten dat vermelden; deze doet het niet. Juist deze post belooft te laten zien hoe een dag eruitziet.",
+          "fix": "Neem de zin over die li-post-09-start al heeft (bouwsteen askWage): \"Wil je eerst weten wat je uurloon is (dat hangt af van je leeftijd) of op wat voor plekken je nog meer komt? Bel of app ons: 06 42787443.\""
+        },
+        {
+          "severity": "minor",
+          "where": "text: \"Liever meteen solliciteren?\"",
+          "problem": "Nergens in de post staat dat een cv niet nodig is. Op LinkedIn verwacht iedereen dat juist wel, dus dit is een drempel die je gratis weghaalt.",
+          "fix": "\"Liever meteen solliciteren? Dat duurt 2 minuten, zonder cv.\" (bouwsteen applyNow)"
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-11-overtuigen",
+      "content_hash": "1af9e698472e141680eff8a5f9b8fbcd",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "De sterkste opening van de vier: de vraag pakt ook wie niet zoekt, en de toon is precies wat het bedrijf vraagt zonder iets te beloven.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text: alinea met \"Wil je eerst weten wat je uurloon is?\"",
+          "problem": "Een winkelcentrum is het enige voorbeeld van een plek, en nergens staat dat je ook op andere plekken komt en waar je dat hoort. De achtergrond bij deze ronde zegt dat de teksten dat vermelden; deze doet het niet.",
+          "fix": "Neem de zin over die li-post-09-start al heeft (bouwsteen askWage): \"Wil je eerst weten wat je uurloon is (dat hangt af van je leeftijd) of op wat voor plekken je nog meer komt? Bel of app ons: 06 42787443.\""
+        },
+        {
+          "severity": "minor",
+          "where": "text: \"Liever meteen solliciteren?\"",
+          "problem": "Nergens in de post staat dat een cv niet nodig is. Op LinkedIn verwacht iedereen dat juist wel, dus dit is een drempel die je gratis weghaalt.",
+          "fix": "\"Liever meteen solliciteren? Dat duurt 2 minuten, zonder cv.\" (bouwsteen applyNow)"
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-12-bijbaan",
+      "content_hash": "7c20f1f05ea993fcaed4a94bdd21f76a",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Duidelijk opgebouwd rond de vragen van wie een bijbaan zoekt, maar het bedrag staat er zonder de dagen waarop je niks verkoopt.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "text: \"Wat verdien je?\"",
+          "problem": "\"Je krijgt een vast uurloon, met provisie erbovenop\" met €320 erachter, en nergens dat er dagen zijn waarop je niks verkoopt. Volgens \"Toon\" in content/feiten.md blijft altijd staan dat je het vaste uurloon ook krijgt op een dag waarop je niks verkoopt.",
+          "fix": "\"Je krijgt een vast uurloon, ook op een dag waarop je niks verkoopt. Daarbovenop krijg je provisie. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat bijvoorbeeld €320.\""
+        },
+        {
+          "severity": "minor",
+          "where": "text: \"Wanneer werk je?\"",
+          "problem": "\"in principe op elke dag van de week\" laat de lezer zelf bedenken dat het weekend meetelt. Voor een bijbaan naast school of werk is dat de eerste vraag; de vacatures op Indeed zeggen het wel letterlijk.",
+          "fix": "\"Van 9.00 tot 15.00 uur, in principe op elke dag, dus ook in het weekend. Avonddiensten zijn eventueel ook mogelijk. Meer dagen of fulltime kan ook: we kijken samen wat past.\""
+        },
+        {
+          "severity": "minor",
+          "where": "text: regel 2",
+          "problem": "\"Dat kan vanaf 1 à 2 dagen per week. 3 à 4 dagen of fulltime kan ook.\" Voor de knop \"meer\" gaat het alleen over dagen, niet over wat je doet.",
+          "fix": "\"Met je team op pad en mensen enthousiast maken, vanaf 1 à 2 dagen per week.\""
+        },
+        {
+          "severity": "minor",
+          "where": "text: alinea met \"Wil je eerst weten wat je uurloon is?\"",
+          "problem": "Een winkelcentrum is het enige voorbeeld van een plek, en nergens staat dat je ook op andere plekken komt en waar je dat hoort. De achtergrond bij deze ronde zegt dat de teksten dat vermelden; deze doet het niet.",
+          "fix": "Neem de zin over die li-post-09-start al heeft (bouwsteen askWage): \"Wil je eerst weten wat je uurloon is (dat hangt af van je leeftijd) of op wat voor plekken je nog meer komt? Bel of app ons: 06 42787443.\""
+        },
+        {
+          "severity": "minor",
+          "where": "text: \"Liever meteen solliciteren?\"",
+          "problem": "Nergens in de post staat dat een cv niet nodig is. Op LinkedIn verwacht iedereen dat juist wel, dus dit is een drempel die je gratis weghaalt.",
+          "fix": "\"Liever meteen solliciteren? Dat duurt 2 minuten, zonder cv.\" (bouwsteen applyNow)"
+        }
+      ]
+    },
+    {
+      "item": "post:li-bericht-3",
+      "content_hash": "b4a163e6bf04fc6fbb7633aa12b017fa",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Kort, volledig en zonder aandringen, en het sluit aan op de uitnodiging die ervoor kwam. De afzender mag zich voorstellen.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text: tweede alinea",
+          "problem": "\"True Culture is een marketingbureau uit Groningen.\" Ook de uitnodiging ervoor (li-uitnodiging-2) zegt niet dat de afzender daar zelf bij hoort. Zo leest een persoonlijk bericht als een advertentie.",
+          "fix": "\"Ik ben van True Culture, een marketingbureau uit Groningen.\" Dat klopt voor een collega en voor de eigenaar."
+        },
+        {
+          "severity": "minor",
+          "where": "text: derde alinea",
+          "problem": "\"Je bent in loondienst: een vast uurloon, met provisie erbovenop.\" Volgens \"Toon\" in content/feiten.md blijft altijd staan dat je het vaste uurloon ook krijgt op een dag waarop je niks verkoopt. Voor wie twijfelt over provisie is dat het beste argument, en het ontbreekt.",
+          "fix": "\"Je bent in loondienst, met een vast uurloon. Dat krijg je ook op een dag waarop je niks verkoopt. Daarbovenop krijg je provisie, en die hangt af van je resultaat.\" (828 tekens in totaal, de grens is 900)"
+        }
+      ]
+    },
+    {
+      "item": "post:wa-status-2",
+      "content_hash": "5e5f67f65c11faafea9bd2ca20337cbe",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Kop, uitleg, werk en contact zijn in één blik te lezen, de link staat vooraan in het bijschrift en er wordt niets beloofd.",
+      "findings": []
+    },
+    {
+      "item": "post:wa-bijbaan-1",
+      "content_hash": "a0406df96b2e4f0b165a903cb380dcee",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Het onderwerp is goed gekozen, maar het eerste punt op het beeld spreekt de kop tegen voor wie op school zit of een baan heeft.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "visual.points[0] en text",
+          "problem": "Onder de kop \"Bijbaan naast studie of baan?\" staat als eerste punt \"Vanaf 1 à 2 dagen per week, van 9.00 tot 15.00 uur\": uren waarop veel lezers van deze kop les hebben of werken. Dat het ook in het weekend kan en eventueel 's avonds (content/feiten.md, \"Werktijden\"), staat niet op het beeld en niet in het bijschrift. Op Instagram is het beeld alles wat iemand ziet.",
+          "fix": "Beeld: \"Vanaf 1 à 2 dagen per week, van 9.00 tot 15.00 uur, ook in het weekend\" (nagetekend: past in dezelfde twee regels). Bijschrift, na \"helpt ze om klant te worden.\": \"Werken kan in principe elke dag van 9.00 tot 15.00 uur, dus ook in het weekend, en eventueel 's avonds.\" Schrijf niet dat alleen het weekend kan: dat is nog niet bekend."
+        }
+      ]
+    },
+    {
+      "item": "post:wa-werkdag-1",
+      "content_hash": "3c6beac5f2d2e536c3eee25af30fe099",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Een leuk beeld van de dag in de woorden van het bedrijf, maar de link staat zo ver achterin dat WhatsApp hem inkort.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "text: eerste alinea",
+          "problem": "De link en \"App me gerust\" komen pas na vijf zinnen, op teken 266. Bij wa-status-2 staat de link op 85 en bij wa-bijbaan-1 op 142, omdat WhatsApp een lang bijschrift inkort (notitie in content/posts.mjs). Het enige waar iemand op kan tikken, en dat wordt gemeten, valt zo uit beeld.",
+          "fix": "\"Benieuwd hoe een werkdag als promotor eruitziet? Bij True Culture zoeken we nieuwe collega's. App me gerust, of kijk hier: [link]\" en daaronder \"Je begint de dag met je team. Op locatie spreek je mensen aan, maak je ze enthousiast en help je ze om klant te worden. Aan het eind kijken jullie samen terug, met een lekker drankje.\" De rest blijft staan."
+        }
+      ]
+    },
+    {
+      "item": "post:fb-groep-2",
+      "content_hash": "578f5c94d13ae222523dc174037df41b",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "De eerlijkste van de set: wie plaatst, zegt dat hij er werkt, en loon, dagen zonder verkoop en de andere plekken staan er allemaal in.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text: vierde alinea",
+          "problem": "\"Je werkt van 9.00 tot 15.00 uur, vanaf 1 à 2 dagen per week. Ook naast je studie of een andere baan.\" Zonder het weekend en de avond klinkt de tweede zin voor veel lezers onmogelijk.",
+          "fix": "\"Je werkt van 9.00 tot 15.00 uur, vanaf 1 à 2 dagen per week, ook naast je studie of een andere baan. In principe kan het elke dag, dus ook in het weekend, en eventueel 's avonds.\""
+        },
+        {
+          "severity": "minor",
+          "where": "text: tweede alinea",
+          "problem": "\"leer je in de training\": als enige van de lange teksten zegt deze niet dat de training gratis is. Wie een onbekend bedrijf in een groep ziet, wil weten dat hij niets hoeft te betalen.",
+          "fix": "\"Hoe je iemand overtuigt die nog twijfelt, leer je in een gratis training.\""
+        }
+      ]
+    },
+    {
+      "item": "post:poster-2",
+      "content_hash": "06ad798f483e49a310226aa0c1a4144a",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Op afstand leesbaar, de uitleg staat direct onder de kop, alle drie de manieren van contact staan erop, en de QR-code opent https://werk.trueculture.nl/poster-2 (uitgelezen uit het beeld).",
+      "findings": []
+    }
+  ],
+  "overall": "Geen verzonnen feiten, geen ontkenning en geen woord dat het bedrijf niet wil; onder elke kop met €300+ staat de uitleg er direct bij, dus die keuze hoeft wat mij betreft niet terug naar het bedrijf. Het grootste risico zit in wat ontbreekt: de twee LinkedIn-posts met bedragen zwijgen over dagen waarop je niks verkoopt, en een aanwijzing bij Indeed houdt plaatsing tegen. De grootste kans is de lezer die een bijbaan zoekt: zeg hem overal dat het ook in het weekend kan.",
+  "questions_for_company": [
+    "Is jullie vacature voor Groningen door Indeed goedgekeurd, en vroeg Indeed nog iets over de plekken of het product? Daarvan hangt af of Friesland en Drenthe zo geplaatst kunnen worden.",
+    "Zijn er foto's van het team op locatie die gebruikt mogen worden, met toestemming van wie erop staat? Alle negen beelden bestaan nu alleen uit tekst.",
+    "Eerst door de agent na te gaan, want dit komt uit mijn geheugen en ik kon het in deze ronde niet opzoeken: de Europese richtlijn over loontransparantie (2023/970, artikel 5) geeft een sollicitant recht op het startloon of de bandbreedte vóór het sollicitatiegesprek, en de Nederlandse invoering stond volgens mij gepland voor 1 januari 2027. Klopt dat, dan is de vraag aan het bedrijf of het uurloon per leeftijd in de vacature komt, of dat het genoeg is dat iedereen het in het eerste belletje hoort."
+  ]
+}

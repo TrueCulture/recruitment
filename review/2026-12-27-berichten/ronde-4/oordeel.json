@@ -1,0 +1,31 @@
+{
+  "round": 4,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:wa-antwoord-3",
+      "content_hash": "67eb718db12437a3ee072868c9d278a7",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "De punten van ronde 3 zijn opgelost en de antwoorden zijn kort en eerlijk, maar wie vraagt op wat voor plekken je nog meer komt, een vraag waar onze eigen teksten om vragen, krijgt als vast antwoord dat hij dat later hoort.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "answers: \"Waar werk ik?\", samen met \"Ik wil graag meer weten\"",
+          "problem": "\"Ik wil graag meer weten\" eindigt met: \"op wat voor plekken je nog meer komt, vertel ik je graag: hier of aan de telefoon.\" Vraagt iemand het dan hier, dan past alleen \"Waar werk ik?\", en dat eindigt met: \"Op wat voor plekken je nog meer komt, hoor je in het eerste gesprek.\" Nog acht teksten nodigen uit om juist dit te vragen: li-profiel-3, de vier LinkedIn-posts, li-bericht-3, fb-groep-2 en wa-doorsturen-2. Wie doet wat daar staat, krijgt dus een ontwijkend antwoord op de vraag die hier het gevoeligst ligt. Volgens content/feiten.md is het antwoord eerlijk als iemand er zelf naar vraagt. De zin komt uit het voorstel van ronde 3: voor wie alleen vraagt waar het werk is, klopt hij, voor wie doorvraagt niet.",
+          "fix": "Zet direct na \"Waar werk ik?\" een eigen vraag, \"Waar werk ik nog meer?\", met als antwoord: \"Je werkt vooral op locatie, bijvoorbeeld in een winkelcentrum, op straat of op een event. Het kan ook een keer voorkomen dat we langs de deuren gaan. Je gaat altijd met je team op pad. [Gaat het team nu vaker langs de deuren? Zeg dat dan, en meld het aan de agent: dan klopt dit antwoord niet meer.]\" Zet achter de aanwijzing bij \"Waar werk ik?\": \"Vraagt iemand door? Stuur dan meteen het antwoord op 'Waar werk ik nog meer?'.\" Zo hoort alleen wie ernaar vraagt over de deuren, zoals het bedrijf wil. Staat in tmp-criticus/voorstel.diff."
+        },
+        {
+          "severity": "minor",
+          "where": "answers: \"Ben ik te oud?\" en content/feiten.md",
+          "problem": "\"Je leeftijd telt alleen mee voor je uurloon\" zegt ook dat er geen hoogste leeftijd is, terwijl content/feiten.md daarover zegt: \"schrijf daar niets over\". Ik noem het geen blocker: iemand afwijzen om zijn leeftijd mag volgens de wet niet zonder goede reden, dus het antwoord is juist, en eromheen praten zou twijfel geven. Maar de grond ervoor ontbreekt in de feiten, en een volgende ronde kan het antwoord daarom schrappen.",
+          "fix": "Laat het antwoord staan. Zet de regel met de bron in content/feiten.md onder \"Algemene regels\" (Wet gelijke behandeling op grond van leeftijd bij de arbeid; ik schrijf dit uit mijn hoofd, dus zoek hem op) en zet erbij dat dit antwoord mag."
+        }
+      ]
+    }
+  ],
+  "overall": "Het grootste risico is de vraag naar de plekken: we vragen mensen om die te stellen en geven dan geen antwoord. De rest klopt nu: de bijbaan, de leeftijd en \"Is dit wel echt?\" zijn in één keer te begrijpen. \"Hoe vaak haal je €300+?\" is goed zonder \"niet elke dag\": het antwoord belooft niets, en die woorden staan niet in content/feiten.md. Met de patch verandert de hash, dus daarna is er nog één ronde nodig.",
+  "questions_for_company": [
+    "Kan iemand bij jullie werken met een hoofddoek of een ander teken van zijn geloof? Daar ligt nu geen antwoord op klaar. Een collega stuurt dan \"dat vraag ik even na\", en bij deze vraag leest dat als twijfel."
+  ]
+}

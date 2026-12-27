@@ -1,0 +1,24 @@
+{
+  "round": 2,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:wa-doorsturen-2",
+      "content_hash": "35b9c42f435464bc0877b76ffed33474",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: de twee punten van ronde 1 zijn opgelost. Er staat nu dat de provisie van je resultaat afhangt, en dat je ook kunt vragen op wat voor plekken we nog meer werken.",
+      "findings": []
+    },
+    {
+      "item": "post:wa-afspraak-2",
+      "content_hash": "db57d59eaea427bf097cb47af9afde96",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd, en niet veranderd sinds ronde 1: dag, tijd, adres en duur staan bij elkaar, en afzeggen of verzetten is makkelijk.",
+      "findings": []
+    }
+  ],
+  "overall": "Beide berichten zijn persoonlijk, kort en eerlijk, en dringen niet aan. Het enige risico ligt buiten deze teksten: wa-doorsturen-2 nodigt uit om naar de plekken te vragen en verwijst voor het antwoord naar wa-antwoord-3, waar dat antwoord nog ontbreekt (zie ronde 4 van die tekst). Beide hebben nog een derde ronde nodig voordat ze klaargezet mogen worden.",
+  "questions_for_company": []
+}

@@ -1,0 +1,54 @@
+{
+  "round": 2,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "variant:promotor:E",
+      "content_hash": "bbe568183392896e6130b42a4f434fee",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "De vacaturepagina zelf is goed en alle punten uit ronde 1 zijn opgelost. Het overzicht /werk is nog niet klaar: daar kun je direct solliciteren, maar er staat niet dat vrouwen en mannen allebei welkom zijn.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "/werk: apply_text in site.index (blok \"Solliciteer direct\")",
+          "problem": "Op /werk staat de functienaam \"promotor\" met een eigen knop \"Solliciteer in 2 minuten\", maar nergens dat vrouwen en mannen allebei welkom zijn. Op elke vacaturepagina staat dat wel. Wie op \"Maakt de regio je niet uit? Solliciteer direct\" tikt, ziet die zin op deze site dus niet. Voor zover ik weet moet het bij een functienaam in een vacature uitdrukkelijk staan (Wet gelijke behandeling van mannen en vrouwen, artikel 3); de wettekst kon ik hier niet nalezen. content/feiten.md vraagt het ook: \"Een vacature maakt duidelijk dat vrouwen en mannen allebei welkom zijn.\" De test die dit bewaakt, slaat /werk over.",
+          "fix": "Maak van apply_text: \"Als promotor spreek je zelf mensen aan. Op wat voor plekken dat is, hoor je in het eerste gesprek. Iedereen is welkom: vrouw, man of x. Solliciteren duurt 2 minuten: geef aan waar je woont en hoeveel dagen per week je beschikbaar bent. Liever eerst een vraag stellen? App of bel ons.\" Zet dezelfde tekst in DEFAULTS in site/lib/render.js. Zit in de patch, met een test. Bekeken op 320 en 390 pixels breed: het past. De tekst en de hash van E en F veranderen niet."
+        },
+        {
+          "severity": "minor",
+          "where": "sections[0].body[2] (\"Over de functie\"), opmaak in body() in site/lib/render.js",
+          "problem": "\"Iedereen is welkom: vrouw, man of x.\" kan eindigen met een losse \"x.\" op een eigen regel. Dat gebeurt in browsers die text-wrap: pretty niet kennen, zoals oudere versies van Safari, op schermen van 322 tot en met 337 en van 374 tot en met 382 pixels breed. Daar vallen de iPhone SE en mini onder (375 pixels). Het leest als een tikfout, juist in deze zin. Gemeten met text-wrap uitgezet.",
+          "fix": "Houd \"of x\" bij elkaar: voeg in body() toe .replace(/ of x\\b/g, ' of&nbsp;x'), en gebruik body() ook voor apply_text op /werk. Daarna begint op geen van de 121 gemeten breedtes (320 tot en met 440 pixels) nog een regel met \"x.\". Zit in de patch."
+        },
+        {
+          "severity": "minor",
+          "where": "tests/site.test.mjs, regel 265 (vacaturegegevens voor Google)",
+          "problem": "Google krijgt nu alle vier de kernpunten mee, maar de test controleert alleen \"Verdienen\". Vallen de werktijden en de dagen per week later weer weg, dan merkt geen test het.",
+          "fix": "Vervang control.facts.find((f) => /verdien/i.test(f.label)).value door ...control.facts.map((f) => f.value). Zit in de patch."
+        }
+      ]
+    },
+    {
+      "item": "variant:promotor:F",
+      "content_hash": "a905205b8068e6b44c3eede72b993a06",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Deze pagina mag zo naar buiten: de leeftijdsgrens heeft een reden, de uitleg over het loon staat direct onder de kop, en F verschilt alleen van E op de vier plekken die bij de hypothese horen.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "sections[0].body[2] (\"Over de functie\"), opmaak in body() in site/lib/render.js, gedeeld met E",
+          "problem": "In oudere browsers kan \"x.\" alleen op een regel staan, onder andere op 375 pixels breed (zie E).",
+          "fix": "Zie E: \"of x\" bij elkaar houden in body(). De tekst van F verandert niet."
+        }
+      ]
+    }
+  ],
+  "overall": "Alle punten uit ronde 1 zijn echt opgelost. De reden bij 16 jaar staat er op beide plekken bij, de tekst over meten en cookies klopt met wat de code doet, en Google krijgt nu ook de werktijden en geen loonbedrag dat we niet weten. De kop \"€300+ per dag\" vind ik met de uitleg eronder niet misleidend, ook omdat de collega nu in het eerste gesprek uit zichzelf vertelt dat je het in het begin nog moet leren. Het grootste risico is het voorbeeld van €320: de pagina nodigt nu ook mensen van 16 en 17 uit, en het uurloon hangt af van de leeftijd. De grootste kans is een antwoord op de vraag of je alleen in het weekend kunt werken, voor scholieren en mensen met een baan overdag.",
+  "questions_for_company": [
+    "Klopt het voorbeeld van 4 nieuwe klanten en €320 ook voor iemand van 16 of 17? Zo niet, dan moet erbij staan voor welke leeftijd het geldt. Deze vraag stond ook in ronde 1.",
+    "Is de wet de reden dat jullie mensen pas vanaf 16 jaar aannemen? Zo staat het nu op de pagina, maar in feiten.md staat niet dat het bedrijf dit heeft bevestigd.",
+    "Krijgen collega's van 16 en 17 bij het drankje na het werk en bij de borrels iets zonder alcohol? Voor zover ik weet mag een bedrijf onder de 18 geen alcohol schenken. Op de pagina hoeft niets te veranderen; het is wel een afspraak voor het team."
+  ]
+}

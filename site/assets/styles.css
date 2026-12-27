@@ -52,7 +52,7 @@ h1 .eyebrow{display:block;width:fit-content;font:600 .8125rem/1.6 Inter,system-u
 .facts div{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.85rem 1.1rem}
 .facts div+div{border-top:1px solid var(--line)}
 .facts dt{flex:none;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.facts dd{margin:0;font-weight:600;text-align:right}
+.facts dd{margin:0;font-weight:600;text-align:right;text-wrap:balance}
 .actions{display:flex;flex-direction:column;gap:.75rem;margin-top:1.25rem}
 .actions .btn{width:100%}
 .note{margin-top:.85rem;font-size:.9375rem;color:var(--muted);text-wrap:balance}

@@ -1,0 +1,159 @@
+{
+  "round": 3,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:indeed-promotor-friesland-2",
+      "content_hash": "998c5791b92539b9094be42854d46987",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Klaar om te plaatsen zodra Indeed Groningen heeft goedgekeurd: die voorwaarde staat nu bovenaan, en de eerste alinea zegt meteen wat je doet, waar, voor wat voor product en hoe je betaald wordt.",
+      "findings": []
+    },
+    {
+      "item": "post:indeed-promotor-drenthe-2",
+      "content_hash": "91c7cdee8e0a64142db57413a60ef4cd",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Met een script vergeleken: gelijk aan Friesland op de naam van de provincie na, en die klopt overal; zelfde oordeel.",
+      "findings": []
+    },
+    {
+      "item": "post:li-job-promotor-groningen-2",
+      "content_hash": "a542b74bd9a3eb93553925192b078830",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Volledig en eerlijk, en het stuk over solliciteren zegt precies wat iemand moet doen om binnen 24 uur gebeld te worden; wat het team doet als de link niet opent, staat er nu bij.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "description: eerste alinea, laatste zin",
+          "problem": "Idee voor een volgende versie, geen reden om nu te wijzigen. \"Fulltime of als bijbaan, ook naast je studie of een andere baan.\" Hoe weinig dagen het mogen zijn, staat pas onder \"Solliciteren\", en het kopje \"Werktijden\" begint op teken 1.958 van 3.304. Bij Indeed vult het team de werktijden ook in een veld in, hier niet. Wie een bijbaan zoekt, moet dus ver doorlezen voor zijn eerste vraag.",
+          "fix": "\"Fulltime of als bijbaan vanaf 1 à 2 dagen per week, ook naast je studie of een andere baan.\" Dat kan net zo in de twee teksten voor Indeed."
+        }
+      ]
+    },
+    {
+      "item": "post:li-profiel-3",
+      "content_hash": "1dfb7c46b663c00bb7f40765daf8bce7",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Het contactblok heeft nu een eigen kopje en korte zinnen, met een duidelijke reden om te bellen: je hoort wat je uurloon is en op wat voor plekken je nog meer komt.",
+      "findings": []
+    },
+    {
+      "item": "post:li-post-09-start",
+      "content_hash": "8c4e8ac37b5cc2a5e6e645d7fecf9dc0",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Op een telefoon staat de uitleg bij €300+ helemaal vóór \"meer\" en ook op het beeld, met \"App of bel 06 42787443\" eronder; de post zegt nu ook wat voor bedrijf dit is.",
+      "findings": []
+    },
+    {
+      "item": "post:li-post-10-werkdag",
+      "content_hash": "dc30e89ea2d3b5f10fd5f9fb5564ccc0",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Eerlijk en snel te scannen in drie stappen, nu met het weekend erbij; alleen is de eerste regel de minst pakkende van de vier.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text: regel 1 en 2",
+          "problem": "Idee voor een volgende versie, geen reden om nu te wijzigen. \"Zo ziet je werkdag als promotor eruit.\" is duidelijk, maar houdt iemand die niet op zoek was minder vast dan de eerste regels van li-post-09 en li-post-11. Het concreetste van deze werkdag, van 9.00 tot 15.00 uur, staat pas na de drie stappen. Dat valt op een telefoon achter \"meer\" en staat ook niet op het beeld.",
+          "fix": "Regel 1: \"Van 9.00 tot 15.00 uur met je team op pad en mensen enthousiast maken.\" Regel 2: \"Zo ziet een werkdag als promotor eruit. Bijbaan of fulltime, vast uurloon plus provisie.\" Nagemeten op 360 en 390 breed: de tijden en wat je doet staan dan vóór \"meer\". Het loon valt er dan achter, maar staat op het beeld."
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-11-overtuigen",
+      "content_hash": "bcfc67e5b6d104dfed81d3c04a8011a8",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "De vraag maakt nieuwsgierig, beide openingsregels staan op elk gemeten scherm in hun geheel vóór \"meer\", en het beeld is in één oogopslag te lezen.",
+      "findings": []
+    },
+    {
+      "item": "post:li-post-12-bijbaan",
+      "content_hash": "f1d85ede12ab9119c1e3deb002026eb0",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Spreekt de lezer meteen aan en beantwoordt zijn vragen in de goede volgorde; wat er op een telefoon achter \"meer\" valt, staat op het beeld.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text: regel 1 en 2",
+          "problem": "Idee voor een volgende versie, geen reden om nu te wijzigen. Regel 1 loopt op een telefoon door op een tweede regel, met daarop alleen nog \"promotor.\" of \"Word promotor.\". De derde stopt dan bij \"Met je team op pad en mensen enthousiast\". Zo valt \"vanaf 1 à 2 dagen per week\" achter \"meer\", terwijl juist deze lezer dat wil weten. Het beeld eronder zegt het wel.",
+          "fix": "Regel 1: \"Een bijbaan naast je studie of je andere baan?\" Regel 2: \"Word promotor, vanaf 1 à 2 dagen per week. Met je team op pad en mensen enthousiast maken.\" Precies even lang, dus de post blijft binnen de 1.500 tekens. Nagemeten op 360 en 390 breed: de dagen staan dan vóór \"meer\"."
+        }
+      ]
+    },
+    {
+      "item": "post:li-bericht-3",
+      "content_hash": "7b6801ad0d0d71b6cd4a0cd16b91af19",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Zegt nu meteen dat True Culture promotors zoekt, is eerlijk over het loon en dringt niet aan; reageren kan in hetzelfde gesprek, via de link, of met een appje of telefoontje.",
+      "findings": []
+    },
+    {
+      "item": "post:wa-status-2",
+      "content_hash": "5e5f67f65c11faafea9bd2ca20337cbe",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Niet veranderd: de link staat op teken 85 en past bij een gewone lettergrootte binnen de eerste drie regels, en op het beeld blijft het adres in mijn nabootsing vrij van het bijschrift.",
+      "findings": []
+    },
+    {
+      "item": "post:wa-bijbaan-1",
+      "content_hash": "b8297bc294ffccb36b5bc98de533b70d",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Niet veranderd: het beeld is goed leesbaar en noemt dagen, tijden en het weekend; alleen staat de link in het bijschrift wat laat.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text: eerste alinea",
+          "problem": "Idee voor een volgende versie, geen reden om nu te wijzigen. De link staat op teken 142, bij wa-status-2 op 85. WhatsApp kort een lang bijschrift in (notitie in content/posts.mjs); na hoeveel regels weet ik niet. Zijn het er drie, dan valt de link weg en blijft \"App me gerust, of kijk hier:\" staan. Het adres op het beeld vangt dat op.",
+          "fix": "\"Een bijbaan naast je studie of je andere baan? Word promotor. App me gerust, of kijk hier: [link]\" en begin de tweede alinea met: \"Bij True Culture kan dat vanaf 1 à 2 dagen per week.\" De link staat dan op teken 91 en past bij een gewone lettergrootte in drie regels."
+        }
+      ]
+    },
+    {
+      "item": "post:wa-werkdag-1",
+      "content_hash": "b2ab0a3c972fe37f2793821a15b3499d",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Niet veranderd: een duidelijk beeld van de dag, met \"App me gerust\" vooraan; ook hier kan de link nog iets eerder.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text: eerste alinea",
+          "problem": "Idee voor een volgende versie, geen reden om nu te wijzigen. De link staat op teken 123. Toont WhatsApp drie regels van het bijschrift, dan valt hij helemaal of voor een deel weg. Het adres op het beeld vangt dat op.",
+          "fix": "\"Benieuwd hoe een werkdag als promotor eruitziet? App me gerust, of kijk hier: [link]\" en begin de tweede alinea met: \"Bij True Culture zoeken we nieuwe collega's.\" De link staat dan op teken 78 en past in drie regels."
+        }
+      ]
+    },
+    {
+      "item": "post:fb-groep-2",
+      "content_hash": "2d777e5fc3597c93d97434ca1ab0f480",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "De eerste zin noemt wat de lezer zoekt en waar, het nummer staat op het beeld en in de tekst, en de zin over het uurloon is nu kort en duidelijk.",
+      "findings": []
+    },
+    {
+      "item": "post:poster-2",
+      "content_hash": "06ad798f483e49a310226aa0c1a4144a",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Niet veranderd: de uitleg staat direct onder het bedrag, en de QR-code (zelf gelezen: https://werk.trueculture.nl/poster-2), het nummer en het adres staan samen onderaan.",
+      "findings": []
+    }
+  ],
+  "overall": "Alle veertien teksten kunnen de deur uit. De punten van ronde 2 zijn echt opgelost en er is niets nieuws misgegaan: geen verzonnen feit, geen belofte, geen uitsluiting zonder reden. Op een nagebouwd telefoonscherm (drie regels vóór \"meer\", zoals de notitie in content/posts.mjs zegt) staat de uitleg bij €300+ vóór \"meer\" en op het beeld, met het nummer erbij, dus die kop hoeft wat mij betreft niet terug naar het bedrijf. Het grootste risico zit niet in de tekst maar in wat erna komt: in tien van de veertien teksten staat dat je hoort wat je uurloon is of dat je ernaar kunt vragen, dus wie opneemt of antwoordt, heeft de lijst per leeftijd nodig. De grootste kans is een echte teamfoto: alle negen beelden zijn tekst op zwart.",
+  "questions_for_company": [
+    "Ligt de lijst met het uurloon per leeftijd, met de bedragen vanaf 1 januari 2027, vóór 4 januari bij iedereen die de telefoon en WhatsApp beantwoordt? Om de lijst is al gevraagd; dit gaat om de datum. Op 4 januari komt het LinkedIn-profiel online, de eerste geplande tekst die zegt: bel of app ons, dan hoor je wat het voor jou is.",
+    "Is er een foto van het team op locatie, met toestemming van wie erop staat? (Al gevraagd in ronde 1.) Op LinkedIn staan straks vier beelden met tekst op zwart onder elkaar.",
+    "Voor de agent, al gevraagd in ronde 1: is nagegaan of de regels voor loontransparantie op 1 januari 2027 ingaan? Dat was voor zover ik weet het plan; ik kon het hier niet opzoeken. Op wa-status-2 na gaat alles wat een datum heeft daarna de deur uit."
+  ]
+}

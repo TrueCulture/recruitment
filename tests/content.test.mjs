@@ -1,8 +1,9 @@
 // Checks the texts themselves and the helpers the agent relies on when it compares local texts with the database.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { campaignPage, pathOf, regions, roles, settings, variantContent, variantKeys, variants } from '../content/vacatures.mjs';
-import { DEFAULTS, SHARE, selfCheck } from '../site/lib/render.js';
+import { DEFAULTS, SHARE, renderIndex, selfCheck } from '../site/lib/render.js';
 import { checkPost, checkSettings, checkVariant } from '../scripts/check-content.mjs';
 import { contentHash, pgJsonbText } from '../scripts/pgjson.mjs';
 import { REPLY_CODE, WEEK_FORM, buildSite, handout, linksSql, nowCalled, publicLink, shortLinks } from '../scripts/content.mjs';
@@ -58,7 +59,7 @@ test('the content rules catch what must never go out', () => {
   assert.match(withChange((c) => (c.facts[2].value = 'Reiskosten vergoed')), /"reiskosten"/);
   assert.match(withChange((c) => (c.hero.h1 = 'Kom werken in {plaats}')), /onbekende invulplek \{plaats\}/);
   assert.match(withChange((c) => (c.hero.h1 = 'Een veel te lange kop die nooit op één telefoonscherm past')), /hero\.h1: \d+ tekens/);
-  assert.match(withChange((c) => (c.sections = c.sections.slice(0, 1))), /lengte: \d+ woorden/);
+  assert.match(withChange((c) => (c.sections = c.sections.filter((s) => s.type === 'faq'))), /lengte: \d+ woorden/);
   assert.match(withChange((c) => c.sections.push({ type: 'video', heading: 'x' })), /onbekend type "video"/);
   assert.match(withChange((c) => (c.facts = c.facts.slice(0, 2))), /kernpunt over verdienen ontbreekt/);
 
@@ -68,12 +69,14 @@ test('the content rules catch what must never go out', () => {
   assert.match(problems, /code van de post ontbreekt in utm_content/);
   const job = (content) => checkPost({ code: 'x', channel: 'indeed', kind: 'job_listing', content: { title: 'Promotor', location: 'Groningen', description: 'x'.repeat(1000), ...content } }).join('\n');
   assert.match(job({ title: 'Verdien €300+ per dag!' }), /alleen de functienaam/);
-  // Indeed wants to know what is promoted and where. The company fills that in, so the places for it may not get lost,
-  // and whoever places the listing reads first that the company decides.
-  assert.match(job({}), /de invulplek \[soort product of dienst\] ontbreekt/);
-  assert.match(job({}), /de invulplek \[op wat voor plekken\] ontbreekt/);
-  assert.match(job({}), /when_to_use: hier hoort te staan wat het bedrijf eerst invult of beslist/);
-  assert.match(job({ description: `${'x'.repeat(1000)} [soort product of dienst] [plaats]` }), /onbekende invulplek \[plaats\]/);
+  // Indeed wants to know what is promoted and where. The company named both, so the listing says both, and whoever places
+  // it checks first that they still hold. Nothing is left open in it.
+  assert.match(job({}), /description: Indeed schrijft voor dat er staat wat je aanbiedt/);
+  assert.match(job({}), /description: Indeed schrijft voor dat er staat op wat voor plekken je werkt/);
+  assert.match(job({}), /when_to_use: hier hoort te staan dat het team eerst nagaat of het product en de plekken nog kloppen/);
+  assert.match(job({ description: `${'x'.repeat(1000)} [plaats]` }), /onbekende invulplek \[plaats\]/);
+  // Everywhere else the company would rather not name the product.
+  assert.match(withChange((c) => (c.closing.text = 'Je helpt mensen aan een abonnement.')), /closing\.text: het soort product staat alleen in de vacatures op Indeed/);
 });
 
 /** The page with one text of its own, in a place that has no further rules. */
@@ -82,24 +85,44 @@ const withText = (page, text) => ({ ...structuredClone(page), closing: { ...page
 test('words the company does not want candidates to see are refused, wherever a candidate can read them', () => {
   const base = variantContent(roles[0], controlKey);
   const refused = [
-    'Kom werken bij ons salesbureau', 'Een baan in de sales', 'Je doet verkoopgesprekken', 'Verkopen kun je leren', 'Als promotor deur-aan-deur',
+    'Kom werken bij ons salesbureau', 'Een baan in de sales', 'Je doet verkoopgesprekken', 'Je wordt verkoper', 'Als promotor deur-aan-deur',
     'Je gaat deur aan deur', 'Je voert gesprekken aan de deur', 'Je belt aan bij mensen', 'Aanbellen in een wijk', 'Je gaat huis-aan-huis',
     'Events en in-store', 'Instore promotie', 'Bij straatwerving sta je buiten', 'We werven klanten', 'Je werft donateurs',
     'Een face-to-face bureau', 'Een field marketingbureau', 'Verdien zonder plafond', 'Een bonus als je je targets haalt',
   ];
-  const listed = ['Je werkt in woonwijken', 'In winkelstraten en op evenementen', 'Je staat op een beurs', 'Op stations en in winkelcentra', 'Je werkt op events'];
+  const listed = ['Je werkt in woonwijken', 'In winkelstraten en op evenementen', 'Je staat op een beurs', 'Op stations en in winkelcentra', 'Je werkt op events', 'Je staat in winkelcentra'];
   for (const text of [...refused, ...listed]) {
     assert.match(checkVariant(withText(base, text)).join('\n'), /closing\.text: woordkeuze/, text);
     assert.match(checkSettings({ ...settings, 'site.index': { ...settings['site.index'], apply_text: text } }).join('\n'), /woordkeuze/, `overview: ${text}`);
   }
   // Neutral words for the same work are fine: the page must still say what the work is.
-  for (const text of ['We bellen je binnen 24 uur.', 'Je gaat met mensen in gesprek op verschillende locaties in Noord-Nederland.', 'Je helpt mensen om klant te worden.', 'Je bent in loondienst.', 'We werken samen aan je groei.', 'Deze prestatie telt.']) {
+  for (const text of ['We bellen je binnen 24 uur.', 'Je gaat met mensen in gesprek op verschillende locaties in Noord-Nederland.', 'Je helpt mensen om klant te worden.', 'Je bent in loondienst.', 'We werken samen aan je groei.', 'Deze prestatie telt.', 'Je werkt op locatie, bijvoorbeeld in een winkelcentrum.', 'Verkopen kun je leren.']) {
     assert.deepEqual(checkVariant(withText(base, text)), [], text);
   }
   // The code of a post is in its link, so a candidate sees that too. Notes for the team may use any word.
   const post = posts.find((p) => p.kind === 'organic_post');
   assert.match(checkPost({ ...post, code: 'li-post-deur-aan-deur' }).join('\n'), /code: woordkeuze/);
-  assert.deepEqual(checkPost({ ...post, content: { ...post.content, posting_notes: 'Vraagt iemand of het deur-aan-deur is, zeg dan eerlijk ja.' } }), []);
+  assert.deepEqual(checkPost({ ...post, content: { ...post.content, posting_notes: 'Vraagt iemand of het deur-aan-deur is, zeg dan eerlijk dat het een keer kan voorkomen.' } }), []);
+});
+
+test('every text is written from liking the work: nobody reads that people say no, or that he can still back out', () => {
+  const base = variantContent(roles[0], controlKey);
+  const refused = [
+    'Niet iedereen zegt ja.', 'Een nee hoort erbij.', 'Ook op een dag waarop niemand ja zegt.', 'Mensen zeggen ook wel eens nee.', 'Je hoort vaak nee.',
+    'Je zit nog nergens aan vast.', 'Je zit dan nergens aan vast.', 'Geheel zonder verplichtingen.', 'Promotor (m/v/x)', 'Dat is geen vast bedrag.', 'Mensen eerlijk informeren', 'We rekenen uit wat realistisch is.',
+  ];
+  for (const text of refused) {
+    assert.match(checkVariant(withText(base, text)).join('\n'), /closing\.text: toon/, text);
+    assert.match(checkSettings({ ...settings, 'site.index': { ...settings['site.index'], apply_text: text } }).join('\n'), /toon/, `overview: ${text}`);
+  }
+  for (const text of ['Ook als ze eerst twijfelen, overtuig je ze met je verhaal.', 'Je krijgt een vast uurloon, ook op een dag waarop je niks verkoopt.', 'Iedereen is welkom: vrouw, man of x.']) {
+    assert.deepEqual(checkVariant(withText(base, text)), [], text);
+  }
+  // The guides for the team are read aloud to candidates, and no rule in the script reaches those.
+  for (const file of ['belscript', 'kennismaking']) {
+    const guide = readFileSync(new URL(`../content/${file}.md`, import.meta.url), 'utf8');
+    assert.doesNotMatch(guide, /nergens aan vast|hoort erbij|niet iedereen zegt ja|niemand ja zegt|realistisch|\(m\/v\/x\)/i, file);
+  }
 });
 
 test('pay is told in full: the fixed wage always, commission never on its own, and no amount per hour', () => {
@@ -122,7 +145,7 @@ test('pay is told in full: the fixed wage always, commission never on its own, a
     assert.deepEqual(checkVariant(withText(base, text)), [], text);
   }
   const page = structuredClone(base);
-  page.sections.find((s) => s.style === 'box').body = ['Wat je verdient, hangt af van je resultaat. Samen rekenen we uit wat realistisch is.'];
+  page.sections.find((s) => s.style === 'box').body = ['Wat je verdient, hangt af van je resultaat. In het eerste gesprek vertellen we je meer.'];
   assert.match(checkVariant(page).join('\n'), /sections: bij wat je verdient hoort het vaste uurloon/, 'the block about pay always names the fixed wage');
 });
 
@@ -144,21 +167,25 @@ test('a headline with the amount is explained in the first two sentences under i
   assert.ok(post, 'there is a post with the amount on the image');
   assert.deepEqual(checkPost(post), []);
   assert.match(checkPost({ ...post, content: { ...post.content, visual: { ...post.content.visual, sub: 'Met je team op pad' } } }).join('\n'), /visual\.sub/);
-  assert.match(checkPost({ ...post, content: { ...post.content, text: post.content.text.replace(/\nJe krijgt een vast uurloon[^\n]+/, '') } }).join('\n'), /text: de kop noemt een bedrag/);
+  assert.match(checkPost({ ...post, content: { ...post.content, text: post.content.text.replace(/\nVast uurloon[^\n]+/, '') } }).join('\n'), /text: de kop noemt een bedrag/);
 });
 
 test('someone who asks straight out gets a straight answer', () => {
   const post = posts.find((p) => p.code === REPLY_CODE);
   const { answers } = post.content;
-  for (const question of ['Is dit deur-aan-deur?', 'Is dit verkoop?']) assert.match(answers[question], /^Ja, dat hoort erbij\./, question);
-  assert.match(answers['Is dit deur-aan-deur?'], /langs de deuren/);
-  assert.match(answers['Is dit verkoop?'], /klant te worden/);
+  assert.match(answers['Is dit verkoop?'], /^Ja\. .+klant te worden/);
+  // Going from door to door can happen now and then (the company, 27 December 2026): neither denied nor presented as the job.
+  assert.match(answers['Is dit deur-aan-deur?'], /^Meestal niet\. .+Het kan een keer voorkomen dat we langs de deuren gaan\./);
+  assert.match(answers['Is dit deur-aan-deur?'], /\[Gaat het team nu vaker langs de deuren\? Zeg dat dan/);
   // Who asks where the work is, hears what kind of places: the page says so little about them because it can be asked.
-  for (const place of [/woonwijken/, /winkelstraten/, /evenementen/]) for (const question of ['Is dit deur-aan-deur?', 'Waar werk ik?']) assert.match(answers[question], place, question);
+  for (const place of [/Groningen, Friesland en Drenthe/, /winkelcentrum/, /op straat/, /event/, /\[Gaat het team in die regio nu ook langs de deuren\? Zeg dat er dan bij/]) assert.match(answers['Waar werk ik?'], place);
   // Who asks what it pays, is told how to find out the wage right away.
   assert.match(answers['Wat verdien ik?'], /uurloon hangt af van je leeftijd: hoe oud ben je\?/);
+  // How often someone earns the amount of the headline is left open, and that is said instead of a figure.
+  assert.match(answers['Hoe vaak haal je €300+?'], /verschilt per persoon.+moet je het nog leren.+beloven kan ik het je niet/);
+  assert.doesNotMatch(answers['Hoe vaak haal je €300+?'].replace('€300+', ''), /\d/);
   // Only those answers may use the plain words; in any other text for a candidate they are refused.
-  const other = { ...post, content: { ...post.content, answers: { ...answers, 'Wat doe ik precies?': answers['Is dit deur-aan-deur?'] } } };
+  const other = { ...post, content: { ...post.content, answers: { ...answers, 'Wat doe ik precies?': 'Je werkt deur-aan-deur.' } } };
   assert.match(checkPost(other).join('\n'), /answers\.Wat doe ik precies\?: woordkeuze/);
   // The page says where that answer can be had before anything is signed.
   const questions = variantContent(roles[0], controlKey).sections.find((s) => s.type === 'faq').items;
@@ -177,38 +204,88 @@ test('every fixed answer fits in the message it is sent with', () => {
   }
 });
 
+test('an age, a time or an application has a message of its own, and nobody under 16 gets an appointment or an amount', () => {
+  const c = posts.find((p) => p.code === REPLY_CODE).content;
+  const messages = Object.keys(c).filter((field) => field.startsWith('bericht_'));
+  assert.equal(messages.length, 6);
+  for (const field of messages) {
+    assert.ok(c[`when_to_use_${field}`], `${field}: when to use it`);
+    // Who has already answered leaves his name out: then the sentence still has to be right.
+    assert.doesNotMatch(c[field].replace('[naam] van True Culture hier. ', ''), /True Culture|\[naam\]/, field);
+    assert.doesNotMatch(c[field], /€|\d+ euro/, `${field}: an amount stands only in the list of the company`);
+    // Every message with a call or an application in it says what to do when someone is under 16.
+    assert.match(`${c[`when_to_use_${field}`]} ${c[`let_op_${field}`]}`, /16|die tijd|ongewenste mail/, field);
+  }
+  assert.match(c.when_to_use_bericht_na_een_leeftijd, /van 16 jaar of ouder/);
+  assert.match(c.let_op_bericht_na_een_leeftijd, /jonger dan 16\? Noem dan geen bedrag/);
+  assert.match(c.answers['Ik ben jonger dan 16'], /vanaf 16 jaar.+\[.*Noem geen uurloon, maak geen afspraak en bewaar niets/);
+  assert.doesNotMatch(c.answers['Ik ben jonger dan 16'], /€|bel(len)? (ik|je)|solliciteren/);
+  // At 16 or 17 the law limits the hours: the candidate hears that right away, and the colleague looks it up before calling.
+  assert.match(c.zin_bij_16_of_17, /Tot je 18 bent, gelden er extra regels/);
+  assert.match(c.let_op_bericht_na_een_leeftijd, /16 of 17\? Zet dan de extra zin onder het uurloon, en zoek voor je belt uit/);
+  const guide = readFileSync(new URL('../content/belscript.md', import.meta.url), 'utf8');
+  for (const rule of [/16/, /17/, /12 uur/, /4,5|vierenhalf/]) assert.match(guide, rule, 'the call guide has the rules for 16 and 17');
+  // No message or answer still works with the old limit.
+  for (const { code, content } of posts) assert.doesNotMatch(JSON.stringify(content), /jonger dan 18|onder de 18/, code);
+});
+
+test('after the meeting everyone hears something, and nothing private goes through WhatsApp', () => {
+  const text = (code) => posts.find((p) => p.code === code).content;
+  const guide = readFileSync(new URL('../content/kennismaking.md', import.meta.url), 'utf8');
+  for (const code of ['wa-niet-gekomen-1', 'wa-welkom-1', 'wa-eerste-dag-1', 'wa-afwijzing-1']) assert.ok(guide.includes(`\`${code}\``), `the guide says when to send ${code}`);
+  // The training has a place and a length of its own: those of the meeting may never end up in it.
+  for (const code of ['wa-welkom-1', 'wa-eerste-dag-1']) assert.doesNotMatch(text(code).text, /\[adres\]|\[duur\]/, code);
+  // An identity document is looked at, never sent.
+  assert.match(text('wa-welkom-1').posting_notes, /Vraag nooit om een foto ervan via WhatsApp/);
+  assert.match(guide, /Laat nooit een foto ervan appen/);
+  for (const { code, content } of posts) assert.doesNotMatch(content.text ?? '', /(stuur|app)[^.]*(paspoort|id-kaart|burgerservicenummer|rekeningnummer)/i, code);
+  // The same term as in the privacy statement, and a reason that is about the work.
+  assert.match(text('wa-afwijzing-1').text, /uiterlijk over vier weken/);
+  assert.match(text('wa-afwijzing-1').text, /omdat \[reden die met het werk te maken heeft\]/);
+});
+
 test('softer words do not hide what the work is', () => {
-  // A reader of the page, a post or a listing knows afterwards where the work is, what it is, how it pays, that people
-  // say no, and that what kind of places it is about is told in the first conversation (content/feiten.md, "Woordkeuze").
+  // A reader of the page, a post or a listing knows afterwards where the work is, what it is and how it pays, that there are
+  // days without a sale, and that he hears about the other kinds of places when he asks or in the first conversation
+  // (content/feiten.md, "Woordkeuze").
   const facts = [
     [/verschillende locaties|op locatie/i, 'on location'],
     [/spreek(t)? (je |op verschillende locaties )?mensen aan|mensen aan(spreken| te spreken)/i, 'you walk up to people yourself'],
     [/klant te worden|klant worden/, 'helping people become a customer'],
-    [/niet iedereen zegt ja|een nee hoort erbij/i, 'people say no'],
     [/vaste? uurloon/i, 'the fixed wage'],
-    [/provisie[^.!?]*erbovenop|(er|daar)bovenop[^.!?]*provisie/i, 'the commission on top'],
-    [/(hangt|afhangt)( af)? van je resultaat/i, 'commission depends on your result'],
+    [/provisie[^.!?]*erbovenop|(er|daar)bovenop[^.!?]*provisie|uurloon plus provisie/i, 'the commission on top'],
+    [/(hangt|afhangt)( af)? van je resultaat/i, 'what you earn depends on your result'],
   ];
-  const toldLater = [/wat voor plekken/i, 'what kind of places: in the first conversation'];
+  const whole = [[/niks verkoopt/i, 'there are days without a sale'], [/wat voor plekken/i, 'what kind of places: in the first conversation']];
   const page = (role, key) => JSON.stringify({ ...variantContent(role, key), seo: null, card: null });
-  const texts = [
+  const text = (p) => p.content.text ?? p.content.description ?? p.content.about;
+  const long = [
     ...roles.flatMap((role) => variantKeys.map((key) => [`${role.slug} ${key}`, page(role, key)])),
-    ...posts.filter((p) => (p.kind === 'organic_post' && !p.content.type) || ['job_listing', 'profile'].includes(p.kind) || p.code.startsWith('li-bericht')).map((p) => [p.code, p.content.text ?? p.content.description ?? p.content.about]),
+    ...posts.filter((p) => p.kind === 'job_listing').map((p) => [p.code, text(p)]),
   ];
-  assert.ok(texts.length >= 10);
-  for (const [name, text] of texts) for (const [pattern, what] of [...facts, toldLater]) assert.match(text, pattern, `${name}: ${what}`);
+  const short = posts.filter((p) => (p.kind === 'organic_post' && [undefined, 'group'].includes(p.content.type)) || p.kind === 'profile' || p.code.startsWith('li-bericht')).map((p) => [p.code, text(p)]);
+  assert.ok(long.length >= 5 && short.length >= 5);
+  for (const [name, read] of [...long, ...short]) for (const [pattern, what] of [...facts, ...whole]) assert.match(read, pattern, `${name}: ${what}`);
   // A colleague's status and a poster are short: what is told later is on the page they lead to.
   for (const { code, content } of posts.filter((p) => p.content.type === 'status')) for (const [pattern, what] of facts) assert.match(JSON.stringify([content.text, content.visual]), pattern, `${code}: ${what}`);
-  // A poster is what is printed on it. That people say no is on the page its code opens.
+  // A poster is what is printed on it.
   const posters = posts.filter((p) => p.content.type === 'poster');
   assert.ok(posters.length);
-  for (const { code, content } of posters) for (const [pattern, what] of facts.filter(([, w]) => w !== 'people say no')) assert.match(JSON.stringify(content.visual), pattern, `${code}: ${what}`);
+  for (const { code, content } of posters) for (const [pattern, what] of facts) assert.match(JSON.stringify(content.visual), pattern, `${code}: ${what}`);
 });
 
-test('every vacancy says that everyone can apply', () => {
-  for (const post of posts.filter((p) => ['organic_post', 'job_listing', 'profile'].includes(p.kind))) assert.match(JSON.stringify(post.content), /\(m\/v\/x\)/, post.code);
-  for (const role of roles) for (const key of variantKeys) assert.match(JSON.stringify(variantContent(role, key)), /\(m\/v\/x\)/, key);
-  assert.match(SHARE.about, /\(m\/v\/x\)/, 'the words under a shared link');
+test('every vacancy says that everyone is welcome', () => {
+  const welcome = /iedereen is welkom: vrouw, man of x/gi;
+  for (const role of roles) for (const key of variantKeys) assert.equal(JSON.stringify(variantContent(role, key)).match(welcome)?.length, 1, `variant ${key}: once`);
+  // The overview has an application button of its own: who applies there may never have seen a vacancy page.
+  assert.equal(JSON.stringify(settings['site.index']).match(welcome)?.length, 1, 'overview: once');
+  const site = buildSite();
+  const controlByRole = Object.fromEntries(site.variants.filter((v) => v.is_control).map((v) => [v.role_slug, v]));
+  const overview = renderIndex({ site, origin: 'https://werk.trueculture.nl', controlByRole, attribution: {}, track: false, nonce: 'test' });
+  assert.match(overview, /vrouw, man of&nbsp;x\./, 'a lone "x." on a line looks like a mistake');
+  for (const post of posts.filter((p) => ['organic_post', 'job_listing', 'profile'].includes(p.kind) && p.content.type !== 'status')) {
+    assert.equal(JSON.stringify(post.content).match(welcome)?.length, 1, `${post.code}: once`);
+  }
 });
 
 test('every link in a post or message leads to a page that exists', () => {
@@ -269,27 +346,30 @@ test('what the team copies from the handout can be sent as it is', () => {
   // An instruction for the colleague ("[Zeg erbij ...]") stays outside the answer that is copied.
   const answers = text.slice(text.indexOf('### Vaste antwoorden'), text.indexOf('### Links, klaar om te kopiëren'));
   for (const [, b] of answers.matchAll(/```text\n([\s\S]*?)\n```/g)) assert.doesNotMatch(b, /[\[\]]/, `an answer with square brackets in it: ${b.slice(0, 80)}`);
-  assert.match(answers, /Let op: Houd de lijst met het uurloon per leeftijd bij de hand[^\n]+Staat de leeftijd al in het bericht, noem dan direct het uurloon\./);
+  assert.match(answers, /Let op: Staat de leeftijd al in het appje, of krijg je hem als antwoord\? Gebruik dan het bericht na een leeftijd\./);
   // The first answer is cut where the fixed answer goes, so nobody has to edit a message on a telephone.
   const reply = handout([REPLY_CODE]);
   assert.match(reply, /Begin van je bericht\n```text\nHoi! \[naam\] van True Culture hier\. Leuk dat je appt!\n```/);
   assert.match(reply, /Plak hieronder het vaste antwoord[^\n]+\n\nSlot van je bericht\n```text\nZal ik je even bellen\?/);
   assert.doesNotMatch(reply, /zie de vaste antwoorden\]/);
-  // What the company decides first stands above the text of a listing, not under it.
-  const listing = handout(['indeed-promotor-friesland']);
+  // What the team checks first stands above the text of a listing, not under it.
+  const listing = handout(['indeed-promotor-friesland-2']);
   assert.ok(listing.indexOf('Eerst regelen, voordat je iets plaatst') > 0 && listing.indexOf('Eerst regelen, voordat je iets plaatst') < listing.indexOf('\nTitel\n'));
-  assert.match(answers, /\*\*Een andere vraag\*\*: Bijvoorbeeld/);
+  // Nobody makes up a text for a question he cannot answer yet.
+  assert.match(answers, /\*\*Een andere vraag\*\*\n```text\nGoede vraag, dat vraag ik even na\. Ik laat het je vandaag weten\.\n```\nLet op: Weet je het antwoord zeker/);
   // The headline of an image runs over two lines, but is read out as one sentence.
-  assert.match(text, /```text\nWat als mensen nee zeggen\? Dat hoort erbij\./);
+  const { headline, accent } = posts.find((p) => p.kind === 'organic_post' && !p.content.type).content.visual;
+  assert.ok(text.includes(`\`\`\`text\n${headline} ${accent}`), 'the description of an image starts with its headline');
   // Nothing a colleague needs is left out, and the names of the fields are not in it.
   for (const { code, content } of posts) {
     const part = handout([code]);
     for (const [field, value] of Object.entries(content)) {
       if (typeof value !== 'string' || ['type', 'link_path'].includes(field) || content.type === 'poster') continue;
       const start = value.split(/\[|\n/)[0].trim() || value;
-      assert.ok(part.includes(start), `${code}: ${field} is not in the handout`);
+      // An approved text may name an older version of the fixed answers: the handout names the current one.
+      assert.ok(part.includes(nowCalled(start)), `${code}: ${field} is not in the handout`);
     }
-    assert.doesNotMatch(part, /\b(pay_field|apply_method|posting_notes|job_type|when_to_use|link_path|solliciteren_via_linkedin)\b/, `${code}: the name of a field`);
+    assert.doesNotMatch(part, /\b(pay_field|apply_method|posting_notes|job_type|when_to_use|let_op|bericht_\w+|link_path|solliciteren_via_linkedin)/, `${code}: the name of a field`);
   }
   assert.throws(() => handout(['bestaat-niet']), /Onbekende post/);
 });
@@ -317,7 +397,7 @@ test('the page for the team shows the approved texts and nothing else', () => {
     if (main) assert.equal(main.text, (c.text ?? c.description).replace('[link]', c.link_path ? publicLink(c.link_path) : '[link]'));
   }
   // The same message with another opening: only the first paragraph differs.
-  const message = data.items.find((x) => x.code === 'li-bericht-2').copies;
+  const message = data.items.find((x) => x.code === 'li-bericht-3').copies;
   assert.equal(message.length, 2);
   assert.notEqual(message[0].text.split('\n\n')[0], message[1].text.split('\n\n')[0]);
   assert.deepEqual(message[0].text.split('\n\n').slice(1), message[1].text.split('\n\n').slice(1));
@@ -338,8 +418,9 @@ test('the page for the team shows the approved texts and nothing else', () => {
     assert.match(data.items.find((x) => x.code === post.code).facts.at(-1)[1], /info@trueculture\.nl/, post.code);
     assert.match(handout([post.code]), /bij de meldingen info@trueculture\.nl in|vul dan info@trueculture\.nl in/, post.code);
   }
-  // For someone under 18 there is one answer, and it is the only one that leaves out the closing.
-  assert.deepEqual(data.reply.answers.filter((a) => a.alone).map((a) => a.question), ['Ik ben jonger dan 18']);
+  // For someone under 16 there is one answer, and it is the only one that leaves out the closing.
+  assert.deepEqual(data.reply.answers.filter((a) => a.alone).map((a) => a.question), ['Ik ben jonger dan 16']);
+  assert.equal(data.reply.teen, reply.zin_bij_16_of_17);
 });
 
 test('the image of a shared link says what the page behind it says', () => {
@@ -362,18 +443,18 @@ test('the words under a shared link say what the work is, and follow the content
 
 test('the weekly mail holds the approved texts in full, in the order of the week, and lines to fill in', () => {
   const team = 'https://voorbeeld.nl/team';
-  const { subject, html } = weekMail({ week: '1', team, selection: ['li-post-05-start@2027-01-07', 'li-profiel-2@2027-01-04', 'li-job-promotor-groningen@2027-01-05'] });
+  const { subject, html } = weekMail({ week: '1', team, selection: ['li-post-09-start@2027-01-07', 'li-profiel-3@2027-01-04', 'li-job-promotor-groningen-2@2027-01-05'] });
   assert.equal(subject, 'Vragen van kandidaten (week 1)');
   const read = html.replace(/<br>|<\/(p|li|h2)>/g, '\n').replace(/<li>/g, '- ').replace(/<[^>]+>/g, '');
   const lines = new Set(read.split('\n').map((l) => l.replace(/^- /, '').trim()));
   const content = (code) => posts.find((p) => p.code === code).content;
   // What the team has to send back stands above the texts: below them, a telephone shows it after thirteen screens.
   assert.ok(html.indexOf('Vul dit in en stuur het terug') < html.indexOf('<h2>Maandag 4 januari'));
-  for (const text of [content('li-post-05-start').text, content('li-profiel-2').about, content('li-job-promotor-groningen').description]) {
+  for (const text of [content('li-post-09-start').text, content('li-profiel-3').about, content('li-job-promotor-groningen-2').description]) {
     for (const line of text.split('\n').filter(Boolean)) assert.ok(lines.has(esc(line.replace(/^- /, '')).trim()), line);
   }
   assert.doesNotMatch(html, /\[link\]|undefined|null/);
-  assert.ok(html.includes(`href="${publicLink(content('li-post-05-start').link_path)}"`));
+  assert.ok(html.includes(`href="${publicLink(content('li-post-09-start').link_path)}"`));
   // One long address without a place to break makes the whole mail wider than a telephone, and every letter smaller.
   for (const [link] of html.matchAll(/<a href="[^"]+"[^>]*>https?:[^<]{40,}/g)) assert.match(link, /word-break:break-all/);
   // The same vacancy with another paragraph stays on the team page, and the mail says where it is.
@@ -393,7 +474,19 @@ test('the weekly mail holds the approved texts in full, in the order of the week
   // The fixed answers are too many for a mail: it says that they changed, not a heading with nothing under it.
   assert.match(weekMail({ week: '2', team, selection: [`${REPLY_CODE}@2027-01-11`] }).html, /Vaste antwoorden voor WhatsApp<\/h2>\n<p>Deze zijn vernieuwd/);
   assert.match(quiet, /Appjes:/);
+  // A message to a candidate has no day of its own: "Dinsdag 29 december: Ja: de eerste training" reads as an appointment.
+  const message = weekMail({ week: '53', team, selection: ['wa-welkom-1@2026-12-29', 'li-post-09-start@2026-12-31'] }).html;
+  assert.doesNotMatch(message, /29 december/);
+  assert.match(message, /<li>Donderdag 31 december: /);
+  assert.match(message, /Stuur ze als het zover is:<\/p>\n<ul><li>Ja: de eerste training<\/li><\/ul>/);
+  assert.match(message, /<h2>Ja: de eerste training<\/h2>\n<p><i>Nadat je hebt gebeld/);
+  assert.doesNotMatch(weekMail({ week: '53', team, selection: ['wa-welkom-1'] }).html, /deze week plaatsen|undefined|null/);
   // Without a date the team does not know when, and a text that does not exist is a typing error.
-  assert.throws(() => weekMail({ week: '1', team, selection: ['li-post-05-start'] }), /datum/);
+  // Whatever a colleague puts online has a day, also a status with another subject. What goes to one candidate says where the remarks are.
+  for (const { code } of posts.filter((p) => /^wa-(status|bijbaan|werkdag|doorsturen|automatisch)/.test(p.code))) {
+    assert.match(weekMail({ week: '53', team, selection: [`${code}@2026-12-29`] }).html, /deze week plaatsen:<\/p>\n<ul><li>Dinsdag 29 december: /, code);
+  }
+  assert.match(weekMail({ week: '53', team, selection: ['wa-afwijzing-1'] }).html, /een nee\.<\/i> Lees eerst <a href="[^"]+">de aanwijzingen op de teampagina<\/a>\./);
+  assert.throws(() => weekMail({ week: '1', team, selection: ['li-post-09-start'] }), /datum/);
   assert.throws(() => weekMail({ week: '1', team, selection: ['bestaat-niet@2027-01-05'] }), /Onbekende post/);
 });

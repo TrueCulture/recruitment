@@ -137,7 +137,7 @@ export const nowCalled = (text) => text.replace(/\bwa-antwoord-\d+(?!-?\w)/g, RE
 
 /** What a colleague answers under a post: as public as the post itself, so nothing here is left to improvise. */
 export const UNDER_POST =
-  'Antwoord je onder de post op een vraag, zet er dan geen link bij: de link staat al in de eerste reactie. Vraagt iemand op wat voor plekken je werkt, antwoord dan meteen en eerlijk met het vaste antwoord op "Waar werk ik?" uit ' + REPLY_CODE + '. Vraagt iemand hoe vaak je €300+ haalt, schrijf dan: "Dat kunnen we je niet beloven: het hangt af van je resultaat. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou." Vraagt iemand vanaf welke leeftijd het kan, noem dan geen grens: vraag het na in het team en kom er dezelfde dag op terug.';
+  'Antwoord je onder de post op een vraag, zet er dan geen link bij: de link staat al in de eerste reactie. Vraagt iemand op wat voor plekken je werkt, antwoord dan meteen en eerlijk met het vaste antwoord op "Waar werk ik?" uit ' + REPLY_CODE + '. Vraagt iemand waar je nog meer komt, gebruik dan het antwoord op "Waar werk ik nog meer?". Vraagt iemand hoe vaak je €300+ haalt, schrijf dan: "Dat verschilt per persoon. In het begin moet je het nog leren, later lukt het vaker. Beloven kunnen we het je niet: het hangt af van je resultaat." Vraagt iemand vanaf welke leeftijd het kan, schrijf dan: "In principe vanaf 16 jaar. Jonger mag je volgens de wet maar beperkt werken. Tot je 18 bent, gelden er extra regels, vooral voor werktijden."';
 
 /** Where the notifications of a job board go. The agent counts the applications from those mails, so without them it is blind. */
 export const JOB_MAIL = {
@@ -148,7 +148,7 @@ export const JOB_MAIL = {
 /** What a colleague counts once a week. The weekly mail and the team page ask the same, so every answer fits. The applications are
  *  a total: the agent compares it with what was recorded for that week, and only adds the difference. */
 export const WEEK_FORM = [
-  'Appjes', 'Telefoontjes', 'Sollicitaties, alles bij elkaar (formulier, WhatsApp, Indeed, LinkedIn)', 'Kennismakingen',
+  'Appjes', 'Telefoontjes', 'Sollicitaties, alles bij elkaar (formulier, WhatsApp, Indeed, LinkedIn)', 'Kennismakingen, en hoeveel mensen jullie aannamen',
   'Waar ze de vacature zagen (poster, status, Facebook-groep, via een collega, ergens anders online)',
   'Geplaatst of opgehangen, en waar', 'Vragen die nog niet op de pagina staan, met jullie antwoord',
 ];
@@ -165,7 +165,13 @@ const EXTRA_MESSAGES = {
   text_na_reactie: 'Bericht na een reactie op een post',
   opening_als_iemand_zelf_vroeg: 'Andere openingszin, als iemand zelf om informatie vroeg',
   opening_na_een_belafspraak: 'Andere eerste alinea, na een belafspraak met iemand die nog niet had gesolliciteerd',
-  bericht_na_doorgestuurde_sollicitatie: 'Ander bericht, voor wie via WhatsApp solliciteert',
+  bericht_na_een_leeftijd: 'Bericht na een leeftijd',
+  zin_bij_16_of_17: 'Extra zin onder het uurloon, als iemand 16 of 17 is',
+  bericht_bij_een_tijd: 'Bericht als iemand zegt wanneer je kunt bellen',
+  bericht_als_die_tijd_niet_lukt: 'Bericht als die tijd niet lukt',
+  bericht_na_doorgestuurde_sollicitatie: 'Bericht voor wie via WhatsApp solliciteert',
+  bericht_als_iemand_wil_solliciteren: 'Bericht als iemand wil solliciteren, maar zijn gegevens er niet bij zet',
+  bericht_sollicitatie_niet_gevonden: 'Bericht als iemand op de website solliciteerde, maar je niets vindt',
   voicemail: 'Voicemail: spreek dit in',
 };
 /** Where one of the fixed answers goes. The message is cut there: a colleague pastes three blocks, and never edits one. */
@@ -231,6 +237,7 @@ export function handout(selection = []) {
       for (const [field, label] of Object.entries(EXTRA_MESSAGES)) {
         if (c[field]) out.push(label, ...text(c[field]), '');
         if (c[`when_to_use_${field.replace('text_', '')}`]) out.push(`Wanneer: ${c[`when_to_use_${field.replace('text_', '')}`]}`, '');
+        if (c[`let_op_${field}`]) out.push(`Let op: ${c[`let_op_${field}`]}`, '');
       }
       if (c.answers) {
         out.push('### Vaste antwoorden', '');

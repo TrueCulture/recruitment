@@ -1,0 +1,181 @@
+{
+  "round": 1,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:wa-antwoord-3",
+      "content_hash": "07048f4ad0c78295ac27e4fc4fd6240a",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "De gaten die ronde 6 noemde, zijn gedicht en elk bedrag klopt. Maar op \"Ben ik te oud?\" en \"Is dit wel echt?\" ligt nu een antwoord klaar dat verkeerd valt.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "answers: Een andere vraag, en bericht_na_een_leeftijd",
+          "problem": "Nieuw is dat er bij \"Een andere vraag\" een tekst klaarstaat: \"Goede vraag, dat vraag ik even na. Ik laat het je vandaag weten.\" Twee vragen die de vacature zelf oproept, staan niet in de lijst en komen dus daar uit. (1) Marjan appt: \"ik ben 41 en wil graag weer aan het werk ... Ben ik niet te oud voor dit werk?\" Met \"dat vraag ik even na\" staat er op schrift dat haar leeftijd misschien een probleem is. Vanaf 18 telt leeftijd nooit mee, zegt het belleidraad, en de Wet gelijke behandeling op grond van leeftijd bij de arbeid verbiedt het zonder heel goede reden. De andere weg is het bericht na een leeftijd. Dat begint met \"Op jouw leeftijd is het vaste uurloon ...\": haar vraag blijft liggen en het klinkt als een ja. (2) Tess appt: \"300 euro per dag?? Is dit wel echt of is dit oplichting\". Dan bevestigt \"Goede vraag, dat vraag ik even na\" precies wat zij denkt. In versie 2 stond hier geen tekst en moest een collega zelf antwoorden, dus dit is door deze versie ontstaan.",
+          "fix": "Twee nieuwe antwoorden. Ze beginnen bewust niet met ja of nee: Tess vraagt \"of is dit oplichting\", een ander \"ik ben 52, kan dat ook?\", en dan is dat ene woord precies verkeerd. (Mijn eerste versie had die fout; hij kwam eruit bij het naspelen.) Na \"Hoe vaak haal je €300+?\" komt \"Is dit wel echt?\": \"Dit is een echte baan. We zijn een marketingbureau uit Groningen en je komt bij ons in loondienst. Je spreekt mensen aan en helpt ze om klant te worden bij een van onze opdrachtgevers. Je krijgt een vast uurloon, met provisie erbovenop. Je kunt €300+ op een dag verdienen, maar dat is geen vast bedrag: het hangt af van je resultaat.\" Na \"Ik ben jonger dan 18\" komt \"Ben ik te oud?\": \"Je bent zeker niet te oud. Het gaat erom dat je mensen durft aan te spreken en graag uitleg geeft. Je leeftijd telt alleen mee voor je uurloon. [Noemde diegene zijn leeftijd al? Stuur dan ook het bericht na een leeftijd.]\" En het bericht na een leeftijd begint met: \"Voor jou is het vaste uurloon [uurloon].\" Zo zegt de vacaturepagina het ook: \"dan vertellen we wat het voor jou is\"."
+        },
+        {
+          "severity": "minor",
+          "where": "jonger dan 18: de antwoorden over geld, en de berichten bij een tijd en een sollicitatie",
+          "problem": "De afspraak is: eerst uitzoeken, geen bedrag, geen afspraak. Op drie plekken kan het nog anders lopen. (1) \"Zegt iemand zijn leeftijd liever niet, vraag dan alleen of diegene 18 of ouder is, en noem de bedragen per leeftijd.\" Wie dat in één appje doet, noemt de bedragen voordat het antwoord er is, en als 16 en 17 in de lijst staan, ook die. (2) Noa (16) appt meteen haar naam, woonplaats, dagen en een tijd. Bij de berichten voor een sollicitatie staat niets over jonger dan 18, dus zij krijgt \"Je sollicitatie is binnen, leuk! Ik bel je binnen 24 uur.\" (3) Bij het bericht voor een tijd staat het ook niet: \"Top, dan bel ik je vandaag om 15.15 uur.\" Het belleidraad vangt dit aan de telefoon op; daarom is het geen grote bevinding.",
+          "fix": "Bij \"Wat is het uurloon?\" en \"Wat verdien ik?\" wordt de laatste zin over de leeftijd: \"Zegt iemand zijn leeftijd liever niet? Vraag dan of diegene 18 of ouder is, en noem pas na een ja de bedragen vanaf 18.\" when_to_use_bericht_bij_een_tijd wordt: \"Als iemand zegt wanneer je kunt bellen. Is diegene jonger dan 18? Stuur dan het antwoord op 'Ik ben jonger dan 18'.\" Bij let_op_bericht_na_doorgestuurde_sollicitatie, en als nieuw veld let_op_bericht_als_iemand_wil_solliciteren: \"Is iemand jonger dan 18? Stuur dan het antwoord op 'Ik ben jonger dan 18'.\" De teampagina laat die laatste twee vanzelf zien (nagekeken). Zet de zin bij een tijd niet in let_op: dan valt de kopieerknop op een telefoon buiten beeld, en daar slaat de test terecht op aan."
+        },
+        {
+          "severity": "minor",
+          "where": "uitdraai (posting_notes): een eerste appje met een tijd, een leeftijd of twee vragen",
+          "problem": "Versie 2 zei wat je doet als iemand al een tijd noemde: \"zet deze zin dan in je eerste antwoord, in plaats van het slot\". Die zin is weg. De teampagina lost het op, de uitdraai niet meer. Nagespeeld: Kim appt om 22.30 uur \"wat is het uurloon? ... je kunt me morgen na 4 uur bellen\". Wie \"Het hele bericht is voor je eerste antwoord\" volgt, stuurt 17 regels met \"Wanneer komt het uit?\" en meteen daarna \"Top, dan bel ik je vandaag om 16.15 uur.\" Wie alleen het eigen bericht pakt, stuurt één zin zonder naam en laat haar vraag liggen. Bij twee vragen in één appje (Bram: \"wat is het uurloon en moet je langs de deuren?\") staat er ook niets.",
+          "fix": "Na \"... uit het volgende bericht.\" erbij: \"Noemt iemand in zijn eerste appje al een leeftijd of een tijd? Stuur dan het begin, het antwoord op zijn vraag en dat eigen bericht, zonder het slot. Stelt iemand twee vragen? Stuur dan het antwoord op de tweede er los achteraan.\" De eerste van die twee aanwijzingen is op de teampagina niet nodig: de patch haalt hem daar weg, op dezelfde manier als de zin ervoor."
+        },
+        {
+          "severity": "minor",
+          "where": "answers: Moet ik goed Nederlands spreken?",
+          "problem": "Amira appt: \"Mijn nederlands is niet perfect, ik ben 2 jaar hier. Is dat goed?\" Het vaste antwoord begint met \"Ja, dat vragen we wel.\" Zij leest eerst ja en dan nee, juist als Nederlands haar tweede taal is. En dat een accent nooit een reden is, weet nu alleen de collega.",
+          "fix": "\"Je voert gesprekken in het Nederlands en geeft mensen uitleg. Daar heb je goed Nederlands voor nodig. Een accent is geen probleem.\" Dit past op allebei de vragen: \"moet het goed zijn?\" en \"is het erg dat het niet perfect is?\""
+        },
+        {
+          "severity": "minor",
+          "where": "answers: Heb ik ervaring nodig? en Kan het als bijbaan?",
+          "problem": "Ook deze twee beginnen met \"Nee.\" en \"Ja,\". Dat klopt alleen als iemand de vraag precies zo stelt. Op \"Kan ik ook zonder ervaring beginnen?\" krijgt hij \"Nee. Je krijgt gratis training ...\", en op \"Moet het fulltime?\" krijgt hij \"Ja, ook naast je studie ...\". De eerlijke \"Ja, dat hoort erbij.\" bij de vragen over deur-aan-deur en verkoop moet wel blijven.",
+          "fix": "\"Ervaring heb je niet nodig. Je krijgt gratis training over gesprekken voeren en over het project waar je aan werkt, en je gaat altijd met je team op pad.\" En: \"Het kan ook als bijbaan, naast je studie of een andere baan. Je kunt 1 à 2 dagen per week werken, 3 à 4 dagen of fulltime. We kijken samen wat past.\""
+        },
+        {
+          "severity": "minor",
+          "where": "berichten bij een sollicitatie",
+          "problem": "(1) Ruben solliciteerde maandag en appt woensdag dat hij niets hoorde. Staat zijn mail gewoon in het postvak, dan is er alleen \"Je sollicitatie is binnen, leuk! Ik bel je vandaag.\" Zonder sorry, terwijl we 24 uur beloven. (2) \"zo'n appje begint met 'Hoi! Ik wil graag solliciteren.'\" is ook precies wat iemand zelf typt. Versie 2 zei erbij dat de gegevens erin staan. Nu kan Femke, die nog niets stuurde, lezen dat haar sollicitatie binnen is. (3) \"Noemde diegene al een tijd? Bevestig dan die tijd.\" zegt niet welke zinnen dan weg moeten. (4) In \"Een cv is niet nodig. Dan bel ik je binnen 24 uur.\" slaat \"dan\" op het cv.",
+          "fix": "(1) let_op_bericht_sollicitatie_niet_gevonden: \"Kijk ook bij de ongewenste mail. Vind je de sollicitatie toch, maar belde er nog niemand? Bel dan meteen, en zeg eerst sorry. Is het al avond? Schrijf dan 'Dan bel ik je morgen.' Bel ook echt: diegene wacht al.\" (2) \"zo'n appje begint met 'Hoi! Ik wil graag solliciteren.' en daaronder staan de gegevens.\" (3) \"Noemde diegene al een tijd? Schrijf dan 'Ik bel je [dag] om [tijd].' in plaats van de laatste twee zinnen.\" (4) \"Leuk dat je wilt solliciteren! Dat kan gewoon hier, zonder cv: app me je naam, je woonplaats en hoeveel dagen per week je wilt werken. Dan bel ik je binnen 24 uur.\""
+        },
+        {
+          "severity": "minor",
+          "where": "answers: Een andere vraag en Ik ben jonger dan 18, en bericht_als_die_tijd_niet_lukt",
+          "problem": "\"Ik laat het je vandaag weten\" kan niet als Joyce om 21.50 uur appt. En \"Sorry, die tijd lukt me niet\" klopt niet als die tijd al voorbij is. Dan zag je het appje te laat, en dat mag er gewoon staan.",
+          "fix": "Bij de twee antwoorden als aanwijzing erbij: \"Is het al avond? Schrijf dan 'morgen' in plaats van 'vandaag'.\" Nieuw veld let_op_bericht_als_die_tijd_niet_lukt: \"Is die tijd al voorbij? Schrijf dan 'Sorry, ik zag je appje te laat.' in plaats van de eerste zin.\" De teampagina laat dat laatste veld nog niet zien: daar is een kleine wijziging voor nodig, die zit niet in de patch."
+        },
+        {
+          "severity": "minor",
+          "where": "when_to_use: alleen \"hoi\", en de herinnering",
+          "problem": "Op alleen \"hoi\" stuurt een collega nu het antwoord op \"Ik wil graag meer weten\": 27 regels op een telefoon. Het nummer is ook dat voor klanten en opdrachtgevers (dat staat in de toelichting bij wa-automatisch-1), dus het is niet zeker dat diegene werk zoekt. En \"Stuur nooit een herinnering\" spreekt wa-herinnering-1 tegen.",
+          "fix": "when_to_use: \"Als iemand appt. Alleen 'hoi'? Vraag eerst waar het over gaat. Geen vraag? Gebruik 'Ik wil graag meer weten'. Voor een leeftijd, tijd of sollicitatie is er een eigen bericht. Antwoord binnen een paar uur, vanaf het nummer van het bedrijf. Op een volgende vraag stuur je alleen het vaste antwoord.\" En in posting_notes: \"Antwoordt iemand niet meer, laat het dan daarbij.\""
+        }
+      ]
+    },
+    {
+      "item": "post:wa-niet-gekomen-1",
+      "content_hash": "8f81da1dddd7ed1f0f7d0e97b8532bd9",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: vriendelijk, zonder verwijt, één keer, en iemand mag ook gewoon nee zeggen. Twee kleine punten.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text, eerste alinea",
+          "problem": "\"Is er iets tussen gekomen?\" is voor zover ik weet één woord: tussengekomen (niet nagezocht).",
+          "fix": "\"Kwam er iets tussen?\" Korter, en zo staat het ook in de aanwijzing bij wa-herinnering-1."
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes",
+          "problem": "Er staat wat je doet als iemand niet antwoordt, maar niet als hij dat wel doet. Sem appt terug: \"Sorry verslapen!! Kan ik maandag nog komen?\" Zonder bevestiging met dag, tijd en adres gaat het makkelijk nog eens mis.",
+          "fix": "Zet vooraan: \"Noemt iemand een nieuwe dag? Bevestig die dan met wa-afspraak-1.\""
+        }
+      ]
+    },
+    {
+      "item": "post:wa-welkom-1",
+      "content_hash": "7411dd9eca138837a9626f10c5766377",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Hartelijk en zonder verzonnen beloftes, maar iemand hoort te laat welk document hij nodig heeft, en er staat niet dat dit appje een toezegging is.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "text en posting_notes: het identiteitsbewijs",
+          "problem": "De aanwijzing vraagt de collega om \"vóór de eerste werkdag\" het originele document te bekijken, maar het bericht vraagt de kandidaat niet om het mee te nemen. Dat leest hij pas in wa-eerste-dag-1, de middag ervoor. Nagespeeld: Lisa (19) leest maandag om 14.00 uur dat een rijbewijs niet genoeg is, en haar paspoort is verlopen. Dan kan zij dinsdag niet beginnen. \"Vóór de eerste werkdag\" is ook te lezen als de eerste dag op pad, dus na de training, terwijl het moet gebeuren voordat iemand begint.",
+          "fix": "Nieuwe alinea na de regel over de duur: \"Neem je paspoort, ID-kaart of verblijfsdocument mee: dat bekijken we voordat je begint. Een rijbewijs is niet genoeg. Is het verlopen, of heb je het niet? Laat het me dan nu al weten.\" De alinea daarna begint met \"Na de training ga je met je team op pad.\" En in posting_notes: \"Bekijk voordat de training begint het originele paspoort, de ID-kaart of het verblijfsdocument, ...\""
+        },
+        {
+          "severity": "major",
+          "where": "when_to_use: \"Nadat je hebt gebeld en jullie het eens zijn.\"",
+          "problem": "Met \"leuk dat je promotor wordt bij True Culture!\" is iemand op schrift aangenomen. Er staat niet waarover jullie het eens moeten zijn en niet dat dit een toezegging is, terwijl het contract volgens de aanwijzing nog moet komen. Jesse (22) appt terug: \"Top! Dan zeg ik vandaag mijn baan bij de supermarkt op.\" Blijkt daarna dat er geen plek is of dat het contract anders is, dan heeft hij een probleem en het bedrijf ook. Voor zover ik weet kan een arbeidsovereenkomst ook zonder handtekening ontstaan (niet nagekeken).",
+          "fix": "when_to_use: \"Nadat je hebt gebeld en jullie het eens zijn over de dagen, het uurloon en het contract. Met dit bericht is iemand aangenomen: stuur het pas als dat vaststaat. Bel liefst dezelfde dag of de dag na de kennismaking.\" En in het bericht zelf, in plaats van \"Heb je nog vragen, bijvoorbeeld over je contract?\": \"Je contract krijg je [dag waarop je het contract geeft]. Lees het rustig door voordat je tekent. Heb je nog vragen?\""
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes: de training",
+          "problem": "Bij \"gratis training\" is de eerste vraag of je dan betaald krijgt. Dat is bij het bedrijf uitgevraagd en hoort dus niet in het bericht, maar de collega moet het wel vertellen voordat iemand ja zegt.",
+          "fix": "Begin van posting_notes: \"Bespreek aan de telefoon de dagen, het uurloon, de training en het contract. Zeg erbij of het uurloon tijdens de training doorloopt. Geef diegene de tijd om het contract te lezen, en laat het tekenen voordat de training begint.\""
+        }
+      ]
+    },
+    {
+      "item": "post:wa-eerste-dag-1",
+      "content_hash": "db33e78639f47d5be20ebf53ae96427d",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Duidelijk: tijd, adres en naar wie je vraagt. Maar wie een verblijfsdocument heeft, leest dat hij iets anders moet meenemen.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "text, tweede alinea",
+          "problem": "\"Heb je je paspoort of ID-kaart nog niet laten zien? Neem die dan mee. Een rijbewijs is niet genoeg.\" In de aanwijzing bij wa-welkom-1 en in de leidraad staan drie documenten, hier maar twee. Samir heeft een verblijfsvergunning en antwoordt: \"Ik heb geen paspoort en geen ID-kaart ... Mag ik dan niet beginnen?\" Zo zegt de tekst de wettelijke regel verkeerd, en alleen tegen mensen die van buiten Nederland komen.",
+          "fix": "\"Heb je je paspoort, ID-kaart of verblijfsdocument nog niet laten zien? Neem dat dan mee. Een rijbewijs is niet genoeg.\""
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes",
+          "problem": "De collega die klaarstaat, is misschien een ander dan wie dit appje stuurt. Er staat niet dat hij het document moet bekijken, en niet wat hij doet als iemand het vergeet.",
+          "fix": "\"Zeg ook tegen de collega die klaarstaat wie er komt, hoe laat, en of diegene nog een paspoort, ID-kaart of verblijfsdocument moet laten zien. Bekijk dat voordat de training begint. Is het er niet, spreek dan een nieuwe dag af. Komt iemand niet, bel dan één keer.\""
+        }
+      ]
+    },
+    {
+      "item": "post:wa-afwijzing-1",
+      "content_hash": "8b56bca96f09ffc7a3383410af7ec742",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Goed dat iedereen een nee met een reden krijgt. Maar de lijst met wat nooit een reden mag zijn is niet af, en voor een gewone reden als \"geen plek op jouw dagen\" is er geen ruimte.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "posting_notes: \"... is nooit een reden\"",
+          "problem": "De lijst \"Leeftijd (van 18 of ouder), afkomst, een accent, een naam, geloof, gezondheid of de situatie thuis\" leest als volledig, maar geslacht, zwangerschap, geaardheid, politieke voorkeur en een beperking ontbreken. Die zijn net zo goed verboden (Algemene wet gelijke behandeling en de wet over handicap en chronische ziekte). Ook past \"omdat je niet goed in ons team past\" gewoon in de zin, en onze eigen tekst nodigt ertoe uit: \"We kijken samen of het werk en het team bij je passen\". Zo'n vage reden zegt niets over het werk en klinkt als iets anders. Dat laatste is mijn oordeel; ik heb er geen uitspraak bij gezocht.",
+          "fix": "\"'Je past niet in het team' is geen reden. Dit is ook nooit een reden: leeftijd (van 18 of ouder), geslacht, zwangerschap, afkomst of nationaliteit, een accent, een naam, geloof, geaardheid, politieke voorkeur, gezondheid, een beperking of de situatie thuis.\""
+        },
+        {
+          "severity": "major",
+          "where": "posting_notes: \"Noem één echte reden die met het werk te maken heeft: ...\"",
+          "problem": "Achter de dubbele punt staan drie redenen, en alle drie gaan ze over wat iemand niet kan. Is er geen plek, of kan iemand alleen op dagen waarop het team niet op pad gaat, dan moet de collega kiezen: een onware reden, of tegen de aanwijzing in. En letterlijk ingevuld wordt het hard en vaag tegelijk: \"omdat je een nee persoonlijk opneemt\". Dat is een oordeel over iemand, na één keer oefenen.",
+          "fix": "\"Noem één echte reden, en schrijf wat je zag of hoorde, niet hoe iemand is. Bijvoorbeeld: 'je het nog moeilijk vindt om mensen aan te spreken', 'het oefenen lastig werd toen ik nee zei', 'een gesprek in het Nederlands nog niet goed genoeg lukt' of 'we geen plek hebben op de dagen dat jij kunt'.\""
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes: iemand vraagt waarom",
+          "problem": "Het bericht nodigt ertoe uit (\"Wil je er meer over weten?\"), maar er staat niet wat je dan doet. Yusuf appt: \"Waarom precies? ... Komt het door mijn accent?\" Wie dan uit zijn hoofd terugappt, noemt al snel een andere reden dan in het bericht.",
+          "fix": "\"Vraagt iemand waarom? Bel dan, vertel wat je zag of hoorde, en noem geen andere reden dan in je bericht.\""
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes: gegevens bewaren",
+          "problem": "In het bericht staat dat de gegevens uiterlijk over vier weken weg zijn. Vraagt de collega in hetzelfde appje of hij ze mag bewaren, dan spreekt dat elkaar tegen. En de grens uit de privacyverklaring ontbreekt: ook met toestemming hooguit een jaar (content/feiten.md).",
+          "fix": "\"Wil je iemand later nog eens vragen? Vraag dan aan de telefoon of je de gegevens mag bewaren, hooguit een jaar. Zonder ja gaan ze binnen vier weken weg.\""
+        },
+        {
+          "severity": "minor",
+          "where": "text, derde alinea",
+          "problem": "\"Je gegevens verwijderen we uiterlijk over vier weken. Veel succes!\" De wens komt direct na het verwijderen, en dat leest kil.",
+          "fix": "\"Ik wens je veel succes met het vinden van werk dat wel bij je past. Je gegevens verwijderen we uiterlijk over vier weken.\""
+        }
+      ]
+    }
+  ],
+  "overall": "Dit vult precies de gaten waar mensen wegvielen die al bijna binnen waren, en er staat geen verzonnen belofte in de teksten zelf. Het grootste risico zit in wat een collega ermee kan doen: iemand op schrift aannemen voordat het rond is, een nee geven met een reden die niet klopt of niet mag, of een vrouw van 41 laten weten dat haar leeftijd wordt nagevraagd. De grootste winst is klein werk: twee vaste antwoorden, één alinea over het paspoort en een betere aanwijzing bij het nee. Alle voorstellen staan in tmp-criticus/voorstel.diff; met die patch slagen de inhoudsregels en alle 89 tests. De regels over identiteitsbewijs en vier weken bewaren kloppen met de bronnen in de achtergrond en met content/feiten.md; ik kon ze zelf niet openen. De wetten over gelijke behandeling noem ik uit mijn hoofd: hier was geen internet.",
+  "questions_for_company": [
+    "Wie mag er ja zeggen tegen een kandidaat, hoeveel mensen kunnen jullie nu aannemen, en op welke dagen gaan de teams op pad? Zonder dat antwoord kan een collega niet eerlijk ja of nee zeggen.",
+    "Wanneer krijgt iemand zijn contract, en wie maakt het? In het voorstel voor wa-welkom-1 staat die dag erbij.",
+    "Klopt jullie lijst met uurlonen ook vanaf 1 januari 2027? Voor zover ik weet verandert het wettelijk minimumloon elk jaar op 1 januari en 1 juli (niet nagekeken). Een collega appt die bedragen straks letterlijk door.",
+    "Krijgt iedereen vanaf 21 jaar hetzelfde uurloon? (Open sinds de eerste ronde over de woordkeuze.) Dan hoeft een collega volwassenen niet meer naar hun leeftijd te vragen.",
+    "Loopt het uurloon door tijdens de training? Is die training verplicht, dan telt ze voor zover ik weet als werktijd (artikel 7:611a van het Burgerlijk Wetboek, niet nagekeken). Laat dat nagaan voordat wa-welkom-1 in gebruik gaat.",
+    "Wat zijn jullie KvK-nummer en adres, en mogen die in het antwoord op \"Is dit wel echt?\"? Wie twijfelt, wil iets kunnen nakijken. In content/feiten.md staan ze bij wat niet bekend is.",
+    "Wat kan iemand van 16 of 17 bij jullie? Na \"Ik zoek uit wat er voor jou kan\" is er nog geen tekst voor wat je daarna stuurt."
+  ]
+}

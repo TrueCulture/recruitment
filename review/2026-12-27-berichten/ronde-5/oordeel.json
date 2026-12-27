@@ -1,0 +1,33 @@
+{
+  "round": 5,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:wa-antwoord-3",
+      "content_hash": "2c4b25b08b945f1d372037b1069f4839",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: wie vraagt waar hij nog meer komt, krijgt nu meteen een eerlijk antwoord, en ook de langste eerste reactie past met het aanbod om te bellen en te solliciteren in één telefoonscherm.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "answers: er is geen antwoord op \"Wanneer kan ik beginnen?\"",
+          "problem": "Wie dit vraagt, wil graag aan de slag. Nu komt de collega uit bij \"Een andere vraag\": \"Goede vraag, dat vraag ik even na. Ik laat het je vandaag weten.\" Ook in de andere teksten in content/ vond ik geen antwoord. Het houdt de tekst niet tegen: de aanwijzing zegt dat de collega meteen antwoordt als hij het zeker weet, en in een eerste antwoord staat het aanbod om te bellen eronder.",
+          "fix": "Neem de vraag mee bij de eerstvolgende wijziging van deze tekst, niet nu apart: \"Dat spreken we samen af. Eerst bellen we, daarna maken we kennis en dan krijg je een training. Vanaf wanneer zou je kunnen? [Weet je wanneer de volgende training is? Zet dat er dan bij.]\" De volgorde staat in content/feiten.md onder \"Solliciteren\". Hoe snel het gaat, staat er niet: dat is een vraag voor het bedrijf."
+        },
+        {
+          "severity": "minor",
+          "where": "answers: \"Moet ik goed Nederlands spreken?\" en \"Voor wie werk ik?\", samen met content/feiten.md",
+          "problem": "Twee stukjes staan niet (meer) in content/feiten.md. \"Een accent is geen probleem\" komt uit het voorstel van ronde 1. \"Met verschillende producten en diensten\" stond in een eerdere versie van dat bestand (commit 82c445b); nu staat er alleen \"op dit moment abonnementen\". Ik noem het geen blocker. Het tweede spreekt de feiten niet tegen, en het eerste is wat het team al doet: \"Let erop of jullie elkaar begrijpen, niet op een accent\" (content/kennismaking.md). Maar zonder vindplaats kan een volgende ronde ze als verzonnen schrappen, en nergens staat dat het bedrijf de zin over het accent heeft bevestigd.",
+          "fix": "Laat de tekst staan en vul content/feiten.md aan. Onder \"Algemene regels\": \"Iemand afwijzen om een accent kan discriminatie op afkomst zijn. Goed Nederlands mag het bedrijf wel vragen, omdat het werk uit gesprekken bestaat. Vraagt iemand ernaar, dan mag het antwoord zijn dat een accent geen probleem is.\" Zoek de bron erbij op: ik schrijf dit uit mijn hoofd. Onder \"Het bedrijf\": \"De opdrachtgevers hebben verschillende producten en diensten\", met de datum. Klopt dat niet meer, haal die woorden dan bij de eerstvolgende wijziging weg, ook in wa-doorsturen-2."
+        }
+      ]
+    }
+  ],
+  "overall": "De tekst kan naar het team: het grote punt van ronde 4 is opgelost, en ook \"Ben ik te oud?\" heeft nu een bron in content/feiten.md. De grootste kans is dat een eerste antwoord eindigt met twee makkelijke stappen, bellen of je gegevens appen, die zonder scrollen in beeld staan. Dat is gemeten in een nagebouwd WhatsApp-scherm van 390 bij 844. Of WhatsApp een bericht van 784 tekens zelf inkort met \"Lees meer\", kon ik zonder internet niet nagaan: stuur \"Ik wil graag meer weten\" daarom één keer naar een eigen telefoon.",
+  "questions_for_company": [
+    "Hoe snel kan iemand na de kennismaking beginnen, en hoe vaak is er een training?",
+    "Kan iemand bij jullie werken met een hoofddoek of een ander teken van zijn geloof? Deze vraag stond ook in ronde 4, en in de lijst van wat al is uitgevraagd zie ik hem niet terug.",
+    "Klopt het dat een accent geen probleem is, zolang mensen je goed verstaan?"
+  ]
+}

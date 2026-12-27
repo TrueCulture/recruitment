@@ -1,0 +1,39 @@
+{
+  "round": 1,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:wa-doorsturen-2",
+      "content_hash": "a9ed844d0d3d34a7742153839605edc0",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Persoonlijk, kort en duidelijk wat je moet doen, maar samen met \"Niet iedereen zegt ja\" verdween het enige teken dat het niet elke dag lukt: dat de provisie van je resultaat afhangt, staat er niet.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "text, tweede alinea",
+          "problem": "\"Je bent in loondienst: een vast uurloon, met provisie erbovenop\" zegt niet dat die provisie van je resultaat afhangt. Volgens content/feiten.md (\"Toon\") is dat wat altijd blijft staan. In wa-doorsturen-1 zei \"Niet iedereen zegt ja\" nog dat het niet altijd lukt; die zin is weg en er kwam niets voor terug. Wie nooit met provisie werkte, kan dit lezen als een vast extraatje, en hij hoort het van iemand die hij vertrouwt. Het beeld bij de link zegt het wel, maar dat is niet altijd te zien.",
+          "fix": "Je bent in loondienst, met een vast uurloon. Daarbovenop krijg je provisie, en die hangt af van je resultaat. Het kan als bijbaan of fulltime. Ervaring heb je niet nodig: je krijgt gratis training."
+        },
+        {
+          "severity": "minor",
+          "where": "text, laatste alinea",
+          "problem": "wa-doorsturen-1 zei: \"Op wat voor plekken we werken, hoor je in het eerste gesprek. Je mag het ook mij vragen.\" Nu staat er alleen \"bijvoorbeeld een winkelcentrum\". Dat er meer te vertellen is, leest iemand pas in een antwoord waar hij zelf om vraagt.",
+          "fix": "Vragen? App me gerust, ook als je wilt weten op wat voor plekken we nog meer werken. Het team appen of bellen kan ook: 06 42787443."
+        }
+      ]
+    },
+    {
+      "item": "post:wa-afspraak-2",
+      "content_hash": "db57d59eaea427bf097cb47af9afde96",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: hartelijk, met dag, tijd, adres en duur in één oogopslag, en \"zonder verplichtingen\" is weg zonder dat er iets ontbreekt.",
+      "findings": []
+    }
+  ],
+  "overall": "wa-afspraak-2 is goed zoals hij is. Het grootste risico zit in wa-doorsturen-2, in wat er met de nieuwe toon verdween: dat de provisie van je resultaat afhangt. De grootste kans is de eigen zin bovenaan, die er een bericht van een bekende van maakt. De voorstellen staan in tmp-criticus/voorstel.diff.",
+  "questions_for_company": [
+    "Naar wie vraagt iemand die binnenkomt voor de kennismaking? Is dat meestal een ander dan wie belde, dan hoort die naam in de bevestiging."
+  ]
+}

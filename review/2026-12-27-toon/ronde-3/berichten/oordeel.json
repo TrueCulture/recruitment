@@ -1,0 +1,24 @@
+{
+  "round": 3,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:wa-doorsturen-2",
+      "content_hash": "35b9c42f435464bc0877b76ffed33474",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd en niet veranderd sinds ronde 2: het bericht begint persoonlijk, het beeld en de link staan in het eerste scherm, en wie naar de plekken vraagt, krijgt nu wel een antwoord (wa-antwoord-3, \"Waar werk ik nog meer?\").",
+      "findings": []
+    },
+    {
+      "item": "post:wa-afspraak-2",
+      "content_hash": "db57d59eaea427bf097cb47af9afde96",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd en niet veranderd sinds ronde 2: het hele bericht past in één scherm, de dag en de tijd staan vooraan, en afzeggen of verzetten kan met één appje.",
+      "findings": []
+    }
+  ],
+  "overall": "Beide berichten mogen naar het team. Met het beeld bij de link is wa-doorsturen-2 iets langer dan één scherm: de laatste alinea, met het telefoonnummer, valt er net onder. Dat kost geen contact, want de link staat in beeld en wie een vraag heeft, appt gewoon terug. Gemeten in een nagebouwd WhatsApp-scherm van 390 bij 844, niet op een echte telefoon.",
+  "questions_for_company": []
+}

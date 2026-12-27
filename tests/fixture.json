@@ -24,10 +24,10 @@
       },
       "eyebrow": "Vacatures in Noord-Nederland",
       "h1": "€300+ per dag *als promotor*",
-      "intro": "*Je krijgt een vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.* Met je team ga je op pad naar verschillende locaties in Noord-Nederland. Je voert gesprekken en helpt mensen om klant te worden.",
+      "intro": "*Je krijgt een vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.* Met je team ga je op pad naar verschillende locaties in Noord-Nederland. Je voert gesprekken, maakt mensen enthousiast en helpt ze om klant te worden.",
       "jump": "Maakt de regio je niet uit? Solliciteer direct",
       "apply_heading": "Solliciteer direct",
-      "apply_text": "Dat duurt 2 minuten. Geef aan waar je woont en hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past. Liever eerst een vraag stellen? App of bel ons.",
+      "apply_text": "Als promotor spreek je zelf mensen aan. Op wat voor plekken dat is, hoor je in het eerste gesprek. Iedereen is welkom: vrouw, man of x. Solliciteren duurt 2 minuten: geef aan waar je woont en hoeveel dagen per week je beschikbaar bent. Liever eerst een vraag stellen? App of bel ons.",
       "cta": "Solliciteer in 2 minuten",
       "cta_note": "Geen cv nodig. We bellen je binnen 24 uur.",
       "whatsapp": "App ons",
@@ -50,23 +50,27 @@
       "friesland": "/werk/promotor-friesland",
       "drenthe": "/werk/promotor-drenthe",
       "noord-nederland": "/werk/promotor-noord-nederland",
-      "li-job-promotor-groningen": "/werk/promotor-groningen?utm_source=linkedin&utm_medium=job&utm_content=li-job-promotor-groningen",
-      "li-profiel-2": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=social&utm_content=li-profiel-2",
-      "li-post-05-start": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=social&utm_content=li-post-05-start",
-      "li-post-06-werkdag": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=social&utm_content=li-post-06-werkdag",
-      "li-post-07-nee": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=social&utm_content=li-post-07-nee",
-      "li-post-08-bijbaan": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=social&utm_content=li-post-08-bijbaan",
-      "li-bericht-2": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=bericht&utm_content=li-bericht-2",
-      "wa-antwoord-2": "/werk/promotor-noord-nederland?utm_source=whatsapp&utm_medium=bericht&utm_content=wa-antwoord-2",
-      "wa-antwoord-2-groningen": "/werk/promotor-groningen?utm_source=whatsapp&utm_medium=bericht&utm_content=wa-antwoord-2",
-      "wa-antwoord-2-friesland": "/werk/promotor-friesland?utm_source=whatsapp&utm_medium=bericht&utm_content=wa-antwoord-2",
-      "wa-antwoord-2-drenthe": "/werk/promotor-drenthe?utm_source=whatsapp&utm_medium=bericht&utm_content=wa-antwoord-2",
+      "li-job-promotor-groningen-2": "/werk/promotor-groningen?utm_source=linkedin&utm_medium=job&utm_content=li-job-promotor-groningen-2",
+      "li-profiel-3": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=social&utm_content=li-profiel-3",
+      "li-post-09-start": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=social&utm_content=li-post-09-start",
+      "li-post-10-werkdag": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=social&utm_content=li-post-10-werkdag",
+      "li-post-11-overtuigen": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=social&utm_content=li-post-11-overtuigen",
+      "li-post-12-bijbaan": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=social&utm_content=li-post-12-bijbaan",
+      "li-bericht-3": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=bericht&utm_content=li-bericht-3",
+      "wa-antwoord-3": "/werk/promotor-noord-nederland?utm_source=whatsapp&utm_medium=bericht&utm_content=wa-antwoord-3",
+      "wa-antwoord-3-groningen": "/werk/promotor-groningen?utm_source=whatsapp&utm_medium=bericht&utm_content=wa-antwoord-3",
+      "wa-antwoord-3-friesland": "/werk/promotor-friesland?utm_source=whatsapp&utm_medium=bericht&utm_content=wa-antwoord-3",
+      "wa-antwoord-3-drenthe": "/werk/promotor-drenthe?utm_source=whatsapp&utm_medium=bericht&utm_content=wa-antwoord-3",
       "wa-automatisch-1": "/werk/promotor-noord-nederland?utm_source=whatsapp&utm_medium=automatisch&utm_content=wa-automatisch-1",
-      "wa-status-1": "/werk/promotor-noord-nederland?utm_source=whatsapp&utm_medium=status&utm_content=wa-status-1",
-      "wa-status-1-instagram-story": "/werk/promotor-noord-nederland?utm_source=instagram&utm_medium=story&utm_content=wa-status-1",
-      "wa-doorsturen-1": "/werk/promotor-noord-nederland?utm_source=whatsapp&utm_medium=vrienden&utm_content=wa-doorsturen-1",
-      "fb-groep-1": "/werk/promotor-noord-nederland?utm_source=facebook&utm_medium=groep&utm_content=fb-groep-1",
-      "poster-1": "/werk/promotor-noord-nederland?utm_source=poster&utm_medium=print&utm_content=poster-1",
+      "wa-status-2": "/werk/promotor-noord-nederland?utm_source=whatsapp&utm_medium=status&utm_content=wa-status-2",
+      "wa-status-2-instagram-story": "/werk/promotor-noord-nederland?utm_source=instagram&utm_medium=story&utm_content=wa-status-2",
+      "wa-bijbaan-1": "/werk/promotor-noord-nederland?utm_source=whatsapp&utm_medium=status&utm_content=wa-bijbaan-1",
+      "wa-bijbaan-1-instagram-story": "/werk/promotor-noord-nederland?utm_source=instagram&utm_medium=story&utm_content=wa-bijbaan-1",
+      "wa-werkdag-1": "/werk/promotor-noord-nederland?utm_source=whatsapp&utm_medium=status&utm_content=wa-werkdag-1",
+      "wa-werkdag-1-instagram-story": "/werk/promotor-noord-nederland?utm_source=instagram&utm_medium=story&utm_content=wa-werkdag-1",
+      "wa-doorsturen-2": "/werk/promotor-noord-nederland?utm_source=whatsapp&utm_medium=vrienden&utm_content=wa-doorsturen-2",
+      "fb-groep-2": "/werk/promotor-noord-nederland?utm_source=facebook&utm_medium=groep&utm_content=fb-groep-2",
+      "poster-2": "/werk/promotor-noord-nederland?utm_source=poster&utm_medium=print&utm_content=poster-2",
       "deel-groningen": "/werk/promotor-groningen?utm_source=whatsapp&utm_medium=doorgestuurd&utm_content=deelknop",
       "deel-friesland": "/werk/promotor-friesland?utm_source=whatsapp&utm_medium=doorgestuurd&utm_content=deelknop",
       "deel-drenthe": "/werk/promotor-drenthe?utm_source=whatsapp&utm_medium=doorgestuurd&utm_content=deelknop",
@@ -138,9 +142,9 @@
   ],
   "variants": [
     {
-      "id": "9c5cf6e6-17d5-469f-82b2-542f366049fa",
+      "id": "35cd4d05-9e6b-4b37-882c-3708e0a35333",
       "role_slug": "promotor",
-      "key": "C",
+      "key": "E",
       "is_control": true,
       "weight": 1,
       "status": "live",
@@ -156,7 +160,7 @@
         "hero": {
           "eyebrow": "Promotor · {stad}",
           "h1": "€300+ per dag *als promotor*",
-          "intro": "*Je krijgt een vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.* Met je team ga je op pad naar verschillende locaties in {stad}. Je voert gesprekken en helpt mensen om klant te worden.",
+          "intro": "*Je krijgt een vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.* Met je team ga je op pad naar verschillende locaties in {stad}. Je voert gesprekken, maakt mensen enthousiast en helpt ze om klant te worden.",
           "cta": "Solliciteer in 2 minuten",
           "cta_note": "Geen cv nodig. We bellen je binnen 24 uur.",
           "whatsapp": "App ons",
@@ -164,12 +168,12 @@
         },
         "facts": [
           {
-            "label": "Functie",
-            "value": "Promotor (m/v/x)"
-          },
-          {
             "label": "Waar",
             "value": "Verschillende locaties in {stad}"
+          },
+          {
+            "label": "Werktijden",
+            "value": "9.00 tot 15.00 uur, weekend kan ook"
           },
           {
             "label": "Dagen per week",
@@ -192,9 +196,9 @@
             "type": "text",
             "heading": "Over de functie",
             "body": [
-              "Als promotor ga je met je team op pad naar verschillende locaties. Je spreekt mensen aan, maakt ze nieuwsgierig en vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden.",
-              "Je werkt nooit alleen en je krijgt coaching. Niet iedereen zegt ja, en dat is normaal.",
-              "We zijn een marketingbureau uit Groningen en werken in Groningen, Friesland en Drenthe. Op wat voor plekken je mensen aanspreekt en welke projecten er nu lopen, vertellen we je in het eerste telefoongesprek. Je zit dan nog nergens aan vast."
+              "Als promotor ga je met je team op pad naar verschillende locaties, bijvoorbeeld een winkelcentrum. Je spreekt mensen aan, maakt ze enthousiast voor een product of dienst van een van onze opdrachtgevers en helpt ze om klant te worden.",
+              "Vind je het leuk om mensen te overtuigen en ga je voor resultaat? Dan zit je hier goed. Je krijgt gratis training en coaching, en je werkt nooit alleen.",
+              "We zijn een marketingbureau uit Groningen. In het eerste telefoongesprek vertellen we je op wat voor plekken je nog meer komt en welke projecten er nu lopen. Iedereen is welkom: vrouw, man of x."
             ]
           },
           {
@@ -202,8 +206,8 @@
             "style": "box",
             "heading": "Wat je verdient",
             "body": [
-              "Je bent in loondienst en krijgt een vast uurloon, ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie: extra geld dat afhangt van hoeveel mensen er via jou klant worden. Haal je je doel, dan komt er een bonus bij.",
-              "Je kunt €300+ op een dag verdienen, maar dat is geen vast bedrag. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat €320. In het eerste gesprek rekenen we samen uit wat voor jou realistisch is, met je vaste uurloon en provisie.",
+              "Je bent in loondienst en krijgt een vast uurloon, met provisie erbovenop. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat bijvoorbeeld €320.",
+              "Je vaste uurloon krijg je ook op een dag waarop je niks verkoopt. Worden er via jou mensen klant, dan krijg je daar provisie voor. Haal je je doel, dan komt er een bonus bij.",
               "Je uurloon hangt af van je leeftijd. Bel of app ons, dan vertellen we wat het voor jou is."
             ]
           },
@@ -211,12 +215,12 @@
             "type": "list",
             "heading": "Wat je krijgt",
             "items": [
-              "Een baan in loondienst met een vast uurloon, als bijbaan of fulltime",
+              "Een baan in loondienst, als bijbaan of fulltime",
+              "Een vast uurloon, met provisie erbovenop",
               "Een bonus als je je doel haalt",
-              "Veel gratis training: goede gesprekken voeren en mensen overtuigen",
+              "Gratis training en coaching van ervaren collega's",
               "Een gezellig team, met bedrijfsuitjes en borrels",
-              "Coaching en tips van ervaren collega's",
-              "Kans om door te groeien naar teamleider"
+              "Doorgroeimogelijkheden"
             ]
           },
           {
@@ -224,9 +228,9 @@
             "heading": "Wat je doet",
             "items": [
               "Met je team op pad naar verschillende locaties",
-              "Mensen aanspreken en nieuwsgierig maken",
+              "Mensen aanspreken en enthousiast maken",
               "Vertellen over het aanbod van een van onze opdrachtgevers en vragen beantwoorden",
-              "Mensen eerlijk informeren en helpen om klant te worden"
+              "Mensen overtuigen en helpen om klant te worden"
             ]
           },
           {
@@ -234,9 +238,10 @@
             "heading": "Wat we vragen",
             "items": [
               "Energie, een open houding en zin om te leren",
-              "Je durft mensen aan te spreken en een nee neem je niet persoonlijk",
-              "Je vindt het leuk om met mensen in gesprek te gaan",
+              "Je durft mensen aan te spreken en vindt het leuk om ze te overtuigen",
+              "Je gaat voor resultaat",
               "Je spreekt goed Nederlands",
+              "In principe ben je 16 jaar of ouder: jonger mag je volgens de wet maar beperkt werken",
               "Geen ervaring of cv nodig"
             ]
           },
@@ -251,11 +256,11 @@
               },
               {
                 "title": "In gesprek",
-                "text": "Op locatie spreek je mensen aan en maak je een praatje. Een nee hoort erbij."
+                "text": "Je spreekt mensen aan en maakt een praatje. Je vertelt over het aanbod, maakt ze enthousiast en helpt ze om klant te worden."
               },
               {
                 "title": "Samen afsluiten",
-                "text": "Aan het eind kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?"
+                "text": "Aan het eind kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend? En natuurlijk een lekker drankje!"
               }
             ]
           },
@@ -266,19 +271,19 @@
             "items": [
               {
                 "title": "Solliciteer, app of bel",
-                "text": "Solliciteren duurt 2 minuten en kan zonder cv. Je vult je naam, telefoonnummer, e-mailadres, woonplaats en dagen per week in. Appen of bellen mag ook: noem dan je naam, je woonplaats en hoeveel dagen per week je kunt werken."
+                "text": "Solliciteren duurt 2 minuten en kan zonder cv. App of bel je ons? Noem dan je naam, je woonplaats en hoeveel dagen per week je kunt werken."
               },
               {
                 "title": "Het eerste gesprek",
-                "text": "Zodra we je gegevens hebben, bellen we je binnen 24 uur. We vertellen hoe het werk eruitziet, op wat voor plekken je komt en wat je verdient. Je kunt al je vragen stellen."
+                "text": "Zodra we je gegevens hebben, bellen we je binnen 24 uur, ook in het weekend. Je hoort hoe het werk eruitziet, op wat voor plekken je komt en wat je uurloon is."
               },
               {
                 "title": "Kennismaken",
-                "text": "We spreken af en kijken samen of het werk bij je past. Eerlijk en zonder verplichtingen."
+                "text": "We spreken af en kijken samen of het werk en het team bij je passen."
               },
               {
                 "title": "Je eerste dag",
-                "text": "Je begint met een training over gesprekken voeren en over het project waar je aan werkt. Daarna ga je met je team op pad."
+                "text": "Je begint met een training. Daarna ga je met je team op pad."
               }
             ]
           },
@@ -288,31 +293,31 @@
             "items": [
               {
                 "q": "Heb ik ervaring nodig?",
-                "a": "Nee. Je krijgt een gratis training over gesprekken voeren en over het project waar je aan werkt. Onderweg krijg je tips van ervaren collega's. Wat je wel nodig hebt: energie, een open houding en zin om te leren."
+                "a": "Nee. Je krijgt gratis training over gesprekken voeren en over het project waar je aan werkt. Wat je wel nodig hebt: energie, een open houding en zin om te leren."
               },
               {
-                "q": "Wat voor werk is het?",
-                "a": "Je gaat op pad en spreekt mensen aan. Je vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden. Het werk is op locatie, niet online. Hoe dat precies gaat, vertellen we je in het eerste gesprek."
+                "q": "Hoe word ik hier goed in?",
+                "a": "Je krijgt gratis training en coaching van ervaren collega's. Je leert hoe je mensen enthousiast maakt en overtuigt, ook als ze eerst twijfelen. En je team houdt je scherp en gemotiveerd."
               },
               {
                 "q": "Waar ga ik werken?",
-                "a": "Op verschillende locaties in {stad}, altijd met je team. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je aan de slag gaat en waar je team verzamelt, vertellen we je in het eerste gesprek, aan de telefoon. Wil je het nu al weten? App of bel ons."
+                "a": "Op verschillende locaties in {stad}, bijvoorbeeld in een winkelcentrum, en altijd met je team. Het is dus geen online marketing. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je nog meer komt en waar je team verzamelt, vertellen we je in het eerste gesprek. Wil je het nu al weten? App of bel ons."
               },
               {
-                "q": "Verdien ik elke dag hetzelfde?",
-                "a": "Nee. Je vaste uurloon krijg je ook op een dag waarop niemand ja zegt, maar je provisie hangt af van je resultaat. €300+ per dag is dus geen vast bedrag. Wil je weten wat voor jou realistisch is? App of bel ons, dan rekenen we het samen uit."
-              },
-              {
-                "q": "Krijg ik een vast uurloon?",
-                "a": "Ja. Je bent in loondienst en krijgt een vast uurloon, ook op een dag waarop niemand ja zegt. Daarbovenop kun je provisie en een bonus krijgen: die hangen af van je resultaat. Hoe hoog je uurloon is, hangt af van je leeftijd: bel of app ons, dan vertellen we wat het voor jou is."
-              },
-              {
-                "q": "Wat als mensen nee zeggen?",
-                "a": "Dat hoort erbij. Je leert om een nee niet persoonlijk op te vatten en je team houdt je scherp en gemotiveerd."
+                "q": "Op welke dagen en tijden werk ik?",
+                "a": "In principe kun je elke dag werken, dus ook in het weekend, van 9.00 tot 15.00 uur. Avonddiensten zijn eventueel ook mogelijk. Laat ons weten hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past."
               },
               {
                 "q": "Kan ik dit als bijbaan doen?",
-                "a": "Ja, ook naast je studie of een andere baan. Laat ons weten hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past."
+                "a": "Ja, ook naast je studie of een andere baan. Het kan vanaf 1 à 2 dagen per week."
+              },
+              {
+                "q": "Verdien ik elke dag hetzelfde?",
+                "a": "Nee. Je vaste uurloon krijg je ook op een dag waarop je niks verkoopt. Je provisie hangt af van je resultaat, dus de ene dag verdien je meer dan de andere. Wil je weten wat jouw uurloon is? App of bel ons."
+              },
+              {
+                "q": "Hoe oud moet ik zijn?",
+                "a": "In principe kun je vanaf 16 jaar bij ons beginnen. Jonger mag je volgens de wet maar beperkt werken. Tot je 18 bent, gelden er extra regels, vooral voor werktijden. Wat er voor jou kan, vertellen we je in het eerste gesprek."
               },
               {
                 "q": "Voor welke opdrachtgevers werk ik?",
@@ -320,10 +325,10 @@
               },
               {
                 "q": "Hoe snel hoor ik iets?",
-                "a": "Zodra we je gegevens hebben, bellen we je binnen 24 uur. Dat geldt ook als je ze appt: je naam, je woonplaats en hoeveel dagen per week je kunt werken."
+                "a": "Zodra we je gegevens hebben, bellen we je binnen 24 uur, ook in het weekend. Dat geldt ook als je ze appt: je naam, je woonplaats en hoeveel dagen per week je kunt werken."
               }
             ],
-            "note": "Staat je vraag er niet tussen, bijvoorbeeld over werktijden of wanneer je wordt uitbetaald? App of bel ons, of stel hem in het eerste gesprek. Je zit nergens aan vast."
+            "note": "Staat je vraag er niet tussen, bijvoorbeeld over vervoer of wanneer je wordt uitbetaald? App of bel ons, of stel hem in het eerste gesprek."
           }
         ],
         "closing": {
@@ -333,9 +338,9 @@
       }
     },
     {
-      "id": "74f43546-7f8a-4ec3-8fe7-0bee21958164",
+      "id": "f57abdc4-4b67-4da0-8c5b-3caed48dd79b",
       "role_slug": "promotor",
-      "key": "D",
+      "key": "F",
       "is_control": false,
       "weight": 1,
       "status": "live",
@@ -351,7 +356,7 @@
         "hero": {
           "eyebrow": "Promotor · {stad}",
           "h1": "€300+ per dag *als promotor*",
-          "intro": "*Je krijgt een vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.* Met je team ga je op pad naar verschillende locaties in {stad}. Je voert gesprekken en helpt mensen om klant te worden.",
+          "intro": "*Je krijgt een vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.* Met je team ga je op pad naar verschillende locaties in {stad}. Je voert gesprekken, maakt mensen enthousiast en helpt ze om klant te worden.",
           "cta": "Solliciteer in 2 minuten",
           "cta_note": "Je bericht staat al klaar. Geen cv nodig.",
           "whatsapp": "Stuur ons een appje",
@@ -359,12 +364,12 @@
         },
         "facts": [
           {
-            "label": "Functie",
-            "value": "Promotor (m/v/x)"
-          },
-          {
             "label": "Waar",
             "value": "Verschillende locaties in {stad}"
+          },
+          {
+            "label": "Werktijden",
+            "value": "9.00 tot 15.00 uur, weekend kan ook"
           },
           {
             "label": "Dagen per week",
@@ -387,9 +392,9 @@
             "type": "text",
             "heading": "Over de functie",
             "body": [
-              "Als promotor ga je met je team op pad naar verschillende locaties. Je spreekt mensen aan, maakt ze nieuwsgierig en vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden.",
-              "Je werkt nooit alleen en je krijgt coaching. Niet iedereen zegt ja, en dat is normaal.",
-              "We zijn een marketingbureau uit Groningen en werken in Groningen, Friesland en Drenthe. Op wat voor plekken je mensen aanspreekt en welke projecten er nu lopen, vertellen we je in het eerste telefoongesprek. Je zit dan nog nergens aan vast."
+              "Als promotor ga je met je team op pad naar verschillende locaties, bijvoorbeeld een winkelcentrum. Je spreekt mensen aan, maakt ze enthousiast voor een product of dienst van een van onze opdrachtgevers en helpt ze om klant te worden.",
+              "Vind je het leuk om mensen te overtuigen en ga je voor resultaat? Dan zit je hier goed. Je krijgt gratis training en coaching, en je werkt nooit alleen.",
+              "We zijn een marketingbureau uit Groningen. In het eerste telefoongesprek vertellen we je op wat voor plekken je nog meer komt en welke projecten er nu lopen. Iedereen is welkom: vrouw, man of x."
             ]
           },
           {
@@ -397,8 +402,8 @@
             "style": "box",
             "heading": "Wat je verdient",
             "body": [
-              "Je bent in loondienst en krijgt een vast uurloon, ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie: extra geld dat afhangt van hoeveel mensen er via jou klant worden. Haal je je doel, dan komt er een bonus bij.",
-              "Je kunt €300+ op een dag verdienen, maar dat is geen vast bedrag. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat €320. In het eerste gesprek rekenen we samen uit wat voor jou realistisch is, met je vaste uurloon en provisie.",
+              "Je bent in loondienst en krijgt een vast uurloon, met provisie erbovenop. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat bijvoorbeeld €320.",
+              "Je vaste uurloon krijg je ook op een dag waarop je niks verkoopt. Worden er via jou mensen klant, dan krijg je daar provisie voor. Haal je je doel, dan komt er een bonus bij.",
               "Je uurloon hangt af van je leeftijd. Bel of app ons, dan vertellen we wat het voor jou is."
             ]
           },
@@ -406,12 +411,12 @@
             "type": "list",
             "heading": "Wat je krijgt",
             "items": [
-              "Een baan in loondienst met een vast uurloon, als bijbaan of fulltime",
+              "Een baan in loondienst, als bijbaan of fulltime",
+              "Een vast uurloon, met provisie erbovenop",
               "Een bonus als je je doel haalt",
-              "Veel gratis training: goede gesprekken voeren en mensen overtuigen",
+              "Gratis training en coaching van ervaren collega's",
               "Een gezellig team, met bedrijfsuitjes en borrels",
-              "Coaching en tips van ervaren collega's",
-              "Kans om door te groeien naar teamleider"
+              "Doorgroeimogelijkheden"
             ]
           },
           {
@@ -419,9 +424,9 @@
             "heading": "Wat je doet",
             "items": [
               "Met je team op pad naar verschillende locaties",
-              "Mensen aanspreken en nieuwsgierig maken",
+              "Mensen aanspreken en enthousiast maken",
               "Vertellen over het aanbod van een van onze opdrachtgevers en vragen beantwoorden",
-              "Mensen eerlijk informeren en helpen om klant te worden"
+              "Mensen overtuigen en helpen om klant te worden"
             ]
           },
           {
@@ -429,9 +434,10 @@
             "heading": "Wat we vragen",
             "items": [
               "Energie, een open houding en zin om te leren",
-              "Je durft mensen aan te spreken en een nee neem je niet persoonlijk",
-              "Je vindt het leuk om met mensen in gesprek te gaan",
+              "Je durft mensen aan te spreken en vindt het leuk om ze te overtuigen",
+              "Je gaat voor resultaat",
               "Je spreekt goed Nederlands",
+              "In principe ben je 16 jaar of ouder: jonger mag je volgens de wet maar beperkt werken",
               "Geen ervaring of cv nodig"
             ]
           },
@@ -446,11 +452,11 @@
               },
               {
                 "title": "In gesprek",
-                "text": "Op locatie spreek je mensen aan en maak je een praatje. Een nee hoort erbij."
+                "text": "Je spreekt mensen aan en maakt een praatje. Je vertelt over het aanbod, maakt ze enthousiast en helpt ze om klant te worden."
               },
               {
                 "title": "Samen afsluiten",
-                "text": "Aan het eind kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?"
+                "text": "Aan het eind kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend? En natuurlijk een lekker drankje!"
               }
             ]
           },
@@ -461,19 +467,19 @@
             "items": [
               {
                 "title": "Solliciteer, app of bel",
-                "text": "Solliciteren duurt 2 minuten en kan zonder cv. Je vult je naam, telefoonnummer, e-mailadres, woonplaats en dagen per week in. Appen of bellen mag ook: noem dan je naam, je woonplaats en hoeveel dagen per week je kunt werken."
+                "text": "Solliciteren duurt 2 minuten en kan zonder cv. App of bel je ons? Noem dan je naam, je woonplaats en hoeveel dagen per week je kunt werken."
               },
               {
                 "title": "Het eerste gesprek",
-                "text": "Zodra we je gegevens hebben, bellen we je binnen 24 uur. We vertellen hoe het werk eruitziet, op wat voor plekken je komt en wat je verdient. Je kunt al je vragen stellen."
+                "text": "Zodra we je gegevens hebben, bellen we je binnen 24 uur, ook in het weekend. Je hoort hoe het werk eruitziet, op wat voor plekken je komt en wat je uurloon is."
               },
               {
                 "title": "Kennismaken",
-                "text": "We spreken af en kijken samen of het werk bij je past. Eerlijk en zonder verplichtingen."
+                "text": "We spreken af en kijken samen of het werk en het team bij je passen."
               },
               {
                 "title": "Je eerste dag",
-                "text": "Je begint met een training over gesprekken voeren en over het project waar je aan werkt. Daarna ga je met je team op pad."
+                "text": "Je begint met een training. Daarna ga je met je team op pad."
               }
             ]
           },
@@ -483,31 +489,31 @@
             "items": [
               {
                 "q": "Heb ik ervaring nodig?",
-                "a": "Nee. Je krijgt een gratis training over gesprekken voeren en over het project waar je aan werkt. Onderweg krijg je tips van ervaren collega's. Wat je wel nodig hebt: energie, een open houding en zin om te leren."
+                "a": "Nee. Je krijgt gratis training over gesprekken voeren en over het project waar je aan werkt. Wat je wel nodig hebt: energie, een open houding en zin om te leren."
               },
               {
-                "q": "Wat voor werk is het?",
-                "a": "Je gaat op pad en spreekt mensen aan. Je vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden. Het werk is op locatie, niet online. Hoe dat precies gaat, vertellen we je in het eerste gesprek."
+                "q": "Hoe word ik hier goed in?",
+                "a": "Je krijgt gratis training en coaching van ervaren collega's. Je leert hoe je mensen enthousiast maakt en overtuigt, ook als ze eerst twijfelen. En je team houdt je scherp en gemotiveerd."
               },
               {
                 "q": "Waar ga ik werken?",
-                "a": "Op verschillende locaties in {stad}, altijd met je team. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je aan de slag gaat en waar je team verzamelt, vertellen we je in het eerste gesprek, aan de telefoon. Wil je het nu al weten? App of bel ons."
+                "a": "Op verschillende locaties in {stad}, bijvoorbeeld in een winkelcentrum, en altijd met je team. Het is dus geen online marketing. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je nog meer komt en waar je team verzamelt, vertellen we je in het eerste gesprek. Wil je het nu al weten? App of bel ons."
               },
               {
-                "q": "Verdien ik elke dag hetzelfde?",
-                "a": "Nee. Je vaste uurloon krijg je ook op een dag waarop niemand ja zegt, maar je provisie hangt af van je resultaat. €300+ per dag is dus geen vast bedrag. Wil je weten wat voor jou realistisch is? App of bel ons, dan rekenen we het samen uit."
-              },
-              {
-                "q": "Krijg ik een vast uurloon?",
-                "a": "Ja. Je bent in loondienst en krijgt een vast uurloon, ook op een dag waarop niemand ja zegt. Daarbovenop kun je provisie en een bonus krijgen: die hangen af van je resultaat. Hoe hoog je uurloon is, hangt af van je leeftijd: bel of app ons, dan vertellen we wat het voor jou is."
-              },
-              {
-                "q": "Wat als mensen nee zeggen?",
-                "a": "Dat hoort erbij. Je leert om een nee niet persoonlijk op te vatten en je team houdt je scherp en gemotiveerd."
+                "q": "Op welke dagen en tijden werk ik?",
+                "a": "In principe kun je elke dag werken, dus ook in het weekend, van 9.00 tot 15.00 uur. Avonddiensten zijn eventueel ook mogelijk. Laat ons weten hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past."
               },
               {
                 "q": "Kan ik dit als bijbaan doen?",
-                "a": "Ja, ook naast je studie of een andere baan. Laat ons weten hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past."
+                "a": "Ja, ook naast je studie of een andere baan. Het kan vanaf 1 à 2 dagen per week."
+              },
+              {
+                "q": "Verdien ik elke dag hetzelfde?",
+                "a": "Nee. Je vaste uurloon krijg je ook op een dag waarop je niks verkoopt. Je provisie hangt af van je resultaat, dus de ene dag verdien je meer dan de andere. Wil je weten wat jouw uurloon is? App of bel ons."
+              },
+              {
+                "q": "Hoe oud moet ik zijn?",
+                "a": "In principe kun je vanaf 16 jaar bij ons beginnen. Jonger mag je volgens de wet maar beperkt werken. Tot je 18 bent, gelden er extra regels, vooral voor werktijden. Wat er voor jou kan, vertellen we je in het eerste gesprek."
               },
               {
                 "q": "Voor welke opdrachtgevers werk ik?",
@@ -515,10 +521,10 @@
               },
               {
                 "q": "Hoe snel hoor ik iets?",
-                "a": "Zodra we je gegevens hebben, bellen we je binnen 24 uur. Dat geldt ook als je ze appt: je naam, je woonplaats en hoeveel dagen per week je kunt werken."
+                "a": "Zodra we je gegevens hebben, bellen we je binnen 24 uur, ook in het weekend. Dat geldt ook als je ze appt: je naam, je woonplaats en hoeveel dagen per week je kunt werken."
               }
             ],
-            "note": "Staat je vraag er niet tussen, bijvoorbeeld over werktijden of wanneer je wordt uitbetaald? App of bel ons, of stel hem in het eerste gesprek. Je zit nergens aan vast."
+            "note": "Staat je vraag er niet tussen, bijvoorbeeld over vervoer of wanneer je wordt uitbetaald? App of bel ons, of stel hem in het eerste gesprek."
           }
         ],
         "closing": {

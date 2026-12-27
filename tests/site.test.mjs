@@ -262,8 +262,8 @@ test('the page describes one vacancy in one city to search engines', async () =>
   assert.equal(job.baseSalary, undefined, 'no pay amount is published, so none is stated');
   // What search engines read must be on the page too.
   const control = variantOf('A').content;
-  const sentences = [...control.sections.filter((s) => s.type === 'list').map((s) => s.items[0]), control.facts.find((f) => /verdien/i.test(f.label)).value];
-  assert.ok(sentences.length >= 3);
+  const sentences = [...control.sections.filter((s) => s.type === 'list').map((s) => s.items[0]), ...control.facts.map((f) => f.value)];
+  assert.ok(sentences.length >= 5);
   for (const sentence of sentences) {
     assert.ok(job.description.includes(sentence) && html.replace(/<script.+?<\/script>/gs, '').includes(sentence), sentence);
   }

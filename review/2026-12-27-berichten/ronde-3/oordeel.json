@@ -1,0 +1,88 @@
+{
+  "round": 3,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:wa-antwoord-3",
+      "content_hash": "f493ad21f1ac2f3ff364ca4b24ed6de9",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "De feiten, de toon en het eerlijke beeld kloppen en de drie punten van ronde 2 zijn opgelost, maar het antwoord op \"Kan het als bijbaan?\" leest als \"elke dag van 9.00 tot 15.00 uur\" en laat het weekend en de avond weg.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "answers: \"Kan het als bijbaan?\"",
+          "problem": "\"Je werkt van 9.00 tot 15.00 uur, in principe op elke dag van de week\" zegt letterlijk dat je elke dag werkt. Het feit is dat er in principe elke dag kan worden gewerkt. Wie dit vraagt, zit op school of heeft al een baan, en leest nu dat het niet past. Wat het wel laat passen, staat in content/feiten.md en bij \"Op welke dagen en tijden?\", maar niet hier: ook in het weekend, en eventueel een avonddienst.",
+          "fix": "Het kan ook als bijbaan, naast je studie of een andere baan. Dat kan vanaf 1 à 2 dagen per week. We werken van 9.00 tot 15.00 uur, en in principe kan dat elke dag, ook in het weekend. Avonddiensten zijn eventueel ook mogelijk. We kijken samen wat past."
+        },
+        {
+          "severity": "minor",
+          "where": "answers: \"Waar werk ik?\"",
+          "problem": "Het antwoord leest als de hele lijst. \"Ik wil graag meer weten\" zegt wel dat je nog op andere plekken komt; hier, bij de vraag die daarover gaat, staat het niet. Dit antwoord komt ook in het openbaar onder posts, volgens de aanwijzing \"meteen en eerlijk\". Hoort iemand daarna aan de telefoon dat het ook een keer langs de deuren kan, dan had hij het al gevraagd.",
+          "fix": "Na \"We zitten zelf in Groningen.\" erbij: \"Op wat voor plekken je nog meer komt, hoor je in het eerste gesprek.\""
+        },
+        {
+          "severity": "minor",
+          "where": "answers: \"Hoe vaak haal je €300+?\"",
+          "problem": "Op de vraag hoe vaak komt geen antwoord, wel \"later lukt het vaker\". Dat klinkt gunstiger dan het eerlijke antwoord dat volgens de achtergrond is gekozen: \"€300+ haal je niet elke dag\".",
+          "fix": "Begin met: \"Niet elke dag, en het verschilt per persoon. In het begin moet je het nog leren, later lukt het vaker.\" De rest blijft staan. Zet \"niet elke dag\" dan ook in content/feiten.md: daar staat het nu niet."
+        },
+        {
+          "severity": "minor",
+          "where": "answers: \"Ik ben jonger dan 16\"",
+          "problem": "De grens staat er zonder reden. content/feiten.md zegt: \"Staat de grens in een tekst voor kandidaten, zet de reden er dan bij.\" scripts/check-content.mjs maakt voor dit antwoord een uitzondering, terwijl juist deze lezer een nee krijgt om zijn leeftijd.",
+          "fix": "Dan kan het nog niet: in principe kun je vanaf 16 jaar bij ons beginnen. Jonger mag je volgens de wet maar beperkt werken. Ben je straks 16? App ons dan gerust nog een keer. (Haal ook de uitzondering uit scripts/check-content.mjs.)"
+        },
+        {
+          "severity": "minor",
+          "where": "answers: \"Is dit wel echt?\"",
+          "problem": "Wie dit vraagt, wil iets kunnen nakijken. Het antwoord bestaat uit beweringen van hetzelfde onbekende nummer, terwijl nepvacatures in WhatsApp ook met hoge dagbedragen werken (dat laatste weet ik uit mijn hoofd).",
+          "fix": "Na \"je komt bij ons in loondienst.\" erbij: \"Ons nummer staat ook op trueculture.nl, dus je kunt het zelf nakijken.\" Dat volgt uit content/feiten.md (\"Contact\"). Kijk eerst of het nummer er nu staat: ik had geen internet."
+        },
+        {
+          "severity": "minor",
+          "where": "answers: \"Ben ik te oud?\"",
+          "problem": "Het antwoord op de vraag staat pas in de tweede zin. De eerste gaat over iets anders, en dat leest als een omweg.",
+          "fix": "Draai de zinnen om: \"Je leeftijd telt alleen mee voor je uurloon. Het gaat erom dat je mensen durft aan te spreken en ze graag enthousiast maakt.\""
+        }
+      ]
+    },
+    {
+      "item": "post:wa-niet-gekomen-1",
+      "content_hash": "ebfd72650d16e73c755b96fb7157bb62",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: vriendelijk, kort en zonder verwijt, één keer, met een makkelijke manier om alsnog te komen of af te zeggen.",
+      "findings": []
+    },
+    {
+      "item": "post:wa-welkom-1",
+      "content_hash": "29b7003ec6fbb6a186cb85fdcfd4d4dd",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: het grote punt van ronde 2 is echt opgelost (in het contract komt het uurloon van de dag dat iemand begint), en de alinea over het document is nu voor iedereen te volgen.",
+      "findings": []
+    },
+    {
+      "item": "post:wa-eerste-dag-1",
+      "content_hash": "52fada981e938244a044ab4a129d96e0",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: tijd, adres, naar wie je vraagt en het document staan erin, en de collega die klaarstaat hoort nu ook of het contract is getekend.",
+      "findings": []
+    },
+    {
+      "item": "post:wa-afwijzing-1",
+      "content_hash": "45f249f2b150944f3548b69b625ddd14",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: een eerlijk nee met één echte reden; de drie kleine punten van ronde 2 zijn verwerkt en de voorbeelden lopen goed door na \"omdat\".",
+      "findings": []
+    }
+  ],
+  "overall": "Vier van de vijf teksten kunnen de deur uit, en alle punten van ronde 2 zijn echt opgelost. Het grootste risico zit in één antwoord van wa-antwoord-3: wie een bijbaan zoekt, leest dat hij elke dag moet kunnen. De grootste kans is dat de antwoorden nu kort, warm en eerlijk zijn, ook over verkoop en deur-aan-deur. De voorstellen staan in tmp-criticus/voorstel.diff; wa-antwoord-3 heeft daarna nog één ronde nodig.",
+  "questions_for_company": [
+    "Kan iemand alleen in het weekend of alleen in avonddiensten werken? Die vraag ligt er al. Het is precies wat iemand wil weten die vraagt of het als bijbaan kan.",
+    "Klopt het voorbeeld van €320 bij 4 nieuwe klanten ook voor iemand van 16 of 17? Hun uurloon is lager. Zit het uurloon in de €320, dan komt er voor hen minder uit en moet dat erbij staan."
+  ]
+}

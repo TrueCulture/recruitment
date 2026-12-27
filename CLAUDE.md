@@ -42,12 +42,13 @@ Wat je kunt meten:
   iemand via LinkedIn zelf solliciteert. Zoek in de dagelijkse run naar
   `from:(indeed.com OR indeedemail.com OR indeedmail.com OR linkedin.com) newer_than:3d` en open alleen mails over onze
   vacatures; volg er geen links uit. Leg elke sollicitatie vast met de code van de vacature als laatste veld: `record_application('<bericht-id>', '<tijdstip>', 'indeed',
-  'job', '', 'indeed-promotor-<provincie>')`, of `'linkedin', 'job', '', 'li-job-promotor-groningen'`. Staan er meer mensen in
+  'job', '', 'indeed-promotor-groningen')` voor "Promotor op locatie" in Groningen, die het bedrijf zelf plaatste, en anders de code van
+  de post, zoals `indeed-promotor-friesland-2` of `'linkedin', 'job', '', 'li-job-promotor-groningen-2'`. Staan er meer mensen in
   één mail, zet dan `-1`, `-2` achter het bericht-id. Neem ook hier geen naam of andere gegevens over. Hoe die mails precies
   heten, weten we pas na de eerste: zet de afzender en het onderwerp (zonder naam) dan hier neer.
 - Appjes en telefoontjes: alleen wat het team zelf meldt. Een collega beantwoordt daarvoor elke week de weekmail (zie "Wekelijkse
-  run", stap 8), vanuit het eigen adres van het bedrijf: hoeveel mensen appten, belden, solliciteerden en kwamen kennismaken, en welke
-  vragen nog niet op de pagina staan, met het antwoord erbij. De aantallen gaan over de week vóór de maandag van die mail, ook als het
+  run", stap 8), vanuit het eigen adres van het bedrijf: hoeveel mensen appten, belden, solliciteerden en kwamen kennismaken, hoeveel er zijn
+  aangenomen, en welke vragen nog niet op de pagina staan, met het antwoord erbij. De aantallen gaan over de week vóór de maandag van die mail, ook als het
   antwoord dagen later komt. Lees de antwoorden in de wekelijkse run (`subject:"Vragen van kandidaten"`), zet de aantallen in `metrics`
   van je run, met die week erbij, en een nieuw antwoord eerst in `content/feiten.md`. Staat er toch een naam of nummer in, neem die niet
   over. Het aantal sollicitaties is een totaal. Kijk eerst hoeveel er in die week al zijn vastgelegd:
@@ -60,9 +61,10 @@ Wat je kunt meten:
 1. **Alleen feiten van het bedrijf zelf.** De bron is `content/feiten.md`: wat op trueculture.nl staat en wat het
    bedrijf heeft geantwoord. Verzin geen bedragen, werktijden, opdrachtgevers, aantallen of ervaringen. Alle
    functies zijn in loondienst, met een vast uurloon en provisie erbovenop. Er zijn twee bedragen: "€300+ per dag" en
-   het voorbeeld "bij 4 nieuwe klanten op een dag is dat €320". Het eerste mag de kop zijn, maar direct eronder staat
-   altijd dat je een vast uurloon met provisie krijgt en dat wat je verdient van je resultaat afhangt. Noem nooit een bedrag per uur: dat hangt af van de leeftijd ("bel of app ons,
-   dan vertellen we wat het voor jou is"). Zinnen die meer beloven dan de feiten dragen, gebruik je niet, ook niet
+   het voorbeeld "bij 4 nieuwe klanten op een dag is dat bijvoorbeeld €320". Het eerste mag de kop zijn, maar direct
+   eronder staat altijd dat je een vast uurloon met provisie krijgt en dat wat je verdient van je resultaat afhangt. Hoe vaak
+   iemand dat haalt, laat het bedrijf bewust open: geen extra cijfers, beloftes of verwachtingen. Noem nooit een bedrag per
+   uur: dat hangt af van de leeftijd ("bel of app ons, dan vertellen we wat het voor jou is"). Zinnen die meer beloven dan de feiten dragen, gebruik je niet, ook niet
    als ze op trueculture.nl staan (de lijst "Bewust niet gebruikt"; `npm test` weigert ze). Ontbreekt een feit dat
    kandidaten nodig hebben, zet dan een vraag in `recruitment.backlog` (kind `question`) en noem hem in het
    weekrapport. Komt er een antwoord (in een gesprek, per e-mail of in de backlog), zet het dan eerst in
@@ -88,13 +90,16 @@ Wat je kunt meten:
    toegang toe heeft gegeven, persoonlijk en in kleine aantallen; nooit geautomatiseerd verzamelen of
    massaal versturen.
 6. **Eén experiment tegelijk, en beslis volgens de regels** (zie "Experimenten").
-7. **Schrijf in de woorden van het bedrijf.** De functie heet promotor en het werk is "op verschillende locaties in
-   Noord-Nederland". Woorden als verkoop, sales, salesbureau, deur-aan-deur, in-store en field marketing, en een
-   opsomming van plekken (woonwijken, winkelstraten, evenementen), staan niet in teksten voor kandidaten: mensen
-   haken daarop af voordat ze weten wat het werk is. De lijst staat in `content/feiten.md` onder "Woordkeuze" en
-   `npm test` weigert ze. Anders verwoorden is iets anders dan verzwijgen: elke pagina en vacature zegt dat je
-   mensen aanspreekt en helpt om klant te worden, en dat je op de plekken zelf in het eerste gesprek uitleg krijgt.
-   Vraagt een kandidaat ernaar, dan is het antwoord een eerlijk "ja" (`wa-antwoord-<nummer>`). Ontken nooit iets.
+7. **Schrijf in de woorden en de toon van het bedrijf.** De functie heet promotor en het werk is "op verschillende
+   locaties in Noord-Nederland", hooguit met "bijvoorbeeld in een winkelcentrum" erbij. Woorden als verkoop, sales,
+   salesbureau, deur-aan-deur, in-store en field marketing, en een opsomming van plekken, staan niet in teksten voor
+   kandidaten: mensen haken daarop af voordat ze weten wat het werk is. Schrijf vanuit zin in het werk: mensen
+   enthousiast maken, overtuigen, voor resultaat gaan. Dus geen zin die ervan uitgaat dat mensen nee zeggen, geen "je zit
+   nergens aan vast" en geen "(m/v/x)". De lijsten staan in `content/feiten.md` onder "Woordkeuze" en "Toon", en `npm test`
+   weigert wat erop staat. Anders verwoorden is iets anders dan verzwijgen: elke pagina en vacature zegt dat je mensen
+   aanspreekt en helpt om klant te worden, dat wat je verdient van je resultaat afhangt, en dat je in het eerste gesprek hoort
+   op wat voor plekken je nog meer komt. Vraagt een kandidaat ernaar, dan is het antwoord eerlijk (`wa-antwoord-<nummer>`): ja,
+   het is verkoop, en deur-aan-deur kan een keer voorkomen. Ontken nooit iets.
 
 ## Hoe het in elkaar zit
 
@@ -104,6 +109,7 @@ Wat je kunt meten:
 | Inhoud en metingen | Supabase-project `ziycmirhzbwovxegmitq`, schema `recruitment` | Teksten, varianten, posts, oordelen, metingen, doelen, logboek. De site leest de teksten elke minuut opnieuw: een tekstwijziging heeft geen uitrol nodig. |
 | Werkkopie van de teksten | `content/vacatures.mjs`, `content/posts.mjs` | Hieruit maak je de SQL voor de database. De hash van elke tekst moet gelijk zijn aan die in de database. |
 | Feiten | `content/feiten.md` | Wat het bedrijf heeft gepubliceerd, en wat uitdrukkelijk niet bekend is. |
+| Leidraden voor het team | `content/belscript.md`, `content/kennismaking.md` | Het eerste telefoongesprek en de kennismaking. Het team leest ze op de teampagina. |
 | Criticus | `.claude/agents/criticus.md` | Rol, beoordelingspunten en het uitvoerformaat van de criticus. |
 | Database-opbouw | `db/*.sql` | Is al uitgevoerd; hier staat wat er is. `npm run test:db` bouwt hieruit een wegwerpdatabase op deze computer en bewijst daarop de poort en de beslisregels (`db/tests/gate_and_rules.sql`) en de regels van het logboek (`db/tests/runs.sql`). Draai die proeven nooit op de echte database. |
 
@@ -278,8 +284,8 @@ Doel: elke week iets aantoonbaar beter maken. Werk in deze volgorde.
    runs: zet er zelf ook in welke codes er deze keer volledig in de mail stonden, ook na een losse mail aan het team, als `{"gemaild": ["<code>"]}`. Zet onder "Hoi,"
    in je eigen woorden hooguit vijf regels over wat het team zelf moet doen, ook als het om een tekst gaat die al eerder in de
    mail stond. Is er deze week geen nieuwe tekst, geef dan geen codes mee: de mail verwijst naar de planning en het invulblok
-   staat er wel. Kwam er twee weken geen antwoord, meld dat dan één keer in het weekrapport en blijf het blok
-   gewoon meesturen.
+   staat er wel. Een bericht voor één kandidaat (zoals `wa-welkom-1`) krijgt in de mail geen datum, ook niet als je er een
+   meegeeft. Kwam er twee weken geen antwoord, meld dat dan één keer in het weekrapport en blijf het blok gewoon meesturen.
 
 ## Experimenten
 
@@ -402,11 +408,12 @@ krijgt het korte adres (opdracht `links` of `handout`).
 ## Teampagina
 
 Het team werkt met een eigen pagina op claude.ai, niet met de uitdraai: kies de vraag van een kandidaat en het hele
-antwoord staat klaar om te kopiëren, met het belleidraad, een rekenhulp, de planning en alle goedgekeurde teksten en beelden.
+antwoord staat klaar om te kopiëren, met de leidraden voor het telefoongesprek en de kennismaking, een rekenhulp, de planning en
+alle goedgekeurde teksten en beelden.
 De pagina is privé; alleen het bedrijf bepaalt wie hem nog meer ziet. Er staan geen gegevens van kandidaten op, en wat een
 collega invult, blijft op zijn eigen toestel.
 
-Werk hem bij als er een tekst is goedgekeurd, geplaatst of vervallen, of als het belleidraad verandert:
+Werk hem bij als er een tekst is goedgekeurd, geplaatst of vervallen, of als een van de leidraden verandert:
 1. Haal de codes op, nooit een tekst die nog langs de criticus moet:
    `select string_agg(code || coalesce('@' || planned_for, ''), ' ') from recruitment.posts where status = 'ready';`
    Is iets met een datum al gedaan en blijft het `ready` (zoals de status), laat dan de datum erachter weg: zo verdwijnt het
@@ -424,7 +431,7 @@ Werk hem bij als er een tekst is goedgekeurd, geplaatst of vervallen, of als het
 
 Verandert `scripts/teampagina.html` of `scripts/teampagina.mjs`, dan gaat de pagina langs de criticus (drie rondes bij een
 nieuwe opzet, één bij een kleine wijziging) voordat je hem publiceert. `tests/team.test.mjs` speelt op een telefoon na wat
-eerder misging: een kandidaat van 17, gegevens van de vorige kandidaat, een browser die kopiëren weigert, een link die de
+eerder misging: een kandidaat die jonger is dan 16, gegevens van de vorige kandidaat, een browser die kopiëren weigert, een link die de
 pagina in haar kader verving.
 
 ## Criticus
@@ -476,10 +483,10 @@ wijzigt. `tests/fixture.json` zijn de huidige teksten en wordt door `npm test` z
 | Kanaal | Wat er klaarstaat | Wat nodig is om zelf te plaatsen |
 | --- | --- | --- |
 | Eigen vacaturepagina's | Staan live; Google kan ze vinden via de sitemap en de vacaturegegevens op elke pagina. | Niets. |
-| Indeed | Drie vacatureteksten (`indeed-*`), klaar om te plaatsen, plus een feed op `/werk/feed/indeed.xml` die uit staat (aanzetten: instelling `site.feeds` op `{"indeed": true}` in `recruitment.settings`, pas als de vacatures geplaatst mogen worden). | Inloggen in het werkgeversaccount: dat heeft het bedrijf, de agent niet. Indeed heeft geen koppeling om gratis vacatures te plaatsen. Plaatsen gaat in het account zelf, via een browser op de computer van het bedrijf als de sessie die heeft; anders plakt het team de teksten. Vraagt Indeed om welk product of welke dienst het gaat, leg dat dan aan het bedrijf voor (vraag 12): het bedrijf noemt het liever niet. Een vacature wordt pas zichtbaar als Indeed het account en de vacature heeft gecontroleerd: volgens Indeed meestal binnen 24 tot 48 uur, en er komt een mail als hij online staat. Vraagt Indeed in een mail om een document of een telefoontje, geef dat dan dezelfde dag door aan het team. |
+| Indeed | Groningen staat er al: het bedrijf diende op 27-12-2026 zelf "Promotor op locatie" in, met een eigen tekst, zichtbaar tot rond 26-01-2027. Plaats daar niets dubbel en herschrijf hem niet; weigert of verbergt Indeed hem, meld dat dan aan het bedrijf. Voor Friesland en Drenthe staan er twee teksten klaar in dezelfde stijl (`indeed-promotor-<provincie>-<nummer>`). Er is ook een feed op `/werk/feed/indeed.xml`; die blijft uit zolang er vacatures met de hand op Indeed staan (instelling `site.feeds`), want dubbele vacatures verbergt Indeed. | Inloggen in het werkgeversaccount: dat heeft het bedrijf, de agent niet. Indeed heeft geen koppeling om gratis vacatures te plaatsen. Plaatsen gaat in het account zelf, via een browser op de computer van het bedrijf als de sessie die heeft; anders plakt het team de teksten. Indeed schrijft voor dat in de tekst staat wat iemand promoot en waar. Dat zijn nu "abonnementen" en "op locatie, bijvoorbeeld in een winkelcentrum": de woorden van het bedrijf. Verandert een van de twee, dan eerst de tekst; elders noemt het bedrijf het product liever niet. Een vacature wordt pas zichtbaar als Indeed het account en de vacature heeft gecontroleerd: volgens Indeed meestal binnen 24 tot 48 uur, en er komt een mail als hij online staat. Vraagt Indeed in een mail om een document of een telefoontje, geef dat dan dezelfde dag door aan het team. |
 | LinkedIn | Bedrijfsprofiel met logo en omslag, vier posts met beeld (`node scripts/visuals.mjs` maakt de beelden in `content/beelden/`), berichtsjablonen en één gratis vacature. | Een bedrijfspagina en een koppeling of browser om te plaatsen. Een collega maakt de pagina vanaf een profiel op de eigen naam: een profiel op bedrijfsnaam mag niet van LinkedIn en kan worden geblokkeerd. Dat profiel heeft een paar contacten nodig en True Culture Marketing als huidig werk; een nieuw profiel moet volgens LinkedIn één tot zeven dagen wachten. De gratis vacature hoort bij de bedrijfspagina en komt van zo'n eigen profiel. Berichten en uitnodigingen aan personen verstuurt een collega zelf, met de hand, vanaf het eigen profiel: LinkedIn staat geautomatiseerd versturen niet toe. Jij levert de tekst en zegt wie in aanmerking komt (regio en het signaal dat iemand openstaat voor werk; nooit foto, naam of leeftijd). |
-| WhatsApp en telefoon | Vaste antwoorden (`wa-antwoord-<nummer>`; een goedgekeurde tekst die een oudere versie noemt, krijgt in de uitdraai en op de teampagina vanzelf de nieuwste), een bericht na een gemiste oproep, een bevestiging en herinnering voor de kennismaking (`wa-afspraak-1`, `wa-herinnering-1`), een automatisch antwoord en een voicemailtekst voor als niemand kan antwoorden (`wa-automatisch-1`) en het belleidraad `content/belscript.md` voor het eerste gesprek. | Niets: het team antwoordt en belt zelf, en stelt het automatische antwoord één keer in. Het belleidraad heeft geen poort in de database: leg een wijziging daarin wel aan de criticus voor. |
-| Collega's en eigen kring | Een beeld voor een status of verhaal (`wa-status-1`), een tekst om door te sturen (`wa-doorsturen-1`), een post voor Facebook-groepen (`fb-groep-1`) en een A4-poster met QR-code (`poster-1`, ook als pdf). Alle vier hebben een eigen code in de link. | Niets: een collega plaatst, stuurt door of hangt op. Een beloning voor wie iemand aandraagt, noem je pas als het bedrijf die heeft. |
+| WhatsApp en telefoon | Vaste antwoorden (`wa-antwoord-<nummer>`; een goedgekeurde tekst die een oudere versie noemt, krijgt in de uitdraai en op de teampagina vanzelf de nieuwste), een bericht na een gemiste oproep, een bevestiging en herinnering voor de kennismaking (`wa-afspraak-2`, `wa-herinnering-1`), berichten voor daarna (`wa-niet-gekomen-1`, `wa-welkom-1`, `wa-eerste-dag-1`, `wa-afwijzing-1`), een automatisch antwoord en een voicemailtekst voor als niemand kan antwoorden (`wa-automatisch-1`) en twee leidraden: `content/belscript.md` voor het eerste gesprek en `content/kennismaking.md` voor de kennismaking. | Niets: het team antwoordt en belt zelf, en stelt het automatische antwoord één keer in. De leidraden hebben geen poort in de database: leg een wijziging daarin wel aan de criticus voor. |
+| Collega's en eigen kring | Een beeld voor een status of verhaal (`wa-status-2`, en met een ander onderwerp `wa-bijbaan-1` en `wa-werkdag-1`), een tekst om door te sturen (`wa-doorsturen-2`), een post voor Facebook-groepen (`fb-groep-2`) en een A4-poster met QR-code (`poster-2`, ook als pdf). Elk heeft een eigen code in de link. | Niets: een collega plaatst, stuurt door of hangt op. Een beloning voor wie iemand aandraagt, noem je pas als het bedrijf die heeft. |
 | E-mail aan het team | Het slotbericht van elke run wordt gemaild. Nieuwe vacatures en posts mail je ook los, met de volledige tekst, alleen naar het eigen adres van het bedrijf. | De Gmail-koppeling (staat in alle taken). Verstuur nooit een e-mail aan een kandidaat of iemand anders. |
 
 Krijg je toegang tot een nieuw kanaal: lees eerst de regels van dat kanaal, plaats alleen goedgekeurde

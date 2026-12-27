@@ -1,0 +1,55 @@
+{
+  "round": 3,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "variant:promotor:E",
+      "content_hash": "bbe568183392896e6130b42a4f434fee",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Mag zo live: op alle zeven gemeten telefoonmaten zie je zonder scrollen wat je doet, hoe je betaald wordt en een grote knop, en tijdens het scrollen blijft contact opnemen steeds binnen bereik. Ook /werk en de zin onder een gedeelde link zijn in orde.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "trust[0] (het eerste vinkje)",
+          "problem": "\"Bijbaan of fulltime\" is op 390x664 en 360x640 het enige vinkje dat je zonder scrollen helemaal ziet. Het vertelt weinig nieuws: iets lager staat \"Dagen per week: 1 à 2, 3 à 4 of fulltime\". Dat je in loondienst bent, lees je pas op het derde scherm, bij \"Wat je verdient\". Juist bij \"€300+ per dag\" met provisie vraagt iemand zich af of dit wel een gewone baan is.",
+          "fix": "\"In loondienst, als bijbaan of fulltime\". Dat staat in feiten.md. Het past op alle zeven maten (320 tot en met 430 pixels breed) op één regel en de knoppen verschuiven niet. Zit in de patch; daarmee slagen alle 99 tests. De hash van E en F verandert erdoor, dus er is dan een nieuwe ronde nodig. Wacht er niet op met live gaan: het kan ook mee met de volgende controleversie."
+        },
+        {
+          "severity": "minor",
+          "where": "sections[6] (\"Zo ga je aan de slag\"), geldt ook voor F",
+          "problem": "Nergens staat hoe snel iemand kan beginnen. Het slotblok vraagt \"Zin om te beginnen?\" en stap 4 heet \"Je eerste dag\", maar hoeveel tijd er tussen het eerste gesprek en die dag zit, staat er niet. In feiten.md staat alleen dat het bedrijf zo snel mogelijk ongeveer 10 mensen zoekt.",
+          "fix": "Nu niets veranderen. Dit is een vraag voor het bedrijf (zie de vragen onderaan). Komt er een antwoord, zet het dan in stap 4."
+        }
+      ]
+    },
+    {
+      "item": "variant:promotor:F",
+      "content_hash": "a905205b8068e6b44c3eede72b993a06",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Mag zo live: het appje is overal de grote knop, het formulier en bellen staan er direct onder, en F verschilt alleen van E op de vier plekken die bij de hypothese horen.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "trust[0] (het eerste vinkje), gedeeld met E",
+          "problem": "Zelfde punt als bij E: \"Bijbaan of fulltime\" herhaalt wat er iets lager staat, en dat je in loondienst bent lees je pas op het derde scherm.",
+          "fix": "\"In loondienst, als bijbaan of fulltime\". Zit in de patch. E en F veranderen op dezelfde manier, dus de test blijft zuiver."
+        },
+        {
+          "severity": "minor",
+          "where": "hero.cta_note",
+          "problem": "\"Je bericht staat al klaar. Geen cv nodig.\" klopt en verlaagt de drempel. Maar wie op zondagavond appt, leest nergens wanneer hij antwoord krijgt. Bij E staat op die plek \"We bellen je binnen 24 uur\". Volgens feiten.md is niet bekend hoe snel iemand antwoord krijgt die alleen iets vraagt, dus de pagina belooft er terecht niets over.",
+          "fix": "Nu niets veranderen. Dit is een vraag voor het bedrijf. Komt er een antwoord, zet het dan op deze plek, in de regel onder de grote knop."
+        }
+      ]
+    }
+  ],
+  "overall": "Wie op zondagavond door een link scrolt, ziet op het eerste scherm wat het oplevert, wat je doet en hoe je contact opneemt; de punten uit ronde 2 zijn opgelost. Het grootste risico is vertrouwen: onder een groot bedrag verwijst de pagina voor het uurloon, de projecten en de andere plekken naar een gesprek, en er staat geen gezicht of naam bij. De grootste kans is het blok \"Wat je verdient\": de kop roept precies die vraag op, maar het blok staat pas op het derde scherm. Ideeën voor een volgende test: zet dat blok direct onder de kernpunten, of maak de pagina half zo lang (nu ruim 12 schermen op een telefoon).",
+  "questions_for_company": [
+    "Hoe snel krijgt iemand antwoord op een appje, en tussen welke tijden kan hij bellen, ook op zondagavond? In versie F is het appje de grote knop. (Eerder gevraagd; er staat nog geen antwoord in feiten.md.)",
+    "Hoeveel tijd zit er meestal tussen het eerste gesprek en de eerste werkdag?",
+    "Wie beantwoordt de appjes en telefoontjes, en mogen die voornaam en een foto op de pagina? (Eerder gevraagd; er staat nog geen antwoord in feiten.md.)",
+    "Is al nagegaan of de regels voor loontransparantie op 1 januari 2027 ingaan? Dat was voor zover ik weet het plan; ik kon het hier niet nakijken. Op de pagina hoort een kandidaat zijn uurloon in het eerste gesprek, dus vóór de kennismaking. (Eerder gevraagd.)"
+  ]
+}

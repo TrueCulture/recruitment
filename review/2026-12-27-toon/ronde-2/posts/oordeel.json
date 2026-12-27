@@ -1,0 +1,237 @@
+{
+  "round": 2,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:indeed-promotor-friesland-2",
+      "content_hash": "411bad7ffc195a5a56699a96dd7ed569",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "De tekst klopt met de feiten en met de regels van Indeed zoals ze in content/feiten.md staan, en de punten van ronde 1 zijn opgelost; alleen staat de voorwaarde om op Groningen te wachten op de verkeerde plek.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "posting_notes (eerste zinnen) en when_to_use",
+          "problem": "\"Plaats hem net zo als jullie vacature voor Groningen, met de provincie als plaats, en pas als Indeed die heeft goedgekeurd.\" In de uitdraai staat dit onder de hele vacaturetekst. Bovenaan, onder \"Eerst regelen, voordat je iets plaatst\", staat alleen: \"Plaats deze vacature als jullie nu mensen zoeken in Friesland.\" Wie van boven naar beneden werkt, heeft hem al geplaatst voordat hij leest dat hij moest wachten.",
+          "fix": "Begin when_to_use met: \"Wacht tot Indeed jullie vacature voor Groningen heeft goedgekeurd. Keurt Indeed die af, plaats deze dan niet en meld het aan de agent: deze tekst is in dezelfde stijl geschreven.\" In posting_notes blijft dan: \"Plaats hem net zo als jullie vacature voor Groningen, met de provincie als plaats. Voor Groningen hoeft er niets bij.\" (zit in de patch)"
+        },
+        {
+          "severity": "minor",
+          "where": "description: eerste alinea, laatste zin",
+          "problem": "\"Bijbaan of fulltime, ook naast je studie of een andere baan.\" Zo staat er dat fulltime naast een andere baan kan.",
+          "fix": "\"Fulltime of als bijbaan, ook naast je studie of een andere baan.\" Zo staat het al in li-profiel-3. (zit in de patch)"
+        }
+      ]
+    },
+    {
+      "item": "post:indeed-promotor-drenthe-2",
+      "content_hash": "5823631c451b4ea36c67e100b060fe77",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Met een script vergeleken: gelijk aan Friesland op de naam van de provincie na, dus met hetzelfde oordeel en dezelfde twee kleine punten.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "posting_notes (eerste zinnen) en when_to_use",
+          "problem": "\"Plaats hem net zo als jullie vacature voor Groningen, met de provincie als plaats, en pas als Indeed die heeft goedgekeurd.\" In de uitdraai staat dit onder de hele vacaturetekst. Bovenaan, onder \"Eerst regelen, voordat je iets plaatst\", staat alleen: \"Plaats deze vacature als jullie nu mensen zoeken in Drenthe.\" Wie van boven naar beneden werkt, heeft hem al geplaatst voordat hij leest dat hij moest wachten.",
+          "fix": "Begin when_to_use met: \"Wacht tot Indeed jullie vacature voor Groningen heeft goedgekeurd. Keurt Indeed die af, plaats deze dan niet en meld het aan de agent: deze tekst is in dezelfde stijl geschreven.\" In posting_notes blijft dan: \"Plaats hem net zo als jullie vacature voor Groningen, met de provincie als plaats. Voor Groningen hoeft er niets bij.\" (zit in de patch)"
+        },
+        {
+          "severity": "minor",
+          "where": "description: eerste alinea, laatste zin",
+          "problem": "\"Bijbaan of fulltime, ook naast je studie of een andere baan.\" Zo staat er dat fulltime naast een andere baan kan.",
+          "fix": "\"Fulltime of als bijbaan, ook naast je studie of een andere baan.\" Zo staat het al in li-profiel-3. (zit in de patch)"
+        }
+      ]
+    },
+    {
+      "item": "post:li-job-promotor-groningen-2",
+      "content_hash": "86f6cea17bf9e9520839617002340b62",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Volledig en eerlijk, zonder contactgegevens in de tekst en zonder het product te noemen; het stuk over solliciteren zegt nu wat iemand echt moet doen.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "description: eerste alinea, laatste zin",
+          "problem": "\"Bijbaan of fulltime, ook naast je studie of een andere baan.\" Zo staat er dat fulltime naast een andere baan kan.",
+          "fix": "\"Fulltime of als bijbaan, ook naast je studie of een andere baan.\" Zo staat het al in li-profiel-3. (zit in de patch)"
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes: eerste zin",
+          "problem": "\"Open vlak voor het plaatsen de link op een telefoon, zonder wifi: openen de vacature en het formulier?\" Er staat niet wat je doet als het antwoord nee is. Bij de LinkedIn-posts staat dat er wel bij.",
+          "fix": "Zet erachter: \"Zo niet, plaats de vacature dan nog niet en meld het.\" (zit in de patch)"
+        }
+      ]
+    },
+    {
+      "item": "post:li-profiel-3",
+      "content_hash": "1a63b86722d08950f6caa4e88ba64a1b",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Een rustig, volledig profiel, nu ook eerlijk over een dag zonder verkoop en over de andere plekken; alleen het contactblok valt weg.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "about: laatste alinea",
+          "problem": "\"Wil je eerst weten wat je uurloon is (dat hangt af van je leeftijd) of op wat voor plekken je nog meer komt? Bel of app ons: 06 42787443.\" Een vraag van 23 woorden met een tussenzin tussen haakjes, en pas daarna wat je moet doen. Dit is ook het enige blok zonder kopje: het telefoonnummer staat zo onder \"Waar we voor staan\".",
+          "fix": "Kopje \"Meer weten of solliciteren\", en daaronder: \"Je uurloon hangt af van je leeftijd. Bel of app ons op 06 42787443. Dan hoor je wat het voor jou is en op wat voor plekken je nog meer komt.\" De rest van de alinea blijft staan (1.733 tekens, de grens is 2.000). (zit in de patch)"
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-09-start",
+      "content_hash": "89ca472b25aa589b0cbd2cb61fd064f6",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "De uitleg staat direct onder het bedrag en de dag zonder verkoop staat er nu bij; juist deze post zegt alleen niet wat voor bedrijf dit is.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text: tweede alinea, eerste zin",
+          "problem": "\"We zoeken zo'n 10 nieuwe collega's in Groningen, Friesland en Drenthe.\" De andere drie posts zeggen \"We zijn een marketingbureau uit Groningen\", deze niet. Dit is de eerste post op een nieuwe pagina en de post met het hoogste bedrag. Een hoog dagbedrag, geen ervaring nodig en een link naar WhatsApp: zo ziet een nepvacature er ook uit. Bij Facebook staat om die reden al vooraan wie er zoekt.",
+          "fix": "\"We zijn een marketingbureau uit Groningen en zoeken zo'n 10 nieuwe collega's in Groningen, Friesland en Drenthe.\" (zit in de patch)"
+        },
+        {
+          "severity": "minor",
+          "where": "text: de laatste twee alinea's voor de hashtags (bouwstenen askWage en applyNow)",
+          "problem": "\"Wil je eerst weten wat je uurloon is (dat hangt af van je leeftijd) of op wat voor plekken je nog meer komt? Bel of app ons: 06 42787443.\" Dat is een vraag van 23 woorden met een tussenzin tussen haakjes, en pas daarna staat wat je moet doen. En \"De link staat in de eerste reactie, ook om te appen.\" loopt niet: er staan twee links, en \"ook om te appen\" hangt er los achter. Juist deze zinnen moeten contact opleveren.",
+          "fix": "\"Je uurloon hangt af van je leeftijd. Bel of app ons op 06 42787443. Dan hoor je wat het voor jou is en op wat voor plekken je nog meer komt.\" Dat volgt de zin die het bedrijf zelf gebruikt (\"Bel of app ons, dan vertellen we wat het voor jou is\"). En als slotzin: \"De links om te solliciteren en te appen staan in de eerste reactie.\" (zit in de patch)"
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-10-werkdag",
+      "content_hash": "6d703d116b594e0a83af0885bb10d62c",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Laat in gewone woorden zien hoe een dag loopt, en de tweede regel zegt nu wat een promotor doet; voor wie een bijbaan zoekt, ontbreekt het weekend nog.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text: alinea met \"Je werkt van 9.00 tot 15.00 uur\"",
+          "problem": "\"Je werkt van 9.00 tot 15.00 uur, vanaf 1 à 2 dagen per week.\" Wie een bijbaan zoekt, leest alleen uren waarop hij les heeft of werkt. In wa-bijbaan-1, li-post-12 en fb-groep-2 is dat na ronde 1 aangevuld, hier niet.",
+          "fix": "\"Je werkt van 9.00 tot 15.00 uur, vanaf 1 à 2 dagen per week. In principe kan dat elke dag, ook in het weekend.\" (met de andere wijzigingen 1.482 tekens, de grens is 1.500) (zit in de patch)"
+        },
+        {
+          "severity": "minor",
+          "where": "text: de laatste twee alinea's voor de hashtags (bouwstenen askWage en applyNow)",
+          "problem": "\"Wil je eerst weten wat je uurloon is (dat hangt af van je leeftijd) of op wat voor plekken je nog meer komt? Bel of app ons: 06 42787443.\" Dat is een vraag van 23 woorden met een tussenzin tussen haakjes, en pas daarna staat wat je moet doen. Het nummer staat bovendien achter in de alinea over het bedrijf; in li-post-09 heeft het een eigen alinea. En \"De link staat in de eerste reactie, ook om te appen.\" loopt niet: er staan twee links, en \"ook om te appen\" hangt er los achter. Juist deze zinnen moeten contact opleveren.",
+          "fix": "In een eigen alinea: \"Je uurloon hangt af van je leeftijd. Bel of app ons op 06 42787443. Dan hoor je wat het voor jou is en op wat voor plekken je nog meer komt.\" Dat volgt de zin die het bedrijf zelf gebruikt (\"Bel of app ons, dan vertellen we wat het voor jou is\"). En als slotzin: \"De links om te solliciteren en te appen staan in de eerste reactie.\" (zit in de patch)"
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-11-overtuigen",
+      "content_hash": "f8e3b178d7c7ca4008cb716d33733099",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Nog steeds de beste opening van de vier, precies in de toon van het bedrijf en zonder belofte; alleen het slot kan korter en duidelijker.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text: de laatste twee alinea's voor de hashtags (bouwstenen askWage en applyNow)",
+          "problem": "\"Wil je eerst weten wat je uurloon is (dat hangt af van je leeftijd) of op wat voor plekken je nog meer komt? Bel of app ons: 06 42787443.\" Dat is een vraag van 23 woorden met een tussenzin tussen haakjes, en pas daarna staat wat je moet doen. Het nummer staat bovendien achter in de alinea over het bedrijf; in li-post-09 heeft het een eigen alinea. En \"De link staat in de eerste reactie, ook om te appen.\" loopt niet: er staan twee links, en \"ook om te appen\" hangt er los achter. Juist deze zinnen moeten contact opleveren.",
+          "fix": "In een eigen alinea: \"Je uurloon hangt af van je leeftijd. Bel of app ons op 06 42787443. Dan hoor je wat het voor jou is en op wat voor plekken je nog meer komt.\" Dat volgt de zin die het bedrijf zelf gebruikt (\"Bel of app ons, dan vertellen we wat het voor jou is\"). En als slotzin: \"De links om te solliciteren en te appen staan in de eerste reactie.\" (zit in de patch)"
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-12-bijbaan",
+      "content_hash": "09148a59f6f2e85095322d5a559a253d",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Beantwoordt de vragen van wie een bijbaan zoekt in de goede volgorde, en alle vijf de punten van ronde 1 zijn verwerkt.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text: de laatste twee alinea's voor de hashtags (bouwstenen askWage en applyNow)",
+          "problem": "\"Wil je eerst weten wat je uurloon is (dat hangt af van je leeftijd) of op wat voor plekken je nog meer komt? Bel of app ons: 06 42787443.\" Dat is een vraag van 23 woorden met een tussenzin tussen haakjes, en pas daarna staat wat je moet doen. Het nummer staat bovendien achter in de alinea over het bedrijf; in li-post-09 heeft het een eigen alinea. En \"De link staat in de eerste reactie, ook om te appen.\" loopt niet: er staan twee links, en \"ook om te appen\" hangt er los achter. Juist deze zinnen moeten contact opleveren.",
+          "fix": "In een eigen alinea: \"Je uurloon hangt af van je leeftijd. Bel of app ons op 06 42787443. Dan hoor je wat het voor jou is en op wat voor plekken je nog meer komt.\" Dat volgt de zin die het bedrijf zelf gebruikt (\"Bel of app ons, dan vertellen we wat het voor jou is\"). En als slotzin: \"De links om te solliciteren en te appen staan in de eerste reactie.\" (zit in de patch)"
+        },
+        {
+          "severity": "minor",
+          "where": "text: \"Wanneer werk je?\"",
+          "problem": "\"dus ook in het weekend. Avonddiensten zijn eventueel ook mogelijk. Meer dagen of fulltime kan ook\": drie keer \"ook\" in drie zinnen.",
+          "fix": "\"Avonddiensten zijn eventueel mogelijk.\" De post komt met het nieuwe slot precies op de grens van 1.500 tekens, dus dit woord is ook nodig voor de ruimte. (zit in de patch)"
+        }
+      ]
+    },
+    {
+      "item": "post:li-bericht-3",
+      "content_hash": "7870718f27f6e1aa377bd341e41215ad",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Kort, persoonlijk en zonder aandringen, en eerlijk over het loon; het zegt alleen nergens dat True Culture mensen zoekt.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text: tweede alinea",
+          "problem": "\"Ik ben van True Culture, een marketingbureau uit Groningen. Als promotor ga je met je team op pad\". De stap ertussen ontbreekt. In li-uitnodiging-2 staat het wel, maar volgens de aanwijzing daar beperkt LinkedIn het aantal uitnodigingen met een bericht. Wie een uitnodiging zonder bericht kreeg, leest hier voor het eerst waar het over gaat.",
+          "fix": "\"Ik ben van True Culture, een marketingbureau uit Groningen. We zoeken promotors in Noord-Nederland. Je gaat met je team op pad naar verschillende locaties, bijvoorbeeld een winkelcentrum.\" (838 tekens, de grens is 900) (zit in de patch)"
+        }
+      ]
+    },
+    {
+      "item": "post:wa-status-2",
+      "content_hash": "5e5f67f65c11faafea9bd2ca20337cbe",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Tekst en beeld zijn niet veranderd sinds ronde 1: de tekst is kort, de link staat vooraan en het bedrag staat alleen op het beeld, met de uitleg eronder.",
+      "findings": []
+    },
+    {
+      "item": "post:wa-bijbaan-1",
+      "content_hash": "b8297bc294ffccb36b5bc98de533b70d",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Opgelost: het weekend staat nu op het beeld en in het bijschrift; het nieuwe beeld is goed leesbaar en er valt niets af.",
+      "findings": []
+    },
+    {
+      "item": "post:wa-werkdag-1",
+      "content_hash": "b2ab0a3c972fe37f2793821a15b3499d",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Opgelost: de link staat nu op teken 123 in plaats van 266, en daarna volgt de werkdag in de woorden van het bedrijf.",
+      "findings": []
+    },
+    {
+      "item": "post:fb-groep-2",
+      "content_hash": "f5cc6686f0fbb742e22e48b75cae313d",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Eerlijk over afzender, loon, uren en plekken, en de aanwijzingen houden rekening met groepsregels en beheerders.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text: vijfde alinea",
+          "problem": "\"Wil je weten wat je uurloon is (dat hangt af van je leeftijd) of op wat voor plekken je nog meer komt? App of bel ons: 06 42787443.\" Een lange vraag met een tussenzin tussen haakjes, en pas daarna wat je moet doen.",
+          "fix": "\"Je uurloon hangt af van je leeftijd. App of bel 06 42787443. Dan hoor je wat het voor jou is en op wat voor plekken je nog meer komt.\" Laat voor de ruimte \"dus\" weg in \"elke dag, dus ook in het weekend\" (1.197 tekens, de grens is 1.200). (zit in de patch)"
+        },
+        {
+          "severity": "minor",
+          "where": "tests/content.test.mjs: \"softer words do not hide what the work is\"",
+          "problem": "Volgens de achtergrond geldt deze test nu ook voor Facebook. Dat klopt niet: het filter neemt alleen posts zonder type (`!p.content.type`), en deze post heeft type \"group\". De tekst zelf zegt alles al, maar een volgende versie wordt hier niet op gecontroleerd.",
+          "fix": "Vervang `!p.content.type` door `[undefined, 'group'].includes(p.content.type)`. In mijn werkmap uitgeprobeerd: 25 van 25. Zit niet in de patch, die alleen over content/posts.mjs gaat."
+        }
+      ]
+    },
+    {
+      "item": "post:poster-2",
+      "content_hash": "06ad798f483e49a310226aa0c1a4144a",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Niet veranderd sinds ronde 1: de uitleg staat direct onder de kop, alle drie de manieren van contact staan erop en er wordt eerst toestemming gevraagd om te hangen.",
+      "findings": []
+    }
+  ],
+  "overall": "Alle punten van ronde 1 zijn echt opgelost. Ik vind geen verzonnen feit, geen belofte en geen uitsluiting: de leeftijdsgrens staat er met reden en €300+ staat nergens zonder uitleg, dus die keuze hoeft wat mij betreft niet terug naar het bedrijf. De regels van Indeed heb ik getoetst zoals ze in content/feiten.md staan, niet zelf opgezocht. Het grootste risico is dat iemand Friesland of Drenthe plaatst voordat Indeed Groningen heeft goedgekeurd; de grootste kans is het slot van de LinkedIn-posts, waar het telefoonnummer nu achter de langste zin staat.",
+  "questions_for_company": [
+    "Heeft Indeed jullie vacature voor Groningen goedgekeurd, en vroeg Indeed nog iets over de plekken? Indeed wil weten in wat voor omgeving iemand werkt; de teksten voor Friesland en Drenthe noemen één voorbeeld en bewaren de rest voor het eerste gesprek. Keurt Indeed dat af, mag dan in die twee vacatures jullie eigen zin van trueculture.nl staan: \"bijvoorbeeld in een winkelcentrum, op straat of op een event\"?",
+    "Is het uurloon vanaf 21 jaar voor iedereen gelijk? Tot 21 jaar geldt het minimumjeugdloon. Daarboven mag loon volgens mij alleen met een goede reden van leeftijd afhangen (Wet gelijke behandeling op grond van leeftijd bij de arbeid). Is het gelijk, dan kan er staan \"Tot je 21e hangt je uurloon af van je leeftijd\": duidelijker voor iemand van 45. Dit komt uit mijn geheugen: laat de agent de regel eerst opzoeken.",
+    "De vraag of de training wordt betaald, staat al open. Volgens mij is scholing die nodig is voor je functie volgens artikel 7:611a van het Burgerlijk Wetboek altijd gratis en telt die als werktijd. Klopt dat hier, dan is \"gratis\" geen extraatje en is \"betaalde training\" eerlijker en sterker. Ook uit mijn geheugen: eerst opzoeken, en pas schrijven als het bedrijf het bevestigt.",
+    "Kunnen jullie laten zien dat €300+ op een dag echt wordt gehaald, bijvoorbeeld met een overzicht zonder namen? Aan de teksten verandert dat niets, maar wie met een bedrag adverteert, moet het aannemelijk kunnen maken als er een klacht komt."
+  ]
+}

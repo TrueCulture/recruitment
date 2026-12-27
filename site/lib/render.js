@@ -29,8 +29,10 @@ const ICON = {
 /** Escaped text in which *stars* mark the words to highlight. */
 const rich = (text) => esc(text).replace(/\*([^*]+)\*/g, '<em>$1</em>');
 
-/** Running text: a word with a short part before the hyphen ("e-mailadres", "in-store") is never broken in two. */
-const body = (text) => esc(text).replace(/(^|[\s(])([\p{L}\d]{1,2}-[\p{L}\d]+)/gu, '$1<span class="nb">$2</span>');
+/** Running text: a word with a short part before the hyphen ("e-mailadres", "in-store") is never broken in two. The longest
+ *  word is wider than a phone that is zoomed in, so that one may break at its seam. "Vrouw, man of x." keeps its last two
+ *  words together: a lone "x." on a line looks like a mistake. */
+const body = (text) => esc(text).replace(/(^|[\s(])([\p{L}\d]{1,2}-[\p{L}\d]+)/gu, '$1<span class="nb">$2</span>').replace(/doorgroei(?=mogelijkheden)/gi, '$&&shy;').replace(/ of x\b/g, ' of&nbsp;x');
 
 export const DEFAULTS = {
   company: {
@@ -54,10 +56,10 @@ export const DEFAULTS = {
     },
     eyebrow: 'Vacatures in Noord-Nederland',
     h1: '€300+ per dag *als promotor*',
-    intro: '*Je krijgt een vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.* Met je team ga je op pad naar verschillende locaties in Noord-Nederland. Je voert gesprekken en helpt mensen om klant te worden.',
+    intro: '*Je krijgt een vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.* Met je team ga je op pad naar verschillende locaties in Noord-Nederland. Je voert gesprekken, maakt mensen enthousiast en helpt ze om klant te worden.',
     jump: 'Maakt de regio je niet uit? Solliciteer direct',
     apply_heading: 'Solliciteer direct',
-    apply_text: 'Dat duurt 2 minuten. Geef aan waar je woont en hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past. Liever eerst een vraag stellen? App of bel ons.',
+    apply_text: 'Als promotor spreek je zelf mensen aan. Op wat voor plekken dat is, hoor je in het eerste gesprek. Iedereen is welkom: vrouw, man of x. Solliciteren duurt 2 minuten: geef aan waar je woont en hoeveel dagen per week je beschikbaar bent. Liever eerst een vraag stellen? App of bel ons.',
     cta: 'Solliciteer in 2 minuten',
     cta_note: 'Geen cv nodig. We bellen je binnen 24 uur.',
     whatsapp: 'App ons',
@@ -164,8 +166,8 @@ export function jobDescriptionHtml(content) {
       );
     }
   }
-  const pay = (content.facts ?? []).find((f) => /verdien|beloning|salaris/i.test(f.label));
-  if (pay) parts.push(`<p><strong>${esc(pay.label)}:</strong> ${esc(pay.value)}</p>`);
+  // The key facts stand next to the text on the page: without them a reader in Google sees no days and no hours.
+  for (const fact of content.facts ?? []) parts.push(`<p><strong>${esc(fact.label)}:</strong> ${esc(fact.value)}</p>`);
   return parts.join('');
 }
 
@@ -205,7 +207,7 @@ export const SHARE = {
   sub: 'Vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.',
   // Under or next to the image, in the letters of the app itself. First what you do, because the image does not say it; then
   // how you are paid, because in a small preview the explanation on the image cannot be read.
-  about: 'Op pad met je team: je spreekt mensen aan en helpt ze om klant te worden. Vast uurloon plus provisie, geen ervaring of cv nodig (m/v/x).',
+  about: 'Je spreekt mensen aan, maakt ze enthousiast en helpt ze om klant te worden. Vast uurloon plus provisie. Altijd met je team, geen ervaring of cv nodig.',
 };
 
 /** The words are part of the name: change them and the old image no longer counts, not here and not in an app that remembers it. */
@@ -452,7 +454,7 @@ ${topBar(settings, `<div class="top-talk">${talk({ pos: 'index-top', round: true
 ${cards && index.jump ? `<p class="jump"><a href="#solliciteer">${esc(index.jump)}</a></p>` : ''}
 ${cards ? (roles.length === 1 ? `<div class="regions">${tiles(roles[0])}</div>` : `<div class="roles">${cards}</div>`) : `<p class="lead">${none}</p>`}
 ${cards ? `<div class="undecided" id="solliciteer"><h2>${esc(index.apply_heading || 'Liever meteen solliciteren?')}</h2>
-<p class="sub">${esc(index.apply_text || 'Solliciteer in 2 minuten. In het eerste gesprek kijken we samen wat bij je past.')}</p>
+<p class="sub">${body(index.apply_text || 'Solliciteer in 2 minuten. In het eerste gesprek kijken we samen wat bij je past.')}</p>
 <div class="actions"><a class="btn btn-primary" href="${esc(apply)}" data-t="cta_click" data-pos="index">${esc(index.cta || 'Solliciteer in 2 minuten')} ${ICON.arrow}</a><p class="note">${esc(index.cta_note || 'Geen cv nodig. We bellen je binnen 24 uur.')}</p><div class="talk">${talk({ pos: 'index' })}</div></div></div>` : ''}
 </div></section>
 </main>

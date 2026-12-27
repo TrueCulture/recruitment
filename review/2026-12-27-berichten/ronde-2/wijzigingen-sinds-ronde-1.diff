@@ -1,0 +1,775 @@
+--- a/content/posts.mjs
++++ b/content/posts.mjs
+@@ -120,6 +120,10 @@
+ const placeUnknown = (region) =>
+   `Pas plaatsen als het bedrijf heeft gezegd in welke plaats in ${region} het team werkt, en dat de functie daar nu openstaat. Vul die plaats in en geef hem door aan de agent, dan komt hij in de feiten. Kies hem nooit op gevoel.`;
+ 
++/** For the other subjects of a WhatsApp status or an Instagram story. The words are those of wa-status-1, which is approved as it is. */
++const statusUse = "Voor collega's die de vacature in hun eigen WhatsApp-status of Instagram-story willen delen. Delen is vrijwillig. WhatsApp: het beeld met de tekst als bijschrift. Instagram: alleen het beeld, met de Instagram-link in een linksticker op de plek van het adres onderaan.";
++const statusNotes = "Bekijk de status na het plaatsen zelf even: opent de link? Krijg je een reactie, antwoord dan eerlijk. Vraagt iemand wat voor werk het is, wat hij verdient of voor wie je werkt, stuur dan het antwoord dat bij wa-doorsturen-1 staat. Voor andere vragen gebruik je de vaste antwoorden uit wa-antwoord-3. Vraag niet naar iemands leeftijd en beloof geen telefoontje. Wil iemand verder, stuur dan de link of laat diegene zelf appen of bellen naar 06 42787443. Geef een naam of nummer alleen door aan het team als diegene dat goedvindt. Deel hooguit eens in de twee weken iets over de vacature.";
++
+ export const posts = [
+   // Indeed: three free listings a month, one per province.
+   indeed('groningen', 'Groningen', 'Groningen', 'Plaats: Groningen, waar het bedrijf is gevestigd.'),
+@@ -363,47 +367,53 @@
+       answers: {
+         // The button on the page prepares a message without a question ("... en wil graag meer weten").
+         'Ik wil graag meer weten': 'Kort wat het werk is: je gaat met je team op pad naar verschillende locaties. Je spreekt mensen aan en vertelt over een product of dienst van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden. Niet iedereen zegt ja, en dat is normaal.\n\nJe bent in loondienst, met een vast uurloon. Daarbovenop krijg je provisie, en die hangt af van je resultaat. Ervaring heb je niet nodig: je krijgt gratis training.\n\nOp wat voor plekken je werkt en wat je uurloon is, vertel ik je graag: hier of aan de telefoon.',
+-        'Wat is het uurloon?': "Je uurloon hangt af van je leeftijd: hoe oud ben je? Dan zeg ik je meteen wat het is. Je vaste uurloon krijg je ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie, en die hangt af van je resultaat. [Staat de leeftijd al in het appje, of krijg je hem als antwoord? Gebruik dan het bericht na een leeftijd. Is iemand jonger dan 18, stuur dit dan niet, maar het antwoord op 'Ik ben jonger dan 18'. Zegt iemand zijn leeftijd liever niet, vraag dan alleen of diegene 18 of ouder is, en noem de bedragen per leeftijd.]",
++        'Wat is het uurloon?': "Je uurloon hangt af van je leeftijd: hoe oud ben je? Dan zeg ik je meteen wat het is. Je vaste uurloon krijg je ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie, en die hangt af van je resultaat. [Staat de leeftijd al in het appje, of krijg je hem als antwoord? Gebruik dan het bericht na een leeftijd. Is iemand jonger dan 18, stuur dit dan niet, maar het antwoord op 'Ik ben jonger dan 18'. Zegt iemand zijn leeftijd liever niet? Vraag dan of diegene 18 of ouder is, en noem pas na een ja de bedragen vanaf 18.]",
+         'Wat verdien ik?': `${wagesAnswer.replace('Op een dag kun je €300+ verdienen', 'Je kunt €300+ op een dag verdienen')} Wat realistisch is voor jou, rekenen we samen uit als ik je bel.
+ 
+-Je uurloon hangt af van je leeftijd: hoe oud ben je? Dan zeg ik je meteen wat het is. [Staat de leeftijd al in het appje, of krijg je hem als antwoord? Gebruik dan het bericht na een leeftijd. Is iemand jonger dan 18, stuur dit dan niet, maar het antwoord op 'Ik ben jonger dan 18'. Zegt iemand zijn leeftijd liever niet, vraag dan alleen of diegene 18 of ouder is, en noem de bedragen per leeftijd. Voor wie 18 of ouder is, telt de leeftijd verder nooit mee.]`,
++Je uurloon hangt af van je leeftijd: hoe oud ben je? Dan zeg ik je meteen wat het is. [Staat de leeftijd al in het appje, of krijg je hem als antwoord? Gebruik dan het bericht na een leeftijd. Is iemand jonger dan 18, stuur dit dan niet, maar het antwoord op 'Ik ben jonger dan 18'. Zegt iemand zijn leeftijd liever niet? Vraag dan of diegene 18 of ouder is, en noem pas na een ja de bedragen vanaf 18. Voor wie 18 of ouder is, telt de leeftijd verder nooit mee.]`,
+         // The headline of every vacancy raises this question. There is no figure, so there is an honest answer without one.
+         'Hoe vaak haal je €300+?': 'Dat kan ik je niet beloven: het hangt af van je resultaat. Je vaste uurloon krijg je ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie. Wat realistisch is voor jou, rekenen we samen uit als ik je bel. [Noem niet wat jij of een collega verdient.]',
++        // Without its own answer this ends up at 'Een andere vraag', and "dat vraag ik even na" confirms the doubt.
++        'Is dit wel echt?': 'Dit is een echte baan. We zijn een marketingbureau uit Groningen en je komt bij ons in loondienst. Je spreekt mensen aan en helpt ze om klant te worden bij een van onze opdrachtgevers. Je krijgt een vast uurloon, met provisie erbovenop. Je kunt €300+ op een dag verdienen, maar dat is geen vast bedrag: het hangt af van je resultaat.',
+         'Wat doe ik precies?': 'Je gaat met je team op pad en spreekt mensen aan. Je maakt een praatje, vertelt over een product of dienst van een van onze opdrachtgevers en beantwoordt vragen. Heeft iemand interesse, dan help je diegene om klant te worden. Niet iedereen zegt ja, en dat is normaal. Op wat voor plekken dat is, vertel ik je graag: hier of aan de telefoon.',
+         'Waar werk ik?': 'Op verschillende locaties in Groningen, Friesland en Drenthe: in woonwijken, in winkelstraten en op evenementen. Je gaat altijd met je team. We zitten zelf in Groningen. [Zeg ook waar het team in die regio verzamelt.]',
+         'Is dit deur-aan-deur?': 'Ja, dat hoort erbij. We gaan in woonwijken langs de deuren, en we staan ook in winkelstraten en op evenementen. Je gaat altijd met je team op pad, krijgt eerst een training en hebt een vast uurloon.',
+         'Is dit verkoop?': 'Ja, dat hoort erbij. Je vertelt over een product of dienst van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden. Je vaste uurloon krijg je ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie: extra geld dat afhangt van je resultaat.',
+-        'Heb ik ervaring nodig?': 'Nee. Je krijgt gratis training over gesprekken voeren en over het project waar je aan werkt, en je gaat altijd met je team op pad.',
+-        'Kan het als bijbaan?': "Ja, ook naast je studie of een andere baan. Je kunt 1 à 2 dagen per week werken, 3 à 4 dagen of fulltime. We kijken samen wat past. [Is iemand jonger dan 18, stuur dit dan niet, maar het antwoord op 'Ik ben jonger dan 18'. Dat geldt bij elke vraag.]",
+-        'Ik ben jonger dan 18': 'Tot je 18 bent, gelden er extra regels voor werk. Ik zoek uit wat er voor jou kan en laat het je vandaag weten. [Laat het slot van het bericht weg. Noem nog geen uurloon en maak nog geen afspraak. Vraag het na in het team en laat het dezelfde dag weten.]',
+-        'Moet ik goed Nederlands spreken?': 'Ja, dat vragen we wel. Je voert gesprekken met mensen en geeft ze uitleg.',
++        'Heb ik ervaring nodig?': 'Ervaring heb je niet nodig. Je krijgt gratis training over gesprekken voeren en over het project waar je aan werkt, en je gaat altijd met je team op pad.',
++        'Kan het als bijbaan?': "Het kan ook als bijbaan, naast je studie of een andere baan. Je kunt 1 à 2 dagen per week werken, 3 à 4 dagen of fulltime. We kijken samen wat past. [Is iemand jonger dan 18, stuur dit dan niet, maar het antwoord op 'Ik ben jonger dan 18'. Dat geldt bij elke vraag.]",
++        'Ik ben jonger dan 18': 'Tot je 18 bent, gelden er extra regels voor werk. Ik zoek uit wat er voor jou kan en laat het je vandaag weten. [Laat het slot van het bericht weg. Noem nog geen uurloon en maak nog geen afspraak. Vraag het na in het team en laat het dezelfde dag weten. Is het al avond? Schrijf dan "morgen" in plaats van "vandaag".]',
++        // Age never counts from 18: "dat vraag ik even na" would put in writing that it might.
++        'Ben ik te oud?': 'Je bent zeker niet te oud. Het gaat erom dat je mensen durft aan te spreken en graag uitleg geeft. Je leeftijd telt alleen mee voor je uurloon. [Noemde diegene zijn leeftijd al? Stuur dan ook het bericht na een leeftijd.]',
++        'Moet ik goed Nederlands spreken?': 'Je voert gesprekken in het Nederlands en geeft mensen uitleg. Daar heb je goed Nederlands voor nodig. Een accent is geen probleem.',
+         'Voor wie werk ik?': 'We werken voor verschillende opdrachtgevers, met verschillende producten en diensten. Welke projecten er nu lopen, vertel ik je graag als ik je bel.',
+         // Nobody has to make up a text for a question he cannot answer yet: that is where promises are made that turn out wrong.
+-        'Een andere vraag': 'Goede vraag, dat vraag ik even na. Ik laat het je vandaag weten. [Weet je het antwoord zeker, bijvoorbeeld over werktijden, reiskosten, het contract of wanneer het loon komt? Geef het dan meteen, kort en eerlijk, in plaats van deze twee zinnen. Weet je het niet zeker, vraag het dan na in het team en kom er dezelfde dag op terug. Vraagt iemand vanaf welke leeftijd het kan, noem dan geen grens: vraag het eerst na.]',
++        'Een andere vraag': 'Goede vraag, dat vraag ik even na. Ik laat het je vandaag weten. [Weet je het antwoord zeker, bijvoorbeeld over werktijden, reiskosten, het contract of wanneer het loon komt? Geef het dan meteen, kort en eerlijk, in plaats van deze twee zinnen. Weet je het niet zeker, vraag het dan na in het team en kom er dezelfde dag op terug. Is het al avond? Schrijf dan "morgen" in plaats van "vandaag". Vraagt iemand vanaf welke leeftijd het kan, noem dan geen grens: vraag het eerst na.]',
+       },
+       // Every page asks people to send a message, so what they send next has a message too: an age, a time or an application.
+-      bericht_na_een_leeftijd: `Op jouw leeftijd is het vaste uurloon [uurloon]. Daar komt provisie bovenop, en die hangt af van je resultaat.
++      bericht_na_een_leeftijd: `Voor jou is het vaste uurloon [uurloon]. Daar komt provisie bovenop, en die hangt af van je resultaat.
+ 
+ Zal ik je even bellen? Dan rekenen we samen uit wat voor jou realistisch is, en kun je al je vragen stellen. Wanneer komt het uit?`,
+       when_to_use_bericht_na_een_leeftijd: 'Als iemand van 18 jaar of ouder zijn leeftijd noemt en wil weten wat hij verdient.',
+       let_op_bericht_na_een_leeftijd: "Zoek het bedrag op in jullie lijst met het uurloon per leeftijd, en zet erbij of het bruto is. Is iemand jonger dan 18? Noem dan geen bedrag, maar stuur het antwoord op 'Ik ben jonger dan 18'.",
+       bericht_bij_een_tijd: 'Top, dan bel ik je [dag] om [tijd].',
+-      when_to_use_bericht_bij_een_tijd: 'Als iemand zegt wanneer je kunt bellen.',
++      when_to_use_bericht_bij_een_tijd: 'Als iemand zegt wanneer je kunt bellen. Is diegene jonger dan 18? Stuur dan het antwoord op "Ik ben jonger dan 18".',
+       let_op_bericht_bij_een_tijd: 'Is het appje van gisteren? Dan is "morgen" vandaag. Staat er "na 4 uur"? Kies dan zelf één tijd.',
+       bericht_als_die_tijd_niet_lukt: 'Sorry, die tijd lukt me niet. Kan ik je [dag] om [tijd] bellen?',
+       when_to_use_bericht_als_die_tijd_niet_lukt: 'Als je dan niet kunt bellen, of als die tijd al voorbij is.',
++      let_op_bericht_als_die_tijd_niet_lukt: 'Is die tijd al voorbij? Schrijf dan "Sorry, ik zag je appje te laat." in plaats van de eerste zin.',
+       bericht_na_doorgestuurde_sollicitatie: 'Hoi [voornaam]! [naam] van True Culture hier. Je sollicitatie is binnen, leuk! Ik bel je [binnen 24 uur of vandaag]. Wanneer komt het uit?',
+-      when_to_use_bericht_na_doorgestuurde_sollicitatie: "Als iemand zijn sollicitatie doorstuurt vanaf de website: zo'n appje begint met 'Hoi! Ik wil graag solliciteren.' Of als iemand je zijn naam, woonplaats en dagen appt.",
+-      let_op_bericht_na_doorgestuurde_sollicitatie: 'Bel ook echt binnen 24 uur nadat het appje binnenkwam. Kwam het gisteren al? Kies dan "vandaag". Noemde diegene al een tijd? Bevestig dan die tijd.',
+-      bericht_als_iemand_wil_solliciteren: 'Hoi! [naam] van True Culture hier. Leuk dat je wilt solliciteren! Dat kan gewoon hier: app me je naam, je woonplaats en hoeveel dagen per week je wilt werken. Een cv is niet nodig. Dan bel ik je binnen 24 uur.',
++      when_to_use_bericht_na_doorgestuurde_sollicitatie: "Als iemand zijn sollicitatie doorstuurt vanaf de website: zo'n appje begint met 'Hoi! Ik wil graag solliciteren.' en daaronder staan de gegevens. Of als iemand je zijn naam, woonplaats en dagen appt.",
++      let_op_bericht_na_doorgestuurde_sollicitatie: 'Bel ook echt binnen 24 uur nadat het appje binnenkwam. Kwam het gisteren al? Kies dan "vandaag". Noemde diegene al een tijd? Schrijf dan "Ik bel je [dag] om [tijd]." in plaats van de laatste twee zinnen. Is iemand jonger dan 18? Stuur dan het antwoord op "Ik ben jonger dan 18".',
++      bericht_als_iemand_wil_solliciteren: 'Hoi! [naam] van True Culture hier. Leuk dat je wilt solliciteren! Dat kan gewoon hier, zonder cv: app me je naam, je woonplaats en hoeveel dagen per week je wilt werken. Dan bel ik je binnen 24 uur.',
+       when_to_use_bericht_als_iemand_wil_solliciteren: 'Als iemand appt dat hij wil solliciteren, maar zijn naam, woonplaats en dagen er nog niet bij zet.',
++      let_op_bericht_als_iemand_wil_solliciteren: 'Is iemand jonger dan 18? Stuur dan het antwoord op "Ik ben jonger dan 18".',
+       bericht_sollicitatie_niet_gevonden: 'Hoi! [naam] van True Culture hier. Sorry, je sollicitatie is niet bij ons aangekomen. App me je naam, je woonplaats en hoeveel dagen per week je wilt werken. Dan bel ik je vandaag nog.',
+       when_to_use_bericht_sollicitatie_niet_gevonden: 'Als iemand op de website solliciteerde, maar je vindt niets in WhatsApp en ook niet in de mail.',
+-      let_op_bericht_sollicitatie_niet_gevonden: 'Bel ook echt nog dezelfde dag: diegene wacht al.',
++      let_op_bericht_sollicitatie_niet_gevonden: 'Kijk ook bij de ongewenste mail. Vind je de sollicitatie toch? Bel dan meteen, en zeg eerst sorry. Is het al avond? Schrijf dan "Dan bel ik je morgen."',
+       link_path: linkTo('whatsapp', 'bericht', 'wa-antwoord-3'),
+       links: waLinks('wa-antwoord-3'),
+-      when_to_use: "Als iemand appt. Geen vraag? Gebruik dan 'Ik wil graag meer weten'. Voor een leeftijd, een tijd of een sollicitatie is er een eigen bericht. Antwoord binnen een paar uur, vanaf het nummer van het bedrijf. Op een volgende vraag stuur je alleen het vaste antwoord. Stuur nooit een herinnering.",
+-      posting_notes: "Het hele bericht is voor je eerste antwoord, ook als iemand het automatische bericht al kreeg. Heb je al geantwoord, haal dan '[naam] van True Culture hier.' uit het volgende bericht. Spreek je een tijd af om te bellen, zet die dan meteen in je agenda. Wil iemand de vacature nalezen, stuur dan de link van de regio; weet je die niet, gebruik dan Heel Noord-Nederland. Typ een adres nooit zelf over: met een tikfout opent een andere pagina. Staan er nog vierkante haken in je bericht, dan is het niet af: vul ze in of haal ze weg. Gebruik het nummer en de gegevens van wie appt alleen voor dit gesprek en de sollicitatie: niet in een lijst zetten, niet later opnieuw benaderen. Wordt het niets, verwijder het gesprek dan uiterlijk vier weken later. Onder een LinkedIn-post leest iedereen mee: noem daar geen uurloon, vraag niet naar een leeftijd en bied aan om te appen of te bellen. Wie via een van deze links solliciteert, telt als bron 'whatsapp'. Appjes en telefoontjes ziet de agent niet. Beantwoord daarom elke week de mail 'Vragen van kandidaten': hoeveel mensen er appten en belden, waar ze de vacature zagen (vraag dat aan de telefoon), en welke vragen niet in de lijst staan, met het antwoord erbij. Nooit een naam of nummer. De agent zet die antwoorden op de vacaturepagina.",
++      when_to_use: "Als iemand appt. Alleen 'hoi'? Vraag eerst waar het over gaat. Geen vraag? Gebruik 'Ik wil graag meer weten'. Voor een leeftijd, tijd of sollicitatie is er een eigen bericht. Antwoord binnen een paar uur, vanaf het nummer van het bedrijf. Op een volgende vraag stuur je alleen het vaste antwoord.",
++      posting_notes: "Het hele bericht is voor je eerste antwoord, ook als iemand het automatische bericht al kreeg. Heb je al geantwoord, haal dan '[naam] van True Culture hier.' uit het volgende bericht. Noemt iemand in zijn eerste appje al een leeftijd of een tijd? Stuur dan het begin, het antwoord op zijn vraag en dat eigen bericht, zonder het slot. Noemt iemand allebei? Stuur dan de eerste alinea van het bericht na een leeftijd, met daaronder de zin bij een tijd. Stelt iemand twee vragen? Stuur dan het antwoord op de tweede er los achteraan. Antwoordt iemand niet meer, laat het dan daarbij. Spreek je een tijd af om te bellen, zet die dan meteen in je agenda. Wil iemand de vacature nalezen, stuur dan de link van de regio; weet je die niet, gebruik dan Heel Noord-Nederland. Typ een adres nooit zelf over: met een tikfout opent een andere pagina. Staan er nog vierkante haken in je bericht, dan is het niet af: vul ze in of haal ze weg. Gebruik het nummer en de gegevens van wie appt alleen voor dit gesprek en de sollicitatie: niet in een lijst zetten, niet later opnieuw benaderen. Wordt het niets, verwijder het gesprek dan uiterlijk vier weken later. Onder een LinkedIn-post leest iedereen mee: noem daar geen uurloon, vraag niet naar een leeftijd en bied aan om te appen of te bellen. Wie via een van deze links solliciteert, telt als bron 'whatsapp'. Appjes en telefoontjes ziet de agent niet. Beantwoord daarom elke week de mail 'Vragen van kandidaten': hoeveel mensen er appten en belden, waar ze de vacature zagen (vraag dat aan de telefoon), en welke vragen niet in de lijst staan, met het antwoord erbij. Nooit een naam of nummer. De agent zet die antwoorden op de vacaturepagina.",
+     },
+   },
+   {
+@@ -473,6 +483,59 @@
+       posting_notes: "Bekijk de status na het plaatsen zelf even: opent de link? Krijg je een reactie, antwoord dan eerlijk. Vraagt iemand wat voor werk het is, wat hij verdient of voor wie je werkt, stuur dan het antwoord dat bij wa-doorsturen-1 staat. Voor andere vragen gebruik je de vaste antwoorden uit wa-antwoord-2. Vraag niet naar iemands leeftijd en beloof geen telefoontje. Wil iemand verder, stuur dan de link of laat diegene zelf appen of bellen naar 06 42787443. Geef een naam of nummer alleen door aan het team als diegene dat goedvindt. Deel het beeld hooguit eens in de twee weken opnieuw.",
+     },
+   },
++
++  // Another subject for the same place, so a colleague has something new to share every two weeks. Each has a code of its
++  // own: the numbers tell which subject brings visitors.
++  {
++    code: 'wa-bijbaan-1',
++    channel: 'whatsapp',
++    kind: 'organic_post',
++    landing_slug: campaignPage,
++    content: {
++      type: 'status',
++      text: `Een bijbaan naast je studie of je andere baan? Bij True Culture zoeken we promotors (m/v/x), vanaf 1 à 2 dagen per week. App me gerust, of kijk hier: [link]
++
++Je gaat met een team op pad naar verschillende locaties in Groningen, Friesland en Drenthe, spreekt mensen aan en helpt ze om klant te worden. Niet iedereen zegt ja, en dat is normaal. Je krijgt een vast uurloon, met provisie erbovenop: wat je verdient, hangt af van je resultaat. Een cv of ervaring heb je niet nodig. Iets voor jou, of voor iemand die je kent?`,
++      visual: {
++        format: 'story',
++        headline: 'Bijbaan naast',
++        accent: 'studie of baan?',
++        sub: 'Word promotor (m/v/x). Je krijgt een vast uurloon, met provisie erbovenop.',
++        points: ['Vanaf 1 à 2 dagen per week, of fulltime', 'Met een gezellig team op pad in Groningen, Friesland en Drenthe', 'Je spreekt mensen aan en helpt ze om klant te worden', 'Geen ervaring nodig, gratis training'],
++        footer: 'Stuur me een bericht of kijk op',
++        tag: 'werk.trueculture.nl',
++      },
++      link_path: linkTo('whatsapp', 'status', 'wa-bijbaan-1'),
++      links: { 'WhatsApp-status': linkTo('whatsapp', 'status', 'wa-bijbaan-1'), 'Instagram-story, voor de linksticker': linkTo('instagram', 'story', 'wa-bijbaan-1') },
++      when_to_use: statusUse,
++      posting_notes: statusNotes,
++    },
++  },
++  {
++    code: 'wa-werkdag-1',
++    channel: 'whatsapp',
++    kind: 'organic_post',
++    landing_slug: campaignPage,
++    content: {
++      type: 'status',
++      text: `Wat doe je als promotor? Je begint de dag met je team, spreekt op locatie mensen aan en helpt ze om klant te worden. Aan het eind kijken jullie samen terug. We zoeken nieuwe collega's (m/v/x). App me gerust, of kijk hier: [link]
++
++Niet iedereen zegt ja, en dat is normaal. Je krijgt een vast uurloon, met provisie erbovenop: wat je verdient, hangt af van je resultaat. Het kan als bijbaan of fulltime, in Groningen, Friesland en Drenthe. Ervaring heb je niet nodig: je krijgt gratis training. Iets voor jou, of voor iemand die je kent?`,
++      visual: {
++        format: 'story',
++        headline: 'Een werkdag',
++        accent: 'als promotor',
++        sub: 'In Groningen, Friesland en Drenthe. Bijbaan of fulltime (m/v/x), met een vast uurloon en provisie erbovenop.',
++        points: ['Samen van start: je hoort waar jullie naartoe gaan', 'In gesprek: je spreekt mensen aan en helpt ze om klant te worden', 'Samen afsluiten: terugkijken op de dag', 'Geen ervaring nodig, gratis training'],
++        footer: 'Stuur me een bericht of kijk op',
++        tag: 'werk.trueculture.nl',
++      },
++      link_path: linkTo('whatsapp', 'status', 'wa-werkdag-1'),
++      links: { 'WhatsApp-status': linkTo('whatsapp', 'status', 'wa-werkdag-1'), 'Instagram-story, voor de linksticker': linkTo('instagram', 'story', 'wa-werkdag-1') },
++      when_to_use: statusUse,
++      posting_notes: statusNotes,
++    },
++  },
+   {
+     code: 'wa-doorsturen-1',
+     channel: 'whatsapp',
+@@ -601,11 +664,11 @@
+     kind: 'message_template',
+     content: {
+       type: 'message',
+-      text: `Hoi [voornaam], [naam] van True Culture hier. We zouden vandaag om [tijd] kennismaken, maar ik heb je niet gezien. Is er iets tussen gekomen?
++      text: `Hoi [voornaam], [naam] van True Culture hier. We zouden vandaag om [tijd] kennismaken, maar ik heb je niet gezien. Kwam er iets tussen?
+ 
+ Wil je nog langskomen? Dan zoeken we een nieuw moment: welke dag komt jou uit? Heb je je bedacht, dan is dat ook goed. Laat het me even weten.`,
+       when_to_use: 'Als iemand er een kwartier na de afgesproken tijd niet is en ook de telefoon niet opneemt. Stuur het dezelfde dag, één keer.',
+-      posting_notes: 'Komt er geen antwoord, stuur dan geen tweede bericht. Verwijder het gesprek en de gegevens uiterlijk vier weken later. Komt iemand ook de tweede keer niet, laat het dan daarbij.',
++      posting_notes: 'Noemt iemand een nieuwe dag? Bevestig die dan met wa-afspraak-1. Komt er geen antwoord, stuur dan geen tweede bericht. Verwijder het gesprek en de gegevens uiterlijk vier weken later. Komt iemand ook de tweede keer niet, laat het dan daarbij.',
+     },
+   },
+   {
+@@ -620,11 +683,13 @@
+ [adres van de training]
+ Het duurt ongeveer [duur van de training].
+ 
+-Daarna ga je met je team op pad. Heb je nog vragen, bijvoorbeeld over je contract? Bel of app me gerust. Komt er iets tussen, laat het dan even weten: dan zoeken we een ander moment.
++Neem je paspoort, ID-kaart of verblijfsdocument mee: dat bekijken we voordat je begint. Een rijbewijs is niet genoeg. Is het verlopen, of heb je het niet? Laat het me dan nu al weten.
++
++Na de training ga je met je team op pad. Je contract krijg je [dag waarop je het contract geeft]. Lees het rustig door voordat je tekent. Heb je nog vragen? Bel of app me gerust. Komt er iets tussen, laat het dan even weten: dan zoeken we een ander moment.
+ 
+ [naam], True Culture`,
+-      when_to_use: 'Nadat je hebt gebeld en jullie het eens zijn. Bel liefst dezelfde dag of de dag na de kennismaking.',
+-      posting_notes: 'Spreek aan de telefoon ook af wanneer iemand zijn contract krijgt, en geef diegene de tijd om het te lezen. Het uurloon in het contract is het bedrag dat jullie eerder noemden. Bekijk vóór de eerste werkdag het originele paspoort, de ID-kaart of het verblijfsdocument, en bewaar een kopie bij de loonadministratie. Dat is wettelijk verplicht, en een rijbewijs telt niet. Vraag nooit om een foto ervan via WhatsApp. Is iemand jonger dan 18, zoek dan eerst uit welke regels er gelden.',
++      when_to_use: 'Nadat je hebt gebeld en jullie het eens zijn over de dagen, het uurloon en het contract. Met dit bericht is iemand aangenomen: stuur het pas als dat vaststaat. Bel liefst dezelfde dag of de dag na de kennismaking.',
++      posting_notes: 'Bespreek aan de telefoon de dagen, het uurloon, de training en het contract. Zeg erbij of het uurloon tijdens de training doorloopt. Geef diegene de tijd om het contract te lezen, en laat het tekenen voordat de training begint. Het uurloon in het contract is het bedrag dat jullie eerder noemden. Bekijk voordat de training begint het originele paspoort, de ID-kaart of het verblijfsdocument, en bewaar een kopie bij de loonadministratie. Dat is wettelijk verplicht, en een rijbewijs telt niet. Vraag nooit om een foto ervan via WhatsApp. Is iemand jonger dan 18, zoek dan eerst uit welke regels er gelden.',
+     },
+   },
+   {
+@@ -635,13 +700,13 @@
+       type: 'message',
+       text: `Hoi [voornaam], morgen begin je! We zien je om [tijd] op dit adres: [adres van de training]. Vraag daar naar [wie er klaarstaat].
+ 
+-Je begint met een training over gesprekken voeren en over het project waar je aan werkt. Heb je je paspoort of ID-kaart nog niet laten zien? Neem die dan mee. Een rijbewijs is niet genoeg.
++Je begint met een training over gesprekken voeren en over het project waar je aan werkt. Heb je je paspoort, ID-kaart of verblijfsdocument nog niet laten zien? Neem dat dan mee. Een rijbewijs is niet genoeg.
+ 
+ Komt er iets tussen of kun je het niet vinden? Bel dan dit nummer. Tot morgen!
+ 
+ [naam], True Culture`,
+       when_to_use: 'De dag voor iemands eerste dag, in de middag.',
+-      posting_notes: 'Zeg ook tegen de collega die klaarstaat wie er komt en hoe laat. Komt iemand niet, bel dan één keer.',
++      posting_notes: 'Zeg ook tegen de collega die klaarstaat wie er komt, hoe laat, en of diegene nog een paspoort, ID-kaart of verblijfsdocument moet laten zien. Bekijk dat voordat de training begint. Is het er niet, spreek dan een nieuwe dag af. Komt iemand niet, bel dan één keer.',
+     },
+   },
+   {
+@@ -654,11 +719,11 @@
+ 
+ Dat is misschien niet wat je hoopte. Wil je er meer over weten? Bel of app me gerust.
+ 
+-Je gegevens verwijderen we uiterlijk over vier weken. Veel succes!
++Ik wens je veel succes met het vinden van werk dat wel bij je past. Je gegevens verwijderen we uiterlijk over vier weken.
+ 
+ [naam], True Culture`,
+       when_to_use: 'Als jullie na de kennismaking nee zeggen. Bel liever, en stuur dit als iemand niet opneemt. Doe het binnen twee dagen: niets horen is vervelender dan een nee.',
+-      posting_notes: 'Noem één echte reden die met het werk te maken heeft: iemand vindt het nog moeilijk om mensen aan te spreken, neemt een nee persoonlijk op, of spreekt nog niet goed genoeg Nederlands om een gesprek te voeren. Leeftijd (van 18 of ouder), afkomst, een accent, een naam, geloof, gezondheid of de situatie thuis is nooit een reden. Schrijf niets wat je niet aan de telefoon zou zeggen. Wil je iemand later nog eens vragen, vraag dan nu of je de gegevens mag bewaren. Zonder ja gaan ze weg.',
++      posting_notes: "Noem één echte reden, en schrijf wat je zag of hoorde, niet hoe iemand is. Bijvoorbeeld: 'je het nog moeilijk vindt om mensen aan te spreken', 'het oefenen lastig werd toen ik nee zei', 'een gesprek in het Nederlands nog niet goed genoeg lukt' of 'we geen plek hebben op de dagen dat jij kunt'. 'Je past niet in het team' is geen reden. Dit is ook nooit een reden: leeftijd (van 18 of ouder), geslacht, zwangerschap, afkomst of nationaliteit, een accent, een naam, geloof, geaardheid, politieke voorkeur, gezondheid, een beperking of de situatie thuis. Schrijf niets wat je niet aan de telefoon zou zeggen. Vraagt iemand waarom? Bel dan, vertel wat je zag of hoorde, en noem geen andere reden dan in je bericht. Wil je iemand later nog eens vragen? Vraag dan aan de telefoon of je de gegevens mag bewaren, hooguit een jaar. Zonder ja gaan ze binnen vier weken weg.",
+     },
+   },
+ ];
+--- a/content/kennismaking.md
++++ b/content/kennismaking.md
+@@ -4,14 +4,17 @@
+ bepalen jullie zelf. De berichten die hier worden genoemd, zoals `wa-welkom-1`, staan onder die naam in
+ `klaar-om-te-plaatsen.md`.
+ 
+-**Waar het om gaat:** iemand wil weten of dit werk bij hem past, en jij wilt weten of iemand het aankan. Daar kom je
+-allebei achter als je eerlijk vertelt, iedereen dezelfde vragen stelt en iemand het even laat proberen.
++**In het kort:** je vertelt eerlijk hoe een dag gaat, stelt iedereen dezelfde drie vragen en oefent samen een gesprekje.
++Daarna beantwoord je vragen. Binnen twee dagen bel je met een ja of een nee.
+ 
+ **Leg klaar:**
+ 
+ - je aantekeningen van het telefoongesprek: hoeveel dagen, welk uurloon en welke vragen er nog open staan;
++- wie er ja mag zeggen, hoeveel mensen jullie nu kunnen aannemen en op welke dagen;
+ - wat er in het contract komt: soort contract, aantal uren, uurloon en wanneer het loon komt;
+-- de eerstvolgende training: dag, tijd, adres en hoe lang die duurt.
++- de eerstvolgende training: dag, tijd, adres, hoe lang die duurt en of het uurloon dan doorloopt.
++
++Is iemand jonger dan 18, zoek dan vóór het gesprek uit welke regels er gelden. Maak daarvóór geen afspraken over werk.
+ 
+ Is iemand er een kwartier na de afgesproken tijd nog niet, bel dan één keer. Neemt diegene niet op, stuur dan
+ `wa-niet-gekomen-1`.
+@@ -19,19 +22,23 @@
+ ## 1. Ontvangen
+ 
+ > Fijn dat je er bent! Ik vertel je eerst hoe een dag bij ons gaat. Daarna stel ik je een paar vragen en oefenen we een
+-> gesprekje. Aan het eind is er tijd voor jouw vragen. Het duurt ongeveer [duur], en je zit nergens aan vast.
++> gesprekje. Ik schrijf af en toe iets op. Aan het eind is er tijd voor jouw vragen. Het duurt ongeveer [duur], en je zit nergens aan vast.
+ 
+ ## 2. Een gewone dag
+ 
+-Loop met iemand een gewone dag door, van begin tot eind: waar jullie verzamelen, hoe laat, op wat voor plekken jullie
+-werken, met wie iemand op pad gaat en hoe de dag eindigt. Vertel ook wat nieuwe collega's lastig vinden, en dat je vaak nee
+-hoort. Iemand die schrikt, kan dat beter nu zeggen dan na een week.
++Vertel hoe een gewone dag gaat, van begin tot eind: waar jullie verzamelen, hoe laat, met wie iemand op pad gaat en hoe de
++dag eindigt. Zeg ook hier gewoon op wat voor plekken jullie werken:
++
++> In woonwijken bellen we bij mensen thuis aan, zonder afspraak. En we staan in winkelstraten en op evenementen: daar
++> spreek je mensen aan die langskomen. Je hoort dus ook vaak nee.
++
++Vertel wat nieuwe collega's lastig vinden. Iemand die schrikt, kan dat beter nu zeggen dan na een week.
+ 
+ > Wat lijkt je hier leuk aan, en waar zie je tegen op?
+ 
+ ## 3. Voor iedereen dezelfde vragen
+ 
+-Zo kun je kandidaten eerlijk vergelijken. Vraag door op wat iemand echt deed, niet op wat iemand zou doen. Een voorbeeld
++Zo krijgt iedereen dezelfde kans. Vraag door op wat iemand echt deed, niet op wat iemand zou doen. Een voorbeeld
+ van school, sport of thuis is net zo goed: ervaring is niet nodig.
+ 
+ - **Durft iemand mensen aan te spreken?** "Vertel eens over een keer dat je op iemand afstapte die je niet kende. Hoe ging
+@@ -45,42 +52,52 @@
+ 
+ Zeg van tevoren dat niemand dit in één keer goed hoeft te doen, en dat je ook een keer nee gaat zeggen.
+ 
+-> Kies iets waar je enthousiast over bent, zoals een sport of een plek waar je graag komt. Doe alsof je mij niet kent. Spreek
+-> me aan en vertel er een minuut over. Ik stel een paar vragen.
++> Kies iets waar je enthousiast over bent, zoals een sport, een serie of een gerecht. Doe alsof je mij niet kent. Spreek me
++> aan en vertel er een minuut over. Ik stel een paar vragen.
+ 
+-Geef daarna één tip en doe het nog een keer. Zeg nu halverwege: "Nee, geen interesse." Kijk niet of het meteen goed gaat,
+-maar wat iemand met je tip doet en of iemand rustig en aardig blijft na de nee. De rest leert diegene in de training.
++Geef daarna één tip, bijvoorbeeld: "Begin met een vraag aan mij." Doe het dan nog een keer, en zeg halverwege: "Nee, geen
++interesse." Kijk niet of het meteen goed gaat, maar wat iemand met je tip doet en of iemand rustig en aardig blijft na de
++nee. Vriendelijk afronden is goed: aandringen hoeft niet. De rest leert diegene in de training.
+ 
+ ## 5. Vragen beantwoorden
+ 
+ > Wat wil je nog weten?
+ 
+ Vertel ook uit jezelf over werktijden, vervoer, reiskosten, het contract, de training en wanneer het loon komt. Noem
+-hetzelfde uurloon als aan de telefoon. Weet je iets niet zeker, zeg dat dan en kom er dezelfde dag op terug. Is er een
+-collega in de buurt die dit werk doet, laat iemand dan ook even met die collega praten.
++hetzelfde uurloon als aan de telefoon. Weet je iets niet zeker, zeg dat dan en kom er dezelfde dag op terug.
++
++Vraagt iemand hoe vaak je €300+ haalt, of wat jij verdient? Beloof niets, en noem geen bedrag van jezelf of een collega. Pak
++de berekening uit het telefoongesprek er weer bij: het hangt af van je resultaat.
++
++Is er een collega in de buurt die dit werk doet, laat iemand dan ook even met die collega praten. Voor die collega geldt
++hetzelfde.
+ 
+ > Dank je wel. Ik laat je uiterlijk [dag] weten of we verdergaan. Denk jij er ook rustig over na.
+ 
+ ## 6. Beslissen
+ 
+ Schrijf direct na het gesprek bij elke vraag en bij het proberen op wat iemand zei of deed. Geen gevoel, en niets over hoe
+-iemand eruitziet of klinkt. Kijk dan pas naar het geheel.
++iemand eruitziet of klinkt. Schrijf het zo op dat diegene het zelf mag lezen. Kijk dan pas naar het geheel.
+ 
+ - **Ja**, als iemand mensen durft aan te spreken, tegen een nee kan, iets met je tip doet en goed genoeg Nederlands spreekt
+-  om een gesprek te voeren. Perfect hoeft niet: daar is de training voor.
++  om een gesprek te voeren, en er plek is op de dagen dat diegene kan. Perfect hoeft niet: daar is de training voor.
+ - **Twijfel je?** Laat dezelfde dag een collega je aantekeningen lezen, en zeg pas daarna wat je zelf vindt.
+-- **Nee**, alleen om een van de punten hierboven. Voor iedereen gelden dezelfde punten.
++- **Nee**, alleen om een van de punten hierboven, of omdat er geen plek is op de dagen dat iemand kan. Zeg dan ook dat dat
++  de reden is. Voor iedereen gelden dezelfde punten. "Je past niet in het team" is geen reden: noem wat je zag of hoorde.
+ 
+ Laat het binnen twee dagen weten, ook bij een nee:
+ 
+-- Ja: bel. Zijn jullie het eens, stuur dan `wa-welkom-1`.
++- Ja: bel. Bespreek de dagen, het uurloon, de training en het contract, en zeg wanneer diegene het contract krijgt. Zijn
++  jullie het over alles eens, stuur dan `wa-welkom-1`. Met dat bericht is iemand aangenomen: stuur het pas als dat vaststaat.
+ - Nee: bel ook, en zeg eerlijk waarom. Neemt iemand niet op, stuur dan `wa-afwijzing-1`.
+ 
+ ## 7. Voor de eerste dag
+ 
+-- Geef het contract op tijd mee, zodat iemand het rustig kan lezen.
+-- Bekijk het originele paspoort, de ID-kaart of het verblijfsdocument voordat iemand begint, en bewaar een kopie bij de
++- Geef het contract op tijd mee, zodat iemand het rustig kan lezen, en laat het tekenen voordat de training begint.
++- Bekijk het originele paspoort, de ID-kaart of het verblijfsdocument voordat de training begint, en bewaar een kopie bij de
+   loonadministratie. Dat is wettelijk verplicht, en een rijbewijs telt niet. Laat nooit een foto ervan appen.
++- Laat iemand een verblijfsdocument zien, lees dan ook de achterkant. Daar staat of diegene hier mag werken en of jullie een
++  werkvergunning nodig hebben. Twijfel je, vraag het na bij wie de loonadministratie doet.
+ - Spreek af wie er klaarstaat en met welke ervaren collega iemand de eerste dagen op pad gaat.
+ - Stuur de middag ervoor `wa-eerste-dag-1`.
+ - Bel na de eerste werkdag even: "Hoe was het? Wat viel mee en wat viel tegen?"
+@@ -92,11 +109,12 @@
+ - Niet wat iemand nu of eerder verdiende.
+ - Geen identiteitsbewijs, burgerservicenummer of rekeningnummer voordat jullie het eens zijn.
+ 
+-Is iemand jonger dan 18, zoek dan eerst uit welke regels er gelden. Maak daarvóór geen afspraken over werk.
++Vraagt iemand of er iets aangepast kan worden, bijvoorbeeld door een beperking? Zeg dan dat je het navraagt en kom er
++dezelfde dag op terug. Het is geen reden om nee te zeggen.
+ 
+ ## Na afloop
+ 
+-- Tel hoeveel mensen er kwamen en hoeveel er beginnen, zonder namen. Dat vraagt de mail "Vragen van kandidaten" elke week.
++- Tel hoeveel mensen er kwamen en hoeveel jullie er aannamen, zonder namen. Dat vraagt de mail "Vragen van kandidaten" elke week.
+   Zo zien we of de vacature de juiste mensen trekt.
+ - Wordt het niets, gooi dan alles weg wat je van diegene hebt, uiterlijk vier weken later: aantekeningen, het appgesprek, de
+   mail met de sollicitatie en het nummer in je telefoon. Dat beloven we in onze privacyverklaring.
+--- a/content/belscript.md
++++ b/content/belscript.md
+@@ -17,7 +17,7 @@
+ **Leg klaar voor je belt.** Weet je iets niet, vraag het dan eerst na in het team:
+ 
+ - het uurloon per leeftijd, de provisie per nieuwe klant, de bonus met het doel dat erbij hoort, en of die bedragen bruto
+-  zijn;
++  zijn. Kijk of de lijst nog klopt: het wettelijk minimumloon verandert elk jaar op 1 januari en 1 juli;
+ - of het uurloon in het voorbeeld van €320 zit;
+ - hoeveel uur een werkdag duurt, en hoeveel nieuwe klanten iemand in de eerste weken gemiddeld op een dag haalt;
+ - de drie dagbedragen uit stap 4, per leeftijd al uitgerekend: dan hoef je dat niet aan de telefoon te doen;
+@@ -117,8 +117,9 @@
+ Let bij iedereen op dezelfde drie punten. Twijfel je, nodig iemand dan uit. Een accent, een naam of de situatie thuis is
+ nooit een reden om nee te zeggen.
+ 
+-> Zullen we kennismaken? Dat is in [plaats] en duurt ongeveer [duur]. Dan kijken we samen of het werk bij je past, en je
+-> zit nergens aan vast. Kan [dag] om [tijd]? Mag ik je de afspraak even appen?
++> Zullen we kennismaken? Dat is in [plaats] en duurt ongeveer [duur]. Ik vertel je dan hoe een dag gaat, stel je een paar
++> vragen en we oefenen even een gesprekje. Zo kijken we samen of het werk bij je past, en je zit nergens aan vast. Kan [dag]
++> om [tijd]? Mag ik je de afspraak even appen?
+ 
+ Spreek liefst binnen een paar dagen af. Stuur meteen `wa-afspraak-1`, en de middag ervoor `wa-herinnering-1`. Is de
+ kennismaking morgen of overmorgen, dan is de eerste genoeg.
+@@ -149,7 +150,7 @@
+ - Wordt het niets, gooi dan alles weg wat je van diegene hebt, uiterlijk vier weken later: je aantekeningen, het
+   appgesprek, de mail met de sollicitatie en het nummer in je telefoon. Dat beloven we in onze privacyverklaring.
+ - Beantwoord eens per week de mail "Vragen van kandidaten", die elke maandag bij info@trueculture.nl binnenkomt. Zet erin
+-  hoeveel mensen er in de week ervoor appten, belden, solliciteerden, kwamen kennismaken en beginnen, waar ze de vacature
+-  zagen (poster, status, Facebook-groep, via een collega, ergens anders online), en welke vragen niet op de vacaturepagina
+-  staan, met het antwoord erbij. Geen naam of nummer. De recruitment agent leest die mail: de antwoorden komen op de
++  hoeveel mensen er in de week ervoor appten, belden, solliciteerden en kwamen kennismaken, hoeveel jullie er aannamen, waar
++  ze de vacature zagen (poster, status, Facebook-groep, via een collega, ergens anders online), en welke vragen niet op de
++  vacaturepagina staan, met het antwoord erbij. Geen naam of nummer. De recruitment agent leest die mail: de antwoorden komen op de
+   pagina, en de aantallen laten zien wat de vacature echt oplevert.
+--- a/scripts/content.mjs
++++ b/scripts/content.mjs
+@@ -148,7 +148,7 @@
+ /** What a colleague counts once a week. The weekly mail and the team page ask the same, so every answer fits. The applications are
+  *  a total: the agent compares it with what was recorded for that week, and only adds the difference. */
+ export const WEEK_FORM = [
+-  'Appjes', 'Telefoontjes', 'Sollicitaties, alles bij elkaar (formulier, WhatsApp, Indeed, LinkedIn)', 'Kennismakingen, en hoeveel mensen er beginnen',
++  'Appjes', 'Telefoontjes', 'Sollicitaties, alles bij elkaar (formulier, WhatsApp, Indeed, LinkedIn)', 'Kennismakingen, en hoeveel mensen jullie aannamen',
+   'Waar ze de vacature zagen (poster, status, Facebook-groep, via een collega, ergens anders online)',
+   'Geplaatst of opgehangen, en waar', 'Vragen die nog niet op de pagina staan, met jullie antwoord',
+ ];
+--- a/scripts/teampagina.mjs
++++ b/scripts/teampagina.mjs
+@@ -24,6 +24,7 @@
+   [/^wa-geen-gehoor/, 'Iemand neemt niet op'], [/^wa-afspraak/, 'Kennismaking bevestigen'], [/^wa-herinnering/, 'Herinnering, een dag ervoor'],
+   [/^wa-niet-gekomen/, 'Iemand is niet gekomen'], [/^wa-welkom/, 'Ja: de eerste training'], [/^wa-eerste-dag/, 'Herinnering, de dag voor de eerste dag'], [/^wa-afwijzing/, 'Nee: jullie gaan niet verder'],
+   [/^wa-automatisch/, 'Automatisch antwoord en voicemail'],
++  [/^wa-bijbaan/, 'Status of story: bijbaan'], [/^wa-werkdag/, 'Status of story: een werkdag'],
+   [/^wa-status/, 'Je WhatsApp-status of Instagram-story'], [/^wa-doorsturen/, 'Doorsturen aan iemand die je kent'], [/^fb-groep/, 'Post in een Facebook-groep'], [/^poster/, 'Poster ophangen'],
+   [/^li-profiel/, 'De bedrijfspagina'], [/^li-job/, 'Vacature op LinkedIn'], [/^li-uitnodiging/, 'Uitnodiging aan iemand die werk zoekt'], [/^li-bericht/, 'Bericht nadat iemand je uitnodiging accepteert'],
+   [/^indeed-promotor-(.)(.*)$/, (_, a, b) => `Vacature ${a.toUpperCase()}${b}`],
+@@ -40,7 +41,7 @@
+ const stem = (code) => code.replace(/-\d+$/, '');
+ 
+ /** Where a card stands on the page, whatever order the codes come in. Within a place the planned date decides. */
+-const PLACES = [/^wa-geen-gehoor/, /^wa-afspraak/, /^wa-herinnering/, /^wa-niet-gekomen/, /^wa-welkom/, /^wa-eerste-dag/, /^wa-afwijzing/, /^wa-status/, /^wa-doorsturen/, /^fb-/, /^poster/, /^wa-automatisch/, /^li-profiel/, /^li-post/, /^li-job/, /^li-uitnodiging/, /^li-bericht/, /^indeed-/];
++const PLACES = [/^wa-geen-gehoor/, /^wa-afspraak/, /^wa-herinnering/, /^wa-niet-gekomen/, /^wa-welkom/, /^wa-eerste-dag/, /^wa-afwijzing/, /^wa-(status|bijbaan|werkdag)/, /^wa-doorsturen/, /^fb-/, /^poster/, /^wa-automatisch/, /^li-profiel/, /^li-post/, /^li-job/, /^li-uitnodiging/, /^li-bericht/, /^indeed-/];
+ const placeOf = (code) => {
+   const place = PLACES.findIndex((pattern) => pattern.test(code));
+   // Without this a new kind of text would be missing on the page, and nobody would notice.
+@@ -80,7 +81,8 @@
+   .replace('Vul bij de tweede haken in je eigen woorden in', 'Vul in het tweede vakje in je eigen woorden in')
+   .replace('stuur dan het antwoord dat hierboven staat', 'stuur dan het antwoord dat hieronder staat, bij "Antwoorden op vragen"')
+   // The page has every message in both forms: with an introduction and without.
+-  .replace(" Heb je al geantwoord, haal dan '[naam] van True Culture hier.' uit het volgende bericht.", '');
++  .replace(" Heb je al geantwoord, haal dan '[naam] van True Culture hier.' uit het volgende bericht.", '')
++  .replace(' Noemt iemand in zijn eerste appje al een leeftijd of een tijd? Stuur dan het begin, het antwoord op zijn vraag en dat eigen bericht, zonder het slot. Noemt iemand allebei? Stuur dan de eerste alinea van het bericht na een leeftijd, met daaronder de zin bij een tijd.', '');
+ 
+ /** One post as the page needs it: texts to copy (with their links filled in), the image, when to use it and the remarks. */
+ export function entry(code, date) {
+@@ -143,7 +145,9 @@
+   young.notes = young.notes.map((note) => note.replace('Laat het slot van het bericht weg. ', ''));
+   const messages = Object.fromEntries(Object.entries(MESSAGES).map(([name, field]) => {
+     if (!c[`bericht_${field}`]) throw new Error(`${code}: bericht_${field} ontbreekt, en de teampagina heeft daar een keuze voor (MESSAGES in teampagina.mjs).`);
+-    return [name, { text: c[`bericht_${field}`], when: c[`when_to_use_bericht_${field}`], tip: c[`let_op_bericht_${field}`] ?? '' }];
++    // The page has a button for someone under 18: the same remark next to it would only push the message down.
++    const tip = (c[`let_op_bericht_${field}`] ?? '').replace(/ ?Is iemand jonger dan 18\? Stuur dan het antwoord op "Ik ben jonger dan 18"\.$/, '');
++    return [name, { text: c[`bericht_${field}`], when: c[`when_to_use_bericht_${field}`], tip }];
+   }));
+   return { ...own, begin, end, messages, links: Object.entries(c.links).map(([name, path]) => [name, publicLink(path)]) };
+ }
+--- a/scripts/teampagina.html
++++ b/scripts/teampagina.html
+@@ -24,7 +24,7 @@
+ label{display:block;font-weight:600;font-size:15px}
+ input,select{display:block;width:100%;min-height:48px;margin-top:4px;padding:10px 12px;border:1.5px solid light-dark(#8b8b85,#6d6d68);border-radius:10px;background:var(--bg);color:inherit;font:inherit;font-size:16px}
+ .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+-.pick{display:flex;flex-wrap:wrap;gap:8px}.pick button{padding-inline:12px}
++.pick{display:flex;flex-wrap:wrap;gap:8px}.pick button,.pick .btn{padding-inline:11px}.tip .pick button{flex:1 1 130px;max-width:300px}
+ button,.btn{min-height:46px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--ink);background:none;color:inherit;font:600 16px/1.3 Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+ .go{background:var(--y);border-color:var(--y);color:#050505;font-weight:700}
+@@ -73,7 +73,7 @@
+ const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+ const GAP = /\[([^\]]+)\]/g;
+ const LABELS = { uurloon: 'Uurloon, met bruto erbij', 'binnen 24 uur of vandaag': 'Wanneer bel je?', 'wie er klaarstaat': 'Wie er klaarstaat', 'reden die met het werk te maken heeft': 'Reden (de zin gaat verder na "omdat")', naam: 'Jouw naam', voornaam: 'Voornaam', tijd: 'Tijd', 'dag en datum': 'Dag en datum', adres: 'Adres', duur: 'Hoe lang het duurt', regio: 'Regio', 'één eigen zin: waarom je aan diegene denkt': 'Waarom je aan diegene denkt (één zin, zonder punt)' };
+-const HINTS = { 'reden die met het werk te maken heeft': 'je het nog moeilijk vindt om mensen aan te spreken', 'dag en datum': 'donderdag 7 januari', dag: 'vandaag', tijd: '16.00 uur', duur: 'een half uur', 'soort product of dienst': 'krantenabonnementen', 'op wat voor plekken': 'bij hen thuis, op straat en op evenementen' };
++const HINTS = { uurloon: '€… bruto', 'reden die met het werk te maken heeft': 'je het nog moeilijk vindt om mensen aan te spreken', 'dag en datum': 'donderdag 7 januari', 'dag waarop je het contract geeft': 'vrijdag', dag: 'vandaag', tijd: '16.00 uur', duur: 'een half uur', 'soort product of dienst': 'krantenabonnementen', 'op wat voor plekken': 'bij hen thuis, op straat en op evenementen' };
+ const OPTIONS = { regio: ['Groningen', 'Friesland', 'Drenthe'], 'binnen 24 uur of vandaag': ['binnen 24 uur', 'vandaag'] };
+ const store = { get: (k) => { try { return localStorage.getItem(k) ?? ''; } catch { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* the page works without it */ } } };
+ const start = (saved) => {
+@@ -136,19 +136,23 @@
+   $('vragen').innerHTML = asks ? R.answers.map((x, i) => `<button data-q="${i}" aria-pressed="${i === state.q}">${esc(x.question)}</button>`).join('')
+     : kind === 'apply' ? APPLIES.map(([t], i) => `<button data-apply="${i}" aria-pressed="${i === (state.apply ?? 0)}">${t}</button>`).join('') : '';
+   // Whoever comes from an answer already chose the question, and we know whether he greeted before: one message is enough then.
+-  const chosen = typeof state.from === 'boolean', m = kind === 'apply' ? APPLIES[state.apply ?? 0][1] : kind === 'age' ? M.age : state.late ? M.other : M.time;
++  const chosen = typeof state.from === 'boolean', call = state.late ? M.other : M.time;
++  // "22, en morgen na 4 uur" gets the wage and the time in one message. The offer to call, which ends the message after an age, would ask for a time again.
++  const m = kind === 'apply' ? APPLIES[state.apply ?? 0][1] : kind !== 'age' ? call : state.both ? { ...M.age, text: `${M.age.text.split('\n\n')[0]}\n\n${call.text}` } : M.age;
+   const both = kind === 'apply' ? [{ label: FIRST, when: AUTO, text: m.text }, { label: LATER, text: anew(m.text) }] : [{ label: LATER, text: m.text }, { label: FIRST, when: AUTO, text: `${R.begin}\n\n${m.text}` }];
+   // The message after an age says what the wage is made of, so it already answers a question about the wage.
+   const rest = chosen && state.q && a.text && !a.alone && !(kind === 'age' && /uurloon|verdien/.test(a.question));
+-  const made = asks ? (!a.text ? [] : kind ? [{ label: 'Je eerste antwoord, met begroeting', text: [R.begin, a.text, a.alone ? '' : R.end].filter(Boolean).join('\n\n') }] : [{ label: 'Vervolg: alleen het antwoord', text: a.text }])
++  const made = asks ? (!a.text ? [] : state.unsure ? [{ label: LATER, text: a.text }, { label: FIRST, when: AUTO, text: `${R.begin}\n\n${a.text}` }] : kind ? [{ label: 'Je eerste antwoord, met begroeting', text: [R.begin, a.text, a.alone ? '' : R.end].filter(Boolean).join('\n\n') }] : [{ label: 'Vervolg: alleen het antwoord', text: a.text }])
+     : kind !== 'apply' && chosen ? [both[state.from ? 1 : 0], ...(rest ? [{ label: `Stuur daarna het antwoord op "${a.question}"`, text: a.text }] : [])] : both;
+   // What decides how the fields are filled in stands above the messages. Below them it is read when the message has gone.
+   const tap = (attr, text, on) => `<button ${attr}${on === undefined ? '' : ` aria-pressed="${on}"`}>${text}</button>`, taps = (...all) => `<div class="pick" style="margin-top:8px">${all.join('')}</div>`;
+-  const before = asks ? (a.alone ? '' : `<b>Staat dit in het appje? Tik er dan op:</b>${taps(tap(`data-q="${young}"`, 'Een leeftijd onder de 18'), tap('data-first="age"', 'Een leeftijd van 18 of ouder'), tap('data-first="time"', 'Een tijd om te bellen'))}`)
+-    : kind === 'age' ? `${sentences(m.tip)}${taps(tap(`data-q="${young}"`, 'Jonger dan 18'))}`
+-    : kind === 'time' ? `${sentences(M.time.tip)}${taps(tap('data-late', 'Dan kan ik niet, of die tijd is voorbij', Boolean(state.late)))}`
+-    : `${esc(m.when)}${m.tip ? sentences(m.tip) : ''}`;
+-  const notes = asks || rest ? a.notes : kind !== 'apply' && !chosen ? [`Stelde diegene ook ${kind === 'age' ? 'nog iets anders dan wat het verdient' : 'een vraag'}? Stuur dan daarna het antwoord bij "Een vervolgvraag".`] : [];
++  const under = (text) => tap(`data-q="${young}"`, text), time = tap('data-first="time"', 'Een tijd om te bellen'), late = tap('data-late', 'Lukt niet, of al voorbij', Boolean(state.late));
++  const also = (...all) => `<b>Staat dit in het appje? Tik er dan op:</b>${taps(...all)}`;
++  const before = asks ? (a.alone ? '' : also(under('Een leeftijd onder de 18'), tap('data-first="age"', 'Een leeftijd van 18 of ouder'), time))
++    : kind === 'age' ? `${sentences([m.tip, state.both && call.tip].filter(Boolean).join(' '))}${taps(under('Jonger dan 18'), tap('data-both', 'Er staat ook een tijd in', Boolean(state.both)), state.both ? late : '')}`
++    : kind === 'time' ? `${sentences(call.tip)}${taps(late, tap('data-both', 'Er staat ook een leeftijd in'))}`
++    : `${esc(m.when)}${m.tip ? sentences(m.tip) : ''}<div style="margin-top:10px">${also(under('Een leeftijd onder de 18'), time)}</div>`;
++  const notes = asks || rest ? a.notes : kind !== 'apply' && !(chosen && state.q) ? [`${kind === 'age' ? 'Vroeg diegene ook nog iets anders dan wat het verdient' : 'Stelde diegene ook een vraag'}? Stuur dan daarna het antwoord bij "Een vervolgvraag".`] : [];
+   $('antwoord').innerHTML = (before ? `<div class="tip" style="margin-bottom:14px">${before}</div>` : '') + made.map((x, i) => block({ ...x, whole: true }, i ? `antw-t${i}` : 'antw', i)).join('') + (notes.length ? `<div class="tip" style="margin-top:12px">${(asks || rest) && a.text ? '<b>Let op</b>' : ''}${sentences(notes.join(' '))}</div>` : '');
+   paint();
+ };
+@@ -158,17 +162,17 @@
+ $('regels').innerHTML = `<details><summary>Afspraken bij het appen</summary>${sentences(`${R.when} ${R.notes}`)}</details>`;
+ const guide = (parts, open) => parts.map((g, i) => `<details${i || !open ? '' : ' open'}><summary>${esc(g.title)}</summary>${g.html}</details>`).join('');
+ $('gids').innerHTML = guide(data.guide, true);
+-const GROUPS = [['afspreken', 'Na het belletje', 'Voor na een gemiste oproep en voor de afspraak.', /^wa-(geen|afspraak|herinnering)/], ['kennismaken', 'De kennismaking', 'Een leidraad voor het gesprek, en wat je daarna stuurt. Laat altijd iets horen, ook bij een nee.', /^wa-(niet|welkom|eerste|afwijzing)/], ['delen', 'Delen met je eigen kring', 'Delen is vrijwillig. Elke tekst heeft een eigen link, zodat we zien wat werkt.', /^(wa-(status|doorsturen)|fb-|poster)/], ['afwezig', 'Als niemand kan antwoorden', 'Eén keer instellen. Daarna krijgt ook wie \'s avonds appt of belt meteen iets terug.', /^wa-automatisch/], ['linkedin', 'LinkedIn', `${data.items.some((x) => /^li-profiel/.test(x.code)) ? 'Eerst moet de bedrijfspagina er zijn: hoe je die maakt, staat hieronder. ' : ''}Posts plaats je vanaf de bedrijfspagina, niet vanaf je eigen profiel. Kun je daar niet bij? Vraag dan de collega die de pagina maakte om je beheerder te maken. Uitnodigingen en berichten aan één persoon verstuur je juist met de hand, vanaf je eigen profiel.`, /^li-/], ['indeed', 'Indeed', 'Indeed wil weten wat je promoot en op wat voor plekken. Vul je dat niet in, plaats de vacature daar dan niet. Na het plaatsen controleert Indeed je account en de vacature. Reken op een dag of twee, en let op een mail of telefoontje van Indeed.', /^indeed-/]];
++const GROUPS = [['afspreken', 'Na het belletje', 'Voor na een gemiste oproep en voor de afspraak.', /^wa-(geen|afspraak|herinnering)/], ['kennismaken', 'De kennismaking', 'Een leidraad voor het gesprek, en wat je daarna stuurt. Laat altijd iets horen, ook bij een nee.', /^wa-(niet|welkom|eerste|afwijzing)/], ['delen', 'Delen met je eigen kring', 'Delen is vrijwillig. Elke tekst heeft een eigen link, zodat we zien wat werkt.', /^(wa-(status|bijbaan|werkdag|doorsturen)|fb-|poster)/], ['afwezig', 'Als niemand kan antwoorden', 'Eén keer instellen. Daarna krijgt ook wie \'s avonds appt of belt meteen iets terug.', /^wa-automatisch/], ['linkedin', 'LinkedIn', `${data.items.some((x) => /^li-profiel/.test(x.code)) ? 'Eerst moet de bedrijfspagina er zijn: hoe je die maakt, staat hieronder. ' : ''}Posts plaats je vanaf de bedrijfspagina, niet vanaf je eigen profiel. Kun je daar niet bij? Vraag dan de collega die de pagina maakte om je beheerder te maken. Uitnodigingen en berichten aan één persoon verstuur je juist met de hand, vanaf je eigen profiel.`, /^li-/], ['indeed', 'Indeed', 'Indeed wil weten wat je promoot en op wat voor plekken. Vul je dat niet in, plaats de vacature daar dan niet. Na het plaatsen controleert Indeed je account en de vacature. Reken op een dag of twee, en let op een mail of telefoontje van Indeed.', /^indeed-/]];
+ const used = GROUPS.map((g) => [...g, data.items.filter((x) => g[3].test(x.code))]).filter((g) => g[4].length);
+ const card = (x) => `<article class="card" id="${x.code}"><h3>${esc(x.title)}${x.facts.some(([k, v]) => k === 'Plaats' && v.includes('[')) ? ': nog niet plaatsen' : ''}</h3>${!x.when ? '' : x.when.length > 320 ? `<div class="tip"><b>Eerst regelen</b>${sentences(x.when)}</div>` : `<p class="when">${named(x.when)}</p>`}
+-${x.notes ? `<details><summary>${/^wa-(geen|niet)/.test(x.code) ? 'Als er geen reactie komt' : 'Lees dit voordat je begint'}</summary>${sentences(x.notes, /^wa-automatisch/.test(x.code) ? 'Het eerste appje' : undefined)}</details>` : ''}
++${x.notes ? `<details${/^wa-afwijzing/.test(x.code) ? ' open' : ''}><summary>${/^wa-(geen|niet)/.test(x.code) ? 'Als er geen reactie komt' : 'Lees dit voordat je begint'}</summary>${sentences(x.notes, /^wa-automatisch/.test(x.code) ? 'Het eerste appje' : undefined)}</details>` : ''}
+ ${x.print ? `<a class="btn go" href="${x.print}" target="_blank" rel="noopener">Open de poster om te printen</a>` : ''}
+ ${x.images.map((m) => `<div class="pic">${m.name ? `<h4 style="margin:0;font-size:16px">${esc(m.name)}</h4>` : ''}<img class="shot" src="${m.src}" alt="${esc(m.name ?? `Beeld bij: ${x.title}`)}" loading="lazy"><button data-save="${m.src}" aria-label="Bewaar het beeld${m.name ? `: ${esc(m.name)}` : ''}" hidden>Bewaar het beeld</button><span class="say" data-hold>Houd het beeld ingedrukt om het te bewaren.</span></div>`).join('')}
+ ${x.facts.length ? `<dl>${x.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
+ ${x.copies.map((c, i) => block(c, `${x.code}-t${i}`)).join('')}
+ ${x.answers ? `<details><summary>Antwoorden op vragen</summary>${x.answers.map((a, i) => `<h4 style="margin:12px 0 8px">${esc(a.question)}</h4>${block({ text: a.text }, `${x.code}-a${i}`)}`).join('')}</details>` : ''}
+ </article>`;
+-$('groepen').innerHTML = used.map(([id, title, intro, , items]) => `<section id="${id}"><div class="w"><h2>${title}</h2><p>${intro}</p>${id === 'kennismaken' ? `<div class="card" id="gids2"><h3>Leidraad voor het gesprek</h3>${guide(data.meeting)}</div>` : ''}${items.map(card).join('')}</div></section>`).join('');
++$('groepen').innerHTML = used.map(([id, title, intro, , items]) => `<section id="${id}"><div class="w"><h2>${title}</h2><p>${intro}</p>${/^(afspreken|kennismaken)$/.test(id) ? `<div class="pick" style="margin-top:14px">${items.map((x) => `<a class="btn" href="#${x.code}">${esc(x.title)}</a>`).join('')}</div>` : ''}${id === 'kennismaken' ? `<div class="card" id="gids2"><h3>Leidraad voor het gesprek</h3>${guide(data.meeting)}</div>` : ''}${items.map(card).join('')}</div></section>`).join('');
+ $('week').innerHTML = block({ text: `${data.week.map((line) => `${line}: `).join('\n')}\n\nZet er geen namen of nummers in.` }, 'weekblok');
+ $('nav').innerHTML = [['appen', 'Appje'], ['bellen', 'Bellen'], ['planning', 'Planning'], ...used.map((g) => [g[0], { afspreken: 'Afspreken', kennismaken: 'Kennismaken', delen: 'Delen', afwezig: 'Automatisch', linkedin: 'LinkedIn', indeed: 'Indeed' }[g[0]]]), ['weekmail', 'Weekmail']].map(([id, t]) => `<a href="#${id}">${t}</a>`).join('');
+ const day = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('nl-NL', { weekday: 'short', day: 'numeric', month: 'short' });
+@@ -187,13 +191,13 @@
+ answer(); sum(); paint();
+ /** What belongs to one candidate is gone as soon as the message is copied and the colleague leaves the page: only on the card
+  *  that was used, because the next candidate may already stand on another. Pasting can go wrong, so one tap brings it back. */
+-const PERSON = /^(voornaam|dag|tijd|regio|uurloon|binnen|reden|één eigen zin)/;
++const PERSON = /^(voornaam|dag|tijd|regio|uurloon|binnen|reden|wie|één eigen zin)/;
+ const own = (k, n) => state.v[at(k, cards[n])]?.trim() ?? '';
+-let sent = null, gone = null, last = null; // the message on its way, what was cleared after it, and the one before
++let sent = null, gone = null, last = {}; // the message on its way, what was cleared after it, and per field what went out last and to whom
+ const leaves = (n, say) => { if (gaps(texts[n] ?? '').some((k) => PERSON.test(k))) sent = { card: cards[n], who: own('voornaam', n), say }; };
+ document.addEventListener('visibilitychange', () => {
+   if (!document.hidden || !sent) return;
+-  const { card, who, say } = sent; sent = last = null; gone = {};
++  const { card, who, say } = sent; sent = null; last = {}; gone = {};
+   document.activeElement?.blur();
+   for (const k of Object.keys(state.v)) if (k.startsWith(`${card}|`) && PERSON.test(k.split('|').pop())) { gone[k] = state.v[k]; delete state.v[k]; }
+   paint();
+@@ -216,21 +220,26 @@
+   if (ok) {
+     leaves(n, say);
+     const person = gaps(texts[n] ?? '').filter((k) => PERSON.test(k)), who = person.includes('voornaam') ? own('voornaam', n) : '';
+-    // On a computer WhatsApp often stands next to this page: nothing is cleared then, so say it when a date was left standing.
+-    const rest = person.filter((k) => k !== 'voornaam').map((k) => own(k, n)).join('|'), same = rest && last?.rest === rest && last.card === cards[n];
+-    say.textContent = who ? `Gekopieerd voor ${who}${same && last.who !== who ? `. Let op: de rest is nog hetzelfde als bij ${last.who}.` : ''}` : same ? 'Gekopieerd. Let op: deze dag en tijd stuurde je net ook al.' : 'Gekopieerd';
+-    if (rest) last = { card: cards[n], who, rest }; // an application in between has no time in it, and may not hide the one before
++    // On a computer WhatsApp often stands next to this page: nothing is cleared then, so name what was left standing. That goes per field:
++    // an application or an age in between has no time in it, and may not hide the one before.
++    const rest = person.filter((k) => k !== 'voornaam'), kept = rest.filter((k) => last[at(k, cards[n])]?.value === own(k, n)), before = last[at(rest[0], cards[n])]?.who;
++    const left = [kept.includes('uurloon') && 'dit uurloon', kept.includes('dag') && kept.includes('tijd') && 'deze dag en tijd'].filter(Boolean).join(' en ');
++    say.textContent = who ? `Gekopieerd voor ${who}${rest.length && kept.length === rest.length && before !== who ? `. Let op: de rest is nog hetzelfde als bij ${before || 'de vorige'}.` : ''}` : `Gekopieerd${left && `. Let op: ${left} stuurde je net ook al.`}`;
++    for (const k of rest) last[at(k, cards[n])] = { value: own(k, n), who };
+   } else say.textContent = el ? 'Kopiëren lukte niet. Houd de tekst hierboven ingedrukt en kies Kopiëren.' : text;
+ };
+ addEventListener('input', (e) => { const k = e.target.dataset?.f; if (k) { hush(); state.v[k] = e.target.value; if (k === 'naam') store.set('tc-naam', e.target.value.trim()); paint(); } else if (e.target.id?.startsWith('r-')) sum(); });
++/** On a telephone the choices fill the screen: what they lead to comes into view by itself. */
++const show = () => { if ($('antwoord').getBoundingClientRect().bottom > innerHeight) $('antwoord').scrollIntoView(); };
+ addEventListener('click', (e) => {
+   const b = e.target.closest('button,[data-wa]'); if (!b) return;
+   const d = b.dataset, box = b.closest('.txt'), say = box?.querySelector('.say');
+   if ('back' in d) { Object.assign(state.v, gone); hush(); paint(); }
+-  else if (d.q) { state.q = +d.q; if (typeof state.first !== 'boolean') state.first = state.from ?? false; answer(); $('vragen').querySelector(`[data-q="${d.q}"]`).focus({ preventScroll: true }); if ($('antwoord').getBoundingClientRect().bottom > innerHeight) $('antwoord').scrollIntoView(); }
+-  else if (d.first) { const tip = !b.closest('#soort'); state.from = tip ? state.first : null; state.late = false; state.first = { true: true, false: false }[d.first] ?? d.first; answer(); $('soort').querySelector(`[data-first="${d.first}"]`).focus({ preventScroll: tip }); if (tip) $('antwoord').scrollIntoView(); }
+-  else if (d.apply) { state.apply = +d.apply; answer(); $('vragen').querySelector(`[data-apply="${d.apply}"]`).focus({ preventScroll: true }); }
+-  else if ('late' in d) { state.late = !state.late; answer(); $('antwoord').querySelector('[data-late]').focus({ preventScroll: true }); }
++  else if (d.q) { const tip = typeof state.first !== 'boolean'; state.unsure = tip && typeof state.from !== 'boolean'; if (tip) state.first = state.from === true; state.q = +d.q; answer(); $('vragen').querySelector(`[data-q="${d.q}"]`).focus({ preventScroll: true }); show(); }
++  else if (d.first) { const tip = !b.closest('#soort'); state.from = tip ? state.first : null; state.late = state.both = state.unsure = false; state.apply = 0; state.first = { true: true, false: false }[d.first] ?? d.first; answer(); $('soort').querySelector(`[data-first="${d.first}"]`).focus({ preventScroll: tip }); if (tip) $('antwoord').scrollIntoView(); else if ($('k2').hidden) show(); }
++  else if (d.apply) { state.apply = +d.apply; answer(); $('vragen').querySelector(`[data-apply="${d.apply}"]`).focus({ preventScroll: true }); show(); }
++  else if ('both' in d) { state.both = !state.both; state.first = 'age'; answer(); $('antwoord').querySelector('[data-both]').focus({ preventScroll: true }); $('antwoord').scrollIntoView(); }
++  else if ('late' in d) { state.late = !state.late; for (const k of ['dag', 'tijd']) delete state.v[at(k, 'antw')]; answer(); $('antwoord').querySelector('[data-late]').focus({ preventScroll: true }); }
+   else if (d.link) copy(d.link, $('linksay'));
+   else if ('open' in d) { const m = box.querySelector('.msg'); m.classList.toggle('cut'); b.textContent = m.classList.contains('cut') ? 'Toon alles' : 'Toon minder'; }
+   else if (d.copy ?? d.wa) {
+--- a/scripts/weekmail.mjs
++++ b/scripts/weekmail.mjs
+@@ -23,8 +23,12 @@
+ /** Shows where a text to copy begins and ends, and takes less room on a telephone than the usual margin of a quote. */
+ const quote = (html) => `<blockquote style="margin:6px 0 16px;padding:0 0 0 12px;border-left:3px solid #fece00">${html}</blockquote>`;
+ 
++/** What goes to one candidate has no day of its own: "Dinsdag 29 december: Ja: de eerste training" reads as an appointment. */
++const TO_CANDIDATE = /^wa-(?!status|doorsturen|automatisch)/;
++
+ export function weekMail({ week, team, selection }) {
+-  const items = selection.map((e) => entry(...e.split('@')));
++  const all = selection.map((e) => entry(...e.split('@')));
++  const personal = all.filter((i) => TO_CANDIDATE.test(i.code)), items = all.filter((i) => !personal.includes(i));
+   const undated = items.filter((i) => !/^\d{4}-\d{2}-\d{2}$/.test(i.date ?? ''));
+   if (undated.length) throw new Error(`Zet een datum achter: ${undated.map((i) => i.code).join(', ')} (bijvoorbeeld ${undated[0].code}@2027-01-05)`);
+   items.sort((a, b) => a.date.localeCompare(b.date));
+@@ -34,25 +38,25 @@
+   const second = (c) => c.label?.startsWith('Dezelfde tekst');
+   const inMail = (value) => value.replace('kopieer dan de laatste tekst hieronder', 'neem dan de laatste tekst bij deze vacature op de teampagina');
+   const block = (i) => [
+-    `<h2>${day(i)}: ${esc(i.plan)}</h2>`,
++    `<h2>${personal.includes(i) ? '' : `${day(i)}: `}${esc(i.plan)}</h2>`,
+     i.answers && !i.copies.length && '<p>Deze zijn vernieuwd. Ze staan al op de teampagina: kies daar een vraag en kopieer het antwoord.</p>',
++    personal.includes(i) && i.copies.length && i.when && `<p><i>${esc(i.when)}</i></p>`,
+     i.facts.length && i.when && `<p><b>Eerst regelen:</b> ${esc(i.when)}</p>`,
+     i.facts.length && `<ul>${i.facts.map(([name, value]) => `<li><b>${esc(name)}:</b> ${esc(inMail(value))}</li>`).join('')}</ul>`,
+     ...i.images.map(({ name, src }) => `<p><b>${esc(name ?? 'Beeld')}:</b> <a href="${fileLink(src.split('/').pop())}">open en bewaar</a></p>`),
+     i.print && `<p><b>Printen:</b> <a href="${i.print}">open de pdf</a></p>`,
+     ...i.copies.filter((c) => !second(c)).map((c) => `<p><b>${esc(c.label)}</b>${c.when ? `<br><i>${esc(c.when)}</i>` : ''}</p>\n${quote(asHtml(c.text))}`),
+   ].filter(Boolean).join('\n');
++  const list = (intro, lines) => (lines.length ? `<p>${intro}</p>\n<ul>${lines.map((line) => `<li>${esc(line)}</li>`).join('')}</ul>\n` : '');
+   return {
+     subject: `Vragen van kandidaten (week ${week})`,
+     html: `<p>Hoi,</p>
+-${items.length ? `<p>Dit kunnen jullie deze week plaatsen. De teksten staan onderaan deze mail:</p>
+-<ul>${items.map((i) => `<li>${day(i)}: ${esc(i.plan)}</li>`).join('')}</ul>
+-<p>Kopieer ze het liefst van <a href="${esc(team)}">de teampagina</a>. Daar staan ook de aanwijzingen die erbij horen: lees die eerst.` : `<p>Er zijn deze week geen nieuwe teksten.`} ${items.length ? 'Wat er nog meer gepland staat, zie je daar' : `Wat er gepland staat, zie je op <a href="${esc(team)}">de teampagina</a>`} onder "Planning".</p>
++${all.length ? `${list('Dit kunnen jullie deze week plaatsen:', items.map((i) => `${day(i)}: ${i.plan}`))}${list('Deze berichten voor kandidaten zijn nieuw of aangepast. Stuur ze als het zover is:', personal.map((i) => i.plan))}<p>De teksten staan onderaan deze mail. Kopieer ze het liefst van <a href="${esc(team)}">de teampagina</a>. Daar staan ook de aanwijzingen die erbij horen: lees die eerst.` : `<p>Er zijn deze week geen nieuwe teksten.`} ${all.length ? 'Wat er nog meer gepland staat, zie je daar' : `Wat er gepland staat, zie je op <a href="${esc(team)}">de teampagina</a>`} onder "Planning".</p>
+ <h2>Vul dit in en stuur het terug</h2>
+ <p>Het gaat om vorige week, van maandag tot en met zondag. Antwoord op deze mail, het liefst vandaag. In je eigen woorden mag ook, en een ruwe telling is genoeg. Zet er geen namen of nummers in.</p>
+ <p>Zo zie ik wat de vacature oplevert, en met jullie antwoorden vul ik de vacaturepagina aan. Antwoord wel vanuit info@trueculture.nl: van een ander adres neem ik niets over.</p>
+ <p>${WEEK_FORM.map((line) => `${esc(line)}:`).join('<br><br>')}</p>
+-${items.map(block).join('\n')}
++${[...items, ...personal].map(block).join('\n')}
+ <p>Groet,<br>de recruitment agent</p>`,
+   };
+ }
+--- a/tests/content.test.mjs
++++ b/tests/content.test.mjs
+@@ -427,6 +427,13 @@
+   // The fixed answers are too many for a mail: it says that they changed, not a heading with nothing under it.
+   assert.match(weekMail({ week: '2', team, selection: [`${REPLY_CODE}@2027-01-11`] }).html, /Vaste antwoorden voor WhatsApp<\/h2>\n<p>Deze zijn vernieuwd/);
+   assert.match(quiet, /Appjes:/);
++  // A message to a candidate has no day of its own: "Dinsdag 29 december: Ja: de eerste training" reads as an appointment.
++  const message = weekMail({ week: '53', team, selection: ['wa-welkom-1@2026-12-29', 'li-post-05-start@2026-12-31'] }).html;
++  assert.doesNotMatch(message, /29 december/);
++  assert.match(message, /<li>Donderdag 31 december: /);
++  assert.match(message, /Stuur ze als het zover is:<\/p>\n<ul><li>Ja: de eerste training<\/li><\/ul>/);
++  assert.match(message, /<h2>Ja: de eerste training<\/h2>\n<p><i>Nadat je hebt gebeld/);
++  assert.doesNotMatch(weekMail({ week: '53', team, selection: ['wa-welkom-1'] }).html, /deze week plaatsen|undefined|null/);
+   // Without a date the team does not know when, and a text that does not exist is a typing error.
+   assert.throws(() => weekMail({ week: '1', team, selection: ['li-post-05-start'] }), /datum/);
+   assert.throws(() => weekMail({ week: '1', team, selection: ['bestaat-niet@2027-01-05'] }), /Onbekende post/);
+--- a/tests/team.test.mjs
++++ b/tests/team.test.mjs
+@@ -132,7 +132,7 @@
+   assert.match(await page.locator('#antwoord').textContent(), /Vervolg: alleen het antwoord/);
+   for (const line of await page.locator('main li').allTextContents()) assert.doesNotMatch(line, /^[a-z]+\.$/, 'a remark fell apart halfway');
+   // The remarks stand above the messages here, and the page leaves the closing out by itself.
+-  assert.doesNotMatch(await page.locator('main').textContent(), /antwoord dat hierboven staat|slot van het bericht weg/);
++  assert.doesNotMatch(await page.locator('main').textContent(), /antwoord dat hierboven staat|slot van het bericht weg|haal dan '\[naam\]/);
+   await close();
+ });
+ 
+@@ -185,7 +185,7 @@
+   // Next to WhatsApp on a computer nothing is cleared: this message has no name in it, so the day and the time have to warn.
+   assert.match(await messages.nth(1).locator('.say').textContent(), /deze dag en tijd stuurde je net ook al/);
+   // The colleague cannot call then: one tap turns the promise into another proposal, and the next choice starts clean.
+-  await page.getByRole('button', { name: 'Dan kan ik niet' }).tap();
++  await page.getByRole('button', { name: 'Lukt niet, of al voorbij' }).tap();
+   assert.equal(await write(0, 'vanavond'), 'Sorry, die tijd lukt me niet. Kan ik je vanavond om 16.00 uur bellen?');
+   assert.doesNotMatch(await page.locator('#antwoord').textContent(), /Top, dan bel ik/);
+   await page.getByRole('button', { name: 'Iemand noemt een tijd' }).tap();
+@@ -240,7 +240,7 @@
+   await page.locator('#vragen').getByRole('button', { name: 'Wat verdien ik?' }).tap();
+   await page.getByRole('button', { name: 'Een leeftijd van 18 of ouder' }).tap();
+   assert.equal(await messages.count(), 1);
+-  assert.match(await messages.nth(0).textContent(), /van True Culture hier\. Leuk dat je appt!\s+Op jouw leeftijd is het vaste uurloon/);
++  assert.match(await messages.nth(0).textContent(), /van True Culture hier\. Leuk dat je appt!\s+Voor jou is het vaste uurloon/);
+   await page.getByRole('button', { name: 'Het eerste appje' }).tap();
+   await page.locator('#vragen').getByRole('button', { name: 'Waar werk ik?' }).tap();
+   await page.getByRole('button', { name: 'Een leeftijd van 18 of ouder' }).tap();
+@@ -249,10 +249,119 @@
+   await close();
+ });
+ 
++/** The first message of the reply, the choices around it, and a way to fill in only some of its fields. */
++const replyTool = (page) => {
++  const messages = page.locator('#antwoord .txt');
++  return {
++    messages, say: (n = 0) => messages.nth(n).locator('.say').textContent(),
++    field: (name, n = 0) => messages.nth(n).locator(`[data-f="${name}"], [data-f$="|${name}"]`),
++    kind: (name) => page.locator('#soort').getByRole('button', { name }).tap(),
++    question: (name) => page.locator('#vragen').getByRole('button', { name }).tap(),
++    tip: (name) => page.locator('#antwoord .tip').first().getByRole('button', { name }).tap(),
++    async write(values = {}, n = 0) { for (const [name, value] of Object.entries(values)) await this.field(name, n).fill(value); await copy(messages.nth(n)); },
++  };
++};
++const WAGE = 'het bedrag uit de lijst bruto', wageOnly = reply.bericht_na_een_leeftijd.split('\n\n')[0].replace('[uurloon]', WAGE);
++
++test('next to WhatsApp nothing is cleared: the page names what still stands there from the candidate before', options, async () => {
++  const { page, close } = await open();
++  const tool = replyTool(page);
++  // Lisa names a time, Bram applies, and then Kim names a time. An application has a field of its own, and may not hide Lisa's time.
++  await tool.kind('Iemand noemt een tijd');
++  await tool.write({ dag: 'vandaag', tijd: '16.00 uur' });
++  assert.equal(await tool.say(), 'Gekopieerd');
++  await tool.kind('Een sollicitatie');
++  await tool.messages.nth(0).locator('select').selectOption('vandaag');
++  await tool.write({ voornaam: 'Bram', naam: 'Sam' });
++  assert.equal(await tool.say(), 'Gekopieerd voor Bram');
++  await tool.kind('Iemand noemt een tijd');
++  await tool.write();
++  assert.equal(await tool.say(), 'Gekopieerd. Let op: deze dag en tijd stuurde je net ook al.');
++  // There is no day in a message about the wage: whoever reads "deze dag en tijd" there, looks past the warning.
++  await tool.kind('Iemand noemt een leeftijd');
++  await tool.write({ uurloon: WAGE });
++  assert.equal(await tool.say(), 'Gekopieerd');
++  await tool.kind('Iemand noemt een leeftijd');
++  await tool.write();
++  assert.equal(await tool.say(), 'Gekopieerd. Let op: dit uurloon stuurde je net ook al.');
++  await tool.write({ uurloon: 'een ander bedrag bruto' });
++  assert.equal(await tool.say(), 'Gekopieerd');
++  await close();
++});
++
++test('"22, en morgen na 4 uur": an age and a time in one reply get one message', options, async () => {
++  const { page, copied, close } = await open();
++  const tool = replyTool(page), time = 'Top, dan bel ik je morgen om 16.00 uur.';
++  // Our own answer about the wage asks for both, so whoever sends this has been greeted. What to do comes into view by itself.
++  await tool.kind('Iemand noemt een leeftijd');
++  const tip = await page.locator('#antwoord .tip').first().boundingBox();
++  assert.ok(tip.y >= 48 && tip.y + tip.height <= 844, 'the remark is in view after the choice');
++  await tool.tip('Er staat ook een tijd in');
++  await tool.write({ uurloon: WAGE, dag: 'morgen', tijd: '16.00 uur' });
++  assert.equal(await copied(), `${wageOnly}\n\n${time}`);
++  assert.doesNotMatch(await copied(), /Wanneer komt het uit/);
++  // The time that is not possible may not come back as the proposal.
++  await tool.tip('Lukt niet, of al voorbij');
++  for (const name of ['dag', 'tijd']) assert.equal(await tool.field(name).inputValue(), '', name);
++  await tool.write({ dag: 'vanavond', tijd: '19.00 uur' });
++  assert.equal(await copied(), `${wageOnly}\n\nSorry, die tijd lukt me niet. Kan ik je vanavond om 19.00 uur bellen?`);
++  // The question, the age and the time at once, found through the time. Nobody gets the question "hoe oud ben je?" back.
++  await tool.kind('Het eerste appje');
++  await tool.question('Wat is het uurloon?');
++  await tool.tip('Een tijd om te bellen');
++  await tool.tip('Er staat ook een leeftijd in');
++  assert.equal(await tool.messages.count(), 1);
++  await tool.write({ naam: 'Sam', uurloon: WAGE, dag: 'morgen', tijd: '16.00 uur' });
++  assert.equal(await copied(), `${begin.replace('[naam]', 'Sam')}\n\n${wageOnly}\n\n${time}`);
++  // "Ik wil graag meer weten, ik ben 22": the wage is not the whole answer then.
++  await tool.kind('Het eerste appje');
++  await tool.question('Ik wil graag meer weten');
++  await tool.tip('Een leeftijd van 18 of ouder');
++  assert.match(await page.locator('#antwoord').textContent(), /Vroeg diegene ook nog iets anders dan wat het verdient\? Stuur dan daarna het antwoord bij "Een vervolgvraag"\./);
++  await close();
++});
++
++test('someone under 18 names a time or applies: no appointment and no amount, with and without an introduction', options, async () => {
++  const { page, copied, close } = await open();
++  const tool = replyTool(page), young = answerTo('Ik ben jonger dan 18');
++  await tool.field('naam').fill('Sam');
++  for (const [kind, ...taps] of [['Iemand noemt een leeftijd', 'Jonger dan 18'], ['Iemand noemt een tijd', 'Er staat ook een leeftijd in', 'Jonger dan 18'], ['Een sollicitatie', 'Een leeftijd onder de 18']]) {
++    await tool.kind(kind);
++    for (const name of taps) await tool.tip(name);
++    assert.equal(await tool.messages.count(), 2, kind);
++    await tool.write();
++    assert.equal(await copied(), young, kind);
++    await tool.write({}, 1);
++    assert.equal(await copied(), `${begin.replace('[naam]', 'Sam')}\n\n${young}`, kind);
++  }
++  // Whoever came from an answer already said whether this is the first message.
++  await tool.kind('Het eerste appje');
++  await tool.question('Ik wil graag meer weten');
++  await tool.tip('Een leeftijd van 18 of ouder');
++  await tool.tip('Jonger dan 18');
++  assert.equal(await tool.messages.count(), 1);
++  await close();
++});
++
++test('the next application starts at the first choice, not at the one of the candidate before', options, async () => {
++  const { page, close } = await open();
++  const tool = replyTool(page);
++  await tool.kind('Een sollicitatie');
++  await tool.question('Al gesolliciteerd op de website, maar we vinden niets');
++  const message = await tool.messages.nth(0).locator('[data-copy]').boundingBox();
++  assert.ok(message.y >= 48 && message.y + message.height <= 844, 'the message is in view after the choice');
++  await tool.kind('Een sollicitatie');
++  assert.match(await tool.messages.nth(0).textContent(), /Je sollicitatie is binnen/);
++  assert.doesNotMatch(await tool.messages.nth(0).textContent(), /niet bij ons aangekomen/);
++  await close();
++});
++
+ test('the meeting has its own guide, and the training its own place and length', options, async () => {
+   const { page, close } = await open();
+   const meeting = page.locator('#kennismaken');
+   assert.deepEqual(await meeting.locator('article').evaluateAll((all) => all.map((a) => a.id)), ['wa-niet-gekomen-1', 'wa-welkom-1', 'wa-eerste-dag-1', 'wa-afwijzing-1']);
++  // From the heading every message is one tap away: a "no" stands five screens further down.
++  for (const id of ['#afspreken', '#kennismaken']) assert.deepEqual(await page.locator(`${id} .w > .pick a`).evaluateAll((all) => all.map((a) => a.getAttribute('href'))), await page.locator(`${id} article`).evaluateAll((all) => all.map((a) => `#${a.id}`)));
+   // Every message the guide mentions is one tap away, by the name it has on this page.
+   assert.deepEqual(await page.locator('#gids2 a').evaluateAll((all) => all.map((a) => a.getAttribute('href'))), ['#wa-niet-gekomen-1', '#wa-welkom-1', '#wa-afwijzing-1', '#wa-eerste-dag-1']);
+   assert.doesNotMatch(await page.locator('#gids2').textContent(), /klaar-om-te-plaatsen|`/);
+@@ -264,10 +373,18 @@
+   assert.match(await page.locator('#wa-eerste-dag-1 .msg').textContent(), /op dit adres: Straat 2\./);
+   // The reason was written for one person.
+   const no = page.locator('#wa-afwijzing-1');
++  assert.ok(await no.getByText(/nooit een reden: leeftijd .+ zwangerschap, afkomst of nationaliteit, een accent/).isVisible(), 'which reason is never allowed stands open, next to the field');
+   for (const field of await no.locator('input').all()) await field.fill('Lisa');
+   await copy(no.locator('.txt'));
+   await page.evaluate(() => { Object.defineProperty(document, 'hidden', { value: true, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); });
+   assert.equal(await no.locator('[data-f*="|reden"]').inputValue(), '');
++  // The next one starts on another day, with another colleague at the door. The address of the training stays the same.
++  const first = page.locator('#wa-eerste-dag-1');
++  for (const field of ['voornaam', 'tijd', 'wie er klaarstaat']) await first.locator(`[data-f$="|${field}"]`).fill('Lisa');
++  await copy(first.locator('.txt'));
++  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
++  assert.equal(await first.locator('[data-f$="|wie er klaarstaat"]').inputValue(), '');
++  assert.equal(await first.locator('[data-f="adres van de training"]').inputValue(), 'Straat 2');
+   await close();
+ });
+ 

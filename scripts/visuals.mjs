@@ -38,7 +38,7 @@ const square = ({ visual }) => `<!doctype html><html lang="nl"><head><meta chars
 ${FONTS}
 body{width:${SIZE}px;height:${SIZE}px;padding:88px;display:flex;flex-direction:column;background:radial-gradient(120% 90% at 100% 0,#2a2710 0,#050505 58%);color:#fff;font-family:Inter,sans-serif}
 img{width:300px;height:auto}
-main{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;padding:34px 0}
 h1{font-family:Archivo,sans-serif;font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:900;text-transform:uppercase;line-height:.93;letter-spacing:-.005em;word-spacing:.08em;font-size:200px}
 h1 span{display:block}
 h1 em{display:block;font-style:normal;color:#fece00}
@@ -62,13 +62,14 @@ const story = ({ visual }) => `<!doctype html><html lang="nl"><head><meta charse
 ${FONTS}
 body{width:1080px;height:1920px;padding:270px 84px 300px;display:flex;flex-direction:column;background:radial-gradient(120% 70% at 100% 0,#2a2710 0,#050505 60%);color:#fff;font-family:Inter,sans-serif}
 img{width:330px;height:auto}
-main{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;padding:46px 0 52px}
 h1{font-family:Archivo,sans-serif;font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:900;text-transform:uppercase;line-height:.93;letter-spacing:-.005em;word-spacing:.08em}
 h1 span{display:block}
 h1 em{display:block;font-style:normal;color:#fece00}
 p{margin-top:48px;font-size:48px;line-height:1.3;font-weight:500;text-wrap:balance}
 ul{list-style:none;padding:0;margin-top:56px;display:grid;gap:26px}
 li{display:flex;align-items:center;gap:24px;font-size:44px;font-weight:600}
+li span{text-wrap:balance}
 li svg{width:46px;height:46px;flex:none;color:#fece00}
 footer{font-size:44px;line-height:1.35;color:#e6e6e2}
 footer b{display:block;font-size:58px;color:#fece00}
@@ -86,13 +87,14 @@ html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{width:794px;height:1123px;display:flex;flex-direction:column;background:#fff;color:#050505;font-family:Inter,sans-serif}
 .top{flex:1;min-height:0;padding:56px 60px 40px;display:flex;flex-direction:column;background:radial-gradient(120% 90% at 100% 0,#2a2710 0,#050505 58%);color:#fff}
 img{width:220px;height:auto}
-main{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;padding:26px 0 6px}
 h1{font-family:Archivo,sans-serif;font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:900;text-transform:uppercase;line-height:.93;letter-spacing:-.005em;word-spacing:.08em}
 h1 span{display:block}
 h1 em{display:block;font-style:normal;color:#fece00}
 p{margin-top:26px;font-size:27px;line-height:1.35;font-weight:500;text-wrap:balance}
 ul{list-style:none;padding:0;margin-top:30px;display:grid;gap:13px}
-li{display:flex;align-items:center;gap:14px;font-size:23px;font-weight:600;white-space:nowrap}
+li{display:flex;align-items:center;gap:14px;font-size:23px;line-height:1.3;font-weight:600}
+li span{text-wrap:balance}
 li svg{width:25px;height:25px;flex:none;color:#fece00}
 .bottom{display:flex;align-items:center;gap:36px;padding:34px 60px 40px;border-top:12px solid #fece00}
 /* Large enough to scan from about a metre away. The code has a white edge of its own, so it may stand close to the rest. */
@@ -151,10 +153,13 @@ for (const post of posts.filter((p) => p.content.visual && (!codes.length || cod
     const heading = document.querySelector('h1');
     const main = document.querySelector('main');
     const parts = [...heading.children];
+    // Measured by hand: what is centred and too tall runs out at the top as well, and scrollHeight does not count that.
+    const { paddingTop, paddingBottom } = getComputedStyle(main), room = main.clientHeight - parseFloat(paddingTop) - parseFloat(paddingBottom);
+    window.fitsInMain = () => main.lastElementChild.getBoundingClientRect().bottom - heading.getBoundingClientRect().top <= room + 1;
     const largest = (from, to, extra = () => true) => {
       for (let px = from; px >= to; px -= 4) {
         heading.style.fontSize = `${px}px`;
-        const fits = heading.scrollWidth <= heading.clientWidth && main.scrollHeight <= main.clientHeight && heading.getBoundingClientRect().height <= tallest;
+        const fits = heading.scrollWidth <= heading.clientWidth && window.fitsInMain() && heading.getBoundingClientRect().height <= tallest;
         if (fits && extra(px)) return px;
       }
       return 0;
@@ -164,6 +169,12 @@ for (const post of posts.filter((p) => p.content.visual && (!codes.length || cod
     heading.style.fontSize = `${whole || free}px`;
     return whole || free;
   }, { largest: format.largest, smallest: format.smallest, tallest: format.tallest });
+  // Whatever runs off the image or into the next line is not made: a longer text once ran off the edge of the poster.
+  const cut = await page.evaluate(() => {
+    const off = [...document.querySelectorAll('h1 *, p, li, li *, footer *, h2')].find((el) => { const r = el.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth - 40 || r.bottom > innerHeight; });
+    return off?.textContent || (window.fitsInMain() ? '' : document.querySelector('main').textContent.slice(0, 60));
+  });
+  if (cut) throw new Error(`${post.code}: er is geen plek voor "${cut}". Maak de tekst op het beeld korter.`);
   await page.screenshot({ path: join(out, `${post.code}.png`) });
   if (post.content.visual.format === 'poster') await page.pdf({ path: join(out, `${post.code}.pdf`), format: 'A4', printBackground: true, preferCSSPageSize: true });
   await page.close();
