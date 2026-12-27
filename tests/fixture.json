@@ -1,5 +1,8 @@
 {
   "settings": {
+    "site.address": {
+      "url": "https://werk.trueculture.nl"
+    },
     "site.company": {
       "name": "True Culture Marketing",
       "short": "True Culture",
@@ -8,70 +11,58 @@
       "phone": "+31642787443",
       "phone_display": "+31 6 42787443",
       "whatsapp": "31642787443",
-      "privacy_url": "https://trueculture.nl/privacy",
-      "tagline": "We werven klanten voor verschillende opdrachtgevers in Groningen, Friesland en Drenthe."
+      "tagline": "Marketingbureau uit Groningen. Met ons team van promotors gaan we op pad in heel Noord-Nederland."
     },
     "site.apply": {
       "url": "https://trueculture.nl/solliciteren",
-      "whatsapp_text": "Hoi! Ik zag de vacature {functie} in {stad} en heb een vraag."
+      "whatsapp_text": "Hoi! Ik zag de vacature {functie} in {stad} en wil graag meer weten."
     },
     "site.index": {
       "seo": {
         "title": "Vacatures promotor in Groningen, Friesland en Drenthe | True Culture",
-        "description": "Bijbaan of fulltime als promotor in Noord-Nederland. Kies je regio, bekijk de vacature en solliciteer in 2 minuten. Geen cv nodig."
+        "description": "Bijbaan of fulltime als promotor in Noord-Nederland, met een vast uurloon plus provisie. Kies je regio en solliciteer in 2 minuten, zonder cv."
       },
       "eyebrow": "Vacatures in Noord-Nederland",
-      "h1": "Kies je werk en *je regio*",
-      "intro": "Je gaat met je team op pad, voert gesprekken aan de deur, op straat of op evenementen en helpt mensen om klant te worden. Geen ervaring nodig: je krijgt een training. Je verdient per resultaat.",
-      "jump": "Weet je het nog niet? Solliciteer direct",
-      "apply_heading": "Twijfel je nog over de functie?",
-      "apply_text": "Solliciteer in 2 minuten en geef aan hoeveel dagen per week je beschikbaar bent. In het eerste gesprek kijken we samen wat past.",
+      "h1": "€300+ per dag *als promotor*",
+      "intro": "*Je krijgt een vast uurloon, met provisie erbovenop. Wat je verdient, hangt af van je resultaat.* Met je team ga je op pad naar verschillende locaties in Noord-Nederland. Je voert gesprekken en helpt mensen om klant te worden.",
+      "jump": "Maakt de regio je niet uit? Solliciteer direct",
+      "apply_heading": "Solliciteer direct",
+      "apply_text": "Dat duurt 2 minuten. Geef aan waar je woont en hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past. Liever eerst iemand spreken? App of bel ons.",
       "cta": "Solliciteer in 2 minuten",
       "cta_note": "Geen cv nodig. We bellen je binnen 24 uur.",
-      "whatsapp": "Eerst een vraag? App ons",
-      "whatsapp_short": "App ons",
-      "whatsapp_text": "Hoi! Ik zag jullie vacatures en heb een vraag."
+      "whatsapp": "App ons",
+      "call": "Bel ons",
+      "whatsapp_text": "Hoi! Ik zag jullie vacatures en wil graag meer weten."
+    },
+    "site.redirects": {
+      "promotor-deur-aan-deur-groningen": "promotor-groningen",
+      "promotor-deur-aan-deur-friesland": "promotor-friesland",
+      "promotor-deur-aan-deur-drenthe": "promotor-drenthe",
+      "promotor-straatwerving-groningen": "promotor-groningen",
+      "promotor-straatwerving-friesland": "promotor-friesland",
+      "promotor-straatwerving-drenthe": "promotor-drenthe",
+      "promotor-events-en-in-store-groningen": "promotor-groningen",
+      "promotor-events-en-in-store-friesland": "promotor-friesland",
+      "promotor-events-en-in-store-drenthe": "promotor-drenthe"
     }
   },
   "roles": [
     {
-      "slug": "deur-aan-deur",
-      "name": "Deur-aan-deur",
-      "job_title": "Promotor deur-aan-deur",
-      "apply_slug": "deur-aan-deur",
+      "slug": "promotor",
+      "name": "Promotor",
+      "job_title": "Promotor",
+      "apply_slug": "promotor",
       "employment_types": [
         "PART_TIME",
         "FULL_TIME"
       ],
       "sort_order": 1
-    },
-    {
-      "slug": "straatwerving",
-      "name": "Straatwerving",
-      "job_title": "Promotor straatwerving",
-      "apply_slug": "straatwerving",
-      "employment_types": [
-        "PART_TIME",
-        "FULL_TIME"
-      ],
-      "sort_order": 2
-    },
-    {
-      "slug": "events-en-in-store",
-      "name": "Events en in-store",
-      "job_title": "Promotor events en in-store",
-      "apply_slug": "events-en-in-store",
-      "employment_types": [
-        "PART_TIME",
-        "FULL_TIME"
-      ],
-      "sort_order": 3
     }
   ],
   "landings": [
     {
-      "slug": "promotor-deur-aan-deur-groningen",
-      "role_slug": "deur-aan-deur",
+      "slug": "promotor-groningen",
+      "role_slug": "promotor",
       "city": "Groningen",
       "region": "Groningen",
       "status": "live",
@@ -82,8 +73,8 @@
       "updated_at": "2026-12-26T12:00:00.000Z"
     },
     {
-      "slug": "promotor-deur-aan-deur-friesland",
-      "role_slug": "deur-aan-deur",
+      "slug": "promotor-friesland",
+      "role_slug": "promotor",
       "city": "Friesland",
       "region": "Friesland",
       "status": "live",
@@ -94,8 +85,8 @@
       "updated_at": "2026-12-26T12:00:00.000Z"
     },
     {
-      "slug": "promotor-deur-aan-deur-drenthe",
-      "role_slug": "deur-aan-deur",
+      "slug": "promotor-drenthe",
+      "role_slug": "promotor",
       "city": "Drenthe",
       "region": "Drenthe",
       "status": "live",
@@ -106,110 +97,52 @@
       "updated_at": "2026-12-26T12:00:00.000Z"
     },
     {
-      "slug": "promotor-straatwerving-groningen",
-      "role_slug": "straatwerving",
-      "city": "Groningen",
-      "region": "Groningen",
+      "slug": "promotor-noord-nederland",
+      "role_slug": "promotor",
+      "city": "Noord-Nederland",
+      "region": "Noord-Nederland",
       "status": "live",
-      "indexable": true,
-      "in_feed": true,
-      "sort_order": 1,
-      "published_at": "2026-12-26T12:00:00.000Z",
-      "updated_at": "2026-12-26T12:00:00.000Z"
-    },
-    {
-      "slug": "promotor-straatwerving-friesland",
-      "role_slug": "straatwerving",
-      "city": "Friesland",
-      "region": "Friesland",
-      "status": "live",
-      "indexable": true,
-      "in_feed": true,
-      "sort_order": 2,
-      "published_at": "2026-12-26T12:00:00.000Z",
-      "updated_at": "2026-12-26T12:00:00.000Z"
-    },
-    {
-      "slug": "promotor-straatwerving-drenthe",
-      "role_slug": "straatwerving",
-      "city": "Drenthe",
-      "region": "Drenthe",
-      "status": "live",
-      "indexable": true,
-      "in_feed": true,
-      "sort_order": 3,
-      "published_at": "2026-12-26T12:00:00.000Z",
-      "updated_at": "2026-12-26T12:00:00.000Z"
-    },
-    {
-      "slug": "promotor-events-en-in-store-groningen",
-      "role_slug": "events-en-in-store",
-      "city": "Groningen",
-      "region": "Groningen",
-      "status": "live",
-      "indexable": true,
-      "in_feed": true,
-      "sort_order": 1,
-      "published_at": "2026-12-26T12:00:00.000Z",
-      "updated_at": "2026-12-26T12:00:00.000Z"
-    },
-    {
-      "slug": "promotor-events-en-in-store-friesland",
-      "role_slug": "events-en-in-store",
-      "city": "Friesland",
-      "region": "Friesland",
-      "status": "live",
-      "indexable": true,
-      "in_feed": true,
-      "sort_order": 2,
-      "published_at": "2026-12-26T12:00:00.000Z",
-      "updated_at": "2026-12-26T12:00:00.000Z"
-    },
-    {
-      "slug": "promotor-events-en-in-store-drenthe",
-      "role_slug": "events-en-in-store",
-      "city": "Drenthe",
-      "region": "Drenthe",
-      "status": "live",
-      "indexable": true,
-      "in_feed": true,
-      "sort_order": 3,
+      "indexable": false,
+      "in_feed": false,
+      "sort_order": 4,
       "published_at": "2026-12-26T12:00:00.000Z",
       "updated_at": "2026-12-26T12:00:00.000Z"
     }
   ],
   "variants": [
     {
-      "id": "23ffd7ea-6443-4643-8a67-69f85c3d3c8e",
-      "role_slug": "deur-aan-deur",
+      "id": "a4ce00fb-ae0d-4cee-8206-dbf8cdbb74a7",
+      "role_slug": "promotor",
       "key": "A",
       "is_control": true,
       "weight": 1,
       "status": "live",
       "content": {
         "seo": {
-          "title": "Vacature promotor deur-aan-deur in {stad} | True Culture",
-          "description": "Bijbaan of fulltime als promotor deur-aan-deur in {stad}. Je verdient per resultaat en krijgt een training. Geen cv nodig, solliciteer in 2 minuten."
+          "title": "Vacature promotor in {stad}: bijbaan of fulltime",
+          "description": "Als promotor in {stad} krijg je een vast uurloon plus provisie. Geen ervaring of cv nodig: je krijgt gratis training. Solliciteer in 2 minuten."
         },
         "card": {
-          "text": "Je belt aan in woonwijken, vertelt over het aanbod van een van onze opdrachtgevers en helpt mensen om klant te worden."
+          "text": "Met je team op pad naar verschillende locaties. Bijbaan of fulltime, met een vast uurloon."
         },
+        "lead_contact": "form",
         "hero": {
-          "eyebrow": "Promotor deur-aan-deur · {stad}",
-          "h1": "Verdien *per resultaat*",
-          "intro": "Je gaat met je team naar een woonwijk, belt aan en helpt mensen om klant te worden bij een opdrachtgever. Je verdient per resultaat, zonder plafond. Bijbaan of fulltime in {stad}.",
+          "eyebrow": "Promotor · {stad}",
+          "h1": "€300+ per dag *als promotor*",
+          "intro": "*Je krijgt een vast uurloon, met provisie erbovenop. Wat je verdient, hangt af van je resultaat.* Met je team ga je op pad naar verschillende locaties in {stad}. Je voert gesprekken en helpt mensen om klant te worden.",
           "cta": "Solliciteer in 2 minuten",
           "cta_note": "Geen cv nodig. We bellen je binnen 24 uur.",
-          "whatsapp": "Eerst een vraag? App ons"
+          "whatsapp": "App ons",
+          "call": "Bel ons"
         },
         "facts": [
           {
             "label": "Functie",
-            "value": "Promotor deur-aan-deur (m/v/x)"
+            "value": "Promotor (m/v/x)"
           },
           {
-            "label": "Regio",
-            "value": "{stad}"
+            "label": "Waar",
+            "value": "Verschillende locaties in {stad}"
           },
           {
             "label": "Dagen per week",
@@ -217,13 +150,13 @@
           },
           {
             "label": "Verdienen",
-            "value": "Per resultaat"
+            "value": "Vast uurloon plus provisie"
           }
         ],
         "trust": [
-          "Geen ervaring nodig",
-          "Training vanaf je eerste dag",
-          "Altijd met je team op pad"
+          "Bijbaan of fulltime",
+          "Geen ervaring nodig, gratis training",
+          "Gezellig team, met uitjes en borrels"
         ],
         "lists_kicker": "De vacature",
         "lists_heading": "Dit kun je verwachten",
@@ -232,8 +165,9 @@
             "type": "text",
             "heading": "Over de functie",
             "body": [
-              "Als promotor deur-aan-deur ga je met je team naar een woonwijk. Je belt aan, maakt een praatje en vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Je informeert mensen eerlijk, zodat ze zelf een goede keuze maken, en helpt ze om klant te worden.",
-              "Je werkt nooit alleen: je gaat met je team op pad en krijgt coaching. Niet iedereen zegt ja, en dat is normaal."
+              "Als promotor ga je met je team op pad naar verschillende locaties. Je maakt een praatje, maakt mensen nieuwsgierig en vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden.",
+              "Je werkt nooit alleen: je gaat met je team op pad en krijgt coaching. Niet iedereen zegt ja, en dat is normaal.",
+              "We zijn een marketingbureau uit Groningen en werken in heel Noord-Nederland. In het eerste gesprek vertellen we je welke projecten er nu lopen, waar je aan de slag gaat en hoe een dag eruitziet."
             ]
           },
           {
@@ -241,17 +175,31 @@
             "style": "box",
             "heading": "Wat je verdient",
             "body": [
-              "Je verdient per resultaat, zonder plafond. €300+ per dag is mogelijk. Wat je op een dag verdient, hangt af van je resultaat.",
-              "In het eerste gesprek rekenen we samen uit wat realistisch is voor jou."
+              "Je bent bij ons in loondienst en krijgt een vast uurloon, ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie, en een bonus als je je doel haalt.",
+              "Zo kun je op een dag €300+ verdienen. Hoeveel het wordt, hangt af van je resultaat. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.",
+              "Je uurloon hangt af van je leeftijd. Bel of app ons, dan vertellen we wat het voor jou is."
+            ]
+          },
+          {
+            "type": "list",
+            "heading": "Wat je krijgt",
+            "items": [
+              "Een baan in loondienst, als bijbaan of fulltime",
+              "Een bonus als je je doel haalt",
+              "Veel gratis training, vanaf je eerste dag",
+              "Een gezellig team, met bedrijfsuitjes en borrels",
+              "Coaching en tips van ervaren collega's",
+              "Kans om door te groeien naar teamleider"
             ]
           },
           {
             "type": "list",
             "heading": "Wat je doet",
             "items": [
-              "Aanbellen en gesprekken voeren aan de deur",
-              "Mensen eerlijk informeren en helpen om klant te worden bij een van onze opdrachtgevers",
-              "Met je team op pad naar wisselende woonwijken"
+              "Met je team op pad naar verschillende locaties",
+              "Mensen aanspreken en nieuwsgierig maken",
+              "Vertellen over het aanbod van een van onze opdrachtgevers en vragen beantwoorden",
+              "Mensen eerlijk informeren en helpen om klant te worden"
             ]
           },
           {
@@ -260,18 +208,9 @@
             "items": [
               "Energie, een open houding en zin om te leren",
               "Je vindt het leuk om met mensen in gesprek te gaan",
+              "Een nee neem je niet persoonlijk",
               "Je spreekt goed Nederlands",
               "Geen ervaring of cv nodig"
-            ]
-          },
-          {
-            "type": "list",
-            "heading": "Wat je krijgt",
-            "items": [
-              "Een training vanaf je eerste dag",
-              "Coaching en tips van ervaren collega's",
-              "Een team dat je op weg helpt",
-              "Kans om door te groeien naar teamleider"
             ]
           },
           {
@@ -281,11 +220,11 @@
             "items": [
               {
                 "title": "Samen van start",
-                "text": "Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan voor vandaag is."
+                "text": "Je begint de dag met je team. Je hoort naar welke locatie jullie gaan en wat het plan voor vandaag is."
               },
               {
                 "title": "In gesprek",
-                "text": "Je voert gesprekken aan de deur. Niet iedereen zegt ja, en dat is normaal."
+                "text": "Op locatie ga je met mensen in gesprek. Niet iedereen zegt ja, en dat is normaal."
               },
               {
                 "title": "Samen afsluiten",
@@ -299,8 +238,8 @@
             "heading": "Zo ga je aan de slag",
             "items": [
               {
-                "title": "Solliciteer in 2 minuten",
-                "text": "Laat je naam, telefoonnummer, e-mailadres en woonplaats achter en geef aan hoeveel dagen per week je beschikbaar bent. Een cv of motivatiebrief is niet nodig."
+                "title": "Solliciteer, app of bel",
+                "text": "Solliciteren duurt 2 minuten: je naam, telefoonnummer, e-mailadres, woonplaats en hoeveel dagen per week je beschikbaar bent. Geen cv of motivatiebrief. Liever eerst iemand spreken? App of bel ons."
               },
               {
                 "title": "We bellen je binnen 24 uur",
@@ -322,15 +261,23 @@
             "items": [
               {
                 "q": "Heb ik ervaring nodig?",
-                "a": "Nee. Je krijgt een training over gesprekken voeren en over het project waar je aan werkt. Onderweg krijg je tips van ervaren collega's. Wat je wel meeneemt: energie, een open houding en zin om te leren."
+                "a": "Nee. Je krijgt een gratis training over gesprekken voeren en over het project waar je aan werkt. Onderweg krijg je tips van ervaren collega's. Wat je wel meeneemt: energie, een open houding en zin om te leren."
               },
               {
                 "q": "Wat voor werk is het precies?",
-                "a": "Je voert gesprekken met mensen aan de deur. Je vertelt over een product, dienst of organisatie van een van onze opdrachtgevers en helpt mensen om klant te worden."
+                "a": "Je gaat op locatie met mensen in gesprek en vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden. Het werk is dus niet online. In het eerste gesprek vertellen we je precies hoe het gaat."
               },
               {
                 "q": "Waar ga ik werken?",
-                "a": "Deze vacature is voor {stad}. Je gaat met je team naar wisselende woonwijken. Vraag in het eerste gesprek waar jouw team verzamelt en werkt."
+                "a": "Op verschillende locaties in {stad}, altijd met je team. We zijn gevestigd in Groningen en werken in heel Noord-Nederland. Op wat voor plekken je aan de slag gaat en waar je team verzamelt, vertellen we je in het eerste gesprek."
+              },
+              {
+                "q": "Krijg ik een vast loon?",
+                "a": "Ja. Al onze functies zijn in loondienst, met een vast uurloon. Dat krijg je ook op een dag waarop niemand ja zegt. Provisie en bonussen komen daar bovenop. Hoe hoog je uurloon is, hangt af van je leeftijd: bel of app ons, dan vertellen we wat het voor jou is."
+              },
+              {
+                "q": "Wat als mensen nee zeggen?",
+                "a": "Dat hoort erbij. Je leert om een nee niet persoonlijk op te vatten en je team houdt je scherp en gemotiveerd."
               },
               {
                 "q": "Kan ik dit als bijbaan doen?",
@@ -341,10 +288,6 @@
                 "a": "We werken voor verschillende opdrachtgevers. Welke projecten er nu lopen, hoor je in het eerste gesprek."
               },
               {
-                "q": "Wat als mensen nee zeggen?",
-                "a": "Dat hoort erbij. Je leert om een nee niet persoonlijk op te vatten en je team houdt je scherp en gemotiveerd."
-              },
-              {
                 "q": "Heb ik een cv nodig?",
                 "a": "Nee. Je vult je naam, telefoonnummer, e-mailadres en woonplaats in en geeft aan hoeveel dagen per week je beschikbaar bent. De rest bespreken we in het eerste gesprek."
               },
@@ -353,46 +296,48 @@
                 "a": "Binnen 24 uur bellen we je op het nummer dat je hebt opgegeven."
               }
             ],
-            "note": "Staat je vraag er niet tussen? Stel hem via WhatsApp of in het eerste belletje. Je zit nergens aan vast."
+            "note": "Staat je vraag er niet tussen? App of bel ons, of stel hem in het eerste belletje. Je zit nergens aan vast."
           }
         ],
         "closing": {
           "heading": "Zin om te beginnen?",
-          "text": "Solliciteer in 2 minuten. Geen cv of motivatiebrief nodig. We bellen je binnen 24 uur."
+          "text": "Solliciteer in 2 minuten, zonder cv of motivatiebrief. We bellen je binnen 24 uur. Liever eerst iemand spreken? App of bel ons."
         }
       }
     },
     {
-      "id": "7ce5cb37-ecc5-4922-808d-a2b0e19471db",
-      "role_slug": "deur-aan-deur",
+      "id": "0a059d33-43a0-4c82-8464-78f2b3337a9e",
+      "role_slug": "promotor",
       "key": "B",
       "is_control": false,
       "weight": 1,
       "status": "live",
       "content": {
         "seo": {
-          "title": "Vacature promotor deur-aan-deur in {stad} | True Culture",
-          "description": "Bijbaan of fulltime als promotor deur-aan-deur in {stad}. Je verdient per resultaat en krijgt een training. Geen cv nodig, solliciteer in 2 minuten."
+          "title": "Vacature promotor in {stad}: bijbaan of fulltime",
+          "description": "Als promotor in {stad} krijg je een vast uurloon plus provisie. Geen ervaring of cv nodig: je krijgt gratis training. Solliciteer in 2 minuten."
         },
         "card": {
-          "text": "Je belt aan in woonwijken, vertelt over het aanbod van een van onze opdrachtgevers en helpt mensen om klant te worden."
+          "text": "Met je team op pad naar verschillende locaties. Bijbaan of fulltime, met een vast uurloon."
         },
+        "lead_contact": "app",
         "hero": {
-          "eyebrow": "Promotor deur-aan-deur · {stad}",
-          "h1": "Geen ervaring? *Wij leren het je*",
-          "intro": "Je krijgt een training en tips van ervaren collega's. Je belt aan in woonwijken, helpt mensen om klant te worden en verdient per resultaat. Bijbaan of fulltime in {stad}.",
+          "eyebrow": "Promotor · {stad}",
+          "h1": "€300+ per dag *als promotor*",
+          "intro": "*Je krijgt een vast uurloon, met provisie erbovenop. Wat je verdient, hangt af van je resultaat.* Met je team ga je op pad naar verschillende locaties in {stad}. Je voert gesprekken en helpt mensen om klant te worden.",
           "cta": "Solliciteer in 2 minuten",
-          "cta_note": "Geen cv nodig. We bellen je binnen 24 uur.",
-          "whatsapp": "Eerst een vraag? App ons"
+          "cta_note": "Vraag wat je wilt weten. Een cv is niet nodig.",
+          "whatsapp": "Stuur ons een appje",
+          "call": "Bel ons"
         },
         "facts": [
           {
             "label": "Functie",
-            "value": "Promotor deur-aan-deur (m/v/x)"
+            "value": "Promotor (m/v/x)"
           },
           {
-            "label": "Regio",
-            "value": "{stad}"
+            "label": "Waar",
+            "value": "Verschillende locaties in {stad}"
           },
           {
             "label": "Dagen per week",
@@ -400,13 +345,13 @@
           },
           {
             "label": "Verdienen",
-            "value": "Per resultaat"
+            "value": "Vast uurloon plus provisie"
           }
         ],
         "trust": [
-          "Geen ervaring nodig",
-          "Training vanaf je eerste dag",
-          "Altijd met je team op pad"
+          "Bijbaan of fulltime",
+          "Geen ervaring nodig, gratis training",
+          "Gezellig team, met uitjes en borrels"
         ],
         "lists_kicker": "De vacature",
         "lists_heading": "Dit kun je verwachten",
@@ -415,8 +360,9 @@
             "type": "text",
             "heading": "Over de functie",
             "body": [
-              "Als promotor deur-aan-deur ga je met je team naar een woonwijk. Je belt aan, maakt een praatje en vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Je informeert mensen eerlijk, zodat ze zelf een goede keuze maken, en helpt ze om klant te worden.",
-              "Je werkt nooit alleen: je gaat met je team op pad en krijgt coaching. Niet iedereen zegt ja, en dat is normaal."
+              "Als promotor ga je met je team op pad naar verschillende locaties. Je maakt een praatje, maakt mensen nieuwsgierig en vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden.",
+              "Je werkt nooit alleen: je gaat met je team op pad en krijgt coaching. Niet iedereen zegt ja, en dat is normaal.",
+              "We zijn een marketingbureau uit Groningen en werken in heel Noord-Nederland. In het eerste gesprek vertellen we je welke projecten er nu lopen, waar je aan de slag gaat en hoe een dag eruitziet."
             ]
           },
           {
@@ -424,17 +370,31 @@
             "style": "box",
             "heading": "Wat je verdient",
             "body": [
-              "Je verdient per resultaat, zonder plafond. €300+ per dag is mogelijk. Wat je op een dag verdient, hangt af van je resultaat.",
-              "In het eerste gesprek rekenen we samen uit wat realistisch is voor jou."
+              "Je bent bij ons in loondienst en krijgt een vast uurloon, ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie, en een bonus als je je doel haalt.",
+              "Zo kun je op een dag €300+ verdienen. Hoeveel het wordt, hangt af van je resultaat. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.",
+              "Je uurloon hangt af van je leeftijd. Bel of app ons, dan vertellen we wat het voor jou is."
+            ]
+          },
+          {
+            "type": "list",
+            "heading": "Wat je krijgt",
+            "items": [
+              "Een baan in loondienst, als bijbaan of fulltime",
+              "Een bonus als je je doel haalt",
+              "Veel gratis training, vanaf je eerste dag",
+              "Een gezellig team, met bedrijfsuitjes en borrels",
+              "Coaching en tips van ervaren collega's",
+              "Kans om door te groeien naar teamleider"
             ]
           },
           {
             "type": "list",
             "heading": "Wat je doet",
             "items": [
-              "Aanbellen en gesprekken voeren aan de deur",
-              "Mensen eerlijk informeren en helpen om klant te worden bij een van onze opdrachtgevers",
-              "Met je team op pad naar wisselende woonwijken"
+              "Met je team op pad naar verschillende locaties",
+              "Mensen aanspreken en nieuwsgierig maken",
+              "Vertellen over het aanbod van een van onze opdrachtgevers en vragen beantwoorden",
+              "Mensen eerlijk informeren en helpen om klant te worden"
             ]
           },
           {
@@ -443,32 +403,23 @@
             "items": [
               "Energie, een open houding en zin om te leren",
               "Je vindt het leuk om met mensen in gesprek te gaan",
+              "Een nee neem je niet persoonlijk",
               "Je spreekt goed Nederlands",
               "Geen ervaring of cv nodig"
             ]
           },
           {
-            "type": "list",
-            "heading": "Wat je krijgt",
-            "items": [
-              "Een training vanaf je eerste dag",
-              "Coaching en tips van ervaren collega's",
-              "Een team dat je op weg helpt",
-              "Kans om door te groeien naar teamleider"
-            ]
-          },
-          {
             "type": "steps",
             "kicker": "Van begin tot eind",
             "heading": "Zo ziet je werkdag eruit",
             "items": [
               {
                 "title": "Samen van start",
-                "text": "Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan voor vandaag is."
+                "text": "Je begint de dag met je team. Je hoort naar welke locatie jullie gaan en wat het plan voor vandaag is."
               },
               {
                 "title": "In gesprek",
-                "text": "Je voert gesprekken aan de deur. Niet iedereen zegt ja, en dat is normaal."
+                "text": "Op locatie ga je met mensen in gesprek. Niet iedereen zegt ja, en dat is normaal."
               },
               {
                 "title": "Samen afsluiten",
@@ -482,8 +433,8 @@
             "heading": "Zo ga je aan de slag",
             "items": [
               {
-                "title": "Solliciteer in 2 minuten",
-                "text": "Laat je naam, telefoonnummer, e-mailadres en woonplaats achter en geef aan hoeveel dagen per week je beschikbaar bent. Een cv of motivatiebrief is niet nodig."
+                "title": "Solliciteer, app of bel",
+                "text": "Solliciteren duurt 2 minuten: je naam, telefoonnummer, e-mailadres, woonplaats en hoeveel dagen per week je beschikbaar bent. Geen cv of motivatiebrief. Liever eerst iemand spreken? App of bel ons."
               },
               {
                 "title": "We bellen je binnen 24 uur",
@@ -505,200 +456,25 @@
             "items": [
               {
                 "q": "Heb ik ervaring nodig?",
-                "a": "Nee. Je krijgt een training over gesprekken voeren en over het project waar je aan werkt. Onderweg krijg je tips van ervaren collega's. Wat je wel meeneemt: energie, een open houding en zin om te leren."
+                "a": "Nee. Je krijgt een gratis training over gesprekken voeren en over het project waar je aan werkt. Onderweg krijg je tips van ervaren collega's. Wat je wel meeneemt: energie, een open houding en zin om te leren."
               },
               {
                 "q": "Wat voor werk is het precies?",
-                "a": "Je voert gesprekken met mensen aan de deur. Je vertelt over een product, dienst of organisatie van een van onze opdrachtgevers en helpt mensen om klant te worden."
+                "a": "Je gaat op locatie met mensen in gesprek en vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden. Het werk is dus niet online. In het eerste gesprek vertellen we je precies hoe het gaat."
               },
               {
                 "q": "Waar ga ik werken?",
-                "a": "Deze vacature is voor {stad}. Je gaat met je team naar wisselende woonwijken. Vraag in het eerste gesprek waar jouw team verzamelt en werkt."
+                "a": "Op verschillende locaties in {stad}, altijd met je team. We zijn gevestigd in Groningen en werken in heel Noord-Nederland. Op wat voor plekken je aan de slag gaat en waar je team verzamelt, vertellen we je in het eerste gesprek."
               },
               {
-                "q": "Kan ik dit als bijbaan doen?",
-                "a": "Ja, ook naast je studie of een andere baan. Geef in je sollicitatie aan hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past."
-              },
-              {
-                "q": "Voor welke opdrachtgevers werk ik?",
-                "a": "We werken voor verschillende opdrachtgevers. Welke projecten er nu lopen, hoor je in het eerste gesprek."
+                "q": "Krijg ik een vast loon?",
+                "a": "Ja. Al onze functies zijn in loondienst, met een vast uurloon. Dat krijg je ook op een dag waarop niemand ja zegt. Provisie en bonussen komen daar bovenop. Hoe hoog je uurloon is, hangt af van je leeftijd: bel of app ons, dan vertellen we wat het voor jou is."
               },
               {
                 "q": "Wat als mensen nee zeggen?",
                 "a": "Dat hoort erbij. Je leert om een nee niet persoonlijk op te vatten en je team houdt je scherp en gemotiveerd."
               },
               {
-                "q": "Heb ik een cv nodig?",
-                "a": "Nee. Je vult je naam, telefoonnummer, e-mailadres en woonplaats in en geeft aan hoeveel dagen per week je beschikbaar bent. De rest bespreken we in het eerste gesprek."
-              },
-              {
-                "q": "Hoe snel hoor ik iets?",
-                "a": "Binnen 24 uur bellen we je op het nummer dat je hebt opgegeven."
-              }
-            ],
-            "note": "Staat je vraag er niet tussen? Stel hem via WhatsApp of in het eerste belletje. Je zit nergens aan vast."
-          }
-        ],
-        "closing": {
-          "heading": "Zin om te beginnen?",
-          "text": "Solliciteer in 2 minuten. Geen cv of motivatiebrief nodig. We bellen je binnen 24 uur."
-        }
-      }
-    },
-    {
-      "id": "9518aaf5-fac7-4141-8555-669b326fc9e8",
-      "role_slug": "straatwerving",
-      "key": "A",
-      "is_control": true,
-      "weight": 1,
-      "status": "live",
-      "content": {
-        "seo": {
-          "title": "Vacature promotor straatwerving in {stad} | True Culture",
-          "description": "Bijbaan of fulltime als promotor straatwerving in {stad}. Je verdient per resultaat en krijgt een training. Geen cv nodig, solliciteer in 2 minuten."
-        },
-        "card": {
-          "text": "In winkelstraten, winkelcentra en op stations spreek je voorbijgangers aan en help je ze om klant te worden."
-        },
-        "hero": {
-          "eyebrow": "Promotor straatwerving · {stad}",
-          "h1": "Verdien *per resultaat*",
-          "intro": "Je staat met je team op drukke plekken, spreekt voorbijgangers aan en helpt ze om klant te worden bij een opdrachtgever. Je verdient per resultaat, zonder plafond. Bijbaan of fulltime in {stad}.",
-          "cta": "Solliciteer in 2 minuten",
-          "cta_note": "Geen cv nodig. We bellen je binnen 24 uur.",
-          "whatsapp": "Eerst een vraag? App ons"
-        },
-        "facts": [
-          {
-            "label": "Functie",
-            "value": "Promotor straatwerving (m/v/x)"
-          },
-          {
-            "label": "Regio",
-            "value": "{stad}"
-          },
-          {
-            "label": "Dagen per week",
-            "value": "1 à 2, 3 à 4 of fulltime"
-          },
-          {
-            "label": "Verdienen",
-            "value": "Per resultaat"
-          }
-        ],
-        "trust": [
-          "Geen ervaring nodig",
-          "Training vanaf je eerste dag",
-          "Altijd met je team op pad"
-        ],
-        "lists_kicker": "De vacature",
-        "lists_heading": "Dit kun je verwachten",
-        "sections": [
-          {
-            "type": "text",
-            "heading": "Over de functie",
-            "body": [
-              "Bij straatwerving sta je op drukke plekken: in winkelstraten, in winkelcentra of op stations. Je spreekt voorbijgangers aan, maakt ze nieuwsgierig en vertelt over het aanbod van een van onze opdrachtgevers. Zo help je mensen om klant te worden.",
-              "Je werkt met een team om je heen en elke dag ziet er weer anders uit. Je krijgt coaching. Niet iedereen zegt ja, en dat is normaal."
-            ]
-          },
-          {
-            "type": "text",
-            "style": "box",
-            "heading": "Wat je verdient",
-            "body": [
-              "Je verdient per resultaat, zonder plafond. €300+ per dag is mogelijk. Wat je op een dag verdient, hangt af van je resultaat.",
-              "In het eerste gesprek rekenen we samen uit wat realistisch is voor jou."
-            ]
-          },
-          {
-            "type": "list",
-            "heading": "Wat je doet",
-            "items": [
-              "Voorbijgangers aanspreken en nieuwsgierig maken",
-              "Vertellen over het aanbod van een van onze opdrachtgevers en mensen helpen om klant te worden",
-              "Werken op wisselende plekken: winkelstraten, winkelcentra en stations"
-            ]
-          },
-          {
-            "type": "list",
-            "heading": "Wat we vragen",
-            "items": [
-              "Je durft voorbijgangers aan te spreken",
-              "Een nee neem je niet persoonlijk",
-              "Energie, een open houding en zin om te leren",
-              "Geen ervaring of cv nodig"
-            ]
-          },
-          {
-            "type": "list",
-            "heading": "Wat je krijgt",
-            "items": [
-              "Een training vanaf je eerste dag",
-              "Coaching en tips van ervaren collega's",
-              "Een team dat je op weg helpt",
-              "Kans om door te groeien naar teamleider"
-            ]
-          },
-          {
-            "type": "steps",
-            "kicker": "Van begin tot eind",
-            "heading": "Zo ziet je werkdag eruit",
-            "items": [
-              {
-                "title": "Samen van start",
-                "text": "Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan voor vandaag is."
-              },
-              {
-                "title": "In gesprek",
-                "text": "Je voert gesprekken op straat. Niet iedereen zegt ja, en dat is normaal."
-              },
-              {
-                "title": "Samen afsluiten",
-                "text": "Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?"
-              }
-            ]
-          },
-          {
-            "type": "steps",
-            "kicker": "Solliciteren",
-            "heading": "Zo ga je aan de slag",
-            "items": [
-              {
-                "title": "Solliciteer in 2 minuten",
-                "text": "Laat je naam, telefoonnummer, e-mailadres en woonplaats achter en geef aan hoeveel dagen per week je beschikbaar bent. Een cv of motivatiebrief is niet nodig."
-              },
-              {
-                "title": "We bellen je binnen 24 uur",
-                "text": "We vertellen hoe het werk eruitziet, hoe je verdient en welke projecten er lopen. Je kunt al je vragen stellen."
-              },
-              {
-                "title": "Kennismaken",
-                "text": "We spreken af en kijken samen of het werk bij je past. Eerlijk en zonder verplichtingen."
-              },
-              {
-                "title": "Training en je eerste dag",
-                "text": "Je krijgt een training over gesprekken voeren en over het project waar je aan werkt. Daarna ga je met je team op pad."
-              }
-            ]
-          },
-          {
-            "type": "faq",
-            "heading": "Goed om te weten",
-            "items": [
-              {
-                "q": "Heb ik ervaring nodig?",
-                "a": "Nee. Je krijgt een training over gesprekken voeren en over het project waar je aan werkt. Onderweg krijg je tips van ervaren collega's. Wat je wel meeneemt: energie, een open houding en zin om te leren."
-              },
-              {
-                "q": "Wat voor werk is het precies?",
-                "a": "Je spreekt voorbijgangers aan op drukke plekken. Je vertelt over een product, dienst of organisatie van een van onze opdrachtgevers en helpt mensen om klant te worden."
-              },
-              {
-                "q": "Waar ga ik werken?",
-                "a": "Deze vacature is voor {stad}. Je staat met je team op wisselende plekken: in winkelstraten, in winkelcentra en op stations. Vraag in het eerste gesprek waar jouw team verzamelt en werkt."
-              },
-              {
                 "q": "Kan ik dit als bijbaan doen?",
                 "a": "Ja, ook naast je studie of een andere baan. Geef in je sollicitatie aan hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past."
               },
@@ -707,10 +483,6 @@
                 "a": "We werken voor verschillende opdrachtgevers. Welke projecten er nu lopen, hoor je in het eerste gesprek."
               },
               {
-                "q": "Wat als mensen nee zeggen?",
-                "a": "Dat hoort erbij. Je team houdt je scherp en gemotiveerd."
-              },
-              {
                 "q": "Heb ik een cv nodig?",
                 "a": "Nee. Je vult je naam, telefoonnummer, e-mailadres en woonplaats in en geeft aan hoeveel dagen per week je beschikbaar bent. De rest bespreken we in het eerste gesprek."
               },
@@ -719,563 +491,12 @@
                 "a": "Binnen 24 uur bellen we je op het nummer dat je hebt opgegeven."
               }
             ],
-            "note": "Staat je vraag er niet tussen? Stel hem via WhatsApp of in het eerste belletje. Je zit nergens aan vast."
+            "note": "Staat je vraag er niet tussen? App of bel ons, of stel hem in het eerste belletje. Je zit nergens aan vast."
           }
         ],
         "closing": {
           "heading": "Zin om te beginnen?",
-          "text": "Solliciteer in 2 minuten. Geen cv of motivatiebrief nodig. We bellen je binnen 24 uur."
-        }
-      }
-    },
-    {
-      "id": "0a865bc7-9196-447b-80b5-fb5a380da599",
-      "role_slug": "straatwerving",
-      "key": "B",
-      "is_control": false,
-      "weight": 1,
-      "status": "live",
-      "content": {
-        "seo": {
-          "title": "Vacature promotor straatwerving in {stad} | True Culture",
-          "description": "Bijbaan of fulltime als promotor straatwerving in {stad}. Je verdient per resultaat en krijgt een training. Geen cv nodig, solliciteer in 2 minuten."
-        },
-        "card": {
-          "text": "In winkelstraten, winkelcentra en op stations spreek je voorbijgangers aan en help je ze om klant te worden."
-        },
-        "hero": {
-          "eyebrow": "Promotor straatwerving · {stad}",
-          "h1": "Geen ervaring? *Wij leren het je*",
-          "intro": "Je krijgt een training en tips van ervaren collega's. Je spreekt voorbijgangers aan op drukke plekken, helpt ze om klant te worden en verdient per resultaat. Bijbaan of fulltime in {stad}.",
-          "cta": "Solliciteer in 2 minuten",
-          "cta_note": "Geen cv nodig. We bellen je binnen 24 uur.",
-          "whatsapp": "Eerst een vraag? App ons"
-        },
-        "facts": [
-          {
-            "label": "Functie",
-            "value": "Promotor straatwerving (m/v/x)"
-          },
-          {
-            "label": "Regio",
-            "value": "{stad}"
-          },
-          {
-            "label": "Dagen per week",
-            "value": "1 à 2, 3 à 4 of fulltime"
-          },
-          {
-            "label": "Verdienen",
-            "value": "Per resultaat"
-          }
-        ],
-        "trust": [
-          "Geen ervaring nodig",
-          "Training vanaf je eerste dag",
-          "Altijd met je team op pad"
-        ],
-        "lists_kicker": "De vacature",
-        "lists_heading": "Dit kun je verwachten",
-        "sections": [
-          {
-            "type": "text",
-            "heading": "Over de functie",
-            "body": [
-              "Bij straatwerving sta je op drukke plekken: in winkelstraten, in winkelcentra of op stations. Je spreekt voorbijgangers aan, maakt ze nieuwsgierig en vertelt over het aanbod van een van onze opdrachtgevers. Zo help je mensen om klant te worden.",
-              "Je werkt met een team om je heen en elke dag ziet er weer anders uit. Je krijgt coaching. Niet iedereen zegt ja, en dat is normaal."
-            ]
-          },
-          {
-            "type": "text",
-            "style": "box",
-            "heading": "Wat je verdient",
-            "body": [
-              "Je verdient per resultaat, zonder plafond. €300+ per dag is mogelijk. Wat je op een dag verdient, hangt af van je resultaat.",
-              "In het eerste gesprek rekenen we samen uit wat realistisch is voor jou."
-            ]
-          },
-          {
-            "type": "list",
-            "heading": "Wat je doet",
-            "items": [
-              "Voorbijgangers aanspreken en nieuwsgierig maken",
-              "Vertellen over het aanbod van een van onze opdrachtgevers en mensen helpen om klant te worden",
-              "Werken op wisselende plekken: winkelstraten, winkelcentra en stations"
-            ]
-          },
-          {
-            "type": "list",
-            "heading": "Wat we vragen",
-            "items": [
-              "Je durft voorbijgangers aan te spreken",
-              "Een nee neem je niet persoonlijk",
-              "Energie, een open houding en zin om te leren",
-              "Geen ervaring of cv nodig"
-            ]
-          },
-          {
-            "type": "list",
-            "heading": "Wat je krijgt",
-            "items": [
-              "Een training vanaf je eerste dag",
-              "Coaching en tips van ervaren collega's",
-              "Een team dat je op weg helpt",
-              "Kans om door te groeien naar teamleider"
-            ]
-          },
-          {
-            "type": "steps",
-            "kicker": "Van begin tot eind",
-            "heading": "Zo ziet je werkdag eruit",
-            "items": [
-              {
-                "title": "Samen van start",
-                "text": "Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan voor vandaag is."
-              },
-              {
-                "title": "In gesprek",
-                "text": "Je voert gesprekken op straat. Niet iedereen zegt ja, en dat is normaal."
-              },
-              {
-                "title": "Samen afsluiten",
-                "text": "Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?"
-              }
-            ]
-          },
-          {
-            "type": "steps",
-            "kicker": "Solliciteren",
-            "heading": "Zo ga je aan de slag",
-            "items": [
-              {
-                "title": "Solliciteer in 2 minuten",
-                "text": "Laat je naam, telefoonnummer, e-mailadres en woonplaats achter en geef aan hoeveel dagen per week je beschikbaar bent. Een cv of motivatiebrief is niet nodig."
-              },
-              {
-                "title": "We bellen je binnen 24 uur",
-                "text": "We vertellen hoe het werk eruitziet, hoe je verdient en welke projecten er lopen. Je kunt al je vragen stellen."
-              },
-              {
-                "title": "Kennismaken",
-                "text": "We spreken af en kijken samen of het werk bij je past. Eerlijk en zonder verplichtingen."
-              },
-              {
-                "title": "Training en je eerste dag",
-                "text": "Je krijgt een training over gesprekken voeren en over het project waar je aan werkt. Daarna ga je met je team op pad."
-              }
-            ]
-          },
-          {
-            "type": "faq",
-            "heading": "Goed om te weten",
-            "items": [
-              {
-                "q": "Heb ik ervaring nodig?",
-                "a": "Nee. Je krijgt een training over gesprekken voeren en over het project waar je aan werkt. Onderweg krijg je tips van ervaren collega's. Wat je wel meeneemt: energie, een open houding en zin om te leren."
-              },
-              {
-                "q": "Wat voor werk is het precies?",
-                "a": "Je spreekt voorbijgangers aan op drukke plekken. Je vertelt over een product, dienst of organisatie van een van onze opdrachtgevers en helpt mensen om klant te worden."
-              },
-              {
-                "q": "Waar ga ik werken?",
-                "a": "Deze vacature is voor {stad}. Je staat met je team op wisselende plekken: in winkelstraten, in winkelcentra en op stations. Vraag in het eerste gesprek waar jouw team verzamelt en werkt."
-              },
-              {
-                "q": "Kan ik dit als bijbaan doen?",
-                "a": "Ja, ook naast je studie of een andere baan. Geef in je sollicitatie aan hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past."
-              },
-              {
-                "q": "Voor welke opdrachtgevers werk ik?",
-                "a": "We werken voor verschillende opdrachtgevers. Welke projecten er nu lopen, hoor je in het eerste gesprek."
-              },
-              {
-                "q": "Wat als mensen nee zeggen?",
-                "a": "Dat hoort erbij. Je team houdt je scherp en gemotiveerd."
-              },
-              {
-                "q": "Heb ik een cv nodig?",
-                "a": "Nee. Je vult je naam, telefoonnummer, e-mailadres en woonplaats in en geeft aan hoeveel dagen per week je beschikbaar bent. De rest bespreken we in het eerste gesprek."
-              },
-              {
-                "q": "Hoe snel hoor ik iets?",
-                "a": "Binnen 24 uur bellen we je op het nummer dat je hebt opgegeven."
-              }
-            ],
-            "note": "Staat je vraag er niet tussen? Stel hem via WhatsApp of in het eerste belletje. Je zit nergens aan vast."
-          }
-        ],
-        "closing": {
-          "heading": "Zin om te beginnen?",
-          "text": "Solliciteer in 2 minuten. Geen cv of motivatiebrief nodig. We bellen je binnen 24 uur."
-        }
-      }
-    },
-    {
-      "id": "4267c066-3f15-4a7e-89e6-a43788771898",
-      "role_slug": "events-en-in-store",
-      "key": "A",
-      "is_control": true,
-      "weight": 1,
-      "status": "live",
-      "content": {
-        "seo": {
-          "title": "Vacature promotor events en in-store in {stad} | True Culture",
-          "description": "Bijbaan of fulltime als promotor events en in-store in {stad}. Je verdient per resultaat en krijgt een training. Geen cv nodig, solliciteer in 2 minuten."
-        },
-        "card": {
-          "text": "Op evenementen, beurzen en in winkels sta je met een stand, geef je uitleg en help je bezoekers om klant te worden."
-        },
-        "hero": {
-          "eyebrow": "Promotor events en in-store · {stad}",
-          "h1": "Verdien *per resultaat*",
-          "intro": "Je staat met je team bij een stand op evenementen en in winkels en helpt bezoekers om klant te worden bij een opdrachtgever. Je verdient per resultaat, zonder plafond. Bijbaan of fulltime in {stad}.",
-          "cta": "Solliciteer in 2 minuten",
-          "cta_note": "Geen cv nodig. We bellen je binnen 24 uur.",
-          "whatsapp": "Eerst een vraag? App ons"
-        },
-        "facts": [
-          {
-            "label": "Functie",
-            "value": "Promotor events en in-store (m/v/x)"
-          },
-          {
-            "label": "Regio",
-            "value": "{stad}"
-          },
-          {
-            "label": "Dagen per week",
-            "value": "1 à 2, 3 à 4 of fulltime"
-          },
-          {
-            "label": "Verdienen",
-            "value": "Per resultaat"
-          }
-        ],
-        "trust": [
-          "Geen ervaring nodig",
-          "Training vanaf je eerste dag",
-          "Altijd met je team op pad"
-        ],
-        "lists_kicker": "De vacature",
-        "lists_heading": "Dit kun je verwachten",
-        "sections": [
-          {
-            "type": "text",
-            "heading": "Over de functie",
-            "body": [
-              "Op evenementen, beurzen en in winkels sta je met een stand van een van onze opdrachtgevers. Bezoekers komen naar je toe of jij stapt op ze af. Je geeft uitleg, beantwoordt vragen en helpt mensen om klant te worden.",
-              "Ideaal als je houdt van drukte en afwisseling. Je staat er niet alleen voor: je werkt met je team en krijgt coaching. Niet iedereen zegt ja, en dat is normaal."
-            ]
-          },
-          {
-            "type": "text",
-            "style": "box",
-            "heading": "Wat je verdient",
-            "body": [
-              "Je verdient per resultaat, zonder plafond. €300+ per dag is mogelijk. Wat je op een dag verdient, hangt af van je resultaat.",
-              "In het eerste gesprek rekenen we samen uit wat realistisch is voor jou."
-            ]
-          },
-          {
-            "type": "list",
-            "heading": "Wat je doet",
-            "items": [
-              "Bezoekers aanspreken bij een stand",
-              "Uitleg geven en vragen beantwoorden",
-              "Mensen helpen om klant te worden",
-              "Werken op evenementen, beurzen en in winkels"
-            ]
-          },
-          {
-            "type": "list",
-            "heading": "Wat we vragen",
-            "items": [
-              "Je houdt van drukte en afwisseling",
-              "Je geeft graag uitleg en beantwoordt vragen",
-              "Energie, een open houding en zin om te leren",
-              "Geen ervaring of cv nodig"
-            ]
-          },
-          {
-            "type": "list",
-            "heading": "Wat je krijgt",
-            "items": [
-              "Een training vanaf je eerste dag",
-              "Coaching en tips van ervaren collega's",
-              "Een team dat je op weg helpt",
-              "Kans om door te groeien naar teamleider"
-            ]
-          },
-          {
-            "type": "steps",
-            "kicker": "Van begin tot eind",
-            "heading": "Zo ziet je werkdag eruit",
-            "items": [
-              {
-                "title": "Samen van start",
-                "text": "Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan voor vandaag is."
-              },
-              {
-                "title": "In gesprek",
-                "text": "Je voert gesprekken bij je stand. Niet iedereen zegt ja, en dat is normaal."
-              },
-              {
-                "title": "Samen afsluiten",
-                "text": "Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?"
-              }
-            ]
-          },
-          {
-            "type": "steps",
-            "kicker": "Solliciteren",
-            "heading": "Zo ga je aan de slag",
-            "items": [
-              {
-                "title": "Solliciteer in 2 minuten",
-                "text": "Laat je naam, telefoonnummer, e-mailadres en woonplaats achter en geef aan hoeveel dagen per week je beschikbaar bent. Een cv of motivatiebrief is niet nodig."
-              },
-              {
-                "title": "We bellen je binnen 24 uur",
-                "text": "We vertellen hoe het werk eruitziet, hoe je verdient en welke projecten er lopen. Je kunt al je vragen stellen."
-              },
-              {
-                "title": "Kennismaken",
-                "text": "We spreken af en kijken samen of het werk bij je past. Eerlijk en zonder verplichtingen."
-              },
-              {
-                "title": "Training en je eerste dag",
-                "text": "Je krijgt een training over gesprekken voeren en over het project waar je aan werkt. Daarna ga je met je team op pad."
-              }
-            ]
-          },
-          {
-            "type": "faq",
-            "heading": "Goed om te weten",
-            "items": [
-              {
-                "q": "Heb ik ervaring nodig?",
-                "a": "Nee. Je krijgt een training over gesprekken voeren en over het project waar je aan werkt. Onderweg krijg je tips van ervaren collega's. Wat je wel meeneemt: energie, een open houding en zin om te leren."
-              },
-              {
-                "q": "Wat voor werk is het precies?",
-                "a": "Je staat met een stand op evenementen, op beurzen en in winkels. Je vertelt bezoekers over een product, dienst of organisatie van een van onze opdrachtgevers en helpt mensen om klant te worden."
-              },
-              {
-                "q": "Waar ga ik werken?",
-                "a": "Deze vacature is voor {stad}. Je werkt met je team op wisselende plekken: op evenementen, op beurzen en in winkels. Vraag in het eerste gesprek waar jouw team verzamelt en werkt."
-              },
-              {
-                "q": "Kan ik dit als bijbaan doen?",
-                "a": "Ja, ook naast je studie of een andere baan. Geef in je sollicitatie aan hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past."
-              },
-              {
-                "q": "Voor welke opdrachtgevers werk ik?",
-                "a": "We werken voor verschillende opdrachtgevers. Welke projecten er nu lopen, hoor je in het eerste gesprek."
-              },
-              {
-                "q": "Wat als mensen nee zeggen?",
-                "a": "Dat hoort erbij. Je leert om een nee niet persoonlijk op te vatten en je team houdt je scherp en gemotiveerd."
-              },
-              {
-                "q": "Heb ik een cv nodig?",
-                "a": "Nee. Je vult je naam, telefoonnummer, e-mailadres en woonplaats in en geeft aan hoeveel dagen per week je beschikbaar bent. De rest bespreken we in het eerste gesprek."
-              },
-              {
-                "q": "Hoe snel hoor ik iets?",
-                "a": "Binnen 24 uur bellen we je op het nummer dat je hebt opgegeven."
-              }
-            ],
-            "note": "Staat je vraag er niet tussen? Stel hem via WhatsApp of in het eerste belletje. Je zit nergens aan vast."
-          }
-        ],
-        "closing": {
-          "heading": "Zin om te beginnen?",
-          "text": "Solliciteer in 2 minuten. Geen cv of motivatiebrief nodig. We bellen je binnen 24 uur."
-        }
-      }
-    },
-    {
-      "id": "1fe45068-552a-4ba0-8cc6-a335ff0d174d",
-      "role_slug": "events-en-in-store",
-      "key": "B",
-      "is_control": false,
-      "weight": 1,
-      "status": "live",
-      "content": {
-        "seo": {
-          "title": "Vacature promotor events en in-store in {stad} | True Culture",
-          "description": "Bijbaan of fulltime als promotor events en in-store in {stad}. Je verdient per resultaat en krijgt een training. Geen cv nodig, solliciteer in 2 minuten."
-        },
-        "card": {
-          "text": "Op evenementen, beurzen en in winkels sta je met een stand, geef je uitleg en help je bezoekers om klant te worden."
-        },
-        "hero": {
-          "eyebrow": "Promotor events en in-store · {stad}",
-          "h1": "Geen ervaring? *Wij leren het je*",
-          "intro": "Je krijgt een training en tips van ervaren collega's. Je staat bij een stand op evenementen en in winkels, helpt bezoekers om klant te worden en verdient per resultaat. Bijbaan of fulltime in {stad}.",
-          "cta": "Solliciteer in 2 minuten",
-          "cta_note": "Geen cv nodig. We bellen je binnen 24 uur.",
-          "whatsapp": "Eerst een vraag? App ons"
-        },
-        "facts": [
-          {
-            "label": "Functie",
-            "value": "Promotor events en in-store (m/v/x)"
-          },
-          {
-            "label": "Regio",
-            "value": "{stad}"
-          },
-          {
-            "label": "Dagen per week",
-            "value": "1 à 2, 3 à 4 of fulltime"
-          },
-          {
-            "label": "Verdienen",
-            "value": "Per resultaat"
-          }
-        ],
-        "trust": [
-          "Geen ervaring nodig",
-          "Training vanaf je eerste dag",
-          "Altijd met je team op pad"
-        ],
-        "lists_kicker": "De vacature",
-        "lists_heading": "Dit kun je verwachten",
-        "sections": [
-          {
-            "type": "text",
-            "heading": "Over de functie",
-            "body": [
-              "Op evenementen, beurzen en in winkels sta je met een stand van een van onze opdrachtgevers. Bezoekers komen naar je toe of jij stapt op ze af. Je geeft uitleg, beantwoordt vragen en helpt mensen om klant te worden.",
-              "Ideaal als je houdt van drukte en afwisseling. Je staat er niet alleen voor: je werkt met je team en krijgt coaching. Niet iedereen zegt ja, en dat is normaal."
-            ]
-          },
-          {
-            "type": "text",
-            "style": "box",
-            "heading": "Wat je verdient",
-            "body": [
-              "Je verdient per resultaat, zonder plafond. €300+ per dag is mogelijk. Wat je op een dag verdient, hangt af van je resultaat.",
-              "In het eerste gesprek rekenen we samen uit wat realistisch is voor jou."
-            ]
-          },
-          {
-            "type": "list",
-            "heading": "Wat je doet",
-            "items": [
-              "Bezoekers aanspreken bij een stand",
-              "Uitleg geven en vragen beantwoorden",
-              "Mensen helpen om klant te worden",
-              "Werken op evenementen, beurzen en in winkels"
-            ]
-          },
-          {
-            "type": "list",
-            "heading": "Wat we vragen",
-            "items": [
-              "Je houdt van drukte en afwisseling",
-              "Je geeft graag uitleg en beantwoordt vragen",
-              "Energie, een open houding en zin om te leren",
-              "Geen ervaring of cv nodig"
-            ]
-          },
-          {
-            "type": "list",
-            "heading": "Wat je krijgt",
-            "items": [
-              "Een training vanaf je eerste dag",
-              "Coaching en tips van ervaren collega's",
-              "Een team dat je op weg helpt",
-              "Kans om door te groeien naar teamleider"
-            ]
-          },
-          {
-            "type": "steps",
-            "kicker": "Van begin tot eind",
-            "heading": "Zo ziet je werkdag eruit",
-            "items": [
-              {
-                "title": "Samen van start",
-                "text": "Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan voor vandaag is."
-              },
-              {
-                "title": "In gesprek",
-                "text": "Je voert gesprekken bij je stand. Niet iedereen zegt ja, en dat is normaal."
-              },
-              {
-                "title": "Samen afsluiten",
-                "text": "Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?"
-              }
-            ]
-          },
-          {
-            "type": "steps",
-            "kicker": "Solliciteren",
-            "heading": "Zo ga je aan de slag",
-            "items": [
-              {
-                "title": "Solliciteer in 2 minuten",
-                "text": "Laat je naam, telefoonnummer, e-mailadres en woonplaats achter en geef aan hoeveel dagen per week je beschikbaar bent. Een cv of motivatiebrief is niet nodig."
-              },
-              {
-                "title": "We bellen je binnen 24 uur",
-                "text": "We vertellen hoe het werk eruitziet, hoe je verdient en welke projecten er lopen. Je kunt al je vragen stellen."
-              },
-              {
-                "title": "Kennismaken",
-                "text": "We spreken af en kijken samen of het werk bij je past. Eerlijk en zonder verplichtingen."
-              },
-              {
-                "title": "Training en je eerste dag",
-                "text": "Je krijgt een training over gesprekken voeren en over het project waar je aan werkt. Daarna ga je met je team op pad."
-              }
-            ]
-          },
-          {
-            "type": "faq",
-            "heading": "Goed om te weten",
-            "items": [
-              {
-                "q": "Heb ik ervaring nodig?",
-                "a": "Nee. Je krijgt een training over gesprekken voeren en over het project waar je aan werkt. Onderweg krijg je tips van ervaren collega's. Wat je wel meeneemt: energie, een open houding en zin om te leren."
-              },
-              {
-                "q": "Wat voor werk is het precies?",
-                "a": "Je staat met een stand op evenementen, op beurzen en in winkels. Je vertelt bezoekers over een product, dienst of organisatie van een van onze opdrachtgevers en helpt mensen om klant te worden."
-              },
-              {
-                "q": "Waar ga ik werken?",
-                "a": "Deze vacature is voor {stad}. Je werkt met je team op wisselende plekken: op evenementen, op beurzen en in winkels. Vraag in het eerste gesprek waar jouw team verzamelt en werkt."
-              },
-              {
-                "q": "Kan ik dit als bijbaan doen?",
-                "a": "Ja, ook naast je studie of een andere baan. Geef in je sollicitatie aan hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past."
-              },
-              {
-                "q": "Voor welke opdrachtgevers werk ik?",
-                "a": "We werken voor verschillende opdrachtgevers. Welke projecten er nu lopen, hoor je in het eerste gesprek."
-              },
-              {
-                "q": "Wat als mensen nee zeggen?",
-                "a": "Dat hoort erbij. Je leert om een nee niet persoonlijk op te vatten en je team houdt je scherp en gemotiveerd."
-              },
-              {
-                "q": "Heb ik een cv nodig?",
-                "a": "Nee. Je vult je naam, telefoonnummer, e-mailadres en woonplaats in en geeft aan hoeveel dagen per week je beschikbaar bent. De rest bespreken we in het eerste gesprek."
-              },
-              {
-                "q": "Hoe snel hoor ik iets?",
-                "a": "Binnen 24 uur bellen we je op het nummer dat je hebt opgegeven."
-              }
-            ],
-            "note": "Staat je vraag er niet tussen? Stel hem via WhatsApp of in het eerste belletje. Je zit nergens aan vast."
-          }
-        ],
-        "closing": {
-          "heading": "Zin om te beginnen?",
-          "text": "Solliciteer in 2 minuten. Geen cv of motivatiebrief nodig. We bellen je binnen 24 uur."
+          "text": "Solliciteer in 2 minuten, zonder cv of motivatiebrief. We bellen je binnen 24 uur. Liever eerst iemand spreken? App of bel ons."
         }
       }
     }

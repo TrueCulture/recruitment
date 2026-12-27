@@ -43,7 +43,7 @@ export function indeedFeed(site, origin) {
 <email>${cdata(settings.company.email)}</email>
 <description>${cdata(jobDescriptionHtml(content))}</description>
 ${types ? `<jobtype>${cdata(types)}</jobtype>` : ''}
-<category>${cdata('Sales, Marketing')}</category>
+<category>${cdata('Marketing')}</category>
 </job>`;
     });
   return `<?xml version="1.0" encoding="utf-8"?>

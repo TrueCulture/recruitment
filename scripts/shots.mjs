@@ -19,6 +19,7 @@ const PHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKi
 const COMMON = { width: 390, height: 664 };
 const SMALL = { width: 360, height: 560 };
 const SMALLEST = { width: 320, height: 480 };
+const TABLET = { width: 800, height: 1100 };
 const DESKTOP = { width: 1280, height: 800 };
 
 const fixture = join(mkdtempSync(join(tmpdir(), 'tcw-shots-')), 'fixture.json');
@@ -48,26 +49,33 @@ async function shot(name, path, viewport, fullPage, scrollTo = 0) {
   console.log(`${name}.png`);
 }
 
-const landing = (role) => site.landings.find((l) => l.role_slug === role).slug;
+const pageOf = (role) => site.landings.filter((l) => l.role_slug === role).sort((a, b) => a.sort_order - b.sort_order);
 const keys = [...new Set(site.variants.map((v) => v.key))];
-const rolesOf = [...new Set(site.variants.map((v) => v.role_slug))];
-for (const key of keys) {
-  only(key);
-  for (const role of rolesOf) await shot(`${role}-${key}-telefoon-eerste-scherm`, `/werk/${landing(role)}`, COMMON, false);
-  await shot(`${rolesOf[1]}-${key}-kleine-telefoon-eerste-scherm`, `/werk/${landing(rolesOf[1])}`, SMALL, false);
-  await shot(`${rolesOf[2]}-${key}-kleinste-telefoon-eerste-scherm`, `/werk/${landing(rolesOf[2])}`, SMALLEST, false);
-  await shot(`${rolesOf[0]}-${key}-telefoon-hele-pagina`, `/werk/${landing(rolesOf[0])}`, COMMON, true);
+for (const role of [...new Set(site.variants.map((v) => v.role_slug))]) {
+  // The first page on a common phone, the page with the longest name on the small screens: that is where it gets tight.
+  const pages = pageOf(role);
+  const first = pages[0];
+  const longest = [...pages].sort((a, b) => b.city.length - a.city.length)[0];
+  for (const key of keys) {
+    only(key);
+    await shot(`${first.slug}-${key}-telefoon-eerste-scherm`, `/werk/${first.slug}`, COMMON, false);
+    await shot(`${longest.slug}-${key}-telefoon-eerste-scherm`, `/werk/${longest.slug}`, COMMON, false);
+    await shot(`${longest.slug}-${key}-kleine-telefoon-eerste-scherm`, `/werk/${longest.slug}`, SMALL, false);
+    await shot(`${longest.slug}-${key}-kleinste-telefoon-eerste-scherm`, `/werk/${longest.slug}`, SMALLEST, false);
+    await shot(`${first.slug}-${key}-telefoon-hele-pagina`, `/werk/${first.slug}`, COMMON, true);
+    await shot(`${first.slug}-${key}-telefoon-onderweg-met-plakbalk`, `/werk/${first.slug}`, COMMON, false, 0.22);
+    await shot(`${longest.slug}-${key}-kleinste-telefoon-onderweg-met-plakbalk`, `/werk/${longest.slug}`, SMALLEST, false, 0.22);
+    await shot(`${first.slug}-${key}-desktop-eerste-scherm`, `/werk/${first.slug}`, DESKTOP, false);
+  }
+  only(keys[0]);
+  await shot(`${first.slug}-${keys[0]}-desktop-hele-pagina`, `/werk/${first.slug}`, DESKTOP, true);
 }
-only(keys[0]);
-await shot(`${rolesOf[2]}-${keys[0]}-telefoon-hele-pagina`, `/werk/${landing(rolesOf[2])}`, COMMON, true);
-await shot(`${rolesOf[0]}-${keys[0]}-desktop-hele-pagina`, `/werk/${landing(rolesOf[0])}`, DESKTOP, true);
-await shot(`${rolesOf[0]}-${keys[0]}-telefoon-onderweg-met-plakbalk`, `/werk/${landing(rolesOf[0])}`, COMMON, false, 0.22);
-await shot(`${rolesOf[1]}-${keys[0]}-kleine-telefoon-onderweg-met-plakbalk`, `/werk/${landing(rolesOf[1])}`, SMALL, false, 0.22);
-await shot(`${rolesOf[2]}-${keys[0]}-kleinste-telefoon-onderweg-met-plakbalk`, `/werk/${landing(rolesOf[2])}`, SMALLEST, false, 0.22);
 await shot('overzicht-telefoon-eerste-scherm', '/werk', COMMON, false);
 await shot('overzicht-kleine-telefoon-eerste-scherm', '/werk', SMALL, false);
+await shot('overzicht-kleinste-telefoon', '/werk', SMALLEST, true);
 await shot('overzicht-telefoon', '/werk', COMMON, true);
-await shot('overzicht-desktop', '/werk', DESKTOP, false);
+await shot('overzicht-tablet', '/werk', TABLET, false);
+await shot('overzicht-desktop', '/werk', DESKTOP, true);
 
 await browser.close();
 server.close();

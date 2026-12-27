@@ -6,6 +6,8 @@
 //   node scripts/content.mjs handout [code[@date]...]
 //                                                  content/klaar-om-te-plaatsen.md: the approved texts for the team, ready to copy
 //   node scripts/content.mjs sql                   db/003_seed.sql: first load of the database, everything as concept
+//   node scripts/content.mjs structure-sql         statements for the roles, the pages (as concept) and the experiment
+//   node scripts/content.mjs settings-sql          statements that put the texts of the overview, footer and links in the database
 //   node scripts/content.mjs variant-sql B         statements that put variant B (of every role) in the database
 //   node scripts/content.mjs post-sql [code...]    statements that put posts in the database
 //   node scripts/content.mjs packet review/ronde-1 [B] [post-code...]
@@ -15,7 +17,7 @@
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { cities, experiment, goals, hypothesisOf, needs, pathOf, roles, settings, siteUrl, variantContent, variantKeys, variants } from '../content/vacatures.mjs';
+import { experiment, goals, hypothesisOf, needs, pathOf, regions, roles, settings, siteUrl, variantContent, variantKeys, variants } from '../content/vacatures.mjs';
 import { posts } from '../content/posts.mjs';
 import { contentHash } from './pgjson.mjs';
 import { measureNotice } from '../site/lib/render.js';
@@ -37,14 +39,14 @@ export function buildSite({ status = 'live' } = {}) {
     settings,
     roles: roles.map((r) => ({ slug: r.slug, name: r.name, job_title: r.job_title, apply_slug: r.apply_slug, employment_types: ['PART_TIME', 'FULL_TIME'], sort_order: r.sort_order })),
     landings: roles.flatMap((r) =>
-      cities.map((c, i) => ({
+      regions.map((c, i) => ({
         slug: `${r.landing_prefix}-${c.slug}`,
         role_slug: r.slug,
         city: c.city,
         region: c.region,
         status,
-        indexable: true,
-        in_feed: true,
+        indexable: c.indexable,
+        in_feed: c.indexable,
         sort_order: i + 1,
         published_at: now,
         updated_at: now,
@@ -91,7 +93,7 @@ on conflict (code) do update set content = excluded.content where recruitment.po
 export function postLinks(codes = []) {
   const out = [];
   for (const p of posts.filter((x) => !codes.length || codes.includes(x.code))) {
-    const links = { ...(p.content.link_path ? { [p.content.links ? 'Alle vacatures' : 'Link']: p.content.link_path } : {}), ...(p.content.links ?? {}) };
+    const links = p.content.links ?? (p.content.link_path ? { Link: p.content.link_path } : {});
     if (!Object.keys(links).length) continue;
     out.push(`${p.code}`);
     for (const [name, path] of Object.entries(links)) out.push(`  ${name}: ${siteUrl}${path}`);
@@ -154,7 +156,7 @@ export function handout(selection = []) {
       }
       if (c.links) {
         out.push('### Links, klaar om te kopiëren', '');
-        for (const [name, path] of [['Alle vacatures', c.link_path], ...Object.entries(c.links).filter(([n]) => n !== 'Alle vacatures')]) out.push(name, ...block(full(path)), '');
+        for (const [name, path] of Object.entries(c.links)) out.push(name, ...block(full(path)), '');
       }
     } else {
       out.push(...Object.entries(c).flatMap(([field, value]) => (typeof value === 'string' && value.includes('\n') ? [field, ...block(value), ''] : [`${field}: ${typeof value === 'string' ? value : JSON.stringify(value)}`, ''])));
@@ -164,26 +166,28 @@ export function handout(selection = []) {
   return out.join('\n');
 }
 
+/** The texts of the overview page, the footer, the links and the address of the site. */
+export const settingsSql = () =>
+  Object.entries(settings).map(([key, value]) => `insert into recruitment.settings (key, value) values (${q(key)}, ${j(value)}) on conflict (key) do update set value = excluded.value, updated_at = now();`);
+
+/** The roles, their pages (as concept: a page goes live by hand, after its text) and the experiment. */
+export const structureSql = () => [
+  ...roles.map(
+    (r) =>
+      `insert into recruitment.roles (slug, name, job_title, apply_slug, sort_order) values (${q(r.slug)}, ${q(r.name)}, ${q(r.job_title)}, ${q(r.apply_slug)}, ${r.sort_order}) on conflict (slug) do update set name = excluded.name, job_title = excluded.job_title, apply_slug = excluded.apply_slug, sort_order = excluded.sort_order;`,
+  ),
+  `insert into recruitment.experiments (slug, name, hypothesis, metric) values (${q(experiment.slug)}, ${q(experiment.name)}, ${q(experiment.hypothesis)}, ${q(experiment.metric)}) on conflict (slug) do nothing;`,
+  ...roles.flatMap((r) =>
+    regions.map(
+      (c, i) =>
+        `insert into recruitment.landings (slug, role_slug, city, region, indexable, in_feed, sort_order) values (${q(`${r.landing_prefix}-${c.slug}`)}, ${q(r.slug)}, ${q(c.city)}, ${q(c.region)}, ${c.indexable}, ${c.indexable}, ${i + 1}) on conflict (slug) do nothing;`,
+    ),
+  ),
+];
+
 export function seedSql() {
   const lines = ['-- First load of the recruitment data layer. Generated by scripts/content.mjs from content/.', '-- Safe to run again: existing rows are kept, concept texts are refreshed.', ''];
-  for (const [key, value] of Object.entries(settings)) {
-    lines.push(`insert into recruitment.settings (key, value) values (${q(key)}, ${j(value)}) on conflict (key) do update set value = excluded.value, updated_at = now();`);
-  }
-  for (const r of roles) {
-    lines.push(
-      `insert into recruitment.roles (slug, name, job_title, apply_slug, sort_order) values (${q(r.slug)}, ${q(r.name)}, ${q(r.job_title)}, ${q(r.apply_slug)}, ${r.sort_order}) on conflict (slug) do update set name = excluded.name, job_title = excluded.job_title, apply_slug = excluded.apply_slug, sort_order = excluded.sort_order;`,
-    );
-  }
-  lines.push(
-    `insert into recruitment.experiments (slug, name, hypothesis, metric) values (${q(experiment.slug)}, ${q(experiment.name)}, ${q(experiment.hypothesis)}, ${q(experiment.metric)}) on conflict (slug) do nothing;`,
-  );
-  for (const r of roles) {
-    cities.forEach((c, i) => {
-      lines.push(
-        `insert into recruitment.landings (slug, role_slug, city, region, sort_order) values (${q(`${r.landing_prefix}-${c.slug}`)}, ${q(r.slug)}, ${q(c.city)}, ${q(c.region)}, ${i + 1}) on conflict (slug) do nothing;`,
-      );
-    });
-  }
+  lines.push(...settingsSql(), ...structureSql());
   // The control first: the other variants are derived from it.
   for (const key of [...variantKeys].sort((a, b) => Number(isControl(b)) - Number(isControl(a)))) lines.push(...variantSql(key));
   lines.push(...postSql());
@@ -212,13 +216,14 @@ function pageAsText(content) {
   const out = [
     `Titel in Google: ${content.seo.title}`,
     `Omschrijving in Google: ${content.seo.description}`,
-    `Tekst op de overzichtspagina: ${content.card.text}`,
+    `Tekst op de tegel van de regio, op de overzichtspagina: ${content.card.text}`,
     '',
     `[boven de kop] ${content.hero.eyebrow}`,
     `[kop] ${content.hero.h1}`,
     `[intro] ${content.hero.intro}`,
-    `[knop] ${content.hero.cta}   [tweede knop] ${content.hero.whatsapp}`,
+    `[knop] ${content.hero.cta}`,
     `[onder de knop] ${content.hero.cta_note}`,
+    `[daaronder twee even grote knoppen naast elkaar] ${content.hero.whatsapp} (WhatsApp) | ${content.hero.call} (op een groot scherm met het nummer erbij)`,
     `[vinkjes] ${content.trust.join(' | ')}`,
     `[kernpunten] ${content.facts.map((f) => `${f.label}: ${f.value}`).join(' | ')}`,
   ];
@@ -253,12 +258,12 @@ export function packet(selection = []) {
     '# Beoordelingspakket',
     '',
     'Elk onderdeel heeft een naam (`item`) en een `content_hash`. Neem beide letterlijk over in je oordeel.',
-    'De vacaturepagina\'s staan hier met Groningen ingevuld; op de site wordt de regio per pagina ingevuld',
-    '(Groningen, Friesland of Drenthe: er is één pagina per functie en provincie).',
+    'De vacaturepagina\'s staan hier met Groningen ingevuld; op de site wordt de regio per pagina ingevuld:',
+    'Groningen, Friesland, Drenthe, of Noord-Nederland (de pagina waar alle posts en berichten naar verwijzen).',
     '',
     `Experiment: ${experiment.name}`,
     `Hypothese: ${experiment.hypothesis}`,
-    `Maat: aandeel bezoekers dat op een sollicitatieknop klikt.`,
+    `Maat: aandeel bezoekers dat contact zoekt: klikt op een sollicitatieknop, op appen of op bellen (alle drie tellen even zwaar).`,
     '',
     '## Overzichtspagina /werk (geen eigen item; meld problemen bij de vacaturepagina\'s)',
     `Titel in Google: ${settings['site.index'].seo.title}`,
@@ -267,20 +272,21 @@ export function packet(selection = []) {
     `[kop] ${settings['site.index'].h1}`,
     `[intro] ${settings['site.index'].intro}`,
     `[link onder de intro, naar het blok onderaan] ${settings['site.index'].jump}`,
-    '[daaronder] per functie een kaart met de tekst van de overzichtspagina en een knop per regio',
-    `[blok onder de kaarten] ${settings['site.index'].apply_heading} ${settings['site.index'].apply_text}`,
-    `[knop] ${settings['site.index'].cta}   [direct onder de knop] ${settings['site.index'].cta_note}   [tweede knop] ${settings['site.index'].whatsapp}   [rechtsboven, WhatsApp] ${settings['site.index'].whatsapp_short}`,
+    '[daaronder] een tegel per regio: de naam (Groningen, Friesland, Drenthe) met daaronder de tekst van de tegel; de hele tegel is de link',
+    `[blok onder de tegels] ${settings['site.index'].apply_heading} ${settings['site.index'].apply_text}`,
+    `[knop] ${settings['site.index'].cta}   [direct onder de knop] ${settings['site.index'].cta_note}   [daaronder twee even grote knoppen] ${settings['site.index'].whatsapp} | ${settings['site.index'].call}   [rechtsboven] dezelfde twee, op een telefoon als rond pictogram`,
     '',
     '## Voettekst op elke pagina (geen eigen item; meld problemen bij de vacaturepagina\'s)',
     `[kolom 1] ${settings['site.company'].name}: ${settings['site.company'].tagline}`,
-    '[kolom 3] Alle vacatures / trueculture.nl / Privacyverklaring van trueculture.nl',
+    '[kolom 3] Alle vacatures / Website van True Culture / Privacyverklaring',
     measureNotice(settings['site.company']),
     '',
     '## Vaste teksten van de site (staan in site/lib/render.js, niet in de hash; meld problemen bij de vacaturepagina\'s)',
     '[bovenbalk] knop "Solliciteer"   [kruimelpad] Vacatures / functie / regio',
     '[regel boven "Goed om te weten"] Veelgestelde vragen',
-    '[eerste scherm, volgorde op een telefoon] sollicitatieknop, direct daaronder de regel "Geen cv nodig. We bellen je binnen 24 uur.", daaronder de WhatsApp-knop',
-    '[plakbalk onderaan op een telefoon] sollicitatieknop en een WhatsApp-knop (voorgelezen als "Stel je vraag via WhatsApp")',
+    '[eerste scherm, volgorde op een telefoon] de grote gele knop, direct daaronder de regel die erbij hoort, daaronder twee even grote knoppen voor de andere twee manieren om contact op te nemen',
+    '[lead_contact] welke knop de grote gele is: "form" = het sollicitatieformulier (daaronder appen en bellen), "app" = WhatsApp (daaronder "Solliciteer" en bellen). Zo ook halverwege de pagina, in het slotblok en in de plakbalk',
+    '[plakbalk onderaan op een telefoon] bij "form": knop "Solliciteer" en twee ronde pictogrammen, WhatsApp (voorgelezen als "App ons via WhatsApp") en telefoon ("Bel ons: +31 6 42787443"). Bij "app": knop "App ons", knop "Solliciteer" en het pictogram van de telefoon',
     `[vooringevuld WhatsApp-bericht] ${settings['site.apply'].whatsapp_text} / ${settings['site.index'].whatsapp_text}`,
     '[pagina bestaat niet] Deze pagina bestaat niet. De vacature die je zoekt is er niet (meer). Bekijk de vacatures die nu openstaan.',
     '[geen vacatures] Er staan op dit moment geen vacatures open. Kijk binnenkort nog eens.',
@@ -290,15 +296,15 @@ export function packet(selection = []) {
     const entryOf = (key) => all.find((i) => i.type === 'variant' && i.role === r && i.key === key);
     const chosen = variantKeys.filter((key) => wanted(entryOf(key)));
     if (chosen.length && !chosen.includes(control)) {
-      out.push('---', '', `# Ter vergelijking, geen item en niet beoordelen: variant ${control} van ${r.name} (de controle)`, '', pageAsText(fillFor(variantContent(r, control), r, cities[0])), '');
+      out.push('---', '', `# Ter vergelijking, geen item en niet beoordelen: variant ${control} van ${r.name} (de controle)`, '', pageAsText(fillFor(variantContent(r, control), r, regions[0])), '');
     }
     for (const key of chosen) {
       const entry = entryOf(key);
       out.push('---', '', `# item: ${entry.item}`, `content_hash: ${entry.hash}`, `Hypothese van deze variant: ${hypothesisOf(key)}`, '');
-      if (key === control) out.push(pageAsText(fillFor(variantContent(r, key), r, cities[0])), '');
+      if (key === control) out.push(pageAsText(fillFor(variantContent(r, key), r, regions[0])), '');
       else {
         out.push(`Gelijk aan variant ${control} van deze functie, behalve:`);
-        for (const [place, value] of Object.entries(variants[key].changes(r))) out.push(`- ${place}: ${JSON.stringify(fillFor(value, r, cities[0]))}`);
+        for (const [place, value] of Object.entries(variants[key].changes(r))) out.push(`- ${place}: ${JSON.stringify(fillFor(value, r, regions[0]))}`);
         out.push('');
       }
     }
@@ -350,6 +356,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   } else if (command === 'sql') {
     writeFileSync(join(root, 'db/003_seed.sql'), seedSql());
     console.log('Wrote db/003_seed.sql');
+  } else if (command === 'structure-sql') {
+    console.log(structureSql().join('\n'));
+  } else if (command === 'settings-sql') {
+    console.log(settingsSql().join('\n'));
   } else if (command === 'variant-sql') {
     console.log(args.flatMap((key) => variantSql(key)).join('\n'));
   } else if (command === 'post-sql') {

@@ -7,15 +7,42 @@
 //   node scripts/check-content.mjs post <file.json>     -> checks one post ({channel, kind, content})
 import { readFileSync } from 'node:fs';
 
-const LONGEST = { stad: 'Leeuwarden', provincie: 'Groningen', functie: 'Promotor events en in-store' };
+const LONGEST = { stad: 'Noord-Nederland', provincie: 'Noord-Nederland', functie: 'Promotor' };
 const fillLongest = (text) => String(text).replace(/\{(stad|provincie|functie)\}/g, (_, key) => LONGEST[key]);
 
 /** Amounts the company has published itself. Anything else is an invented number. */
 const PUBLISHED_AMOUNTS = ['€300+'];
-/** Words for things the company has not published (contract, guaranteed pay, age). */
+/** Words for things the company has not published or confirmed (amounts, contract, expenses). */
 const UNPUBLISHED = [
-  'uurloon', 'basisloon', 'minimumloon', 'gegarandeerd', 'garantie', 'vast contract', 'loondienst', 'zzp', 'freelance',
-  'reiskosten', 'marktconform', 'auto van de zaak', 'jong team', 'jonge collega', 'leeftijd', 'bonus',
+  'basisloon', 'minimumloon', 'gegarandeerd', 'garantie', 'vast contract', 'zzp', 'freelance',
+  'reiskosten', 'marktconform', 'auto van de zaak', 'jong team', 'jonge collega', 'betaalde training',
+];
+/**
+ * How you are paid (the company, 27 December 2026): a fixed hourly wage, commission on top. The two belong together
+ * in one text: commission on its own, or "per resultaat", reads as if there were no fixed wage.
+ */
+const PAY = [
+  [(text) => /provisie/i.test(text) && !/vaste? uurloon/i.test(text), '"provisie" staat altijd bij het vaste uurloon'],
+  [(text) => /verdien\w*[^.!?]*per resultaat|per resultaat[^.!?]*verdien/i.test(text), '"verdienen per resultaat" klinkt alsof er geen vast loon is: schrijf "een vast uurloon, met provisie erbovenop"'],
+  [(text) => /\d[\d.,]*\s*(euro )?(bruto |netto )?per uur/i.test(text), 'noem geen bedrag per uur: dat hangt af van de leeftijd'],
+  [(text) => /leeftijd/i.test(text) && !/uurloon/i.test(text), '"leeftijd" gaat alleen over het uurloon, nooit over wie er mag solliciteren'],
+];
+/** The one amount never stands alone: what explains it must be in the same text, or right under the headline. */
+const EXPLAINS_AMOUNT = /hangt af van je resultaat|afhankelijk van je resultaat/i;
+/**
+ * Words the company does not want candidates to see: many people stop reading at them before they know what
+ * the work is ("Woordkeuze" in content/feiten.md). The work itself is still described, in neutral words.
+ */
+const AVOID = [
+  [/\bsales|sales\b|salesb/i, '"sales": schrijf "promotor" of "marketingbureau"'],
+  [/verkop|verkoop/i, '"verkoop": schrijf wat je doet, bijvoorbeeld "helpt mensen om klant te worden"'],
+  [/deur[\s-]aan[\s-]deur|(aan|langs|bij) de deur|huis[\s-]aan[\s-]huis|aanbel|\bbelt? (je |jij )?aan\b|\bbellen (we |ze |jullie )?aan\b/i, '"deur-aan-deur" of "aanbellen": schrijf "op verschillende locaties", of "in woonwijken" als de plek ertoe doet'],
+  [/in-?store|\bevents?\b/i, '"in-store" of "events": schrijf "op locatie"'],
+  [/woonwijk|winkelstra|winkelcentr|evenement|\bbeurs\b|beurzen|\bstations?\b/i, 'geen opsomming van plekken: schrijf "op verschillende locaties in Noord-Nederland"'],
+  [/straatwerv|klantenwerv|\bwerv(en|er|ers|ing)\b|\bwerft?\b/i, '"werven": schrijf "in gesprek met mensen" of "mensen helpen om klant te worden"'],
+  [/field ?market|face-to-face|colport/i, '"field marketing" of "face-to-face": schrijf "persoonlijk contact" of "gesprekken op locatie"'],
+  [/\btargets?\b/i, '"targets": schrijf "doel" of "doelen"'],
+  [/zonder plafond/i, '"zonder plafond": laat dit weg'],
 ];
 /**
  * Wording that says more than the facts carry. Some of it is on trueculture.nl, but a candidate reads it as a
@@ -39,6 +66,11 @@ function strings(value, path = '') {
   return [];
 }
 
+/** A headline may be the amount alone; the caller checks that the explanation stands directly under it. */
+const HEADLINES = /^(hero\.h1|visual\.(headline|accent)|site\.index\.h1)$/;
+/** Someone who asks straight out gets the straight answer, in plain words (content/feiten.md, "Woordkeuze"). */
+const STRAIGHT_ANSWERS = /^answers\.Is dit /;
+
 /** Rules that hold for every text the agent writes. */
 function claims(value, problems) {
   for (const [path, text] of strings(value)) {
@@ -47,14 +79,16 @@ function claims(value, problems) {
     }
     for (const amount of text.match(/€\s?\d[\d.,]*\+?/g) ?? []) {
       if (!PUBLISHED_AMOUNTS.includes(amount.replace(/\s/g, ''))) problems.push(`${path}: bedrag ${amount} staat niet op trueculture.nl`);
-      else if (!/mogelijk/i.test(text)) problems.push(`${path}: ${amount} mag alleen als "mogelijk" worden gebracht, niet als belofte`);
+      else if (!HEADLINES.test(path) && !EXPLAINS_AMOUNT.test(text)) problems.push(`${path}: bij ${amount} hoort dat wat je verdient van je resultaat afhangt`);
     }
     // Notes for the team may name what is unknown or must not be promised; texts for candidates may not.
     if (!/(^|\.)(posting_notes|when_to_use\w*|pay_field|apply_method)$/.test(path)) {
       for (const word of UNPUBLISHED) {
         if (text.toLowerCase().includes(word)) problems.push(`${path}: "${word}" gaat over iets dat het bedrijf niet heeft gepubliceerd`);
       }
+      for (const [wrong, why] of PAY) if (wrong(text)) problems.push(`${path}: ${why}`);
       for (const [pattern, why] of OVERSTATED) if (pattern.test(text)) problems.push(`${path}: ${why}`);
+      if (!STRAIGHT_ANSWERS.test(path)) for (const [pattern, why] of AVOID) if (pattern.test(text)) problems.push(`${path}: woordkeuze, ${why}`);
     }
     if (/\s{2,}|\s$|^\s/.test(text) && !text.includes('\n')) problems.push(`${path}: dubbele of losse spaties`);
   }
@@ -66,9 +100,19 @@ const tooLong = (problems, path, text, max) => {
   else if (length > max) problems.push(`${path}: ${length} tekens, maximaal ${max}`);
 };
 
+/** Under a headline with the amount, the first sentences say how it is built up: fixed wage, commission, your results. */
+function explainedUnder(headline, under, path, problems) {
+  if (!String(headline ?? '').includes('€')) return;
+  const first = String(under ?? '').replace(/\*/g, '').split(/(?<=[.!?])\s+/).slice(0, 2).join(' ');
+  for (const [pattern, what] of [[/vast uurloon/i, 'het vaste uurloon'], [/provisie/i, 'provisie'], [EXPLAINS_AMOUNT, 'dat wat je verdient van je resultaat afhangt']]) {
+    if (!pattern.test(first)) problems.push(`${path}: de kop noemt een bedrag, dus de eerste twee zinnen eronder noemen ${what}`);
+  }
+}
+
 export function checkVariant(content) {
   const problems = [];
   if (!content || typeof content !== 'object') return ['inhoud ontbreekt'];
+  explainedUnder(content.hero?.h1, content.hero?.intro, 'hero.intro', problems);
   tooLong(problems, 'seo.title', content.seo?.title, 65);
   tooLong(problems, 'seo.description', content.seo?.description, 160);
   tooLong(problems, 'card.text', content.card?.text, 140);
@@ -81,6 +125,7 @@ export function checkVariant(content) {
   if (!Array.isArray(content.facts) || content.facts.length < 2 || content.facts.length > 4) problems.push('facts: 2 tot 4 kernpunten nodig');
   for (const [i, fact] of (content.facts ?? []).entries()) if (!fact?.label || !fact?.value) problems.push(`facts[${i}]: label en value nodig`);
   if (!Array.isArray(content.trust) || !content.trust.length) problems.push('trust: ontbreekt');
+  if (!['form', 'app'].includes(content.lead_contact ?? 'form')) problems.push(`lead_contact: onbekende grote knop "${content.lead_contact}" (form of app)`);
   if (!Array.isArray(content.sections) || !content.sections.length) problems.push('sections: ontbreekt');
   for (const [i, section] of (content.sections ?? []).entries()) {
     if (!SECTION_TYPES.has(section?.type)) problems.push(`sections[${i}]: onbekend type "${section?.type}"`);
@@ -100,12 +145,23 @@ export function checkVariant(content) {
   if (payAt < 0) problems.push('sections: een zichtbaar blok over wat je verdient ontbreekt');
   else {
     if (firstList >= 0 && payAt > firstList) problems.push('sections: het blok over wat je verdient hoort boven de lijsten');
-    if (!/realistisch/i.test(sectionList[payAt].body.join(' '))) problems.push('sections: bij wat je verdient hoort dat het eerste gesprek duidelijk maakt wat realistisch is');
+    const pay = sectionList[payAt].body.join(' ');
+    if (!/realistisch/i.test(pay)) problems.push('sections: bij wat je verdient hoort dat het eerste gesprek duidelijk maakt wat realistisch is');
+    if (!/vast uurloon/i.test(pay)) problems.push('sections: bij wat je verdient hoort het vaste uurloon');
   }
   const visible = strings({ ...content, seo: null, card: null, sections: (content.sections ?? []).filter((s) => s?.type !== 'faq') })
     .reduce((n, [, text]) => n + text.split(/\s+/).filter(Boolean).length, 0);
   if (visible < 250 || visible > 700) problems.push(`lengte: ${visible} woorden zonder de vragen, houd het tussen 250 en 700`);
   claims(content, problems);
+  return problems;
+}
+
+/** The texts of the overview page, the footer and the WhatsApp message: they live in settings and have no critic gate. */
+export function checkSettings(settings) {
+  const problems = [];
+  const index = settings['site.index'] ?? {};
+  explainedUnder(index.h1, index.intro, 'site.index.intro', problems);
+  claims({ ...settings, 'site.company': { tagline: settings['site.company']?.tagline } }, problems);
   return problems;
 }
 
@@ -131,7 +187,9 @@ export function checkPost(post) {
     if (/https?:\/\/|www\./.test(c.text ?? '')) problems.push('text: de link hoort in de eerste reactie, niet in de post');
     if (!/\/werk(\/|\?|$)/.test(c.link_path ?? '')) problems.push('link_path: verwijst niet naar een vacaturepagina');
     if (!String(c.link_path ?? '').includes(`utm_content=${post.code}`)) problems.push('link_path: de code van de post ontbreekt in utm_content, dan is het resultaat niet te meten');
+    if (c.visual) explainedUnder(`${c.visual.headline} ${c.visual.accent}`, c.visual.sub, 'visual.sub', problems);
     const hook = String(c.text ?? '').split('\n')[0];
+    explainedUnder(hook, String(c.text ?? '').split('\n').slice(1).join(' ').trim(), 'text', problems);
     if (hook.length > 140) problems.push(`text: de eerste regel is ${hook.length} tekens; boven de 140 valt hij weg achter "meer weergeven"`);
     if ((String(c.text ?? '').match(/#/g) ?? []).length > 3) problems.push('text: maximaal 3 hashtags');
   } else if (post?.kind === 'profile') {
@@ -152,7 +210,8 @@ export function checkPost(post) {
   } else {
     problems.push(`onbekende soort: ${key}`);
   }
-  claims(c, problems);
+  // The code and the page of a post are in its link, so a candidate sees them too.
+  claims({ ...c, code: post?.code, landing_slug: post?.landing_slug }, problems);
   return problems;
 }
 
@@ -166,7 +225,8 @@ async function main() {
   if (mode === 'variant') report(file, checkVariant(JSON.parse(readFileSync(file, 'utf8'))));
   else if (mode === 'post') report(file, checkPost(JSON.parse(readFileSync(file, 'utf8'))));
   else {
-    const { roles, variantContent, variantKeys } = await import('../content/vacatures.mjs');
+    const { roles, settings, variantContent, variantKeys } = await import('../content/vacatures.mjs');
+    report('instellingen van de site', checkSettings(settings));
     for (const role of roles) for (const key of variantKeys) report(`variant ${role.slug} ${key}`, checkVariant(variantContent(role, key)));
     const { posts } = await import('../content/posts.mjs').catch(() => ({ posts: [] }));
     for (const post of posts) report(`post ${post.code}`, checkPost(post));

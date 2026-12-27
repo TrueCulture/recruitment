@@ -272,7 +272,9 @@ select
   p.code, p.channel, p.kind, p.status, p.published_at,
   count(distinct e.visitor) filter (where e.event = 'view') as visitors,
   count(distinct e.visitor) filter (where e.event = 'cta_click') as apply_clicks,
-  count(*) filter (where e.event = 'apply') as applications
+  count(*) filter (where e.event = 'apply') as applications,
+  -- Applying, a message and a call count the same.
+  count(distinct e.visitor) filter (where e.event in ('cta_click', 'wa_click')) as contact_clicks
 from recruitment.posts p
 left join recruitment.events e on e.content = p.code or e.content like '%-' || p.code
 group by 1, 2, 3, 4, 5;
@@ -282,6 +284,9 @@ group by 1, 2, 3, 4, 5;
 -- (two-sided test on two proportions); prob_beats_control is the chance that the variant is truly better
 -- (normal approximation with a flat prior). Small numbers mean wide uncertainty: see the decision rules
 -- in the playbook before acting on it.
+-- What counts as a click follows from the experiment's metric: 'contact_rate' counts everyone who clicked to
+-- apply, to message or to call (event wa_click is both WhatsApp and the phone; a position that starts with
+-- "bel-" is the phone), any other metric counts clicks to the application form only. The column keeps its name.
 create or replace function recruitment.experiment_report(p_slug text)
 returns table (
   variant_key text,
@@ -299,14 +304,14 @@ stable
 set search_path = ''
 as $$
   with ex as (
-    select x.id, coalesce(x.started_at, x.created_at) as since from recruitment.experiments x where x.slug = p_slug
+    select x.id, x.metric, coalesce(x.started_at, x.created_at) as since from recruitment.experiments x where x.slug = p_slug
   ),
   arms as (
     select
       v.key,
       bool_or(v.is_control) as is_control,
       count(distinct e.visitor) filter (where e.event = 'view') as n,
-      count(distinct e.visitor) filter (where e.event = 'cta_click') as c
+      count(distinct e.visitor) filter (where e.event = 'cta_click' or (e.event = 'wa_click' and ex.metric = 'contact_rate')) as c
     from recruitment.variants v
     join ex on ex.id = v.experiment_id
     left join recruitment.events e on e.variant_id = v.id and e.ts >= ex.since

@@ -20,6 +20,17 @@ const showOnly = (key) => {
   site.variants = site.variants.filter((v) => v.key === key);
   writeFileSync(fixturePath, JSON.stringify(site));
 };
+/** Runs the steps once per variant, with only that variant live. `large` is its large button: 'form' or 'app'. */
+const eachVariant = async (steps) => {
+  try {
+    for (const key of variantKeys) {
+      showOnly(key);
+      await steps(key, JSON.parse(original).variants.find((v) => v.key === key).content.lead_contact);
+    }
+  } finally {
+    writeFileSync(fixturePath, original);
+  }
+};
 
 let chromium;
 try {
@@ -31,7 +42,10 @@ try {
 // A normal phone browser: the site treats "headless" browsers as crawlers and would not count them.
 const PHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
 const DESKTOP = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
-const PATH = '/werk/promotor-straatwerving-friesland';
+const PATH = '/werk/promotor-friesland';
+// The application form: on the company website, whose address is a setting.
+const FORM = JSON.parse(original).settings['site.apply'].url;
+const formHost = new URL(FORM).host.replaceAll('.', '\\.');
 
 let server;
 let browser;
@@ -64,7 +78,7 @@ async function open(viewport, userAgent, path = PATH) {
   page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
   page.on('pageerror', (error) => errors.push(String(error)));
   // The application form and WhatsApp are other sites; they are not loaded in tests.
-  await context.route(/^https:\/\/(trueculture\.nl|wa\.me)\//, (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<title>extern</title>' }));
+  await context.route(new RegExp(`^https://(${formHost}|wa\\.me)/`), (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<title>extern</title>' }));
   await page.goto(base + path, { waitUntil: 'networkidle' });
   return { context, page, errors };
 }
@@ -73,7 +87,8 @@ test('on a phone the apply button is visible without scrolling, in every variant
   // What the browser of a common phone shows (390x664), an older iPhone (375x548), a small Android phone
   // (360x560) and the smallest screen still in use (320x480), each with the browser's own bars in place.
   const screens = [{ width: 390, height: 664 }, { width: 375, height: 548 }, { width: 360, height: 560 }, { width: 320, height: 480 }];
-  const paths = ['/werk/promotor-deur-aan-deur-friesland', '/werk/promotor-straatwerving-groningen', '/werk/promotor-events-en-in-store-drenthe'];
+  const paths = JSON.parse(original).landings.map((l) => `/werk/${l.slug}`);
+  assert.ok(paths.length >= 4, 'every region, and the page posts link to');
   const ends = {};
   try {
     for (const key of variantKeys) {
@@ -119,25 +134,35 @@ test('on a phone the top bar scrolls away and the apply bar takes over', { skip:
   await context.close();
 });
 
-test('the apply bar keeps its text on one line on narrow phones and makes way for an apply button in view', { skip: !chromium }, async () => {
-  for (const width of [320, 360, 375, 390]) {
-    const { context, page } = await open({ width, height: 640 }, PHONE);
-    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight * 0.22));
-    await page.waitForSelector('.sticky.show');
-    const bar = await page.evaluate(() => {
-      const box = (el) => el.getBoundingClientRect();
-      const apply = box(document.querySelector('.sticky .btn-primary'));
-      const chat = box(document.querySelector('.sticky .btn-wa'));
-      return { apply: Math.round(apply.height), chat: [Math.round(chat.width), Math.round(chat.height)], right: Math.round(chat.right), wide: document.documentElement.scrollWidth };
-    });
-    assert.equal(bar.apply, 56, `${width}px wide: the apply button in the bar is one line high`);
-    assert.deepEqual(bar.chat, [56, 56], `${width}px wide: the WhatsApp button stays round`);
-    assert.ok(bar.right <= width && bar.wide <= width, `${width}px wide: nothing runs off the screen`);
-    // With another apply button in view the bar steps aside: one apply button at a time.
-    await page.locator('a[data-pos="mid"]').scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => !document.querySelector('.sticky').classList.contains('show'));
-    await context.close();
-  }
+test('the bar at the bottom keeps its text on one line on narrow phones and makes way for a contact button in view', { skip: !chromium }, async () => {
+  await eachVariant(async (key, large) => {
+    for (const width of [320, 360, 375, 390]) {
+      const { context, page } = await open({ width, height: 640 }, PHONE);
+      await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight * 0.22));
+      await page.waitForSelector('.sticky.show');
+      const bar = await page.evaluate(() =>
+        [...document.querySelectorAll('.sticky a')].map((a) => {
+          const b = a.getBoundingClientRect();
+          // The text itself must fit too: a word that is wider than its button would stick out of it.
+          const text = document.createRange();
+          text.selectNodeContents(a);
+          return { pos: `${a.dataset.t} ${a.dataset.pos}`, width: Math.round(b.width), height: Math.round(b.height), left: Math.round(b.left), right: Math.round(b.right), fits: text.getBoundingClientRect().right <= b.right + 0.5 };
+        }),
+      );
+      const where = `variant ${key}, ${width}px wide`;
+      assert.deepEqual(bar.map((b) => b.pos), large === 'app' ? ['wa_click sticky', 'cta_click sticky', 'wa_click bel-sticky'] : ['cta_click sticky', 'wa_click sticky', 'wa_click bel-sticky'], where);
+      assert.deepEqual(bar.map((b) => b.height), [56, 56, 56], `${where}: every button is one line high`);
+      assert.equal(bar[2].width, 56, `${where}: calling is a round button`);
+      if (large === 'app') assert.ok(bar[0].width >= 80 && bar[1].width >= 95, `${where}: both words fit (${bar[0].width}px, ${bar[1].width}px)`);
+      else assert.ok(bar[0].width >= 130 && bar[1].width === 56, `${where}: applying is the large button, messaging a round one (${bar[0].width}px, ${bar[1].width}px)`);
+      assert.deepEqual(bar.filter((b) => b.pos.startsWith('cta') || large === 'app').filter((b) => b.width !== 56 && !b.fits).map((b) => b.pos), [], `${where}: the text stays inside its button`);
+      assert.ok(bar[2].right <= width && (await page.evaluate(() => document.documentElement.scrollWidth)) <= width, `${where}: nothing runs off the screen`);
+      // With another contact button in view the bar steps aside.
+      await page.locator('a[data-pos="mid"]').scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => !document.querySelector('.sticky').classList.contains('show'));
+      await context.close();
+    }
+  });
 });
 
 test('a word that is kept together stays inside its sentence', { skip: !chromium }, async () => {
@@ -152,19 +177,22 @@ test('a word that is kept together stays inside its sentence', { skip: !chromium
   }
 });
 
-test('the overview lets a visitor pick a vacancy, apply right away or ask a question', { skip: !chromium }, async () => {
+test('the overview lets a visitor pick a region, apply right away or ask a question', { skip: !chromium }, async () => {
   await fetch(`${base}/__events`, { method: 'DELETE' });
-  const { context, page, errors } = await open({ width: 390, height: 664 }, PHONE, '/werk?utm_source=linkedin&utm_medium=social&utm_content=li-post-01-start');
-  assert.equal(await page.locator('.role').count(), 3, 'a card per role');
+  const { context, page, errors } = await open({ width: 390, height: 664 }, PHONE, '/werk?utm_source=linkedin&utm_medium=social&utm_content=li-post-05-start');
+  assert.deepEqual(await page.locator('.region strong').allInnerTexts(), ['GRONINGEN', 'FRIESLAND', 'DRENTHE'], 'a tile per region, without the page that is only for links in posts');
+  const firstTile = await page.locator('.region').first().boundingBox();
+  assert.ok(firstTile.y + firstTile.height <= 664, 'the first region is in view when the page opens');
+  assert.ok(firstTile.width > 300 && firstTile.height >= 44, 'the whole tile can be tapped');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, 'no sideways scrolling');
-  const chat = await page.locator('.top a[data-t="wa_click"]').boundingBox();
-  assert.ok(chat && chat.y + chat.height <= 664, 'the WhatsApp button is in view when the page opens');
+  const talk = await page.locator('.top a[data-t="wa_click"]').evaluateAll((links) => links.map((a) => [a.dataset.pos, Math.round(a.getBoundingClientRect().width), Math.round(a.getBoundingClientRect().height)]));
+  assert.deepEqual(talk, [['index-top', 44, 44], ['bel-index-top', 44, 44]], 'messaging and calling are in view when the page opens');
   const apply = page.locator('.undecided a[data-t="cta_click"]');
   const target = new URL(await apply.getAttribute('href'));
   assert.equal(target.searchParams.get('utm_campaign'), 'overzicht');
-  assert.equal(target.searchParams.get('utm_content'), 'li-post-01-start');
+  assert.equal(target.searchParams.get('utm_content'), 'li-post-05-start');
   await apply.click();
-  await page.waitForURL(/trueculture\.nl\/solliciteren/);
+  await page.waitForURL((url) => String(url).startsWith(FORM));
   const [click] = await waitForEvent('cta_click');
   assert.equal(click.m.pos, 'index');
   assert.equal(click.l, null, 'counted as a click on the overview, not on a vacancy page');
@@ -175,13 +203,13 @@ test('the overview lets a visitor pick a vacancy, apply right away or ask a ques
 
 test('the visit is measured: view, reading half, opening a question and clicking apply', { skip: !chromium }, async () => {
   await fetch(`${base}/__events`, { method: 'DELETE' });
-  const { context, page } = await open({ width: 390, height: 844 }, PHONE, `${PATH}?utm_source=indeed&utm_medium=jobboard&utm_content=indeed-straatwerving-friesland`);
+  const { context, page } = await open({ width: 390, height: 844 }, PHONE, `${PATH}?utm_source=indeed&utm_medium=jobboard&utm_content=indeed-promotor-friesland`);
 
   const [view] = await waitForEvent('view');
-  assert.equal(view.l, 'promotor-straatwerving-friesland');
-  assert.equal(view.r, 'straatwerving');
+  assert.equal(view.l, 'promotor-friesland');
+  assert.equal(view.r, 'promotor');
   assert.equal(view.source, 'indeed');
-  assert.equal(view.content, 'indeed-straatwerving-friesland');
+  assert.equal(view.content, 'indeed-promotor-friesland');
   assert.equal(view.device, 'mobile');
   assert.match(view.v, /^[0-9a-f-]{36}$/);
 
@@ -199,27 +227,58 @@ test('the visit is measured: view, reading half, opening a question and clicking
   const stickyApply = page.locator('.sticky a[data-t="cta_click"]');
   const target = new URL(await stickyApply.getAttribute('href'));
   assert.equal(target.searchParams.get('utm_source'), 'indeed');
-  assert.match(target.searchParams.get('utm_content'), new RegExp(`^(${variantKeys.join('|')})-indeed-straatwerving-friesland$`));
+  assert.match(target.searchParams.get('utm_content'), new RegExp(`^(${variantKeys.join('|')})-indeed-promotor-friesland$`));
   await stickyApply.click();
-  await page.waitForURL(/trueculture\.nl\/solliciteren/);
+  await page.waitForURL((url) => String(url).startsWith(FORM));
   const [click] = await waitForEvent('cta_click');
   assert.equal(click.m.pos, 'sticky');
   assert.equal(click.visitor, view.visitor);
   await context.close();
 });
 
-test('the WhatsApp button opens a chat with a question about this vacancy', { skip: !chromium }, async () => {
-  await fetch(`${base}/__events`, { method: 'DELETE' });
-  const { context, page } = await open({ width: 390, height: 844 }, PHONE);
-  const link = page.locator('.hero a[data-t="wa_click"]');
-  const href = new URL(await link.getAttribute('href'));
-  assert.equal(href.origin + href.pathname, 'https://wa.me/31642787443');
-  assert.equal(href.searchParams.get('text'), 'Hoi! Ik zag de vacature Promotor straatwerving in Friesland en heb een vraag.');
-  const [popup] = await Promise.all([context.waitForEvent('page'), link.click()]);
-  await popup.close();
-  const [click] = await waitForEvent('wa_click');
-  assert.equal(click.m.pos, 'hero');
-  await context.close();
+test('the form, a message and a call are all in view: one large button, the other two equally large under it', { skip: !chromium }, async () => {
+  await eachVariant(async (key, large) => {
+    for (const [viewport, agent] of [[{ width: 320, height: 640 }, PHONE], [{ width: 390, height: 844 }, PHONE], [{ width: 1280, height: 800 }, DESKTOP]]) {
+      await fetch(`${base}/__events`, { method: 'DELETE' });
+      const { context, page } = await open(viewport, agent);
+      for (const place of ['.hero', '.cta-band']) {
+        const read = (links) => links.map((a) => { const b = a.getBoundingClientRect(); return { text: a.innerText.replace(/\s+/g, ' ').trim(), href: a.href, top: Math.round(b.top), width: Math.round(b.width), height: Math.round(b.height) }; });
+        const [first] = await page.locator(`${place} .actions > a`).evaluateAll(read);
+        const [left, call] = await page.locator(`${place} .talk a`).evaluateAll(read);
+        const where = `variant ${key}, ${place} at ${viewport.width}px`;
+        assert.deepEqual([first.text, left.text], large === 'app' ? ['Stuur ons een appje', 'Solliciteer'] : ['Solliciteer in 2 minuten', 'App ons'], where);
+        const [form, app] = large === 'app' ? [left, first] : [first, left];
+        assert.ok(form.href.startsWith(FORM) && app.href.startsWith('https://wa.me/31642787443?text='), where);
+        assert.equal(call.text, viewport.width < 600 ? 'Bel ons' : 'Bel ons +31 6 42787443', `${where}: the number is written out where you cannot tap to call`);
+        assert.equal(call.href, 'tel:+31642787443', where);
+        assert.deepEqual([left.top, left.height], [call.top, call.height], `${where}: next to each other, equally high`);
+        assert.equal(left.height, 56, `${where}: one line of text`);
+        if (viewport.width < 600) assert.ok(Math.abs(left.width - call.width) <= 1 && first.width > left.width * 1.9, `${where}: equally wide, and the large button is as wide as both`);
+      }
+      // A phone link opens the phone, not a page; the click must still be counted.
+      await page.evaluate(() => document.addEventListener('click', (event) => event.preventDefault()));
+      await page.locator('.hero a[data-pos="bel-hero"]').click();
+      const [click] = await waitForEvent('wa_click');
+      assert.equal(click.m.pos, 'bel-hero');
+      await context.close();
+    }
+  });
+});
+
+test('the WhatsApp button opens a chat about this vacancy', { skip: !chromium }, async () => {
+  await eachVariant(async (key) => {
+    await fetch(`${base}/__events`, { method: 'DELETE' });
+    const { context, page } = await open({ width: 390, height: 844 }, PHONE);
+    const link = page.locator('.hero a[data-pos="hero"][data-t="wa_click"]');
+    const href = new URL(await link.getAttribute('href'));
+    assert.equal(href.origin + href.pathname, 'https://wa.me/31642787443', key);
+    assert.equal(href.searchParams.get('text'), 'Hoi! Ik zag de vacature Promotor in Friesland en wil graag meer weten.', key);
+    const [popup] = await Promise.all([context.waitForEvent('page'), link.click()]);
+    await popup.close();
+    const [click] = await waitForEvent('wa_click');
+    assert.equal(click.m.pos, 'hero', key);
+    await context.close();
+  });
 });
 
 test('on a desktop the key facts stand next to the headline', { skip: !chromium }, async () => {

@@ -57,6 +57,27 @@ test('a vacancy page shows the vacancy for that city', async () => {
   assert.equal((html.match(/<a [^>]*data-t="cta_click"/g) ?? []).length, 5, 'apply button in the top bar, hero, middle, bottom and sticky bar');
 });
 
+test('the large button is the form or a message; the other two ways to get in touch stand under it', async () => {
+  const order = (html) => [...html.matchAll(/<a class="btn ([a-z -]+)" href="([^"]+)"[^>]*data-t="(cta_click|wa_click)" data-pos="([a-z-]+)"/g)].map((m) => `${m[4]}: ${m[2].startsWith('tel:') ? 'bellen' : m[2].startsWith('https://wa.me/') ? 'appen' : 'formulier'} (${m[1]})`);
+  const ask = async (large) => {
+    const site = JSON.parse(original);
+    for (const v of site.variants) if (large) v.content.lead_contact = large;
+    writeFileSync(fixturePath, JSON.stringify(site));
+    const page = order(await (await get(PAGE)).text());
+    const health = await (await get('/werk/gezondheid?diep=1')).json();
+    assert.deepEqual([health.ok, health.problems], [true, []], `${large}: the site finds the form, messaging and calling on every page`);
+    return page;
+  };
+  try {
+    const form = ['top: formulier (btn-primary btn-sm)', 'hero: formulier (btn-primary)', 'hero: appen (btn-ghost)', 'bel-hero: bellen (btn-ghost)', 'mid: formulier (btn-dark)', 'bottom: formulier (btn-dark)', 'bottom: appen (btn-ghost)', 'bel-bottom: bellen (btn-ghost)', 'sticky: formulier (btn-primary)', 'sticky: appen (btn-wa)', 'bel-sticky: bellen (btn-call)'];
+    assert.deepEqual(await ask(''), form, 'the form is the large button when nothing else is said');
+    assert.deepEqual(await ask('form'), form);
+    assert.deepEqual(await ask('app'), ['top: formulier (btn-primary btn-sm)', 'hero: appen (btn-primary)', 'hero: formulier (btn-ghost)', 'bel-hero: bellen (btn-ghost)', 'mid: appen (btn-dark)', 'bottom: appen (btn-dark)', 'bottom: formulier (btn-ghost)', 'bel-bottom: bellen (btn-ghost)', 'sticky: appen (btn-primary)', 'sticky: formulier (btn-ghost)', 'bel-sticky: bellen (btn-call)']);
+  } finally {
+    writeFileSync(fixturePath, original);
+  }
+});
+
 test('the apply button opens the form on trueculture.nl for this vacancy, with where the visitor came from', async () => {
   const direct = applyLink(await (await get(PAGE)).text());
   assert.equal(direct.origin + direct.pathname, 'https://trueculture.nl/solliciteren');
@@ -397,6 +418,100 @@ test('when the public address is set, links and feeds use it', async () => {
   }
 });
 
+/** The example with one role left: that is how the site looks now that every kind of work is one job. */
+const withOneRole = (change = () => {}) => {
+  const site = JSON.parse(original);
+  site.roles = site.roles.filter((r) => r.slug === 'straatwerving');
+  site.landings = site.landings.filter((l) => l.role_slug === 'straatwerving');
+  site.variants = site.variants.filter((v) => v.role_slug === 'straatwerving');
+  change(site);
+  writeFileSync(fixturePath, JSON.stringify(site));
+  return site;
+};
+
+test('with one role the overview shows a tile per region', async () => {
+  const site = withOneRole((s) => s.variants.forEach((v) => (v.content.card.text = 'Werk in {stad}.')));
+  try {
+    const html = await (await get('/werk')).text();
+    const tiles = [...html.matchAll(/<a class="region" href="\/werk\/([^"]+)" data-t="nav_click"[^>]*aria-label="([^"]+)">.*?<strong>([^<]+)<\/strong><span class="region-text">([^<]+)</g)];
+    assert.deepEqual(tiles.map((m) => m[1]), site.landings.map((l) => l.slug));
+    for (const [, , label, city, text] of tiles) {
+      assert.match(label, new RegExp(city), 'the name for screen readers contains what is on the screen');
+      assert.equal(text, `Werk in ${city}.`, 'the region is filled in');
+    }
+    assert.doesNotMatch(html, /class="roles"/);
+  } finally {
+    writeFileSync(fixturePath, original);
+  }
+});
+
+test('a page that is only meant for links in posts works, but is not offered to search engines or job boards', async () => {
+  withOneRole((s) => {
+    s.landings.push({ ...s.landings[0], slug: 'promotor-noord-nederland', city: 'Noord-Nederland', region: 'Noord-Nederland', indexable: false, in_feed: false, sort_order: 9 });
+    s.settings['site.feeds'] = { indeed: true };
+  });
+  try {
+    const response = await get('/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=social&utm_content=li-post-05-start');
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
+    assert.doesNotMatch(html, /application\/ld\+json/, 'the vacancy data belongs to the page per region');
+    assert.match(html, /"track":true/, 'visitors are counted and take part in the test');
+    assert.equal(applyLink(html).searchParams.get('utm_campaign'), 'promotor-noord-nederland');
+    for (const path of ['/werk', '/sitemap.xml', '/werk/feed/indeed.xml']) assert.doesNotMatch(await (await get(path)).text(), /promotor-noord-nederland/, path);
+    const health = await (await get('/werk/gezondheid?diep=1')).json();
+    assert.deepEqual([health.ok, health.problems], [true, []]);
+    assert.ok(health.pages.some((p) => p.slug === 'promotor-noord-nederland'));
+  } finally {
+    writeFileSync(fixturePath, original);
+  }
+});
+
+test('the address of a page that moved leads to the new page, with the source of the visitor', async () => {
+  withOneRole((s) => (s.settings['site.redirects'] = { 'promotor-deur-aan-deur-groningen': 'promotor-straatwerving-groningen', 'promotor-oud': 'promotor-weg' }));
+  try {
+    const response = await get(`${PAGE}?utm_source=whatsapp&utm_content=wa-1`);
+    assert.equal(response.status, 301);
+    assert.equal(response.headers.get('location'), '/werk/promotor-straatwerving-groningen?utm_source=whatsapp&utm_content=wa-1');
+    assert.equal((await get('/werk/promotor-oud')).status, 404, 'no redirect to a page that is not live');
+  } finally {
+    writeFileSync(fixturePath, original);
+  }
+  assert.equal((await get(PAGE)).status, 200, 'a page that is still live is not redirected');
+});
+
+test('the public address is a setting: search engines get it on whichever address the site is opened', async () => {
+  const site = JSON.parse(original);
+  site.settings['site.address'] = { url: 'https://werk.voorbeeld.nl' };
+  writeFileSync(fixturePath, JSON.stringify(site));
+  try {
+    const html = await (await get(PAGE, { dnt: '1' })).text();
+    assert.match(html, /<link rel="canonical" href="https:\/\/werk\.voorbeeld\.nl\/werk\/promotor-deur-aan-deur-groningen">/);
+    assert.match(html, /<meta property="og:image" content="https:\/\/werk\.voorbeeld\.nl\/werk\/_\/og-default\.jpg">/);
+    assert.match(await (await get('/robots.txt')).text(), /Sitemap: https:\/\/werk\.voorbeeld\.nl\/sitemap\.xml/);
+    assert.match(await (await get('/sitemap.xml')).text(), /<loc>https:\/\/werk\.voorbeeld\.nl\/werk<\/loc>/);
+    // Something that is not an address is ignored.
+    site.settings['site.address'] = { url: 'javascript:alert(1)' };
+    writeFileSync(fixturePath, JSON.stringify(site));
+    assert.match(await (await get(PAGE)).text(), /<link rel="canonical" href="http:\/\/127\.0\.0\.1/);
+  } finally {
+    writeFileSync(fixturePath, original);
+  }
+});
+
+test('the links to the company website follow the address of the application form', async () => {
+  const site = JSON.parse(original);
+  site.settings['site.apply'].url = 'https://website.voorbeeld.nl/solliciteren';
+  writeFileSync(fixturePath, JSON.stringify(site));
+  try {
+    const footer = (await (await get(PAGE)).text()).split('<footer>')[1];
+    assert.match(footer, /href="https:\/\/website\.voorbeeld\.nl">Website van True Culture</);
+    assert.match(footer, /href="https:\/\/website\.voorbeeld\.nl\/privacy">Privacyverklaring</);
+  } finally {
+    writeFileSync(fixturePath, original);
+  }
+});
+
 test('the site can check all of its own pages', async () => {
   const good = await (await get('/werk/gezondheid?diep=1')).json();
   assert.equal(good.ok, true);
@@ -420,6 +535,12 @@ test('the site can check all of its own pages', async () => {
     assert.doesNotMatch(problems, /promotor-deur-aan-deur-groningen/, 'an unknown placeholder is left as text; the content check catches it before publication');
     // With an empty headline the page falls back to the job title, so visitors still see a headline.
     assert.doesNotMatch(problems, /promotor-straatwerving-assen B: kop ontbreekt/);
+    // Without a number nobody can message or call: the check says so.
+    broken.settings['site.company'] = { ...broken.settings['site.company'], phone: '', whatsapp: '' };
+    writeFileSync(fixturePath, JSON.stringify(broken));
+    const mute = (await (await get('/werk/gezondheid?diep=1')).json()).problems.join('\n');
+    assert.match(mute, /promotor-deur-aan-deur-groningen A: de knop om te appen ontbreekt/);
+    assert.match(mute, /promotor-deur-aan-deur-groningen A: de knop om te bellen ontbreekt/);
     assert.equal((await get('/werk/gezondheid')).status, 200);
   } finally {
     writeFileSync(fixturePath, original);

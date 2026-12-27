@@ -21,6 +21,8 @@ const ICON = {
   check: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   arrow: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   whatsapp: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.5 9c.2 2.8 2.7 5.3 5.5 5.5"/></svg>',
+  pencil: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.4 18.6l-4 1 1-4Z"/></svg>',
+  phone: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.4v2.8a1.9 1.9 0 0 1-2.1 1.9A18.8 18.8 0 0 1 2.9 5.1 1.9 1.9 0 0 1 4.8 3h2.8a1.9 1.9 0 0 1 1.9 1.6c.1.9.4 1.8.7 2.6a1.9 1.9 0 0 1-.4 2L8.6 10.4a15 15 0 0 0 5 5l1.2-1.2a1.9 1.9 0 0 1 2-.4c.8.3 1.7.6 2.6.7a1.9 1.9 0 0 1 1.6 1.9Z"/></svg>',
 };
 
 /** Escaped text in which *stars* mark the words to highlight. */
@@ -38,29 +40,28 @@ export const DEFAULTS = {
     phone: '+31642787443',
     phone_display: '+31 6 42787443',
     whatsapp: '31642787443',
-    privacy_url: 'https://trueculture.nl/privacy',
-    tagline: 'We werven klanten voor verschillende opdrachtgevers in Groningen, Friesland en Drenthe.',
+    tagline: 'Marketingbureau uit Groningen. Met ons team van promotors gaan we op pad in heel Noord-Nederland.',
   },
   apply: {
     url: 'https://trueculture.nl/solliciteren',
-    whatsapp_text: 'Hoi! Ik zag de vacature {functie} in {stad} en heb een vraag.',
+    whatsapp_text: 'Hoi! Ik zag de vacature {functie} in {stad} en wil graag meer weten.',
   },
   index: {
     seo: {
       title: 'Vacatures promotor in Groningen, Friesland en Drenthe | True Culture',
-      description: 'Bijbaan of fulltime als promotor in Noord-Nederland. Kies je regio, bekijk de vacature en solliciteer in 2 minuten. Geen cv nodig.',
+      description: 'Bijbaan of fulltime als promotor in Noord-Nederland, met een vast uurloon plus provisie. Kies je regio en solliciteer in 2 minuten, zonder cv.',
     },
     eyebrow: 'Vacatures in Noord-Nederland',
-    h1: 'Kies je werk en *je regio*',
-    intro: 'Je gaat met je team op pad, voert gesprekken aan de deur, op straat of op evenementen en helpt mensen om klant te worden. Geen ervaring nodig: je krijgt een training. Je verdient per resultaat.',
-    jump: 'Weet je het nog niet? Solliciteer direct',
-    apply_heading: 'Twijfel je nog over de functie?',
-    apply_text: 'Solliciteer in 2 minuten en geef aan hoeveel dagen per week je beschikbaar bent. In het eerste gesprek kijken we samen wat past.',
+    h1: '€300+ per dag *als promotor*',
+    intro: '*Je krijgt een vast uurloon, met provisie erbovenop. Wat je verdient, hangt af van je resultaat.* Met je team ga je op pad naar verschillende locaties in Noord-Nederland. Je voert gesprekken en helpt mensen om klant te worden.',
+    jump: 'Maakt de regio je niet uit? Solliciteer direct',
+    apply_heading: 'Solliciteer direct',
+    apply_text: 'Dat duurt 2 minuten. Geef aan waar je woont en hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past. Liever eerst iemand spreken? App of bel ons.',
     cta: 'Solliciteer in 2 minuten',
     cta_note: 'Geen cv nodig. We bellen je binnen 24 uur.',
-    whatsapp: 'Eerst een vraag? App ons',
-    whatsapp_short: 'App ons',
-    whatsapp_text: 'Hoi! Ik zag jullie vacatures en heb een vraag.',
+    whatsapp: 'App ons',
+    call: 'Bel ons',
+    whatsapp_text: 'Hoi! Ik zag jullie vacatures en wil graag meer weten.',
   },
 };
 
@@ -72,6 +73,9 @@ export function settingsOf(site) {
     index: { ...DEFAULTS.index, ...(s['site.index'] ?? {}) },
   };
 }
+
+/** The company website is where the application form is: one setting to change when that address changes. */
+const websiteOf = (settings) => new URL(settings.apply.url).origin;
 
 /** The link to the application form on the main site, carrying where the visitor came from. */
 export function applyUrl(settings, role, landing, variant, attribution) {
@@ -96,6 +100,23 @@ export function generalApplyUrl(settings, attribution) {
 
 export function whatsappUrl(settings, vars) {
   return `https://wa.me/${settings.company.whatsapp}?text=${encodeURIComponent(fill(settings.apply.whatsapp_text, vars))}`;
+}
+
+/**
+ * The ways to talk to a person instead of filling in the form. They are as good as an application, so they always
+ * stand next to it. Both count as 'wa_click' (contact without the form); a position that starts with "bel-" is the
+ * phone. `round` shows only the picture: in the bar at the bottom of a phone and in the overview's top bar.
+ */
+function appButton({ whatsapp, pos, label, cls = 'btn-ghost', round = false, size = '', extra = '' }) {
+  const text = label || 'App ons';
+  return `<a class="btn ${round ? 'btn-wa' : cls}${size}" href="${esc(whatsapp)}" target="_blank" rel="noopener" data-t="wa_click" data-pos="${pos}"${extra} aria-label="${esc(text)} via WhatsApp">${ICON.whatsapp}${round ? `<span class="lbl">${esc(text)}</span>` : esc(text)}</a>`;
+}
+
+/** On a wide screen the number is written out: there you dial it on your phone. */
+function callButton({ settings, pos, label, round = false, size = '' }) {
+  const { phone, phone_display: number } = settings.company;
+  const text = label || 'Bel ons';
+  return `<a class="btn ${round ? 'btn-call' : 'btn-ghost'}${size}" href="tel:${esc(phone)}" data-t="wa_click" data-pos="bel-${pos}" aria-label="${esc(text)}: ${esc(number)}">${ICON.phone}${round ? `<span class="lbl">${esc(text)}</span>` : `${esc(text)}<span class="num">${esc(number)}</span>`}</a>`;
 }
 
 /** The vacancy text as plain HTML, used for search engines and the Indeed feed. */
@@ -201,8 +222,8 @@ function footer(settings) {
   return `<footer><div class="wrap">
 <div class="cols">
 <div><strong>${esc(c.name)}</strong><p>${esc(c.tagline)}</p></div>
-<div><strong>Contact</strong><p><a href="mailto:${esc(c.email)}">${esc(c.email)}</a><br><a href="tel:${esc(c.phone)}">${esc(c.phone_display)}</a></p></div>
-<div><strong>Meer weten</strong><p><a href="/werk">Alle vacatures</a><br><a href="${esc(c.url)}">${esc(c.url.replace(/^https?:\/\//, ''))}</a><br><a href="${esc(c.privacy_url)}">Privacyverklaring van trueculture.nl</a></p></div>
+<div><strong>Contact</strong><p><a href="mailto:${esc(c.email)}">${esc(c.email)}</a><br><a href="tel:${esc(c.phone)}" data-t="wa_click" data-pos="bel-footer">${esc(c.phone_display)}</a></p></div>
+<div><strong>Meer weten</strong><p><a href="/werk">Alle vacatures</a><br><a href="${esc(websiteOf(settings))}">Website van ${esc(c.short || c.name)}</a><br><a href="${esc(websiteOf(settings))}/privacy">Privacyverklaring</a></p></div>
 </div>
 <p class="fine">${body(measureNotice(c))}</p>
 <p class="fine">© ${new Date().getFullYear()} ${esc(c.name)}</p>
@@ -235,10 +256,17 @@ export function renderLanding({ site, landing, role, variant, attribution, origi
   const hero = content.hero ?? {};
   const cta = hero.cta || 'Solliciteer in 2 minuten';
 
-  const applyButton = (pos, cls = 'btn btn-primary', extra = '') =>
-    `<a class="${cls}" href="${esc(apply)}" data-t="cta_click" data-pos="${pos}"${extra}>${esc(cta)} ${ICON.arrow}</a>`;
-  const whatsappButton = (pos, cls = 'btn btn-ghost') =>
-    `<a class="${cls}" href="${esc(whatsapp)}" target="_blank" rel="noopener" data-t="wa_click" data-pos="${pos}">${ICON.whatsapp} ${esc(hero.whatsapp || 'Eerst een vraag? App ons')}</a>`;
+  const applyButton = (pos, cls = 'btn btn-primary', extra = '', label = cta) =>
+    `<a class="${cls}" href="${esc(apply)}" data-t="cta_click" data-pos="${pos}"${extra}>${esc(label)} ${ICON.arrow}</a>`;
+  // The form, a message and a call count the same. `lead_contact` says which one is the large button (form or app);
+  // the other two stand directly under it, equally large.
+  const appFirst = content.lead_contact === 'app';
+  const applySmall = (pos) => `<a class="btn btn-ghost" href="${esc(apply)}" data-t="cta_click" data-pos="${pos}">${ICON.pencil}Solliciteer</a>`;
+  const lead = (pos, cls = 'btn-primary', extra = '') => (appFirst ? appButton({ whatsapp, pos, label: hero.whatsapp, cls, extra }) : applyButton(pos, `btn ${cls}`, extra));
+  const others = (pos) => `<div class="talk">${appFirst ? applySmall(pos) : appButton({ whatsapp, pos, label: hero.whatsapp })}${callButton({ settings, pos, label: hero.call })}</div>`;
+  const bar = appFirst
+    ? `${appButton({ whatsapp, pos: 'sticky', label: 'App ons', cls: 'btn-primary' })}<a class="btn btn-ghost" href="${esc(apply)}" data-t="cta_click" data-pos="sticky">Solliciteer</a>`
+    : `${applyButton('sticky', 'btn btn-primary', '', 'Solliciteer')}${appButton({ whatsapp, pos: 'sticky', label: hero.whatsapp, round: true })}`;
 
   // Lists that follow each other (what you do / what we ask / what you get) are shown side by side.
   const blocks = [];
@@ -254,7 +282,7 @@ export function renderLanding({ site, landing, role, variant, attribution, origi
 <p class="kicker">${esc(content.lists_kicker || 'De vacature')}</p>
 <h2>${esc(content.lists_heading || 'Dit kun je verwachten')}</h2>
 ${listCards(group)}
-<div class="mid-cta">${applyButton('mid', 'btn btn-dark')}<span class="sub" style="margin:0">${esc(hero.cta_note || '')}</span></div>
+<div class="mid-cta">${lead('mid', 'btn-dark')}<span class="sub" style="margin:0">${esc(hero.cta_note || '')}</span></div>
 </div></section>`);
       afterLists = true;
     } else if (section.type === 'text') {
@@ -290,7 +318,8 @@ ${section.note ? `<p class="faq-note">${esc(section.note)}</p>` : ''}
     canonical: pageUrl,
     origin,
     noindex: preview || landing.indexable === false,
-    jsonLd: preview ? [] : [jobPostingJsonLd({ settings, role, landing, content, pageUrl, origin })],
+    // A page that is not for search engines repeats a vacancy that has its own page: no second set of vacancy data.
+    jsonLd: preview || landing.indexable === false ? [] : [jobPostingJsonLd({ settings, role, landing, content, pageUrl, origin })],
   })}
 <body class="has-sticky">
 <a class="skip" href="#inhoud">Naar inhoud</a>
@@ -302,7 +331,7 @@ ${topBar(settings, `<a class="btn btn-primary btn-sm" href="${esc(apply)}" data-
 <nav class="crumbs" aria-label="Kruimelpad"><a href="/werk">Vacatures</a> / ${esc(role.name)} / ${esc(landing.city)}</nav>
 <h1><span class="eyebrow">${eyebrowHtml(hero.eyebrow || `${role.job_title} · ${landing.city}`)}</span> ${rich(hero.h1 || role.job_title)}</h1>
 <p class="lead">${rich(hero.intro || '')}</p>
-<div class="actions">${applyButton('hero', 'btn btn-primary', ' data-first-cta')}${hero.cta_note ? `<p class="note">${esc(hero.cta_note)}</p>` : ''}${whatsappButton('hero')}</div>
+<div class="actions">${lead('hero', 'btn-primary', ' data-first-cta')}${hero.cta_note ? `<p class="note">${esc(hero.cta_note)}</p>` : ''}${others('hero')}</div>
 <ul class="trust">${(content.trust ?? []).map((t) => `<li>${ICON.check}${esc(t)}</li>`).join('')}</ul>
 </div>
 <dl class="facts" aria-label="De vacature in het kort">${(content.facts ?? []).map((f) => `<div><dt>${esc(f.label)}</dt><dd>${body(f.value)}</dd></div>`).join('')}</dl>
@@ -311,26 +340,37 @@ ${blocks.join('\n')}
 <section class="cta-band"><div class="wrap">
 <h2>${esc(closing.heading || 'Zin om te beginnen?')}</h2>
 <p>${esc(closing.text || '')}</p>
-<div class="actions">${applyButton('bottom', 'btn btn-dark')}${whatsappButton('bottom')}</div>
+<div class="actions">${lead('bottom', 'btn-dark')}${others('bottom')}</div>
 </div></section>
 </main>
 ${footer(settings)}
-<div class="sticky">${applyButton('sticky')}<a class="btn btn-wa" href="${esc(whatsapp)}" target="_blank" rel="noopener" data-t="wa_click" data-pos="sticky">${ICON.whatsapp}<span class="sr">Stel je vraag via WhatsApp</span></a></div>
+<div class="sticky${appFirst ? ' app-first' : ''}">${bar}${callButton({ settings, pos: 'sticky', label: hero.call, round: true })}</div>
 ${scripts({ l: landing.slug, r: role.slug, v: variant.id, preview: Boolean(preview), track: Boolean(track) }, nonce)}
 </body></html>`;
   return html;
 }
 
-/** The overview: every role with the cities it is open in. */
+/**
+ * The overview. With one role every region gets a tile of its own, so the choice is one tap; with more roles
+ * there is a card per role with its regions. Pages that are only meant for links in posts are not listed.
+ */
 export function renderIndex({ site, origin, controlByRole, attribution, track, nonce }) {
   const settings = settingsOf(site);
   const index = settings.index;
   const apply = generalApplyUrl(settings, attribution);
   const whatsapp = `https://wa.me/${settings.company.whatsapp}?text=${encodeURIComponent(index.whatsapp_text || 'Hoi! Ik zag jullie vacatures en heb een vraag.')}`;
+  const talk = (options) => appButton({ whatsapp, label: index.whatsapp, ...options }) + callButton({ settings, label: index.call, ...options });
   const roles = site.roles
-    .map((role) => ({ role, landings: site.landings.filter((l) => l.role_slug === role.slug).sort((a, b) => a.sort_order - b.sort_order) }))
+    .map((role) => ({ role, landings: site.landings.filter((l) => l.role_slug === role.slug && l.indexable !== false).sort((a, b) => a.sort_order - b.sort_order) }))
     .filter((entry) => entry.landings.length && controlByRole[entry.role.slug]);
 
+  const tiles = ({ role, landings }) =>
+    landings
+      .map((l) => {
+        const text = fill(controlByRole[role.slug].content.card?.text ?? '', { stad: l.city, provincie: l.region, functie: role.job_title });
+        return `<a class="region" href="/werk/${esc(l.slug)}" data-t="nav_click" data-pos="index" aria-label="${esc(role.name)} in ${esc(l.city)}: bekijk de vacature"><span><strong>${esc(l.city)}</strong><span class="region-text">${esc(text)}</span></span><span class="go">${ICON.arrow}</span></a>`;
+      })
+      .join('');
   const cards = roles
     .map(({ role, landings }) => {
       const card = controlByRole[role.slug].content.card ?? {};
@@ -345,17 +385,17 @@ export function renderIndex({ site, origin, controlByRole, attribution, track, n
   return `${head({ title: index.seo.title, description: index.seo.description, canonical: `${origin}/werk`, origin })}
 <body>
 <a class="skip" href="#inhoud">Naar inhoud</a>
-${topBar(settings, `<a class="btn btn-ghost btn-sm" href="${esc(whatsapp)}" target="_blank" rel="noopener" data-t="wa_click" data-pos="index-top" aria-label="App ons: stel je vraag via WhatsApp">${ICON.whatsapp} ${esc(index.whatsapp_short || 'App ons')}</a>`)}
+${topBar(settings, `<div class="top-talk">${talk({ pos: 'index-top', round: true, size: ' btn-sm' })}</div>`)}
 <main id="inhoud">
 <section class="hero"><div class="wrap">
 <p class="eyebrow">${esc(index.eyebrow)}</p>
 <h1>${rich(index.h1)}</h1>
 <p class="lead">${rich(index.intro)}</p>
 ${cards && index.jump ? `<p class="jump"><a href="#solliciteer">${esc(index.jump)}</a></p>` : ''}
-${cards ? `<div class="roles">${cards}</div>` : '<p class="lead">Er staan op dit moment geen vacatures open. Kijk binnenkort nog eens.</p>'}
-${cards ? `<div class="undecided" id="solliciteer"><h2>${esc(index.apply_heading || 'Twijfel je nog over de functie?')}</h2>
+${cards ? (roles.length === 1 ? `<div class="regions">${tiles(roles[0])}</div>` : `<div class="roles">${cards}</div>`) : '<p class="lead">Er staan op dit moment geen vacatures open. Kijk binnenkort nog eens.</p>'}
+${cards ? `<div class="undecided" id="solliciteer"><h2>${esc(index.apply_heading || 'Liever meteen solliciteren?')}</h2>
 <p class="sub">${esc(index.apply_text || 'Solliciteer in 2 minuten. In het eerste gesprek kijken we samen wat bij je past.')}</p>
-<div class="actions"><a class="btn btn-primary" href="${esc(apply)}" data-t="cta_click" data-pos="index">${esc(index.cta || 'Solliciteer in 2 minuten')} ${ICON.arrow}</a><p class="note">${esc(index.cta_note || 'Geen cv nodig. We bellen je binnen 24 uur.')}</p><a class="btn btn-ghost" href="${esc(whatsapp)}" target="_blank" rel="noopener" data-t="wa_click" data-pos="index">${ICON.whatsapp} ${esc(index.whatsapp || 'Eerst een vraag? App ons')}</a></div></div>` : ''}
+<div class="actions"><a class="btn btn-primary" href="${esc(apply)}" data-t="cta_click" data-pos="index">${esc(index.cta || 'Solliciteer in 2 minuten')} ${ICON.arrow}</a><p class="note">${esc(index.cta_note || 'Geen cv nodig. We bellen je binnen 24 uur.')}</p><div class="talk">${talk({ pos: 'index' })}</div></div></div>` : ''}
 </div></section>
 </main>
 ${footer(settings)}
@@ -372,7 +412,7 @@ ${topBar(settings, '')}
 <p class="eyebrow">${esc(String(status))}</p>
 <h1>${esc(title)}</h1>
 <p class="lead">${esc(text)}</p>
-<div class="actions"><a class="btn btn-primary" href="/werk">Bekijk alle vacatures ${ICON.arrow}</a><a class="btn btn-ghost" href="${esc(settings.company.url)}">Naar de website</a></div>
+<div class="actions"><a class="btn btn-primary" href="/werk">Bekijk alle vacatures ${ICON.arrow}</a><a class="btn btn-ghost" href="${esc(websiteOf(settings))}">Naar de website</a></div>
 </div></section></main>
 ${footer(settings)}
 </body></html>`;
@@ -414,6 +454,9 @@ export function selfCheck({ site, origin }) {
       } catch {
         fail(variant.key, 'de sollicitatieknop ontbreekt');
       }
+      if (!/href="https:\/\/wa\.me\/\d+[^"]*"[^>]* data-pos="hero"/.test(text)) fail(variant.key, 'de knop om te appen ontbreekt');
+      if (!/href="tel:\+\d+"[^>]* data-pos="bel-hero"/.test(text)) fail(variant.key, 'de knop om te bellen ontbreekt');
+      if (landing.indexable === false) continue;
       try {
         const job = JSON.parse(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/.exec(html)[1]);
         for (const field of ['title', 'description', 'datePosted', 'hiringOrganization', 'jobLocation']) if (!job[field]) fail(variant.key, `vacaturegegevens voor zoekmachines missen ${field}`);

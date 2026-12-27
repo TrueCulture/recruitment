@@ -41,9 +41,9 @@
     });
   }
 
-  // The apply bar is there whenever no other apply button is in view, so there is always exactly one.
+  // The bar with the contact buttons is there whenever no other contact button is in view.
   var bar = document.querySelector('.sticky');
-  var buttons = document.querySelectorAll('[data-t="cta_click"]');
+  var buttons = document.querySelectorAll('.btn[data-t]');
   if (bar && buttons.length && 'IntersectionObserver' in window) {
     var inView = 0;
     var watcher = new IntersectionObserver(function (entries) {

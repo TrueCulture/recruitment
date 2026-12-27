@@ -16,8 +16,9 @@
 -- EXPECT {"27_application_row": {"counted_for_t2": true, "page": true, "no_visitor_id": true}}
 -- EXPECT {"28_daily_signals": ["meting-onvolledig", "doel-bereikt", "doel-bereikt"]}
 -- EXPECT {"29_goals": {"bezoekers-per-week": 800, "sollicitaties-per-week": 1, "doorklik-naar-formulier": 14}}
--- EXPECT {"30_week": {"visitors": 800, "read_half": 0, "apply_clicks": 112, "apply_click_rate": 14, "whatsapp_clicks": 0, "applications": 1, "overview_visitors": 0, "overview_to_vacancy": 0, "overview_apply_clicks": 0}}
+-- EXPECT {"30_week": {"visitors": 800, "read_half": 0, "apply_clicks": 112, "apply_click_rate": 14, "whatsapp_clicks": 0, "contact_clicks": 112, "contact_rate": 14, "applications": 1, "overview_visitors": 0, "overview_to_vacancy": 0, "overview_apply_clicks": 0}}
 -- EXPECT {"31_next_test": {"decision": "wait", "arms": [{"key": "T2", "control": true, "visitors": 0}, {"key": "T3", "control": false, "visitors": 0}]}}
+-- EXPECT {"32_contact_counts_form_message_and_call": 5, "33_form_metric_counts_the_form_only": 2, "34_contact_goal": 14.4}
 do $$
 declare
   res jsonb := '{}'::jsonb;
@@ -198,6 +199,21 @@ begin
   d := recruitment.start_experiment('zz-test-2');
   res := res || jsonb_build_object('31_next_test', jsonb_build_object('decision', d ->> 'decision',
     'arms', (select jsonb_agg(jsonb_build_object('key', r ->> 'variant_key', 'control', r -> 'is_control', 'visitors', r -> 'visitors') order by r ->> 'variant_key') from jsonb_array_elements(d -> 'report') r)));
+
+  -- With the metric "contact_rate" a message or a call counts as much as a click to the form, and a visitor who
+  -- does both counts once. 10 visitors: 2 click to the form, 4 message or call, 1 of them did both.
+  update recruitment.experiments set metric = 'contact_rate', started_at = now() - interval '2 days' where id = v_ex2;
+  insert into recruitment.events (ts, event, visitor, landing_slug, role_slug, variant_id, source)
+  select now() - interval '1 day', 'view', 'c' || g, page, 'deur-aan-deur', v_c, 'zz-test' from generate_series(1, 10) g;
+  insert into recruitment.events (ts, event, visitor, landing_slug, role_slug, variant_id, source)
+  select now() - interval '1 day', 'cta_click', 'c' || g, page, 'deur-aan-deur', v_c, 'zz-test' from generate_series(1, 2) g;
+  insert into recruitment.events (ts, event, visitor, landing_slug, role_slug, variant_id, source, meta)
+  select now() - interval '1 day', 'wa_click', 'c' || g, page, 'deur-aan-deur', v_c, 'zz-test', jsonb_build_object('pos', case when g % 2 = 0 then 'hero' else 'bel-hero' end) from generate_series(2, 5) g;
+  res := res || jsonb_build_object('32_contact_counts_form_message_and_call', (select r.apply_clicks from recruitment.experiment_report('zz-test-2') r where r.variant_key = 'T3'));
+  update recruitment.experiments set metric = 'cta_rate' where id = v_ex2;
+  res := res || jsonb_build_object('33_form_metric_counts_the_form_only', (select r.apply_clicks from recruitment.experiment_report('zz-test-2') r where r.variant_key = 'T3'));
+  update recruitment.goals set metric = 'contact_rate_28d' where key = 'doorklik-naar-formulier';
+  res := res || jsonb_build_object('34_contact_goal', (select g -> 'value' from jsonb_array_elements(recruitment.goal_progress()) g where g ->> 'key' = 'doorklik-naar-formulier'));
 
   raise exception 'TESTRESULT %', res;
 end $$;

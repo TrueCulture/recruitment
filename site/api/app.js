@@ -12,11 +12,22 @@ const EVENTS = new Set(['view', 'scroll50', 'cta_click', 'wa_click', 'faq_open',
 const SEARCH_ENGINES = new Set(['google', 'bing', 'duckduckgo']);
 const AD_CLICKS = { gclid: 'google', fbclid: 'meta', ttclid: 'tiktok', li_fat_id: 'linkedin' };
 
+/** The address this request came in on. */
 function originOf(req) {
   if (process.env.SITE_ORIGIN) return process.env.SITE_ORIGIN.replace(/\/$/, '');
   const host = String(req.headers['x-forwarded-host'] ?? req.headers.host ?? 'localhost').split(',')[0].trim();
   const proto = String(req.headers['x-forwarded-proto'] ?? (host.startsWith('localhost') || host.startsWith('127.') ? 'http' : 'https')).split(',')[0].trim();
   return `${proto}://${host}`;
+}
+
+/**
+ * The address search engines and feeds get. The site answers on more than one (its own address and the one of
+ * the hosting company), so the public one is a setting: change it there and every page follows within a minute.
+ */
+function publicOrigin(site, origin) {
+  if (process.env.SITE_ORIGIN) return origin;
+  const address = String(site?.settings?.['site.address']?.url ?? '').replace(/\/$/, '');
+  return /^https:\/\/[a-z0-9.-]+$/.test(address) ? address : origin;
 }
 
 function send(res, status, body, headers = {}) {
@@ -116,13 +127,13 @@ async function handleTrack(req, res, cookies) {
     campaign: campaign || '',
     content: content || '',
     device: deviceOf(userAgent),
-    m: data.m && typeof data.m === 'object' ? { pos: cleanTag(data.m.pos, 12) || undefined, q: Number(data.m.q) || undefined } : null,
+    m: data.m && typeof data.m === 'object' ? { pos: cleanTag(data.m.pos, 20) || undefined, q: Number(data.m.q) || undefined } : null,
   });
   return send(res, 204, '');
 }
 
 export default async function handler(req, res) {
-  const origin = originOf(req);
+  let origin = originOf(req);
   const url = new URL(req.url, origin);
   const path = url.pathname.replace(/\/+$/, '') || '/';
   const cookies = parseCookies(req.headers.cookie);
@@ -133,10 +144,15 @@ export default async function handler(req, res) {
     if (path === '/werk/t') return await handleTrack(req, res, cookies);
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, '', { Allow: 'GET, HEAD' });
     if (path === '/') return send(res, 302, '', { Location: '/werk' });
-    if (path === '/robots.txt') return send(res, 200, robots(origin), { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
+    if (path === '/robots.txt') {
+      // Search engines must always get an answer here, also when the database cannot be reached.
+      const known = await getSite().catch(() => null);
+      return send(res, 200, robots(publicOrigin(known, origin)), { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
+    }
 
     const previewId = isUuid(url.searchParams.get('v')) ? url.searchParams.get('v') : null;
     const site = previewId ? await getPreview(previewId) : await getSite();
+    origin = publicOrigin(site, origin);
 
     if (path === '/sitemap.xml' || path === '/werk/sitemap.xml') {
       return send(res, 200, sitemap(site, origin), { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=600' });
@@ -178,6 +194,11 @@ export default async function handler(req, res) {
 
     const match = /^\/werk\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(path);
     const landing = match ? site.landings.find((l) => l.slug === match[1]) : null;
+    // A page that moved (setting 'site.redirects', old slug -> new slug): links in messages and search results keep working.
+    const moved = match && !landing ? site.settings?.['site.redirects']?.[match[1]] : null;
+    if (moved && site.landings.some((l) => l.slug === moved && l.status === 'live')) {
+      return send(res, 301, '', { Location: `/werk/${moved}${url.search}`, 'Cache-Control': 'public, max-age=3600' });
+    }
     const role = landing ? site.roles.find((r) => r.slug === landing.role_slug) : null;
     if (!landing || !role) {
       return html(res, 404, renderMessage({ site, origin, status: 404, title: 'Deze pagina bestaat niet', text: 'De vacature die je zoekt is er niet (meer). Bekijk de vacatures die nu openstaan.' }), nonce);

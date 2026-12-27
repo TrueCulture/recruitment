@@ -1,23 +1,60 @@
 # Feiten over True Culture Marketing
 
-Dit is de enige bron voor wat de agent over het bedrijf en het werk mag beweren. Alles hieronder staat
-op trueculture.nl (gecontroleerd op 26 december 2026). Staat iets hier niet, dan komt het niet in een
-vacaturetekst, post of bericht. Verandert de website, dan wordt eerst dit bestand bijgewerkt.
+Dit is de enige bron voor wat de agent over het bedrijf en het werk mag beweren. Er zijn twee soorten bronnen:
+
+- **de website**, trueculture.nl (gecontroleerd op 26 december 2026);
+- **het bedrijf zelf**, dat de agent iets heeft laten weten. Daar staat de datum bij.
+
+Staat iets hier niet, dan komt het niet in een vacaturetekst, post of bericht. Verandert de website of laat
+het bedrijf iets weten, dan wordt eerst dit bestand bijgewerkt.
 
 Zinnen tussen aanhalingstekens staan letterlijk zo op de website. Ze mogen worden gebruikt of ingekort,
 nooit sterker gemaakt.
 
+## Woordkeuze (het bedrijf, 27 december 2026)
+
+Bij sommige woorden haken mensen af voordat ze weten wat het werk is, terwijl ze het werk zelf vaak leuk
+vinden. Die woorden gebruikt de agent niet meer, ook niet als ze op de website staan. Een vacature mag niet
+meteen overkomen als een verkoopbureau dat langs de deuren gaat. De uitleg volgt in het eerste gesprek.
+
+| Niet | Wel |
+| --- | --- |
+| salesbureau, sales, verkoop, verkoper | marketingbureau, promotor |
+| face-to-face, field marketing | persoonlijk contact, gesprekken op locatie |
+| deur-aan-deur, aan de deur, aanbellen | op locatie, op verschillende locaties |
+| in-store, events | op locatie |
+| de opsomming "in woonwijken, in winkelstraten en op evenementen" | op verschillende locaties in Noord-Nederland |
+| straatwerving, klanten werven | in gesprek met mensen; mensen helpen om klant te worden |
+| targets | doel, doelen |
+| verdienen per resultaat | vast uurloon, met provisie erbovenop |
+| zonder plafond | (weglaten) |
+
+De functie heet **promotor**. Er is één functie, op verschillende locaties; de drie soorten werk op de website
+zijn voor kandidaten geen aparte vacatures meer.
+
+**Anders verwoorden is iets anders dan liegen.** Wie de pagina leest, weet daarna: je voert op verschillende
+locaties gesprekken met mensen; je vertelt over het aanbod van een opdrachtgever en helpt mensen om klant te
+worden; niet iedereen zegt ja; je hebt een vast uurloon, en wat je daarbovenop verdient hangt af van je resultaat.
+Op wat voor plekken en hoe dat precies gaat, hoort iemand in het eerste gesprek, voordat hij ergens aan vastzit:
+dat staat er ook bij. Vraagt iemand er eerder naar, bijvoorbeeld of het werk deur-aan-deur is of verkoop, dan is
+het antwoord eerlijk: ja, dat hoort erbij. Ontken het nooit.
+
+## Contact (het bedrijf, 27 december 2026)
+
+Alles leidt naar contact. Iemand die zijn nummer achterlaat in het formulier en iemand die zelf belt of appt,
+zijn even waardevol: zet het formulier, appen en bellen allebei duidelijk in beeld.
+
 ## Het bedrijf
 
-- "True Culture Marketing is een face-to-face field marketingbureau uit Noord-Nederland. We werven klanten
-  voor verschillende opdrachtgevers, met een team dat elkaar scherp houdt en elkaars successen viert."
+- Een marketingbureau, gevestigd in Groningen. Werkt in heel Noord-Nederland, op verschillende locaties
+  (het bedrijf, 27 december 2026).
 - Werkgebied: Groningen, Friesland en Drenthe.
+- Werkt "voor verschillende opdrachtgevers, met een team dat elkaar scherp houdt en elkaars successen viert."
 - Namen van opdrachtgevers staan niet op de site: "We werken voor verschillende opdrachtgevers. Welke
   projecten er nu lopen, hoor je in het eerste gesprek."
-- Over de cultuur: "een team waarin cultuur voorop staat". "Field marketing draait om gesprekken. Een goed
-  gesprek voer je alleen als je energie hebt, als je weet waar je over praat en als je je gesteund voelt
-  door je team. Daarom investeren we in onze mensen: in training, in coaching en in een sfeer waarin je
-  jezelf kunt zijn."
+- Over de cultuur: "een team waarin cultuur voorop staat". "Een goed gesprek voer je alleen als je energie
+  hebt, als je weet waar je over praat en als je je gesteund voelt door je team. Daarom investeren we in onze
+  mensen: in training, in coaching en in een sfeer waarin je jezelf kunt zijn."
 - De vier principes:
   - Eerlijk: "We zijn eerlijk tegen de mensen die we spreken en tegen elkaar. Geen mooie praatjes, wel
     duidelijke afspraken."
@@ -27,50 +64,61 @@ nooit sterker gemaakt.
   - Plezier: "Hard werken mag leuk zijn. Een goede sfeer in het team is de basis van alles wat we doen."
 - Contact: info@trueculture.nl, telefoon en WhatsApp +31 6 42787443.
 
-## De functies
+## De functie: promotor
 
-| Functie | Wat je doet (van de website) | Waar |
-| --- | --- | --- |
-| Promotor deur-aan-deur | "Als field marketeer deur-aan-deur ga je met je team naar een woonwijk. Je belt aan, maakt een praatje en vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Je leert snel contact maken en mensen eerlijk informeren, zodat ze zelf een goede keuze maken." | Woonwijken |
-| Promotor straatwerving | "Bij straatwerving sta je op drukke plekken: in winkelstraten, in winkelcentra of op stations. Je spreekt voorbijgangers aan, maakt ze nieuwsgierig en vertelt over het aanbod van onze opdrachtgever. Je werkt met een team om je heen en elke dag ziet er weer anders uit." | Winkelstraten, winkelcentra, stations |
-| Promotor events en in-store | "Op evenementen, beurzen en in winkels sta je met een stand van een van onze opdrachtgevers. Bezoekers komen naar je toe of jij stapt op ze af. Je geeft uitleg, beantwoordt vragen en helpt mensen om klant te worden. Ideaal als je houdt van drukte en afwisseling." | Evenementen, beurzen, winkels |
+Wat je doet, volgens de website:
 
-Voor alle functies geldt het doel van het werk: "Je vertelt over een product, dienst of organisatie van een
-van onze opdrachtgevers en je helpt mensen om klant te worden."
+- "Je vertelt over een product, dienst of organisatie van een van onze opdrachtgevers en je helpt mensen om
+  klant te worden."
+- Je "maakt een praatje", je "leert snel contact maken en mensen eerlijk informeren, zodat ze zelf een goede
+  keuze maken".
+- Je spreekt mensen aan, "maakt ze nieuwsgierig en vertelt over het aanbod van onze opdrachtgever". "Je werkt
+  met een team om je heen en elke dag ziet er weer anders uit."
+- "Je geeft uitleg, beantwoordt vragen en helpt mensen om klant te worden. Ideaal als je houdt van drukte en
+  afwisseling."
+
+Waar je werkt: "In Groningen, Friesland en Drenthe. Je werkt met je team op wisselende locaties: in
+woonwijken, in winkelstraten en op evenementen." Genoemd worden ook winkelcentra, stations, beurzen en
+winkels. In teksten schrijft de agent alleen "op verschillende locaties" (zie "Woordkeuze"); de soorten plekken
+staan hier zodat een eerlijke vraag een eerlijk antwoord krijgt. Het werk is op locatie, niet online.
 
 Teamleider is geen vacature voor buitenstaanders: het is een doorgroeistap voor wie al een tijd bij het
 bedrijf werkt en goede resultaten haalt.
 
-Werkgebied: "In Groningen, Friesland en Drenthe. Je werkt met je team op wisselende locaties: in woonwijken,
-in winkelstraten en op evenementen." Dat zijn de drie provincies; daarom staat er één vacaturepagina per
-functie en provincie.
+Pagina's: één per provincie (Groningen, Friesland, Drenthe), en één voor heel Noord-Nederland waar alle posts
+en berichten naar verwijzen.
 
-Plaatsen: in de vacaturegegevens voor Google noemt de site Groningen, Leeuwarden en Assen, maar in de
-broncode staat dat dit een voorlopige invulling is ("Placeholder work areas, one per province; adjust them
-in the dashboard to where the teams actually go"). Leeuwarden en Assen zijn dus NIET bevestigd: noem ze
-nergens als plaats waar gewerkt wordt, en maak pas een pagina voor een plaats als het bedrijf heeft
-bevestigd waar de teams op pad gaan (vraag in de backlog).
+Plaatsen: het bedrijf zit in Groningen. In de vacaturegegevens voor Google noemt de site ook Leeuwarden en
+Assen, maar in de broncode staat dat dit een voorlopige invulling is. Leeuwarden en Assen zijn dus NIET
+bevestigd: noem ze nergens als plaats waar gewerkt wordt, en maak pas een pagina voor een plaats als het
+bedrijf heeft bevestigd waar de teams op pad gaan (vraag in de backlog).
 
 ## Wat het bedrijf vraagt
 
-- Deur-aan-deur: energie, een open houding en zin om te leren; je vindt het leuk om met mensen in gesprek
-  te gaan; je spreekt goed Nederlands; geen ervaring of cv nodig.
-- Straatwerving: je durft voorbijgangers aan te spreken; een nee neem je niet persoonlijk; energie, een
-  open houding en zin om te leren; geen ervaring of cv nodig.
-- Events en in-store: je houdt van drukte en afwisseling; je geeft graag uitleg en beantwoordt vragen;
-  energie, een open houding en zin om te leren; geen ervaring of cv nodig.
+Energie, een open houding en zin om te leren. Je vindt het leuk om met mensen in gesprek te gaan en geeft
+graag uitleg. Je durft mensen aan te spreken en een nee neem je niet persoonlijk. Je spreekt goed Nederlands.
+Je houdt van drukte en afwisseling. Geen ervaring of cv nodig.
 
 ## Wat het bedrijf biedt
 
-- Verdienen: "Verdienen per resultaat, zonder plafond", "€300+ per dag is mogelijk" en "In het eerste
-  gesprek rekenen we samen uit wat realistisch is voor jou."
-- Training: "Een training vanaf je eerste dag". "Je krijgt een training over gesprekken voeren en over het
-  project waar je aan werkt." "Je begint met een training en krijgt onderweg tips van ervaren collega's.
-  Zo word je elke week beter in gesprekken voeren." In het antwoord op de vraag over ervaring: "Je krijgt
-  een training en je team helpt je op weg."
+- Beloning (het bedrijf, 27 december 2026): alle functies zijn in loondienst, met een **vast uurloon**, ook op
+  een dag waarop niemand ja zegt, en daarbovenop **provisie**. Bij behaalde doelen is er een bonus.
+  - Hoe hoog het uurloon is, hangt af van de leeftijd. Noem geen bedrag per uur. Wel: "Bel of app ons, dan
+    vertellen we wat het voor jou is."
+  - "€300+ per dag" is de kop, zonder "is mogelijk" (het bedrijf, 27 december 2026). Direct eronder staat dat je
+    een vast uurloon met provisie krijgt en dat wat je verdient van je resultaat afhangt. Het bedrag staat
+    nergens zonder die uitleg in dezelfde of de eerstvolgende zin. Een ander bedrag noemt de agent niet.
+  - "In het eerste gesprek rekenen we samen uit wat realistisch is voor jou" (website).
+  - Noem provisie altijd samen met het vaste uurloon. "Verdienen per resultaat", zoals het op de website
+    stond, gebruikt de agent niet meer: het klinkt alsof er geen vast loon is.
+- Training: gratis, en veel; je leert hoe je een goed gesprek voert en mensen overtuigt (het bedrijf, 27 december
+  2026). "Een training vanaf je eerste dag". "Je krijgt een
+  training over gesprekken voeren en over het project waar je aan werkt." "Je begint met een training en krijgt
+  onderweg tips van ervaren collega's. Zo word je elke week beter in gesprekken voeren." In het antwoord op de
+  vraag over ervaring: "Je krijgt een training en je team helpt je op weg."
+- Sfeer: een gezellig team, bedrijfsuitjes en borrels (het bedrijf, 27 december 2026).
 - Team: "Je werkt nooit alleen. Je gaat met je team op pad, je krijgt coaching en samen vieren jullie de
-  successen." "Een hecht team om je heen". Of je aan de deur of op straat met z'n tweeën staat of alleen
-  het gesprek voert, staat er niet.
+  successen." "Een hecht team om je heen". Of je het gesprek met z'n tweeën voert of alleen, staat er niet.
 - Doorgroeien: "Kans om door te groeien naar teamleider".
 - Parttime of fulltime: "Ja, ook naast je studie of een andere baan. Geef in je sollicitatie aan hoeveel
   dagen per week je beschikbaar bent, dan kijken we samen wat past." Het formulier biedt: 1 à 2 dagen,
@@ -88,49 +136,50 @@ bevestigd waar de teams op pad gaan (vraag in de backlog).
    projecten er lopen. Je kunt al je vragen stellen."
 3. Kennismaking: "We spreken af om kennis te maken en kijken samen of het werk en het team bij je passen."
    "Eerlijk en zonder verplichtingen."
-4. Training en eerste dag: "Je krijgt een training en gaat daarna samen met je team het veld in."
+4. Training en eerste dag: "Je krijgt een training en gaat daarna samen met je team" op pad.
 
 ## Een werkdag
 
 - Samen van start: "Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan voor
   vandaag is."
-- In gesprek: "Je voert gesprekken aan de deur, op straat of op een event. Niet iedereen zegt ja, en dat
-  is normaal."
+- In gesprek: je voert gesprekken op locatie. "Niet iedereen zegt ja, en dat is normaal."
 - Samen afsluiten: "Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat
   heb je verdiend?"
 
 ## Bewust niet gebruikt, ook al staat het op de website
 
-Deze zinnen staan op trueculture.nl, maar de agent neemt ze niet over. Een kandidaat leest ze als een
-belofte, en de feiten hierboven dragen die belofte niet.
+Deze zinnen staan of stonden op trueculture.nl, maar de agent neemt ze niet over. Een kandidaat leest ze als
+een belofte, en de feiten hierboven dragen die belofte niet.
 
 - "Bij True Culture bepaal je zelf wat je verdient", "Wat je verdient, bepaal je met je eigen inzet",
   "jouw inzet bepaalt wat je verdient", "Hoe meer mensen je enthousiast maakt, hoe meer je verdient",
-  "Wie hard werkt, verdient bij ons goed". Wat je verdient hangt af van je resultaat, en dat heb je niet
-  volledig zelf in de hand. De agent schrijft: "Je verdient per resultaat". Ook eigen varianten hierop,
-  zoals "Jij bepaalt wat je verdient", gebruikt de agent niet.
-- "Verdien €300+ per dag" zonder "is mogelijk". De agent noemt het bedrag alleen als mogelijkheid, met
-  erbij dat het eerste gesprek duidelijk maakt wat realistisch is.
-- "Bij een gewone bijbaan krijg je een vast uurloon." Een vergelijking met andere bijbanen, die ook iets
-  zegt over wat er hier niet is. Niet bevestigd.
+  "Wie hard werkt, verdient bij ons goed", "zonder plafond". Wat je boven op je uurloon verdient hangt af van je
+  resultaat, en dat heb je niet volledig zelf in de hand. Ook eigen varianten hierop, zoals "Jij bepaalt wat je
+  verdient", gebruikt de agent niet.
+- "Verdien €300+ per dag" zonder uitleg. De agent zet er altijd direct bij dat je een vast uurloon met provisie
+  krijgt en dat wat je verdient van je resultaat afhangt.
+- "Bij een gewone bijbaan krijg je een vast uurloon." Dit klopt niet: ook bij True Culture krijg je een vast
+  uurloon. Een vergelijking met andere bijbanen gebruikt de agent niet.
 - "Dat hoort erbij, ook bij de besten", "Elk gesprek maakt je beter", "daar heb je je hele carrière plezier
   van", "skills waar je je hele leven iets aan hebt". Overdrijving zonder onderbouwing.
-- "Persoonlijk en één op één" (deur-aan-deur). Kan gelezen worden als: je staat alleen aan de deur.
+- "Persoonlijk en één op één". Kan gelezen worden als: je staat er alleen voor.
 
 ## Wat NIET bekend is en dus nergens beweerd wordt
 
-- Of er naast de beloning per resultaat een vast deel is; een uurloon, basisloon, garantie of gemiddelde
-  verdienste; wat als resultaat telt.
-- De contractvorm (loondienst, zzp, oproep), wanneer je wordt uitbetaald, reiskosten, vervoer, werktijden,
-  minimumleeftijd.
-- Namen van opdrachtgevers en om welk product of welke dienst het per project gaat.
-- Of elke functie in elke plaats openstaat, en waar het team verzamelt.
-- Hoe lang de training duurt en of die wordt betaald.
+- Hoe hoog het uurloon en de provisie zijn, hoe hoog de bonus is en welk doel erbij hoort, en wat je gemiddeld
+  verdient. Noem geen ander bedrag dan "€300+ per dag".
+- Wanneer je wordt uitbetaald, reiskosten, vervoer, werktijden, minimumleeftijd.
+- Namen van opdrachtgevers. Het gaat om verschillende producten en diensten van verschillende opdrachtgevers; het
+  bedrijf wil dat liever niet specificeren (27 december 2026). Vraagt een platform er verplicht naar, leg het
+  dan aan het bedrijf voor.
+- In welke plaatsen de teams werken en waar het team verzamelt.
+- Hoe lang de training duurt en of je tijdens de training je uurloon krijgt. "Gratis" zegt alleen dat je er niets
+  voor betaalt.
 - Cijfers over het team (aantal collega's, hoeveel mensen doorgroeien) en ervaringen van medewerkers.
-- Bedrijfsgegevens zoals KvK-nummer, vestigingsadres en bedrijfsgrootte.
+- Bedrijfsgegevens zoals KvK-nummer en vestigingsadres. De bedrijfsgrootte (2 tot 10 mensen) is alleen voor het
+  veld op LinkedIn, niet voor teksten.
 - "In en rond <plaats>", "je kiest zelf je dagen": staat nergens.
 
 Wie een van deze dingen wil noemen, heeft eerst een bevestiging van het bedrijf nodig. De vragen staan in
-`recruitment.backlog` (soort `question`). Zolang het antwoord er niet is, kunnen de vacatures voor Indeed en
-LinkedIn niet worden geplaatst: die platforms vragen bij werk op provisie hoe de beloning is opgebouwd, of je
-in loondienst of als zelfstandige werkt en om welk product of welke dienst het gaat.
+`recruitment.backlog` (soort `question`). Geeft het bedrijf een antwoord, dan staat dat daar bij `outcome`: zet het
+eerst in dit bestand, met de datum erbij, en gebruik het dan pas in teksten.

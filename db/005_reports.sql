@@ -40,7 +40,12 @@ as $$
     'visitors', count(distinct e.visitor) filter (where e.event = 'view' and e.landing_slug is not null),
     'read_half', count(distinct e.visitor) filter (where e.event = 'scroll50' and e.landing_slug is not null),
     'apply_clicks', count(distinct e.visitor) filter (where e.event = 'cta_click' and e.landing_slug is not null),
+    -- WhatsApp and the phone together: a position that starts with "bel-" is the phone.
     'whatsapp_clicks', count(distinct e.visitor) filter (where e.event = 'wa_click'),
+    'contact_clicks', count(distinct e.visitor) filter (where e.event in ('cta_click', 'wa_click') and e.landing_slug is not null),
+    'contact_rate', case when count(distinct e.visitor) filter (where e.event = 'view' and e.landing_slug is not null) > 0 then
+      round(100.0 * count(distinct e.visitor) filter (where e.event in ('cta_click', 'wa_click') and e.landing_slug is not null)
+        / count(distinct e.visitor) filter (where e.event = 'view' and e.landing_slug is not null), 1) end,
     'applications', count(*) filter (where e.event = 'apply'),
     'apply_click_rate', case when count(distinct e.visitor) filter (where e.event = 'view' and e.landing_slug is not null) > 0 then
       round(100.0 * count(distinct e.visitor) filter (where e.event = 'cta_click' and e.landing_slug is not null)
@@ -72,8 +77,9 @@ as $$
         when 'applications_7d' then (f.w ->> 'applications')::numeric
         when 'visitors_7d' then (f.w ->> 'visitors')::numeric
         when 'apply_click_rate_28d' then (f.m ->> 'apply_click_rate')::numeric
+        when 'contact_rate_28d' then (f.m ->> 'contact_rate')::numeric
       end as value,
-      case when g.metric = 'apply_click_rate_28d' then (f.m ->> 'visitors')::int >= coalesce(f.min_rate_visitors, 200) else true end as enough_data
+      case when g.metric in ('apply_click_rate_28d', 'contact_rate_28d') then (f.m ->> 'visitors')::int >= coalesce(f.min_rate_visitors, 200) else true end as enough_data
     from recruitment.goals g cross join f
   )
   select coalesce(jsonb_agg(jsonb_build_object(
@@ -298,9 +304,9 @@ as $$
     select 'attention', 'bezoek-gedaald', format('Bezoek daalde van %s naar %s bezoekers per week.', f.prev7 ->> 'visitors', f.last7 ->> 'visitors')
       from f where (f.prev7 ->> 'visitors')::int >= 40 and (f.last7 ->> 'visitors')::int * 2 < (f.prev7 ->> 'visitors')::int
     union all
-    select 'attention', 'doorklik-gedaald', format('Doorklik naar het formulier daalde van %s%% naar %s%%.', f.prev7 ->> 'apply_click_rate', f.last7 ->> 'apply_click_rate')
+    select 'attention', 'contact-gedaald', format('Het aandeel bezoekers dat contact zoekt (formulier, appen of bellen) daalde van %s%% naar %s%%.', f.prev7 ->> 'contact_rate', f.last7 ->> 'contact_rate')
       from f where (f.prev7 ->> 'visitors')::int >= 50 and (f.last7 ->> 'visitors')::int >= 50
-        and (f.last7 ->> 'apply_click_rate')::numeric * 2 < (f.prev7 ->> 'apply_click_rate')::numeric
+        and (f.last7 ->> 'contact_rate')::numeric * 2 < (f.prev7 ->> 'contact_rate')::numeric
     union all
     select 'info', 'geen-bezoek', 'Er staat een pagina live, maar in 7 dagen kwam er geen bezoeker. De kanalen leveren nog niets op.'
       from f where (f.last7 ->> 'visitors')::int = 0 and exists (select 1 from recruitment.landings l where l.status = 'live' and l.published_at < now() - interval '7 days')
