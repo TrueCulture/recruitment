@@ -204,7 +204,7 @@ function footer(settings) {
 <div><strong>Contact</strong><p><a href="mailto:${esc(c.email)}">${esc(c.email)}</a><br><a href="tel:${esc(c.phone)}">${esc(c.phone_display)}</a></p></div>
 <div><strong>Meer weten</strong><p><a href="/werk">Alle vacatures</a><br><a href="${esc(c.url)}">${esc(c.url.replace(/^https?:\/\//, ''))}</a><br><a href="${esc(c.privacy_url)}">Privacyverklaring van trueculture.nl</a></p></div>
 </div>
-<p class="fine">${esc(measureNotice(c))}</p>
+<p class="fine">${body(measureNotice(c))}</p>
 <p class="fine">© ${new Date().getFullYear()} ${esc(c.name)}</p>
 </div></footer>`;
 }
@@ -305,7 +305,7 @@ ${topBar(settings, `<a class="btn btn-primary btn-sm" href="${esc(apply)}" data-
 <div class="actions">${applyButton('hero', 'btn btn-primary', ' data-first-cta')}${hero.cta_note ? `<p class="note">${esc(hero.cta_note)}</p>` : ''}${whatsappButton('hero')}</div>
 <ul class="trust">${(content.trust ?? []).map((t) => `<li>${ICON.check}${esc(t)}</li>`).join('')}</ul>
 </div>
-<dl class="facts" aria-label="De vacature in het kort">${(content.facts ?? []).map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join('')}</dl>
+<dl class="facts" aria-label="De vacature in het kort">${(content.facts ?? []).map((f) => `<div><dt>${esc(f.label)}</dt><dd>${body(f.value)}</dd></div>`).join('')}</dl>
 </div></section>
 ${blocks.join('\n')}
 <section class="cta-band"><div class="wrap">

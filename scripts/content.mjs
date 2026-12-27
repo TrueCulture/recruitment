@@ -3,6 +3,8 @@
 //   node scripts/content.mjs fixture               tests/fixture.json: the site's content for local runs and tests
 //   node scripts/content.mjs hashes                the content hash of every variant, post and site setting, to compare with the database
 //   node scripts/content.mjs links [code...]       every link of a post in full, ready to copy for whoever places or sends it
+//   node scripts/content.mjs handout [code[@date]...]
+//                                                  content/klaar-om-te-plaatsen.md: the approved texts for the team, ready to copy
 //   node scripts/content.mjs sql                   db/003_seed.sql: first load of the database, everything as concept
 //   node scripts/content.mjs variant-sql B         statements that put variant B (of every role) in the database
 //   node scripts/content.mjs post-sql [code...]    statements that put posts in the database
@@ -95,6 +97,71 @@ export function postLinks(codes = []) {
     for (const [name, path] of Object.entries(links)) out.push(`  ${name}: ${siteUrl}${path}`);
   }
   return out;
+}
+
+const block = (text) => ['```text', text, '```'];
+const dutchDate = (date) => new Date(`${date}T12:00:00Z`).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const CHANNELS = { linkedin_page: 'LinkedIn-bedrijfspagina', linkedin_personal: 'LinkedIn, vanaf je eigen profiel', linkedin_job: 'LinkedIn-vacature', indeed: 'Indeed', whatsapp: 'WhatsApp' };
+
+/**
+ * The texts a colleague places or sends by hand, in one file: every text in a block that copies exactly,
+ * every link in full. Give the codes that are approved (status ready), optionally with the planned date.
+ * An instruction between square brackets never sits inside a block: what is copied can be sent as it is.
+ */
+export function handout(selection = []) {
+  const wanted = selection.map((entry) => entry.split('@'));
+  const unknown = wanted.filter(([code]) => !posts.some((p) => p.code === code));
+  if (unknown.length) throw new Error(`Onbekende post: ${unknown.map(([code]) => code).join(', ')}`);
+  const chosen = wanted.length ? wanted.map(([code, date]) => [posts.find((p) => p.code === code), date]) : posts.map((p) => [p, undefined]);
+  const full = (path) => `${siteUrl}${path}`;
+  const out = [
+    '# Klaar om te plaatsen',
+    '',
+    'De teksten hieronder zijn goedgekeurd door de criticus. Plaats of verstuur ze precies zoals ze er staan:',
+    'kopieer een blok in zijn geheel en typ een adres nooit over. Wil je iets veranderen, geef het door aan de',
+    'recruitment agent: een gewijzigde tekst gaat eerst opnieuw langs de criticus.',
+    '',
+    'Staat er iets tussen [vierkante haken], dan vul je dat zelf in. Staan er nog haken in je bericht, dan is het niet af.',
+    '',
+  ];
+  for (const [post, date] of chosen) {
+    const c = post.content;
+    out.push('---', '', `## ${post.code}`, '', `Waar: ${CHANNELS[post.channel] ?? post.channel}${date ? `   Wanneer: ${dutchDate(date)}` : ''}`, '');
+    if (post.kind === 'profile') {
+      out.push('Naam', ...block(c.name), '', 'Slogan', ...block(c.tagline), '', 'Over ons', ...block(c.about), '');
+      out.push(`Branche: ${c.industry}`, '', `Specialismen: ${c.specialties.join(', ')}`, '', `Knop "${c.button}", met dit adres`, ...block(full(c.link_path)), '');
+    } else if (post.kind === 'organic_post') {
+      out.push('Tekst van de post', ...block(c.text), '', 'Eerste reactie, direct na het plaatsen', ...block(c.first_comment.replace('[link]', full(c.link_path))), '');
+      out.push(`Beeld: content/beelden/${post.code}.png`, '', 'Alt-tekst van het beeld', ...block([c.visual.headline, c.visual.accent, c.visual.sub, c.visual.footer, c.visual.tag].map((line) => (/[.?!]$/.test(line) ? line : `${line}.`)).join(' ')), '');
+      out.push('Antwoord je onder de post op een vraag, zet er dan geen link bij: de link staat al in de eerste reactie.', '');
+    } else if (post.kind === 'message_template') {
+      const text = (value) => block(c.link_path && !c.links ? value.replace('[link]', full(c.link_path)) : value);
+      out.push('Bericht', ...text(c.text), '');
+      if (c.when_to_use) out.push(`Wanneer: ${c.when_to_use}`, '');
+      for (const [field, label] of [['text_na_reactie', 'Bericht na een reactie op een post'], ['opening_als_iemand_zelf_vroeg', 'Andere openingszin, als iemand zelf om informatie vroeg'], ['opening_zonder_functie', 'Andere openingszin, als iemand geen functie koos']]) {
+        if (c[field]) out.push(label, ...text(c[field]), '');
+        if (c[`when_to_use_${field.replace('text_', '')}`]) out.push(`Wanneer: ${c[`when_to_use_${field.replace('text_', '')}`]}`, '');
+      }
+      if (c.answers) {
+        out.push('### Vaste antwoorden', '');
+        for (const [question, answer] of Object.entries(c.answers)) {
+          // "[Zeg erbij ...]" is for the colleague: it goes under the block, not in it.
+          const notes = [...answer.matchAll(/\[([^\]]+)\]/g)].map((m) => m[1]);
+          const spoken = answer.replace(/\s*\[[^\]]+\]/g, '').trim();
+          if (question === 'Een andere vraag') out.push(`**${question}**: ${answer}`, '');
+          else out.push(`**${question}**`, ...block(spoken), ...notes.map((note) => `Zelf aanvullen: ${note}`), '');
+        }
+      }
+      if (c.links) {
+        out.push('### Links, klaar om te kopiëren', '');
+        for (const [name, path] of [['Alle vacatures', c.link_path], ...Object.entries(c.links).filter(([n]) => n !== 'Alle vacatures')]) out.push(name, ...block(full(path)), '');
+      }
+    } else {
+      out.push(...Object.entries(c).flatMap(([field, value]) => (typeof value === 'string' && value.includes('\n') ? [field, ...block(value), ''] : [`${field}: ${typeof value === 'string' ? value : JSON.stringify(value)}`, ''])));
+    }
+    if (c.posting_notes && post.kind !== 'job_listing') out.push(`Aanwijzingen: ${c.posting_notes}`, '');
+  }
+  return out.join('\n');
 }
 
 export function seedSql() {
@@ -293,6 +360,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     for (const [key, value] of Object.entries(settings)) console.log(`${`setting:${key}`.padEnd(40)} ${'-'.padEnd(36)}  ${contentHash(value)}`);
   } else if (command === 'links') {
     console.log(postLinks(args).join('\n'));
+  } else if (command === 'handout') {
+    writeFileSync(join(root, 'content/klaar-om-te-plaatsen.md'), handout(args));
+    console.log('Wrote content/klaar-om-te-plaatsen.md');
   } else if (command === 'packet') {
     const dir = join(root, args[0] ?? 'review/ronde');
     mkdirSync(dir, { recursive: true });

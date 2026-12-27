@@ -140,6 +140,18 @@ test('the apply bar keeps its text on one line on narrow phones and makes way fo
   }
 });
 
+test('a word that is kept together stays inside its sentence', { skip: !chromium }, async () => {
+  // A word such as "e-mailadres" is wrapped so it cannot break after the hyphen. That wrapper must never
+  // be laid out as a block of its own: it would put the word alone on a line, in the middle of a sentence.
+  for (const [path, viewport, agent] of [[PATH, { width: 390, height: 664 }, PHONE], [PATH, { width: 1280, height: 800 }, DESKTOP], ['/werk', { width: 390, height: 664 }, PHONE]]) {
+    const { context, page } = await open(viewport, agent, path);
+    const kept = await page.evaluate(() => [...document.querySelectorAll('.nb')].map((el) => ({ text: el.textContent, display: getComputedStyle(el).display })));
+    if (path === PATH) assert.ok(kept.some((k) => k.text === 'e-mailadres'), 'the page has a kept-together word to check');
+    assert.deepEqual(kept.filter((k) => k.display !== 'inline').map((k) => k.text), [], `${path} at ${viewport.width}px: no kept-together word is laid out as a block of its own`);
+    await context.close();
+  }
+});
+
 test('the overview lets a visitor pick a vacancy, apply right away or ask a question', { skip: !chromium }, async () => {
   await fetch(`${base}/__events`, { method: 'DELETE' });
   const { context, page, errors } = await open({ width: 390, height: 664 }, PHONE, '/werk?utm_source=linkedin&utm_medium=social&utm_content=li-post-01-start');

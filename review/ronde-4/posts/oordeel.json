@@ -1,0 +1,178 @@
+{
+  "round": 4,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:li-pagina-profiel",
+      "content_hash": "bdfc5e46f48f14d80011dffa2894ddca",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd zoals het er staat: elke bewering is terug te vinden in feiten.md en op trueculture.nl, en de drie punten uit ronde 3 (adres van de pagina, websiteveld en knop, hoe collega's delen) zijn verwerkt zonder dat er iets nieuws is misgegaan.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "posting_notes (namen van knoppen)",
+          "problem": "Niet na te lezen vanuit deze sessie: de slotzin van de tekst noemt de knop 'Website bezoeken' en de aanwijzing noemt 'Opnieuw posten'. Zo heten ze voor zover ik weet in het Nederlandse LinkedIn, maar LinkedIn was hier niet te openen. De aanwijzing vangt een andere naam van de knop goed af (\"Heet de knop in LinkedIn anders, pas dan de slotzin van de tekst aan en laat hem opnieuw beoordelen\"). Wat ronde 3 erbij vroeg, staat nergens als stap: bij de eerste post kijken of een opnieuw geplaatste post de reactie met de link houdt.",
+          "fix": "Geen tekstwijziging. Wie de pagina aanmaakt, kijkt eerst hoe de knop heet en zet de tekst er pas daarna in. Bij de eerste post: laat één collega 'Opnieuw posten' zonder eigen tekst doen, kijk of de reactie met de link eronder te zien is en schrijf de uitkomst in het weeklog."
+        },
+        {
+          "severity": "minor",
+          "where": "about (slotzin)",
+          "problem": "Kleine stijlfout op de plek waar de lezer iets moet doen: \"Solliciteren duurt 2 minuten via de knop 'Website bezoeken' bovenaan deze pagina.\" De zin haalt door elkaar hoe lang het duurt en waar het kan. Hij is wel in één keer te begrijpen.",
+          "fix": "Geen reden om de pagina nu niet aan te maken. Bij een volgende versie: \"Solliciteren kan via de knop 'Website bezoeken' bovenaan deze pagina en duurt 2 minuten. Binnen 24 uur bellen we je.\""
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-01-start",
+      "content_hash": "10818db7c66629a95fb2a57c3c4b5668",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd zoals het er staat: het beeld zegt nu wat een promotor doet en waar, de aanwijzingen voor het plaatsen staan erbij, en de opening over het belletje binnen 24 uur houden met de voorwaarde over de week van plaatsen is terecht.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text (regel 1), planning",
+          "problem": "De opening blijft \"Wel binnen 24 uur een belletje.\" en dat is terecht. De belofte staat letterlijk op trueculture.nl (\"Binnen 24 uur een belletje\"), elke vacaturepagina doet hem ook onder de knop, en ronde 3 vroeg precies deze oplossing: plaatsen in een week waarin het team elke dag belt en het bedrijf vragen of de 24 uur ook in het weekend geldt. Wat overblijft is uitvoering: een post gaat dagen rond, dus wie hem op vrijdag ziet en solliciteert, verwacht op zaterdag een belletje. Het antwoord van het bedrijf is er nog niet.",
+          "fix": "Geen tekstwijziging. Zet planned_for op dinsdag 5, woensdag 6 of donderdag 7 januari 2027 en niet eerder. Zegt het bedrijf vóór die dag dat het in het weekend niet belt, plaats deze post dan niet en maak de versie die ronde 3 noemde (\"Geen cv. Geen ervaring. Wel een training vanaf je eerste dag.\"), met eigen rondes. Dat antwoord gaat dan ook over de regel onder de knop op de vacaturepagina's."
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes (alle vier de posts)",
+          "problem": "Twee dingen ontbreken voor wie plaatst en antwoordt. (1) \"Vragen onder de post beantwoord je met de vaste antwoorden uit wa-antwoord-eerste-vraag\" zegt niet dat de links van dat onderdeel er niet bij horen. Die links hebben utm_source=whatsapp: plakt een collega er een onder een LinkedIn-post, dan telt een bezoeker van LinkedIn als WhatsApp. (2) Er staat niet waar het volledige adres voor \"[link]\" in de eerste reactie vandaan komt; bij het WhatsApp-onderdeel staat dat wel. De opdracht bestaat en werkt: node scripts/content.mjs links li-post-01-start geeft het adres volledig, en lokaal opent het met de code van de post in de sollicitatielink.",
+          "fix": "Geen reden om te wachten. Zeg het erbij als je de teksten aan het team geeft, en zet de opdracht links in het rijtje opdrachten van CLAUDE.md, zodat een volgende run hem kent. Bij een volgende versie in de aanwijzing: \"Het adres voor de eerste reactie krijg je volledig, klaar om te kopiëren: typ het niet over. Zet in een antwoord onder de post geen link: de link staat al in de eerste reactie.\""
+        },
+        {
+          "severity": "minor",
+          "where": "text, visual (functienaam, alle vier)",
+          "problem": "De posts schrijven \"promotors\" zonder dat erbij staat dat de functie voor iedereen is. Op de vacaturepagina's is dat na ronde 2 opgelost met \"(m/v/x)\" bij de functie. De wet vraagt bij een functienaam de mannelijke en de vrouwelijke vorm, of de uitdrukkelijke vermelding dat iedereen in aanmerking komt (Wet gelijke behandeling van mannen en vrouwen, artikel 3; uit mijn hoofd, de wettekst kon ik hier niet nalezen). Of \"promotor\" als neutrale functienaam geldt, is niet zeker. De posts zijn in de je-vorm, tonen geen personen en leiden naar pagina's waar het wel staat; daarom weeg ik dit licht.",
+          "fix": "Geen reden om te wachten. Bij een volgende versie één keer per post, in de zin met de regio: \"Wij zoeken promotors (m/v/x) in Groningen, Friesland en Drenthe.\""
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-02-werkdag",
+      "content_hash": "ac26be59a8587188fe6bbfbe91095dad",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd zoals het er staat: het beeld noemt nu het werk en de regio, de zin over verdienen heeft de uitleg die de andere posts ook hebben, en de drie stappen van de werkdag staan zo op de website.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text (alinea over verdienen)",
+          "problem": "Door de aanvulling staan twee losse boodschappen, elk met een dubbele punt, in één alinea: \"Je verdient per resultaat: wat je op een dag verdient, hangt af van je resultaat. Ervaring heb je niet nodig: je krijgt een training en onderweg tips van ervaren collega's.\" Op een telefoon is dat één blok van vier regels waarin de zin over ervaring wegvalt.",
+          "fix": "Geen reden om te wachten. Bij een volgende versie een witregel tussen de twee zinnen."
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-03-nee",
+      "content_hash": "101ca788ea650e266e5bcd928b0b7fda",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd zoals het er staat: de eerlijkste post van de vier; het beeld zegt nu ook dat er promotors worden gezocht en waar, en het slot noemt de 2 minuten; alleen het beeld kan nog iets beter.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "visual.sub",
+          "problem": "Het beeld zegt nu dat er promotors worden gezocht en waar, maar niet wat een promotor doet: \"Dat hoort erbij. Je staat er niet alleen voor. Promotors gezocht in Groningen, Friesland en Drenthe\". De vraag in de kop laat wel zien waar het werk om draait en de eerste regel van de post zegt \"werk als promotor\"; daarom weegt dit hier lichter dan bij post 4. De derde regel op het beeld bestaat uit twee losse woorden (\"en Drenthe\").",
+          "fix": "Geen reden om deze versie tegen te houden. Bij een volgende versie: \"Dat hoort erbij. Je staat er niet alleen voor. Promotors gezocht: aan de deur, op straat en op events in Groningen, Friesland en Drenthe\". Blijft drie regels, de kop blijft 200 px en de laatste regel is gevuld (getest met scripts/visuals.mjs in een kopie)."
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-04-bijbaan",
+      "content_hash": "d100399310ae98595a911c2870cf8640",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd zoals het er staat: \"Ervaring heb je niet nodig\" staat in het rijtje en het bedrag staat er alleen als mogelijkheid, met de keerzijde en het eerste gesprek erbij; het beeld zegt nog niet wat een promotor doet, terwijl daar ruimte voor is.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "visual.sub",
+          "problem": "Het beeld is ongewijzigd: \"Promotor in Groningen, Friesland en Drenthe\". Ronde 3 had hier geen bevinding over, dus de agent hoefde niets te doen. Maar wat ronde 3 bij post 1 opmerkte, geldt hier net zo: op een telefoon staan alleen de eerste regel en het beeld in beeld, en geen van beide zegt wat een promotor doet (\"Een bijbaan naast je studie of je andere baan? Als promotor kan dat.\"). De uitleg staat pas in de derde alinea, achter \"meer weergeven\", en dit is de post met het bedrag.",
+          "fix": "Geen reden om deze versie tegen te houden: de tekst zelf zegt wat het werk is en dat niet iedereen ja zegt. Bij een volgende versie: \"Promotor: aan de deur, op straat of op events in Groningen, Friesland en Drenthe\". Past op twee regels en de kop blijft 172 px (getest met scripts/visuals.mjs in een kopie)."
+        }
+      ]
+    },
+    {
+      "item": "post:li-bericht-uitnodiging",
+      "content_hash": "a7eb7429f74fc1ac570785fea011d53b",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd zoals het er staat: 193 tekens, met een voornaam tot en met 15 letters binnen de 200 en voor langere namen staat de kortere formulering erbij (nagerekend); de drie punten uit ronde 3 zijn verwerkt en de controle telt nu met de regio ingevuld.",
+      "findings": []
+    },
+    {
+      "item": "post:li-bericht-vacature",
+      "content_hash": "c86ae0fb31abc639e694aa7a737840f7",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd zoals het er staat: kort, eerlijk over nee horen en verdienen per resultaat, één stap en geen druk; de nieuwe zin over bellen binnen 24 uur klopt maar kan duidelijker, en de korte doorverwijzing uitstellen is terecht.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text (slot)",
+          "problem": "Nieuw sinds ronde 3, op voorstel van die ronde: \"Solliciteren duurt 2 minuten en een cv is niet nodig. Binnen 24 uur bellen we je.\" In een persoonlijk bericht staat de tweede zin los van het solliciteren. Wie snel leest, kan hem opvatten als de aankondiging dat hij gebeld wordt terwijl hij niet heeft gesolliciteerd (voor zover ik weet ziet een connectie op LinkedIn het telefoonnummer dat iemand op zijn profiel zet). De meeste lezers begrijpen het uit de zin ervoor, dus dit houdt versturen niet tegen.",
+          "fix": "Bij een volgende versie: \"Solliciteren duurt 2 minuten en een cv is niet nodig. Daarna bellen we je binnen 24 uur. Heb je eerst een vraag? Stel hem gerust hier.\""
+        },
+        {
+          "severity": "minor",
+          "where": "text ([link]), open uit ronde 3",
+          "problem": "In het bericht staat een adres van 111 tekens met de codes erin. De agent heeft de korte doorverwijzing als idee in de backlog gezet, omdat die een nieuw stukje site met eigen tests vraagt. Dat is terecht: ronde 3 noemde het zelf geen reden om niet te versturen, en het adres werkt (lokaal getest: de pagina opent en de sollicitatielink draagt de code van dit bericht).",
+          "fix": "Geen tekstwijziging. Laat het idee in de backlog staan en geef de collega het adres volledig mee, klaar om te kopiëren (node scripts/content.mjs links li-bericht-vacature). Een eigen adres van het bedrijf voor de vacaturesite blijft de betere oplossing."
+        }
+      ]
+    },
+    {
+      "item": "post:wa-antwoord-eerste-vraag",
+      "content_hash": "88fd1b0c8c45bf2a13ef6f6cbba200fe",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd zoals het er staat: de aanwijzingen tussen haken staan nu aan het eind van elk antwoord, de regels over haken, het nummer en LinkedIn staan erbij, en de opdracht links geeft tien volledige adressen die lokaal allemaal openen met de code erin.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "posting_notes (Noteer vragen)",
+          "problem": "\"Noteer vragen die niet in de lijst staan, zonder naam of nummer: daarmee worden de vacaturepagina's beter.\" De agent schrijft \"noteer\" omdat er nog geen vast kanaal van het team naar de agent is. Dat is eerlijk en houdt niets tegen, maar zonder plek en moment verdwijnen de notities. Dit zijn juist de vragen waar de pagina's en het bedrijf iets mee moeten (leeftijd, tijden, vervoer, vast deel).",
+          "fix": "Geen reden om te wachten. Vraag er in elk weekrapport om. Bij een volgende versie: \"Noteer vragen die niet in de lijst staan, zonder naam of nummer, en geef ze eens per week door in het gesprek met de agent.\" Vervang dat door e-mail zodra de Gmail-koppeling er is."
+        },
+        {
+          "severity": "minor",
+          "where": "answers (Een andere vraag)",
+          "problem": "De regel \"Staan er nog vierkante haken in je bericht, dan is het niet af\" werkt alleen als elke aanwijzing tussen haken staat. \"Een andere vraag\" is ook een aanwijzing, maar staat zonder haken tussen de antwoorden: \"Beantwoord hem zelf, kort en eerlijk. Weet je het antwoord niet zeker, zeg dat dan en stel voor om te bellen.\" Niemand stuurt die zin naar een kandidaat, maar het vangnet is zo niet helemaal dicht.",
+          "fix": "Geen reden om te wachten. Bij een volgende versie die zin ook tussen haken. En als je de antwoorden aan het team geeft: zet elke aanwijzing op een eigen regel onder het antwoord, zodat wat een collega kopieert geen haken bevat."
+        },
+        {
+          "severity": "minor",
+          "where": "links (uitdelen aan het team)",
+          "problem": "De opdracht werkt: node scripts/content.mjs links wa-antwoord-eerste-vraag geeft tien adressen die met https:// beginnen. Lokaal openen ze alle tien (opgevraagd als telefoon), met de code van dit onderdeel in elke sollicitatielink; een verkeerd getypt adres geeft een foutpagina, dus de waarschuwing is terecht. Wat ik niet kon nagaan: of de pagina's voor Friesland en Drenthe op de echte site live staan (die site was vanuit deze sessie niet te bereiken). De opdracht links staat nog niet in het rijtje opdrachten van CLAUDE.md, het geheugen van de agent. Het adres in het bericht blijft lang (tot 154 tekens); de korte doorverwijzing uitstellen is terecht.",
+          "fix": "Geen tekstwijziging. Controleer vóór het uitdelen met de zelfcontrole van de site (/werk/gezondheid?diep=1) dat alle negen pagina's live staan, open één link per provincie op een telefoon en zet de opdracht links in CLAUDE.md."
+        }
+      ]
+    },
+    {
+      "item": "post:wa-geen-gehoor",
+      "content_hash": "1fd13f9ba24baabab12ca42a4f7155dd",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd zoals het er staat: kort, persoonlijk, één vraag en geen druk; er staat nu ook wat je doet als er geen reactie komt (de volgende werkdag nog één keer bellen, daarna niet meer), en dat spreekt de rest van het onderdeel niet tegen.",
+      "findings": []
+    }
+  ],
+  "overall": "Alle negen onderdelen zijn goedgekeurd zoals ze er nu staan: elke bevinding uit ronde 3 is verwerkt of met een goede reden uitgesteld, bij het verwerken is niets misgegaan in feiten of eerlijkheid, en geen van mijn kleine bevindingen is een reden om een tekst nog te wijzigen (wie dat toch doet, heeft voor dat onderdeel een nieuwe ronde nodig). Nagegaan in een kopie: de hashes zijn gelijk aan het pakket, npm test slaagt (37 van 37), de vier beelden in het pakket zijn byte voor byte gelijk aan wat scripts/visuals.mjs van het veld visual maakt en zijn op telefoonbreedte leesbaar, en alle zestien links van deze onderdelen openen lokaal met de code in de sollicitatielink; LinkedIn, WhatsApp, de wettekst en de echte vacaturesite waren vanuit deze sessie niet te openen, dus wat ik over hun regels zeg, komt uit eigen kennis en moet bij het aanmaken en plaatsen worden nagekeken. Het grootste risico zit in de uitvoering: bellen binnen 24 uur in het weekend, antwoorden over vast deel, product en verzamelplaats die het team straks zelf geeft zonder dat ze in feiten.md staan, en regels voor loontransparantie die mogelijk per 1 januari 2027 gelden; de grootste kans is plaatsen in de eerste volle week van januari met collega's die elke post opnieuw posten, en de vragen van kandidaten elke week laten terugkomen.",
+  "questions_for_company": [
+    "Dringend, vóór de eerste post (5 tot en met 7 januari 2027): halen jullie \"binnen 24 uur gebeld\" ook in het weekend en op feestdagen? De eerste LinkedIn-post opent met die belofte en elke vacaturepagina doet hem onder de knop.",
+    "Nog open: is er naast de beloning per resultaat een vast deel, wat telt als een resultaat en wat verdien je op een dag zonder resultaat? Het team zegt dit straks zelf in WhatsApp en onder LinkedIn-posts; wat het daar antwoordt, hoort in feiten.md.",
+    "Nog open: voor welk soort product of dienst werf je, en mag het team dat in WhatsApp en onder LinkedIn-posts noemen?",
+    "Nog open: waar verzamelen de teams in Groningen, Friesland en Drenthe, en staat elke functie in elke provincie open?",
+    "Nog open: vanaf welke leeftijd mag je beginnen, welke werktijden gelden, heb je eigen vervoer nodig, in welke vorm werk je en wordt de training betaald? Dit zijn de vragen die via WhatsApp binnenkomen en waar geen vast antwoord op is.",
+    "Nog open, en nu dringend: laat nagaan of de Nederlandse regels voor loontransparantie per 1 januari 2027 gelden. Voor zover ik weet moet een sollicitant in loondienst dan vóór het sollicitatiegesprek weten wat het aanvangsloon of de bandbreedte is. Is \"in het eerste gesprek rekenen we samen uit wat realistisch is\" daarmee op tijd? De stand van die wet kon ik niet nalezen.",
+    "Wie maakt de LinkedIn-pagina aan, wie plaatst de posts en zet direct de eerste reactie eronder, wie beantwoordt vragen onder de posts, en vanaf welk profiel (gratis of Premium) gaan de uitnodigingen?",
+    "Nieuw: hoe geeft het team vragen van kandidaten die niet in de lijst staan door? Nu kan dat alleen in het gesprek met de agent; met de Gmail-koppeling (verzoek staat open) kan het per e-mail.",
+    "Nog open: mag op het sollicitatieformulier komen te staan dat jullie bellen of appen? WhatsApp vraagt voor zover ik weet dat iemand vooraf akkoord is met berichten van een bedrijf; nu geeft een sollicitant zijn nummer alleen om gebeld te worden.",
+    "Nog open: kan de vacaturesite een adres onder trueculture.nl krijgen, bijvoorbeeld werk.trueculture.nl? Dan worden de adressen in berichten korter en vertrouwder.",
+    "Nog open: wat verdient een beginner gemiddeld op een dag in de eerste weken, en mogen we schrijven dat je vaker nee hoort dan ja?",
+    "Nog open: is er een echte teamfoto (met toestemming van wie erop staat)? Een foto van mensen houdt in een tijdlijn meer mensen vast dan tekst op zwart."
+  ]
+}

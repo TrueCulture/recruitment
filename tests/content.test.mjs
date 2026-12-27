@@ -5,6 +5,8 @@ import { pathOf, roles, settings, variantContent, variantKeys, variants } from '
 import { DEFAULTS } from '../site/lib/render.js';
 import { checkPost, checkVariant } from '../scripts/check-content.mjs';
 import { contentHash, pgJsonbText } from '../scripts/pgjson.mjs';
+import { handout } from '../scripts/content.mjs';
+import { posts } from '../content/posts.mjs';
 
 test('every vacancy text passes the content rules', () => {
   for (const role of roles) for (const key of variantKeys) assert.deepEqual(checkVariant(variantContent(role, key)), [], `${role.slug} ${key}`);
@@ -74,4 +76,17 @@ test('the local content hash equals the one the database computes', () => {
 test('the texts the site falls back on when a setting is missing are the current ones', () => {
   // If the database ever misses a setting, the site must not show an older text (such as towns that are not confirmed).
   assert.deepEqual(DEFAULTS, { company: settings['site.company'], apply: settings['site.apply'], index: settings['site.index'] });
+});
+
+test('what the team copies from the handout can be sent as it is', () => {
+  const text = handout(posts.filter((p) => p.kind !== 'job_listing').map((p) => p.code));
+  const blocks = [...text.matchAll(/```text\n([\s\S]*?)\n```/g)].map((m) => m[1]);
+  assert.ok(blocks.length > 30, 'every text and link sits in a block of its own');
+  // An address is never typed by hand: every link in a block is complete.
+  for (const b of blocks.filter((b) => b.includes('/werk'))) assert.match(b, /https:\/\/[a-z.-]+\/werk/, `a link without the address of the site: ${b.slice(0, 80)}`);
+  // An instruction for the colleague ("[Zeg erbij ...]") stays outside the answer that is copied.
+  const answers = text.slice(text.indexOf('### Vaste antwoorden'), text.indexOf('### Links, klaar om te kopiëren'));
+  for (const [, b] of answers.matchAll(/```text\n([\s\S]*?)\n```/g)) assert.doesNotMatch(b, /[\[\]]/, `an answer with square brackets in it: ${b.slice(0, 80)}`);
+  assert.match(answers, /Zelf aanvullen: Zeg erbij of er een vast deel is\./);
+  assert.throws(() => handout(['bestaat-niet']), /Onbekende post/);
 });

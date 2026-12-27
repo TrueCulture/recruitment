@@ -83,7 +83,7 @@ section{padding:3.5rem 0}
 .steps li{position:relative;padding:1.25rem 1.25rem 1.25rem 4.5rem;border:1px solid var(--line);border-radius:1.5rem;background:var(--ink3);counter-increment:step}
 .steps li::before{content:counter(step,decimal-leading-zero);position:absolute;left:1.25rem;top:1.15rem;font:900 2rem/1 Archivo,"Arial Narrow",sans-serif;font-stretch:62%;color:var(--accent)}
 .steps strong{display:block;font-size:1.0625rem}
-.steps span{display:block;margin-top:.25rem;color:var(--muted)}
+.steps li>span{display:block;margin-top:.25rem;color:var(--muted)}
 .faq{margin-top:2rem;border-top:1px solid #d9d9d4}
 .faq details{border-bottom:1px solid #d9d9d4}
 .faq summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 0;font-weight:700;font-size:1.0625rem;cursor:pointer;list-style:none}
@@ -140,10 +140,17 @@ footer strong{color:var(--paper)}
   .actions .btn{padding-left:1rem;padding-right:1rem}
   .actions .note{font-size:.8125rem}
   .sticky .btn-primary{font-size:.9375rem;padding-left:.75rem;padding-right:.75rem}
+  .undecided .btn{font-size:.9375rem;padding-left:.75rem;padding-right:.75rem}
+  .undecided .btn-primary svg{display:none}
 }
-/* Narrow phones: the apply bar keeps its text on one line. */
+/* Narrow phones: the apply bar and the buttons under "Twijfel je nog?" keep their text on one line. */
 @media (max-width:23.5rem){
   .sticky .btn-primary svg{display:none}
+  .undecided .btn-ghost svg{display:none}
+}
+/* Narrower than any phone (a zoomed-in page): the apply bar wraps again, so the WhatsApp button stays on screen. */
+@media (max-width:17.5rem){
+  .sticky .btn-primary{white-space:normal}
 }
 /* Phones: the overview shows the first regions without scrolling. */
 @media (max-width:47.99rem){
@@ -151,6 +158,12 @@ footer strong{color:var(--paper)}
   .role{padding:1.25rem}
   .role p{margin-top:.5rem}
   .cities{margin-top:1rem}
+  .undecided{padding:1.25rem}
+}
+/* A tablet held upright: three narrow cards, and "deur-aan-deur" still fits on one line. */
+@media (min-width:48rem) and (max-width:61.99rem){
+  .role{padding:1.25rem}
+  .role h2{font-size:1.75rem!important}
 }
 @media (min-width:48rem){
   :root{--pad:2rem}

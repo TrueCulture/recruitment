@@ -22,7 +22,6 @@ nooit sterker gemaakt.
   - Eerlijk: "We zijn eerlijk tegen de mensen die we spreken en tegen elkaar. Geen mooie praatjes, wel
     duidelijke afspraken."
   - Samen: "Je staat er nooit alleen voor. We gaan samen op pad, helpen elkaar en vieren samen de successen."
-    In de vraag over ervaring staat ook: "Je krijgt een training en je team helpt je op weg."
   - Groei: "Iedereen begint ergens. Met training en coaching word je elke week beter, en wie wil, kan
     doorgroeien."
   - Plezier: "Hard werken mag leuk zijn. Een goede sfeer in het team is de basis van alles wat we doen."
@@ -67,7 +66,8 @@ bevestigd waar de teams op pad gaan (vraag in de backlog).
   gesprek rekenen we samen uit wat realistisch is voor jou."
 - Training: "Een training vanaf je eerste dag". "Je krijgt een training over gesprekken voeren en over het
   project waar je aan werkt." "Je begint met een training en krijgt onderweg tips van ervaren collega's.
-  Zo word je elke week beter in gesprekken voeren."
+  Zo word je elke week beter in gesprekken voeren." In het antwoord op de vraag over ervaring: "Je krijgt
+  een training en je team helpt je op weg."
 - Team: "Je werkt nooit alleen. Je gaat met je team op pad, je krijgt coaching en samen vieren jullie de
   successen." "Een hecht team om je heen". Of je aan de deur of op straat met z'n tweeën staat of alleen
   het gesprek voert, staat er niet.

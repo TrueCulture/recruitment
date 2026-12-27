@@ -86,7 +86,9 @@ verbetering is een nieuwe variant of post, met eigen criticus-rondes.
 
 ```bash
 npm test                                         # inhoudsregels + alle tests (ook in een echte browser)
-node scripts/content.mjs hashes                  # hash per tekst, om te vergelijken met de database
+node scripts/content.mjs hashes                  # hash per tekst en per site-instelling, om te vergelijken met de database
+node scripts/content.mjs links <code>...         # elke link van een post volledig, met het adres van de site ervoor
+node scripts/content.mjs handout <code[@datum]>...  # content/klaar-om-te-plaatsen.md: de goedgekeurde teksten voor het team
 node scripts/content.mjs variant-sql C           # SQL die variant C als concept in de database zet
 node scripts/content.mjs post-sql <code>...      # SQL die posts als concept in de database zet
 node scripts/content.mjs packet review/<map>/ronde-1 C <code>...   # pakket voor de criticus (zonder namen: alles)
@@ -156,12 +158,16 @@ Doel: elke week iets aantoonbaar beter maken. Werk in deze volgorde.
    functie of plaats. LinkedIn: dinsdag tot en met donderdag, link in de eerste reactie, hooguit drie hashtags.
 7. **Controleer je werk.** `npm test`, de zelfcontrole van de site, en vergelijk
    `node scripts/content.mjs hashes` met
-   `select 'variant:' || role_slug || ':' || key as item, content_hash, status from recruitment.variants union all select 'post:' || code, content_hash, status from recruitment.posts order by 1;`
+   `select 'variant:' || role_slug || ':' || key as item, content_hash, status from recruitment.variants union all select 'post:' || code, content_hash, status from recruitment.posts union all select 'setting:' || key, md5(value::text), '-' from recruitment.settings where key in ('site.company', 'site.apply', 'site.index') order by 1;`
+   De teksten van `/werk` en de voettekst staan in `recruitment.settings` en hebben geen criticus-poort:
+   leg een wijziging daarin altijd aan de criticus voor, en zet hem pas daarna in de database.
 8. **Vastleggen**, werkkopie naar GitHub (zie onder) en het weekrapport als slotbericht:
    - de cijfers van de week naast de week ervoor en de doelen;
    - wat je hebt geleerd (met de aantallen erbij);
    - wat je hebt verbeterd en waarom, met links naar nieuwe pagina's;
-   - nieuwe vacatures en posts: de volledige tekst, zodat het team ze kent;
+   - nieuwe vacatures en posts: de volledige tekst, zodat het team ze kent (maak ook
+     `content/klaar-om-te-plaatsen.md` opnieuw met `handout` voor alles wat `ready` is: daaruit kopieert
+     het team de teksten en de volledige links);
    - het plan voor volgende week;
    - open verzoeken om toegang, elk in één regel.
 
@@ -212,6 +218,11 @@ hypothese zegt.
    rondes ontbreken. Start daarna het experiment.
 6. Bekijk het resultaat op de site: de zelfcontrole moet de nieuwe letter bij elke pagina tonen.
 
+Een uitdager verschilt alleen waar zijn hypothese dat zegt. Kleine verbeteringen aan de controle die daar
+los van staan (de ideeën van het soort `page` in de backlog) neem je er dus niet ongemerkt in mee: maak er
+tussen twee tests een nieuwe controle van (nieuwe letter, eigen criticus-rondes, daarna
+`control: true`), of noem ze uitdrukkelijk in de hypothese van de uitdager.
+
 De pagina's zijn per functie en provincie (Groningen, Friesland, Drenthe): dat is het werkgebied dat het
 bedrijf publiceert. Leeuwarden en Assen staan op trueculture.nl alleen als voorlopige invulling in de
 vacaturegegevens en zijn niet bevestigd. Een pagina voor een plaats maak je pas als het bedrijf heeft
@@ -232,6 +243,9 @@ zet je het adres van de site ervoor.
 2. Criticus, minstens drie rondes. Dan `update recruitment.posts set status = 'ready', planned_for = '<datum>' where code = '<code>';`
 3. Plaatsen (als je toegang hebt): plaats de tekst precies zoals goedgekeurd, en dan
    `update recruitment.posts set status = 'published', published_url = '<link>' where code = '<code>';`
+   Plaatst of verstuurt het team zelf, geef het dan `content/klaar-om-te-plaatsen.md` (opdracht `handout`):
+   daarin staat elke tekst in een blok dat letterlijk te kopiëren is, met de volledige link. Een
+   berichtsjabloon blijft `ready`: het team gebruikt het telkens opnieuw.
 4. Een vacature op Indeed staat er 30 dagen. Zet hem daarna op `retired` en plaats een nieuwe versie.
 
 ## Criticus
@@ -262,6 +276,15 @@ Niets gaat de deur uit zonder minstens drie rondes. Elke ronde:
    keurt goed bij geen blokkerende of grote bevindingen en een cijfer van 8 of hoger.
 
 De map `review/` gaat mee naar GitHub (zonder de schermafbeeldingen), zodat elke beslissing na te lezen is.
+
+**Ook de site zelf gaat langs de criticus.** De poort in de database bewaakt alleen teksten. Een wijziging in
+`site/` (opmaak, knoppen, meting) rolt uit zodra je naar de hoofdtak pusht, dus: commit lokaal, laat een
+criticus de schermafbeeldingen en de wijziging beoordelen, en push pas daarna. Alleen een herstel dat de
+criticus letterlijk heeft voorgeschreven en zelf heeft uitgeprobeerd, mag zonder nieuwe ronde de deur uit,
+met een test die de fout vangt. (Eerste week: een opmaakwijziging die vóór de beoordeling was gepusht, zette
+op elke pagina één woord los op een regel; geen test zag het, de criticus wel.) Verandert een wijziging hoe
+knoppen zich gedragen of wat er gemeten wordt, noteer dan het tijdstip in het logboek en vergelijk het
+gebruik per knop niet over dat tijdstip heen.
 
 De sitetests gebruiken een vast voorbeeld (`tests/fixtures/site.json`): dat werk je niet bij als je teksten
 wijzigt. `tests/fixture.json` zijn de huidige teksten en wordt door `npm test` zelf opnieuw gemaakt.

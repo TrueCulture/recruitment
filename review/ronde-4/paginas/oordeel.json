@@ -1,0 +1,251 @@
+{
+  "round": 4,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "variant:deur-aan-deur:A",
+      "content_hash": "d29e88437679f1ddc6f604f6f26eb8ac",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd, maar herstel direct de fout van een sitewijziging na ronde 3: \"e-mailadres\" staat in stap 1 van \"Zo ga je aan de slag\" los op een eigen regel (CSS, buiten de hash); de tekst zelf is ongewijzigd, elke bewering staat in feiten.md en het eerste scherm klopt op elke gemeten telefoon.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "stap 1 van \"Zo ga je aan de slag\" (site/assets/styles.css:86 met site/lib/render.js:30 en :272; wijziging 5 na ronde 3)",
+          "problem": "Nieuw sinds ronde 3 en niet in orde. In stap 1 staat \"e-mailadres\" nu als los blok op een eigen regel, met extra ruimte erboven: \"Laat je naam, telefoonnummer, / e-mailadres / en woonplaats achter en geef aan hoeveel dagen per week je beschikbaar bent.\" Gemeten in een echte browser op 144 van de 144 combinaties (negen pagina's, A en B, acht schermmaten van 320 tot 1280 px breed); op een computer staat het woord alleen op een regel met ruim 300 px lege ruimte ernaast. Oorzaak: wijziging 5 zet woorden als \"e-mailadres\" in <span class=\"nb\"> (render.js:30) en doet dat ook binnen de tekst van een stap (render.js:272), terwijl styles.css:86 elke span binnen een stap als blok opmaakt: \".steps span{display:block;margin-top:.25rem;color:var(--muted)}\". De wijziging loste één plek op (het antwoord op \"Heb ik een cv nodig?\" breekt niet meer als \"e- / mailadres\") en maakte een andere plek slechter dan hij was. De fout is te zien op de eigen schermafbeeldingen van deze ronde (deur-aan-deur-A-telefoon-hele-pagina.png en deur-aan-deur-A-desktop-hele-pagina.png) en geen van de 37 tests ziet hem. Volgens de repository staat hij live: commit 0f42c2c staat op de tak waar de site van uitrolt (de live site zelf heb ik niet opgehaald). Ernst: minor, want de zin blijft leesbaar en er gaat geen informatie verloren. Maar dit is geen punt voor de backlog: het is een fout die na de laatste goedkeuring live is gekomen.",
+          "fix": "Herstel dit nu. Vervang in site/assets/styles.css:86 \".steps span{display:block;margin-top:.25rem;color:var(--muted)}\" door \".steps li>span{display:block;margin-top:.25rem;color:var(--muted)}\". Geprobeerd in een kopie: \"e-mailadres\" staat dan op 144 van de 144 combinaties gewoon in de zin (\"Laat je naam, telefoonnummer, / e-mailadres en woonplaats / achter en geef aan ...\"), het eerste scherm verandert op geen van 180 metingen en alle tests slagen. Zet deze test erbij in tests/browser.test.mjs; hij faalt op de huidige code met 'e-mailadres' en slaagt na het herstel: test('a word that is kept together stays inside its sentence', { skip: !chromium }, async () => { const { context, page } = await open({ width: 390, height: 664 }, PHONE); const loose = await page.evaluate(() => [...document.querySelectorAll('.nb')].filter((el) => getComputedStyle(el).display !== 'inline').map((el) => el.textContent)); assert.deepEqual(loose, [], 'no kept-together word is laid out as a block of its own'); await context.close(); }); Maak daarna nieuwe schermafbeeldingen en kijk stap 1 zelf na op telefoon en computer. De wijziging zit in site/ en raakt geen hash."
+        },
+        {
+          "severity": "minor",
+          "where": "/werk: nieuwe intro akkoord, nog niet in de database (wijziging 4 en 9)",
+          "problem": "Akkoord, maar nog niet in de database: live staat de oude intro. De nieuwe luidt: \"Je gaat met je team op pad, voert gesprekken aan de deur, op straat of op evenementen en helpt mensen om klant te worden. Geen ervaring nodig: je krijgt een training. Je verdient per resultaat.\" Elk deel staat in feiten.md en het is een zuivere inkorting van de oude tekst (alleen \"bij een van onze opdrachtgevers\" is weg; de kaarten eronder noemen de opdrachtgevers wel). Nagemeten op acht telefoonmaten: op 430x739 en 412x715 staan alle drie de regioknoppen van de eerste kaart op het eerste scherm, op 393x659 en 390x664 de knoppen Groningen en Friesland volledig; met de oude intro zijn ze daar maar voor een deel in beeld. Op 375x548 en kleiner staat er geen regioknop op het eerste scherm; daar is de link \"Weet je het nog niet? Solliciteer direct\" de stap in beeld (50 px hoog, goed te raken), en na een tik daarop staat de sollicitatieknop op elke maat in beeld. Daarnaast: node scripts/content.mjs hashes laat nu ook de hash van site.company, site.apply en site.index zien (goed), maar het draaiboek zegt nergens hoe je die met de database vergelijkt: de controle in stap 7 van de wekelijkse run haalt alleen varianten en posts op. Een volgende run begint met een lege sessie en vergelijkt de instellingen dus niet.",
+          "fix": "Zet de intro nu in de database: voer de regel voor site.index uit db/003_seed.sql uit (regel 6: insert ... on conflict (key) do update). Controleer daarna met: select key, md5(value::text) from recruitment.settings where key in ('site.company','site.apply','site.index'); De uitkomst moet gelijk zijn aan de drie hashes uit node scripts/content.mjs hashes: site.company 5057236706fd1b858f32e55c55a037ae, site.apply c317ceb1f3bfa8a1baf57aa5013597f0, site.index f082b83530fc4887d31f939896838a4d. Zet die select bij stap 7 in CLAUDE.md, met de zin: \"De teksten van /werk en de voettekst staan in recruitment.settings en hebben geen criticus-poort: leg een wijziging daarin altijd aan de criticus voor.\""
+        },
+        {
+          "severity": "minor",
+          "where": "voettekst over de meting, op elke pagina (site/lib/render.js:207; wijziging 5, onvolledig)",
+          "problem": "Wijziging 5 slaat de voettekst over: die breekt op elke pagina nog als \"geen naam, e- / mailadres of IP-adres\" op telefoons van 344, 360, 375 en 430 px breed (76 van de 76 gemeten combinaties op die breedtes, ook op /werk) en als \"IP- / adres\" op 1280 px. De regel die een woord met een kort deel voor het streepje bij elkaar houdt, werkt alleen in lopende tekst, lijstjes, stappen en antwoorden. Hetzelfde geldt voor het blok met kernpunten op de pagina's voor events en in-store (\"in- / store\"); dat staat bij die twee onderdelen.",
+          "fix": "Haal de voettekst ook door body(): site/lib/render.js:207 wordt <p class=\"fine\">${body(measureNotice(c))}</p>. Geprobeerd in een kopie op 228 combinaties van pagina en breedte (320 tot 1280 px): \"e- / mailadres\" en \"IP- / adres\" komen nergens meer voor en de zelfcontrole (/werk/gezondheid?diep=1) blijft goed met negen pagina's."
+        },
+        {
+          "severity": "minor",
+          "where": "plakbalk op schermen smaller dan 281 px (site/assets/styles.css:127; wijziging 1)",
+          "problem": "De bevinding uit ronde 3 is opgelost: \"Solliciteer in 2 minuten\" staat in de plakbalk van 281 tot 767 px breed op één regel, de balk is 81 px hoog en de WhatsApp-knop staat volledig in beeld (3600 metingen: negen pagina's, A en B, elke breedte van 281 tot 480 px; daarboven 29 breedtes tot 767 px). Eén nieuw gevolg van \"white-space:nowrap\": onder 281 px duwt de knoptekst de WhatsApp-knop van het scherm: 0,6 px op 280 px breed, 10,6 px op 270 en 20,6 px op 260 (dan is 35 van de 56 px zichtbaar). Zo smal is geen gewone telefoon (de smalste vouwtelefoon is 280 px breed, en daar gaat het om 0,6 px), maar wie de pagina op 150% zet op een telefoon van 390 px breed, komt op 260 px uit. De sollicitatieknop zelf blijft heel.",
+          "fix": "Laat de knoptekst op die breedte weer afbreken: @media (max-width:17.5rem){.sticky .btn-primary{white-space:normal}}. Geprobeerd: van 240 tot 280 px staat de WhatsApp-knop dan volledig in beeld (balk 94 px hoog, knoptekst op twee regels) en vanaf 281 px verandert er niets."
+        },
+        {
+          "severity": "minor",
+          "where": "overzichtspagina /werk: blok \"Twijfel je nog over de functie?\" op smalle telefoons (site/assets/styles.css:107-109)",
+          "problem": "Niet nieuw en niet door deze ronde veroorzaakt, wel zichtbaar op de pagina waar bijna alle posts op binnenkomen. In het blok onderaan breekt de WhatsApp-knop op 344 en 360 px breed als \"Eerst een vraag? App / ons\", met één woord op de tweede regel; op 320 px staan beide knoppen op twee regels (\"Solliciteer in 2 / minuten\" en \"Eerst een vraag? / App ons\", elk 74 px hoog). De regel onder de knop staat tot en met 393 px breed op twee regels: \"Geen cv nodig. We / bellen je binnen 24 uur.\"",
+          "fix": "Drie regels CSS, geprobeerd in een kopie: @media (max-width:47.99rem){.undecided{padding:1.25rem}} @media (max-width:23.5rem){.undecided .btn-ghost svg{display:none}} @media (max-width:21.5rem){.undecided .btn{font-size:.9375rem;padding-left:.75rem;padding-right:.75rem}.undecided .btn-primary svg{display:none}} Daarmee staan beide knoppen van 320 tot 430 px breed op één regel (56 px hoog) en staat de regel onder de knop vanaf 390 px op één regel."
+        },
+        {
+          "severity": "minor",
+          "where": "overzichtspagina /werk op een staande tablet (768 tot 820 px breed; site/lib/render.js:337)",
+          "problem": "De kop van de eerste kaart breekt midden in de functienaam: \"DEUR- / AAN-DEUR\". Vanaf 834 px past hij. Bestond al; klein, want het meeste bezoek komt van telefoons.",
+          "fix": "@media (min-width:48rem) and (max-width:61.99rem){.role{padding:1.25rem}.role h2{font-size:1.75rem!important}} Geprobeerd van 768 tot 1023 px: de kop breekt niet meer. De toevoeging !important is nodig omdat de lettergrootte nu als inline style in render.js:337 staat; netter is die stijl naar de stylesheet te verplaatsen (.role h2{font-size:2rem}), dan kan !important weg (dat laatste heb ik niet geprobeerd)."
+        },
+        {
+          "severity": "minor",
+          "where": "stand van de bevindingen uit ronde 3 en van de negen wijzigingen (wat ik heb nagemeten)",
+          "problem": "Per punt nagelopen, in een echte browser en in een kopie buiten de repository. In orde: (1) de plakbalk staat op één regel en verdwijnt zolang een andere sollicitatieknop in beeld is: vier pagina's van boven naar beneden en terug doorgelopen in stappen van 8 px, de balk en een knop in de pagina staan nooit tegelijk in beeld, en onderaan de pagina bedekt de balk geen voettekst; (2) de regel boven de kop begint op geen van de 3600 metingen met het scheidingsteken en breekt nergens midden in een woord; (3) \"Geen cv nodig. We bellen je binnen 24 uur.\" staat op elke gemeten telefoon op één regel onder de knop en volledig op het eerste scherm, ook op 320x480 (de regel eindigt op 463 van de 480 px); het eerste scherm zelf: 180 metingen, waarvan 144 op de acht maten van 320x480 tot 430x739, met overal de sollicitatieknop volledig in beeld en niets buiten beeld; (4) /werk: zie de bevinding over de intro; (6) tikdoelen: logo 44 px hoog, knop \"Solliciteer\" 113x44, link onder de intro van /werk 50 px hoog, links in de voettekst 37 px hoog, vragen 62 px hoog; (7) de terugvalteksten in render.js zijn gelijk aan content/vacatures.mjs en een test bewaakt dat, db/003_seed.sql en het pakket komen letterlijk overeen met wat de scripts nu opleveren, en nergens staat meer een oude plaatsnaam in een tekst die naar buiten kan; (8) de zin \"Je krijgt een training en je team helpt je op weg.\" staat in feiten.md en letterlijk zo in de teksten van trueculture.nl; (9) de hashes van de drie instellingen staan in de uitvoer. Niet in orde: (5), zie de bevindingen over stap 1, de voettekst en de kernpunten. Verder: npm test in een schone kopie 37 van 37 geslaagd, check-content.mjs alle 6 varianten en 13 posts goed, de zes hashes gelijk aan het pakket en aan ronde 3, geen bewering buiten feiten.md, geen taalfout gevonden, en de meting doet wat de voettekst zegt (cookie tcw 90 dagen, tcw_src tot de browser sluit, geen cookies en geen meting bij een browser die vraagt om niet gevolgd te worden). Niet kunnen nagaan: de live site en de database zelf (ik heb gemeten op een lokale kopie van de site, met de teksten uit content/), hoe de pagina zich houdt als iemand op een Android-telefoon grotere tekst heeft ingesteld, en andere browsers dan Chromium (alleen die is hier geïnstalleerd).",
+          "fix": "Geen actie nodig, op twee kleinigheden na voor als je er toch bent. In content/feiten.md staat de nieuwe bronzin onder het principe \"Samen\"; hij hoort bij \"Wat het bedrijf biedt\", onder Training of Team, waar een volgende lezer hem zoekt. En scripts/check-content.mjs:10 rekent de lengtes nog door met \"Leeuwarden\" als langste plaats; dat komt nergens naar buiten en mag blijven staan."
+        },
+        {
+          "severity": "minor",
+          "where": "punten uit ronde 3 die de agent niet (helemaal) overnam: mijn oordeel",
+          "problem": "Alle vier terecht. (a) Het sollicitatieformulier op trueculture.nl in een echte browser openen: kan vanuit deze omgeving niet, ook voor mij niet. In de broncode klopt het: het formulier kiest de vacature uit ?vacature= als die in de lijst staat (components/ContactForm.tsx:118-122) en onthoudt utm_source, utm_medium, utm_campaign en utm_content voor de regel \"Herkomst\" (lib/visit-source.ts). Of productie dat ook doet, kan alleen iemand met een telefoon zien: dat blijft een verzoek aan het bedrijf (vraag 1 hieronder). (b) \"Deze vacature is voor de provincie {stad}\", een kortere titel voor events en in-store, andere vinkjes als B wint en een blok \"Zo werken we\": dat zijn wijzigingen in live teksten; die kunnen alleen als nieuwe variant met eigen rondes, en er loopt één test tegelijk. De backlog is de juiste plek. (c) Een link \"Niet meten\" in de voettekst: de site meet niet en plaatst geen cookies bij een browser die daarom vraagt, en de voettekst zegt dat. Backlog is genoeg. (d) Korte doorverwijzingen voor links in berichten: gemak, geen fout. Backlog is genoeg.",
+          "fix": "Geen actie nu. Eén aanwijzing bij (b): stop deze kleine tekstpunten straks niet ongemerkt bij de volgende uitdager. Maak er een eigen kleine wijziging van de controle van (nieuwe letter, eigen rondes) voordat de volgende test start, of noem ze in de hypothese van de uitdager. Anders verschilt de uitdager op meer plekken dan zijn hypothese zegt en weet je na de test niet wat het verschil maakte."
+        },
+        {
+          "severity": "minor",
+          "where": "ontbreekt (open sinds ronde 1; vraag voor het bedrijf)",
+          "problem": "Wat een kandidaat zonder ervaring het eerst wil weten, staat nog steeds nergens, omdat het bedrijf het niet heeft gepubliceerd: wat telt als een resultaat, of je iets verdient op een dag zonder resultaat, welke werktijden gelden, vanaf welke leeftijd je mag beginnen, hoe je op de werkplek komt, in welke vorm je werkt en wanneer je wordt uitbetaald. Het staat niet in content/feiten.md (wel in de lijst \"Wat NIET bekend is\"), dus de agent mag het niet invullen. De pagina's gaan er eerlijk mee om: \"In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.\" en \"Vraag in het eerste gesprek waar jouw team verzamelt en werkt.\"",
+          "fix": "Geen tekst verzinnen. Houd de vragen in recruitment.backlog en bovenaan het weekrapport (vragen 2 tot en met 4 hieronder). Zodra het bedrijf antwoordt: eerst in content/feiten.md, dan in een nieuwe variant met eigen rondes."
+        },
+        {
+          "severity": "minor",
+          "where": "meetbaarheid",
+          "problem": "De varianten verschillen alleen in hero.h1 en hero.intro en npm test bewaakt dat; elke sollicitatielink draagt de pagina (utm_campaign) en de variant plus de post (utm_content, gemeten: \"A-li-post-01-start\"); de knop staat in A en B op dezelfde plek (hooguit 26 px verschil op het eerste scherm). Twee kanttekeningen. (1) De plakbalk gedraagt zich sinds commit 0f42c2c (26 december 2026, 23:16 UTC) anders: hij is weg zolang een andere sollicitatieknop in beeld is. Dat geldt voor A en B gelijk en verstoort de vergelijking tussen de varianten dus niet, maar wel de vergelijking van welke knop wordt gebruikt vóór en na dat tijdstip. (2) De test beslist nog steeds op kliks naar het formulier en niet op sollicitaties, en de vinkjes onder de knop zeggen in A al wat B in de kop zegt (\"Geen ervaring nodig\", \"Training vanaf je eerste dag\"), waardoor het verschil tussen A en B kleiner is dan de hypothese doet vermoeden.",
+          "fix": "Noteer het tijdstip van de sitewijziging in het logboek (recruitment.runs) en vergelijk het gebruik per knop niet over dat tijdstip heen. Noem de uitslag in het rapport \"kliks naar het formulier\". Komt er \"no_difference\" uit, test daarna iets dat sterker verschilt, zoals het draaiboek zegt."
+        }
+      ]
+    },
+    {
+      "item": "variant:deur-aan-deur:B",
+      "content_hash": "4d1a152f2e864ffde0624ed8522d2448",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd, maar ook hier staat \"e-mailadres\" in stap 1 los op een eigen regel door een sitewijziging na ronde 3 (herstel direct, buiten de hash); kop en intro zijn ongewijzigd en worden door de pagina waargemaakt, het eerste scherm klopt op elke gemeten telefoon en de knop staat op dezelfde plek als in A.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "stap 1 van \"Zo ga je aan de slag\" (site/assets/styles.css:86; wijziging 5 na ronde 3)",
+          "problem": "Nieuw sinds ronde 3 en niet in orde. Ook op de drie pagina's voor deur-aan-deur staat \"e-mailadres\" in stap 1 nu los op een eigen regel: \"Laat je naam, telefoonnummer, / e-mailadres / en woonplaats achter en geef aan ...\". Gemeten in deze variant op alle drie de pagina's en acht schermmaten van 320 tot 1280 px breed. Oorzaak: sinds wijziging 5 staat het woord in <span class=\"nb\">, en \".steps span{display:block;...}\" maakt van elke span in een stap een blok. Bewijs en test staan voluit bij variant:deur-aan-deur:A. Ernst: minor, want de zin blijft leesbaar; maar het is een fout die na de laatste goedkeuring live is gekomen.",
+          "fix": "Herstel dit nu: vervang in site/assets/styles.css:86 \".steps span{display:block;margin-top:.25rem;color:var(--muted)}\" door \".steps li>span{display:block;margin-top:.25rem;color:var(--muted)}\" en zet de test erbij die bij variant:deur-aan-deur:A staat. Raakt geen hash."
+        },
+        {
+          "severity": "minor",
+          "where": "hero.h1, hero.intro en de vinkjes (ongewijzigd; restpunt uit ronde 3)",
+          "problem": "Kop (\"Geen ervaring? *Wij leren het je*\") en intro (\"Je krijgt een training en tips van ervaren collega's. Je belt aan in woonwijken, helpt mensen om klant te worden en verdient per resultaat. Bijbaan of fulltime in Groningen.\") zijn ongewijzigd en gedekt door feiten.md: training, tips van ervaren collega's, verdienen per resultaat. De pagina maakt de kop waar in stap 4 en in de eerste vraag. Het restpunt uit ronde 3 blijft: de vinkjes \"Geen ervaring nodig\" en \"Training vanaf je eerste dag\" herhalen op het eerste scherm wat kop en intro al zeggen. Dat de agent dit in de backlog zet voor als B wint, is terecht: het is een wijziging in een live tekst, en voor de test moeten A en B dezelfde vinkjes houden.",
+          "fix": "Nu niets wijzigen. Wint B, vervang dan in de nieuwe controle de eerste twee vinkjes door iets wat de kop nog niet zegt, bijvoorbeeld \"Verdienen per resultaat\" en \"Bijbaan of fulltime\" (beide in feiten.md), als nieuwe variant met eigen rondes."
+        },
+        {
+          "severity": "minor",
+          "where": "gedeeld met variant:deur-aan-deur:A",
+          "problem": "De punten die bij variant:deur-aan-deur:A voluit staan, gelden hier ook, want de site en de vaste teksten zijn gedeeld: de nieuwe intro van /werk die nog naar de database moet; de voettekst die nog breekt als \"e- / mailadres\"; de plakbalk waarvan de WhatsApp-knop onder 281 px breed van het scherm loopt; het blok \"Twijfel je nog over de functie?\" op smalle telefoons; de kop \"DEUR- / AAN-DEUR\" op een staande tablet; de stand van de bevindingen uit ronde 3; mijn oordeel over de punten die de agent niet overnam; de ontbrekende gegevens van het bedrijf; meetbaarheid.",
+          "fix": "Zie de oplossingen bij variant:deur-aan-deur:A."
+        }
+      ]
+    },
+    {
+      "item": "variant:straatwerving:A",
+      "content_hash": "1c5b6d5aba93545c8ecee0c5b58ddd7a",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd, maar ook hier staat \"e-mailadres\" in stap 1 los op een eigen regel door een sitewijziging na ronde 3 (herstel direct, buiten de hash); de tekst is ongewijzigd, elke bewering staat in feiten.md, het eerste scherm klopt en de regel boven de kop begint nergens meer met het scheidingsteken.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "stap 1 van \"Zo ga je aan de slag\" (site/assets/styles.css:86; wijziging 5 na ronde 3)",
+          "problem": "Nieuw sinds ronde 3 en niet in orde. Ook op de drie pagina's voor straatwerving staat \"e-mailadres\" in stap 1 nu los op een eigen regel: \"Laat je naam, telefoonnummer, / e-mailadres / en woonplaats achter en geef aan ...\". Gemeten in deze variant op alle drie de pagina's en acht schermmaten van 320 tot 1280 px breed. Oorzaak: sinds wijziging 5 staat het woord in <span class=\"nb\">, en \".steps span{display:block;...}\" maakt van elke span in een stap een blok. Bewijs en test staan voluit bij variant:deur-aan-deur:A. Ernst: minor, want de zin blijft leesbaar; maar het is een fout die na de laatste goedkeuring live is gekomen.",
+          "fix": "Herstel dit nu: vervang in site/assets/styles.css:86 \".steps span{display:block;margin-top:.25rem;color:var(--muted)}\" door \".steps li>span{display:block;margin-top:.25rem;color:var(--muted)}\" en zet de test erbij die bij variant:deur-aan-deur:A staat. Raakt geen hash."
+        },
+        {
+          "severity": "minor",
+          "where": "regel boven de kop (ronde 3, opgelost)",
+          "problem": "Opgelost. In ronde 3 begon de tweede regel boven de kop op 360 en 320 px breed met het scheidingsteken. Sinds de harde spatie voor het teken begint op elke breedte van 281 tot 480 px (drie pagina's, A en B) geen regel meer met \"·\" en breekt de functienaam nergens midden in een woord. Op smalle telefoons staat er nu \"Promotor straatwerving · / Groningen\", zoals ronde 3 voorstelde, en bij Friesland en Drenthe \"Promotor / straatwerving · Friesland\".",
+          "fix": "Geen actie nodig."
+        },
+        {
+          "severity": "minor",
+          "where": "gedeeld met variant:deur-aan-deur:A",
+          "problem": "De punten die bij variant:deur-aan-deur:A voluit staan, gelden hier ook, want de site en de vaste teksten zijn gedeeld: de nieuwe intro van /werk die nog naar de database moet; de voettekst die nog breekt als \"e- / mailadres\"; de plakbalk waarvan de WhatsApp-knop onder 281 px breed van het scherm loopt; het blok \"Twijfel je nog over de functie?\" op smalle telefoons; de kop \"DEUR- / AAN-DEUR\" op een staande tablet; de stand van de bevindingen uit ronde 3; mijn oordeel over de punten die de agent niet overnam; de ontbrekende gegevens van het bedrijf; meetbaarheid.",
+          "fix": "Zie de oplossingen bij variant:deur-aan-deur:A."
+        }
+      ]
+    },
+    {
+      "item": "variant:straatwerving:B",
+      "content_hash": "808241c37e6b7ff5f28f9c502ebb35d0",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd, maar ook hier staat \"e-mailadres\" in stap 1 los op een eigen regel door een sitewijziging na ronde 3 (herstel direct, buiten de hash); eerlijke kop die de pagina waarmaakt en een eerste scherm dat op elke gemeten telefoon klopt, nu ook zonder scheidingsteken aan het begin van een regel.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "stap 1 van \"Zo ga je aan de slag\" (site/assets/styles.css:86; wijziging 5 na ronde 3)",
+          "problem": "Nieuw sinds ronde 3 en niet in orde. Ook op de drie pagina's voor straatwerving staat \"e-mailadres\" in stap 1 nu los op een eigen regel: \"Laat je naam, telefoonnummer, / e-mailadres / en woonplaats achter en geef aan ...\". Gemeten in deze variant op alle drie de pagina's en acht schermmaten van 320 tot 1280 px breed. Oorzaak: sinds wijziging 5 staat het woord in <span class=\"nb\">, en \".steps span{display:block;...}\" maakt van elke span in een stap een blok. Bewijs en test staan voluit bij variant:deur-aan-deur:A. Ernst: minor, want de zin blijft leesbaar; maar het is een fout die na de laatste goedkeuring live is gekomen.",
+          "fix": "Herstel dit nu: vervang in site/assets/styles.css:86 \".steps span{display:block;margin-top:.25rem;color:var(--muted)}\" door \".steps li>span{display:block;margin-top:.25rem;color:var(--muted)}\" en zet de test erbij die bij variant:deur-aan-deur:A staat. Raakt geen hash."
+        },
+        {
+          "severity": "minor",
+          "where": "hero.h1, hero.intro en de vinkjes (ongewijzigd; restpunt uit ronde 3)",
+          "problem": "Kop (\"Geen ervaring? *Wij leren het je*\") en intro (\"Je krijgt een training en tips van ervaren collega's. Je spreekt voorbijgangers aan op drukke plekken, helpt ze om klant te worden en verdient per resultaat. Bijbaan of fulltime in Groningen.\") zijn ongewijzigd en gedekt door feiten.md: training, tips van ervaren collega's, verdienen per resultaat. De pagina maakt de kop waar in stap 4 en in de eerste vraag. Het restpunt uit ronde 3 blijft: de vinkjes \"Geen ervaring nodig\" en \"Training vanaf je eerste dag\" herhalen op het eerste scherm wat kop en intro al zeggen. Dat de agent dit in de backlog zet voor als B wint, is terecht: het is een wijziging in een live tekst, en voor de test moeten A en B dezelfde vinkjes houden.",
+          "fix": "Nu niets wijzigen. Wint B, vervang dan in de nieuwe controle de eerste twee vinkjes door iets wat de kop nog niet zegt, bijvoorbeeld \"Verdienen per resultaat\" en \"Bijbaan of fulltime\" (beide in feiten.md), als nieuwe variant met eigen rondes."
+        },
+        {
+          "severity": "minor",
+          "where": "regel boven de kop (ronde 3, opgelost)",
+          "problem": "Opgelost. In ronde 3 begon de tweede regel boven de kop op 360 en 320 px breed met het scheidingsteken. Sinds de harde spatie voor het teken begint op elke breedte van 281 tot 480 px (drie pagina's, A en B) geen regel meer met \"·\" en breekt de functienaam nergens midden in een woord. Op smalle telefoons staat er nu \"Promotor straatwerving · / Groningen\", zoals ronde 3 voorstelde, en bij Friesland en Drenthe \"Promotor / straatwerving · Friesland\".",
+          "fix": "Geen actie nodig."
+        },
+        {
+          "severity": "minor",
+          "where": "gedeeld met variant:deur-aan-deur:A",
+          "problem": "De punten die bij variant:deur-aan-deur:A voluit staan, gelden hier ook, want de site en de vaste teksten zijn gedeeld: de nieuwe intro van /werk die nog naar de database moet; de voettekst die nog breekt als \"e- / mailadres\"; de plakbalk waarvan de WhatsApp-knop onder 281 px breed van het scherm loopt; het blok \"Twijfel je nog over de functie?\" op smalle telefoons; de kop \"DEUR- / AAN-DEUR\" op een staande tablet; de stand van de bevindingen uit ronde 3; mijn oordeel over de punten die de agent niet overnam; de ontbrekende gegevens van het bedrijf; meetbaarheid.",
+          "fix": "Zie de oplossingen bij variant:deur-aan-deur:A."
+        }
+      ]
+    },
+    {
+      "item": "variant:events-en-in-store:A",
+      "content_hash": "1fc8be167b775569bd54a6bbaa855263",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd, maar de sitewijziging voor woorden met een streepje gaat hier op twee plekken mis (herstel direct, buiten de hash): \"e-mailadres\" staat los in stap 1 en \"in- / store\" breekt nog in de kernpunten op 344 en 360 px breed; de tekst zelf is ongewijzigd, elke bewering staat in feiten.md en het eerste scherm klopt op elke gemeten telefoon.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "stap 1 van \"Zo ga je aan de slag\" (site/assets/styles.css:86; wijziging 5 na ronde 3)",
+          "problem": "Nieuw sinds ronde 3 en niet in orde. Ook op de drie pagina's voor events en in-store staat \"e-mailadres\" in stap 1 nu los op een eigen regel: \"Laat je naam, telefoonnummer, / e-mailadres / en woonplaats achter en geef aan ...\". Gemeten in deze variant op alle drie de pagina's en acht schermmaten van 320 tot 1280 px breed. Oorzaak: sinds wijziging 5 staat het woord in <span class=\"nb\">, en \".steps span{display:block;...}\" maakt van elke span in een stap een blok. Bewijs en test staan voluit bij variant:deur-aan-deur:A. Ernst: minor, want de zin blijft leesbaar; maar het is een fout die na de laatste goedkeuring live is gekomen.",
+          "fix": "Herstel dit nu: vervang in site/assets/styles.css:86 \".steps span{display:block;margin-top:.25rem;color:var(--muted)}\" door \".steps li>span{display:block;margin-top:.25rem;color:var(--muted)}\" en zet de test erbij die bij variant:deur-aan-deur:A staat. Raakt geen hash."
+        },
+        {
+          "severity": "minor",
+          "where": "kernpunten: \"in- / store\" op 344 en 360 px breed (site/lib/render.js:308; wijziging 5, onvolledig)",
+          "problem": "In het blok met kernpunten breekt de functienaam op telefoons van 344 en 360 px breed midden in het woord: \"Promotor events en in- / store (m/v/x)\". 360 px is een van de meest voorkomende breedtes bij Android-telefoons. Gemeten op 12 van de 12 combinaties (drie pagina's, A en B, twee breedtes). In de regel boven de kop is dit sinds ronde 2 goed (\"Promotor events en / in-store · Groningen\"), en \"in-store\" is precies het voorbeeld waarvoor wijziging 5 bedoeld was, maar de kernpunten gaan niet door die regel heen.",
+          "fix": "site/lib/render.js:308: <dd>${body(f.value)}</dd> in plaats van <dd>${esc(f.value)}</dd>. Geprobeerd in een kopie op 228 combinaties van pagina en breedte: \"in- / store\" komt nergens meer voor (de naam breekt dan vóór \"in-store\"), de zelfcontrole blijft goed en in de vacaturegegevens voor Google komt geen span terecht. Raakt geen hash."
+        },
+        {
+          "severity": "minor",
+          "where": "titel in Google (ronde 3, terecht in de backlog)",
+          "problem": "\"Vacature promotor events en in-store in Groningen | True Culture\" is 64 tekens (Friesland 64, Drenthe 62) en kan in Google aan het eind worden afgekapt; ongewijzigd sinds ronde 3. Functie en regio staan vooraan, dus wie zoekt op \"promotor vacature\" ziet wat hij moet zien. Dat de agent de kortere titel in de backlog zet, is terecht: de titel zit in de hash.",
+          "fix": "Nu niets wijzigen. Bij de eerstvolgende nieuwe variant voor deze functie: \"Vacature promotor events en in-store in {stad}\", zonder \" | True Culture\" (47 tot 49 tekens)."
+        },
+        {
+          "severity": "minor",
+          "where": "gedeeld met variant:deur-aan-deur:A",
+          "problem": "De punten die bij variant:deur-aan-deur:A voluit staan, gelden hier ook, want de site en de vaste teksten zijn gedeeld: de nieuwe intro van /werk die nog naar de database moet; de voettekst die nog breekt als \"e- / mailadres\"; de plakbalk waarvan de WhatsApp-knop onder 281 px breed van het scherm loopt; het blok \"Twijfel je nog over de functie?\" op smalle telefoons; de kop \"DEUR- / AAN-DEUR\" op een staande tablet; de stand van de bevindingen uit ronde 3; mijn oordeel over de punten die de agent niet overnam; de ontbrekende gegevens van het bedrijf; meetbaarheid.",
+          "fix": "Zie de oplossingen bij variant:deur-aan-deur:A."
+        }
+      ]
+    },
+    {
+      "item": "variant:events-en-in-store:B",
+      "content_hash": "d9edd4183cc3619a0c83763124588633",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd, maar de sitewijziging voor woorden met een streepje gaat ook hier op twee plekken mis (herstel direct, buiten de hash): \"e-mailadres\" staat los in stap 1 en \"in- / store\" breekt nog in de kernpunten op 344 en 360 px breed; kop en intro zijn ongewijzigd en eerlijk en het eerste scherm klopt op elke gemeten telefoon.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "stap 1 van \"Zo ga je aan de slag\" (site/assets/styles.css:86; wijziging 5 na ronde 3)",
+          "problem": "Nieuw sinds ronde 3 en niet in orde. Ook op de drie pagina's voor events en in-store staat \"e-mailadres\" in stap 1 nu los op een eigen regel: \"Laat je naam, telefoonnummer, / e-mailadres / en woonplaats achter en geef aan ...\". Gemeten in deze variant op alle drie de pagina's en acht schermmaten van 320 tot 1280 px breed. Oorzaak: sinds wijziging 5 staat het woord in <span class=\"nb\">, en \".steps span{display:block;...}\" maakt van elke span in een stap een blok. Bewijs en test staan voluit bij variant:deur-aan-deur:A. Ernst: minor, want de zin blijft leesbaar; maar het is een fout die na de laatste goedkeuring live is gekomen.",
+          "fix": "Herstel dit nu: vervang in site/assets/styles.css:86 \".steps span{display:block;margin-top:.25rem;color:var(--muted)}\" door \".steps li>span{display:block;margin-top:.25rem;color:var(--muted)}\" en zet de test erbij die bij variant:deur-aan-deur:A staat. Raakt geen hash."
+        },
+        {
+          "severity": "minor",
+          "where": "kernpunten: \"in- / store\" op 344 en 360 px breed (site/lib/render.js:308; wijziging 5, onvolledig)",
+          "problem": "In het blok met kernpunten breekt de functienaam op telefoons van 344 en 360 px breed midden in het woord: \"Promotor events en in- / store (m/v/x)\". 360 px is een van de meest voorkomende breedtes bij Android-telefoons. Gemeten op 12 van de 12 combinaties (drie pagina's, A en B, twee breedtes). In de regel boven de kop is dit sinds ronde 2 goed (\"Promotor events en / in-store · Groningen\"), en \"in-store\" is precies het voorbeeld waarvoor wijziging 5 bedoeld was, maar de kernpunten gaan niet door die regel heen.",
+          "fix": "site/lib/render.js:308: <dd>${body(f.value)}</dd> in plaats van <dd>${esc(f.value)}</dd>. Geprobeerd in een kopie op 228 combinaties van pagina en breedte: \"in- / store\" komt nergens meer voor (de naam breekt dan vóór \"in-store\"), de zelfcontrole blijft goed en in de vacaturegegevens voor Google komt geen span terecht. Raakt geen hash."
+        },
+        {
+          "severity": "minor",
+          "where": "hero.h1, hero.intro en de vinkjes (ongewijzigd; restpunt uit ronde 3)",
+          "problem": "Kop (\"Geen ervaring? *Wij leren het je*\") en intro (\"Je krijgt een training en tips van ervaren collega's. Je staat bij een stand op evenementen en in winkels, helpt bezoekers om klant te worden en verdient per resultaat. Bijbaan of fulltime in Groningen.\") zijn ongewijzigd en gedekt door feiten.md: training, tips van ervaren collega's, verdienen per resultaat. De pagina maakt de kop waar in stap 4 en in de eerste vraag. Het restpunt uit ronde 3 blijft: de vinkjes \"Geen ervaring nodig\" en \"Training vanaf je eerste dag\" herhalen op het eerste scherm wat kop en intro al zeggen. Dat de agent dit in de backlog zet voor als B wint, is terecht: het is een wijziging in een live tekst, en voor de test moeten A en B dezelfde vinkjes houden.",
+          "fix": "Nu niets wijzigen. Wint B, vervang dan in de nieuwe controle de eerste twee vinkjes door iets wat de kop nog niet zegt, bijvoorbeeld \"Verdienen per resultaat\" en \"Bijbaan of fulltime\" (beide in feiten.md), als nieuwe variant met eigen rondes."
+        },
+        {
+          "severity": "minor",
+          "where": "titel in Google (ronde 3, terecht in de backlog)",
+          "problem": "\"Vacature promotor events en in-store in Groningen | True Culture\" is 64 tekens (Friesland 64, Drenthe 62) en kan in Google aan het eind worden afgekapt; ongewijzigd sinds ronde 3. Functie en regio staan vooraan, dus wie zoekt op \"promotor vacature\" ziet wat hij moet zien. Dat de agent de kortere titel in de backlog zet, is terecht: de titel zit in de hash.",
+          "fix": "Nu niets wijzigen. Bij de eerstvolgende nieuwe variant voor deze functie: \"Vacature promotor events en in-store in {stad}\", zonder \" | True Culture\" (47 tot 49 tekens)."
+        },
+        {
+          "severity": "minor",
+          "where": "gedeeld met variant:deur-aan-deur:A",
+          "problem": "De punten die bij variant:deur-aan-deur:A voluit staan, gelden hier ook, want de site en de vaste teksten zijn gedeeld: de nieuwe intro van /werk die nog naar de database moet; de voettekst die nog breekt als \"e- / mailadres\"; de plakbalk waarvan de WhatsApp-knop onder 281 px breed van het scherm loopt; het blok \"Twijfel je nog over de functie?\" op smalle telefoons; de kop \"DEUR- / AAN-DEUR\" op een staande tablet; de stand van de bevindingen uit ronde 3; mijn oordeel over de punten die de agent niet overnam; de ontbrekende gegevens van het bedrijf; meetbaarheid.",
+          "fix": "Zie de oplossingen bij variant:deur-aan-deur:A."
+        }
+      ]
+    }
+  ],
+  "overall": "Alle zes teksten blijven goedgekeurd: ze zijn ongewijzigd sinds ronde 3, elke bewering staat in feiten.md en op 3600 metingen in een echte browser (negen pagina's, A en B, elke breedte van 281 tot 480 px) klopt het eerste scherm; van de negen wijzigingen na ronde 3 zijn er acht in orde en de nieuwe intro van /werk kan de database in. Het grootste risico zit in wijzigingen aan de site die na de laatste goedkeuring live gaan: wijziging 5 heeft op alle negen pagina's, in beide varianten, op telefoon en computer \"e-mailadres\" in stap 1 van \"Zo ga je aan de slag\" los op een eigen regel gezet, het staat op de eigen schermafbeeldingen en geen test ziet het; herstel dat nu met de ene regel CSS en de test die bij de bevinding staan, en laat een nieuwe ronde meekijken als je daarna meer in site/ wijzigt dan wat hier letterlijk staat. De grootste kans ligt nog steeds bij het bedrijf: zeggen wat een resultaat is en of er een vast deel is, en één keer op een telefoon nakijken dat het formulier op trueculture.nl de vacature en de herkomst overneemt.",
+  "questions_for_company": [
+    "Wil iemand van het bedrijf één keer op een telefoon een vacaturepagina openen, op \"Solliciteer in 2 minuten\" tikken en nakijken dat het formulier op trueculture.nl de juiste vacature al heeft gekozen, en bij een proefsollicitatie dat de regel \"Herkomst\" in de e-mail de pagina en de versie noemt? Vanuit deze omgeving is trueculture.nl niet te bereiken. (Open sinds ronde 3.)",
+    "Wat telt als een \"resultaat\", en verdien je iets op een dag zonder resultaat (een vast deel of een dagvergoeding)? Dit is de eerste vraag van elke kandidaat, de plek waar twijfelaars afhaken, en Indeed en LinkedIn vragen het ook. (Open sinds ronde 1.)",
+    "Hoe vaak halen promotors €300 of meer op een dag, en wat verdient een beginner in de eerste weken? \"€300+ per dag is mogelijk\" moet het bedrijf kunnen onderbouwen als een kandidaat ernaar vraagt. (Open sinds ronde 2.)",
+    "Welke werktijden gelden, vanaf welke leeftijd mag je beginnen, hoe kom je op de werkplek (eigen vervoer, reiskosten), in welke vorm werk je (loondienst, oproep, zelfstandige) en wanneer word je uitbetaald? (Open sinds ronde 1.)",
+    "Staat elke functie in elke provincie echt open (negen pagina's)? In welke plaatsen gaan de teams op pad en waar verzamelen ze? Pas met bevestigde plaatsen kan er een pagina per plaats komen, en daar zoeken mensen op (\"bijbaan Leeuwarden\"). (Open sinds ronde 1.)",
+    "Sta je aan de deur en op straat alleen of met z'n tweeën? De pagina's zeggen \"Je werkt nooit alleen\" en \"Altijd met je team op pad\". (Open sinds ronde 1.)",
+    "Hoe lang duurt de training en word je daarvoor betaald? (Open sinds ronde 1.)",
+    "Halen jullie \"binnen 24 uur gebeld\" ook in het weekend en rond de jaarwisseling? De pagina's staan nu live. Zo niet, wat mogen we dan beloven (bijvoorbeeld \"binnen één werkdag\")? (Open sinds ronde 1.)",
+    "Wil het bedrijf de privacyverklaring op trueculture.nl aanvullen met de meting op de vacaturepagina's (twee cookies, 90 dagen, het vergelijken van versies, 12 maanden bewaren)? Nu staat daar \"Deze website gebruikt geen tracking- of marketingcookies\". Dit moet in elk geval voordat de pagina's onder trueculture.nl komen. (Open sinds ronde 1.)",
+    "Wat zijn het KvK-nummer en het vestigingsadres voor de voettekst? Kandidaten en ouders zoeken dat op. (Open sinds ronde 1.)",
+    "Loontransparantie: de Nederlandse invoering van de Europese richtlijn was aangekondigd voor 1 januari 2027, over enkele dagen (de huidige stand heb ik niet kunnen nalezen). Die geeft sollicitanten recht op informatie over de beloning vóór het gesprek. Hoe wil het bedrijf dat doen bij beloning per resultaat? (Open sinds ronde 2.)",
+    "Kan het bedrijf het postvak leesbaar maken of per week het aantal sollicitaties per herkomst aanleveren? Zonder die cijfers beslist de test op kliks en niet op sollicitaties. (Open sinds ronde 1.)",
+    "Zijn er een echte teamfoto en ervaringen van medewerkers (met toestemming)? Die zeggen een kandidaat meer dan elke zin over het team. (Open sinds ronde 1.)",
+    "trueculture.nl publiceert voor dezelfde functies eigen vacaturegegevens voor Google, met Groningen, Leeuwarden en Assen als voorlopige plaatsen. Welke site moet op termijn de vacaturegegevens dragen, en kunnen de voorlopige plaatsen daar worden vervangen door de provincies of door bevestigde plaatsen? (Open sinds ronde 3.)"
+  ]
+}
