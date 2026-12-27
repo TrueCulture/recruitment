@@ -319,13 +319,13 @@ as $$
       from ex, jsonb_array_elements(ex.list) e where e ->> 'decision' in ('variant_wins', 'control_stays', 'no_difference', 'not_measurable')
     union all
     select 'attention', 'vorige-run-mislukt', format('De vorige run (%s, %s) is mislukt: %s', r.kind, to_char(r.started_at at time zone 'Europe/Amsterdam', 'DD-MM HH24:MI'), coalesce(r.summary, 'geen toelichting'))
-      from (select * from recruitment.runs order by started_at desc limit 1) r where r.status = 'failed'
+      from (select * from recruitment.runs x where x.status <> 'running' order by x.started_at desc limit 1) r where r.status = 'failed'
     union all
-    select 'info', 'run-gemist', format('De laatste dagelijkse run was op %s. Er is minstens één dag overgeslagen.', to_char(r.last at time zone 'Europe/Amsterdam', 'DD-MM HH24:MI'))
-      from (select max(started_at) as last from recruitment.runs where kind = 'daily') r where r.last < now() - interval '36 hours'
+    select 'info', 'run-gemist', format('De laatste run was op %s. Er is minstens één dag overgeslagen.', to_char(r.last at time zone 'Europe/Amsterdam', 'DD-MM HH24:MI'))
+      from (select max(started_at) as last from recruitment.runs x where x.kind in ('daily', 'weekly') and x.status <> 'running') r where r.last < now() - interval '36 hours'
     union all
     select 'attention', 'weekrun-gemist', format('De laatste wekelijkse verbeterrun was op %s.', to_char(r.last at time zone 'Europe/Amsterdam', 'DD-MM'))
-      from (select max(started_at) as last from recruitment.runs where kind = 'weekly') r where r.last < now() - interval '9 days'
+      from (select max(started_at) as last from recruitment.runs x where x.kind = 'weekly' and x.status <> 'running') r where r.last < now() - interval '9 days'
   )
   select jsonb_build_object(
     'at', now(),
@@ -352,7 +352,7 @@ as $$
     'events_total', traffic.events_total,
     'signals', (select coalesce(jsonb_agg(jsonb_build_object('level', s.level, 'code', s.code, 'text', s.text)), '[]'::jsonb) from signals s),
     'needs_attention', exists (select 1 from signals s where s.level = 'attention'),
-    'last_runs', (select coalesce(jsonb_agg(to_jsonb(r)), '[]'::jsonb) from (select kind, started_at, status, summary from recruitment.runs order by started_at desc limit 3) r))
+    'last_runs', (select coalesce(jsonb_agg(to_jsonb(r)), '[]'::jsonb) from (select kind, started_at, status, summary from recruitment.runs x where x.status <> 'running' order by x.started_at desc limit 3) r))
   from f, ex, goals, traffic;
 $$;
 

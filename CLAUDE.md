@@ -61,7 +61,7 @@ Wat je kunt meten:
 | Werkkopie van de teksten | `content/vacatures.mjs`, `content/posts.mjs` | Hieruit maak je de SQL voor de database. De hash van elke tekst moet gelijk zijn aan die in de database. |
 | Feiten | `content/feiten.md` | Wat het bedrijf heeft gepubliceerd, en wat uitdrukkelijk niet bekend is. |
 | Criticus | `.claude/agents/criticus.md` | Rol, beoordelingspunten en het uitvoerformaat van de criticus. |
-| Database-opbouw | `db/*.sql` | Is al uitgevoerd; hier staat wat er is. `db/tests/gate_and_rules.sql` bewijst de poort en de beslisregels. |
+| Database-opbouw | `db/*.sql` | Is al uitgevoerd; hier staat wat er is. `db/tests/gate_and_rules.sql` bewijst de poort en de beslisregels, `db/tests/runs.sql` de regels van het logboek. |
 
 De sollicitatieknop opent `https://trueculture.nl/solliciteren?vacature=...` met de pagina (`utm_campaign`) en
 de variant plus eventueel de post (`utm_content`) in de link. Zo is elke sollicitatie terug te voeren.
@@ -102,6 +102,7 @@ node scripts/dev.mjs                             # de site lokaal, met de tekste
 
 Doel: weten dat alles werkt, zien wat er gisteren gebeurde, direct herstellen wat stuk is. Verbeteren van
 teksten hoort bij de wekelijkse run. Houd het kort; lees geen hele pagina's als de zelfcontrole goed is.
+Vóór stap 1: `select recruitment.start_run('daily');` en onthoud het nummer (zie "Vastleggen").
 
 1. **Site.** Haal `https://trueculture-werk.vercel.app/werk/gezondheid?diep=1` op. Verwacht `"ok":true`,
    `"tracker":true`, geen `problems`, en evenveel `pages` als er live horen te staan. De site bouwt daarbij
@@ -121,6 +122,8 @@ teksten hoort bij de wekelijkse run. Houd het kort; lees geen hele pagina's als 
    - `doel-bereikt`: zet het doel op `reached` met `reached_at = now()` en meld het.
    - `experiment-beslisbaar`: beslis in de wekelijkse run, niet nu. Uitzondering: een variant die schade doet.
    - `bezoek-gedaald`, `doorklik-gedaald`: zoek per bron en pagina waar het zit en schrijf je bevinding op.
+   - `vorige-run-mislukt`, `run-gemist`, `weekrun-gemist`: noem het in het slotbericht, met wat er daardoor is
+     blijven liggen. Een gemiste wekelijkse run haalt het vangnet in (zie "Geplande taken").
 4. **Posts en kanalen.** Kijk in `posts_out` wat elke geplaatste post of vacature opleverde. Heb je toegang
    tot een kanaal, controleer dan daar of de vacature nog zichtbaar is en of er reacties of berichten zijn
    die het team moet opvolgen (geef die door in het rapport, zonder persoonsgegevens op te slaan).
@@ -135,7 +138,8 @@ teksten hoort bij de wekelijkse run. Houd het kort; lees geen hele pagina's als 
 
 Doel: elke week iets aantoonbaar beter maken. Werk in deze volgorde.
 
-1. Doe eerst de dagelijkse controle (stap 1 tot en met 6 hierboven).
+1. Begin met `select recruitment.start_run('weekly');` (zie "Vastleggen") en doe dan eerst de dagelijkse
+   controle (stap 1 tot en met 6 hierboven).
 2. **Analyseer de week.** `select recruitment.week_report();` Kijk naar: waar haken bezoekers af (bezoek →
    half gelezen → klik), welke pagina's en bronnen presteren onder het gemiddelde, welke knop wordt gebruikt,
    welke vragen worden geopend (een veel geopende vraag hoort hoger op de pagina of in de intro), telefoon
@@ -304,14 +308,26 @@ teksten (`ready`), en begin klein.
 
 ## Vastleggen
 
-Aan het eind van elke run één regel in het logboek:
+Elke run meldt zijn begin en zijn einde in het logboek. Zo weet een tweede sessie dat er al een run bezig is en
+laat een run die halverwege stopt een spoor na.
+
+Aan het begin, vóór je iets anders doet:
 ```sql
-insert into recruitment.runs (kind, started_at, finished_at, status, summary, checks, metrics, actions)
-values ('daily', '<starttijd>', now(), 'ok',            -- kind: daily | weekly | manual; status: ok | attention | failed
-  '<twee zinnen: stand en wat aandacht vraagt>',
-  '<jsonb: wat je hebt gecontroleerd en de uitkomst>',
-  '<jsonb: de kerncijfers>',
-  '<jsonb: wat je hebt gedaan of veranderd>');
+select recruitment.start_run('daily');   -- daily | weekly | manual; onthoud het nummer dat je terugkrijgt
+```
+Het vangnet en een run op verzoek in een gesprek geven hun herkomst mee: `start_run('daily', 'vangnet')`,
+`start_run('manual', 'gesprek')`. Weigert de database omdat er al een run loopt, dan is een andere sessie
+bezig: stop, wijzig niets en zeg dat in je slotbericht. Een run die na 2 uur (dagelijks) of 9 uur (wekelijks)
+zijn einde niet heeft gemeld, sluit de volgende `start_run` af als `failed`.
+
+Aan het eind:
+```sql
+update recruitment.runs set finished_at = now(), status = 'ok',   -- ok | attention | failed
+  summary = '<twee zinnen: stand en wat aandacht vraagt>',
+  checks = '<jsonb: wat je hebt gecontroleerd en de uitkomst>',
+  metrics = '<jsonb: de kerncijfers>',
+  actions = '<jsonb: wat je hebt gedaan of veranderd>'
+where id = <nummer> returning id, status;
 ```
 `attention` als het bedrijf iets moet weten of doen; `failed` als de run zijn werk niet kon doen (schrijf
 waarom). Werk ook `recruitment.backlog` bij (`status`, `outcome`) en `recruitment.needs`.
@@ -328,18 +344,34 @@ het bedrijf erom vraagt.
 
 ## Geplande taken
 
-Twee geplande taken in Claude starten elke run in een nieuwe sessie; het slotbericht van elke run wordt naar
-het team gemaild.
+Drie geplande taken in Claude houden de agent draaiend.
 
-| Taak | Wanneer (Nederlandse tijd) | Wat |
-| --- | --- | --- |
-| Recruitment: dagelijkse controle | dinsdag tot en met zondag, 06:43 | "Dagelijkse run" |
-| Recruitment: wekelijkse verbeterronde | maandag, 05:37 | "Wekelijkse run" (met de dagelijkse controle erin) |
+| Taak | Wanneer (Nederlandse tijd) | Waar | Wat |
+| --- | --- | --- | --- |
+| Recruitment: dagelijkse controle | dinsdag tot en met zondag, 06:43 | elke keer een nieuwe sessie | "Dagelijkse run" |
+| Recruitment: wekelijkse verbeterronde | maandag, 05:37 | elke keer een nieuwe sessie | "Wekelijkse run" (met de dagelijkse controle erin) |
+| Recruitment: vangnet | elke dag, 09:13 | het gesprek waarin de agent is gebouwd | Doet de run van vandaag als die niet is gedaan |
 
-Elke taak heeft in zijn instellingen drie dingen nodig: de koppelingen Supabase en Vercel en de repository
-`TrueCulture/recruitment`. Die voegt het bedrijf toe in de instellingen van de taak; een sessie kan dat niet
-zelf. Ontbreekt er een, dan stopt de run direct en zegt het slotbericht wat er ontbreekt. De opdracht van een
-taak wijzig je alleen als het draaiboek verandert op een punt dat in de opdracht staat.
+De eerste twee mailen hun slotbericht naar het team. Ze hebben in hun instellingen drie dingen nodig: de
+koppelingen Supabase en Vercel en de repository `TrueCulture/recruitment`. Die voegt het bedrijf toe in de
+instellingen van de taak; een sessie kan dat niet zelf. Ontbreekt er een, dan stopt de run direct en zegt het
+slotbericht wat er ontbreekt.
+
+Het vangnet draait in het gesprek waarin de agent is gebouwd, omdat dat gesprek de koppelingen heeft. Het
+vraagt de database wat er vandaag nog moet gebeuren:
+```sql
+select recruitment.run_due();   -- due: none | daily | weekly, met de reden
+```
+- `none`: de run van vandaag is gedaan of nog bezig. Eén regel als antwoord, verder niets.
+- `daily` of `weekly`: de geplande taak deed de run niet, de run mislukte, of de laatste wekelijkse run is meer
+  dan acht dagen geleden. Het vangnet doet hem zelf, met `start_run('<soort>', 'vangnet')`, en meldt het
+  resultaat in het gesprek en met een pushmelding.
+- `retire_net` is `true`: de geplande taken hebben zeven van de laatste acht dagen zelf gedraaid en het vangnet
+  was niet nodig. Het vangnet zet zichzelf dan uit (`update_trigger` met `enabled=false`) en zegt dat. Valt een
+  geplande taak later weer uit, dan staat dat in zijn slotbericht; het team zet het vangnet dan weer aan of
+  vraagt de run in het gesprek.
+
+De opdracht van een taak wijzig je alleen als het draaiboek verandert op een punt dat in de opdracht staat.
 
 ## Als iets misgaat
 
@@ -352,4 +384,6 @@ taak wijzig je alleen als het draaiboek verandert op een punt dat in de opdracht
   Een vorige uitrol terugzetten mag als de site plat ligt; schrijf het op.
 - **Een koppeling ontbreekt in deze sessie.** Doe wat zonder kan, zet de run op `attention` en meld welke
   koppeling ontbrak.
+- **`start_run` weigert: er loopt al een run.** Een andere sessie is bezig. Stop en wijzig niets; lees de
+  uitkomst later na in `recruitment.runs`.
 - **Twijfel over een feit.** Niet publiceren. Vraag in de backlog, melden in het weekrapport.
