@@ -1,0 +1,51 @@
+{
+  "round": 6,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:wa-antwoord-2",
+      "content_hash": "d4bc23a79e3d0883ad253636ffc3df61",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: de vijf punten uit ronde 5 zijn opgelost en elk antwoord klopt met de pagina's en het belleidraad. Klein: wat je stuurt na \"22\" en aan wie al een beltijd noemde.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "answers: Wat is het uurloon? en Wat verdien ik? (aanwijzingen)",
+          "problem": "Het antwoord belooft \"hoe oud ben je? Dan zeg ik je meteen wat het is\", maar er staat niet wat je stuurt als iemand daarna \"22\" appt. De aanwijzing gaat alleen over een leeftijd die al in het eerste appje staat. De kans is groot dat de collega dan een kaal bedrag stuurt, zonder \"bruto\" en zonder vraag om te bellen. En juist dit gesprek lokt elke vacaturepagina uit: \"Bel of app ons, dan vertellen we wat het voor jou is\". Dat je de lijst met uurlonen bij de hand houdt, staat alleen bij \"Wat verdien ik?\". Wil iemand zijn leeftijd niet zeggen, dan laat het belleidraad (stap 4) je eerst vragen of diegene 18 of ouder is; hier ontbreekt dat. En wie na zijn uurloon vraagt wat hij verdient, krijgt opnieuw \"hoe oud ben je?\".",
+          "fix": "Aanwijzing bij \"Wat is het uurloon?\": \"[Houd de lijst met het uurloon per leeftijd bij de hand. Is iemand jonger dan 18, stuur dit dan niet, maar het antwoord op 'Ik ben jonger dan 18'. Staat de leeftijd al in het bericht, noem dan meteen het bedrag in plaats van de eerste twee zinnen. Appt iemand zijn leeftijd pas na je vraag, stuur dan alleen het bedrag en vraag of je even mag bellen. Zeg er altijd bij of het bruto is. Zegt iemand zijn leeftijd liever niet, vraag dan alleen of diegene 18 of ouder is, en noem de bedragen per leeftijd.]\" Bij \"Wat verdien ik?\" worden de twee zinnen vanaf \"Haal de vraag naar de leeftijd dan weg.\": \"Haal de vraag naar de leeftijd weg als je die al weet. Zegt iemand zijn leeftijd liever niet, vraag dan alleen of diegene 18 of ouder is, en noem de bedragen per leeftijd.\""
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes: iemand noemde al een beltijd (ook op de teampagina)",
+          "problem": "De zin uit ronde 5 staat er, maar dekt nog niet alles. (1) Kim appt om 22.34 uur \"morgen na 4 uur\". De volgende ochtend is dat vandaag. Vult de collega bij [dag] \"morgen\" in, dan belt hij een dag te laat. (2) Er staat niet wat je doet als die tijd al voorbij is of niet kan. (3) Op de teampagina is deze regel de achtste van negentien in een lijst die dichtgeklapt is. De collega kopieert daar het hele bericht, en vraagt Kim dus toch weer \"Wanneer komt het uit?\".",
+          "fix": "Na \"in plaats van het slot.\" erbij: \"Let op: 'morgen' in een appje van gisteravond is vandaag. Kun je dan niet, of is die tijd al voorbij? Stel dan zelf een tijd voor.\" En op de teampagina, direct onder het eerste antwoord: \"Noemde iemand al een tijd? Vervang dan alles vanaf 'Zal ik je even bellen?' door: Top, dan bel ik je [dag] om [tijd].\" Dat laatste verandert de hash niet."
+        },
+        {
+          "severity": "minor",
+          "where": "when_to_use en when_to_use_bericht_na_doorgestuurde_sollicitatie",
+          "problem": "Vier situaties met een sollicitatie. (1) In een doorgestuurde sollicitatie staat geen vraag. De eerste regel onder het bericht zegt dan letterlijk: \"Staat er geen vraag in, gebruik dan 'Ik wil graag meer weten'\". Wie dat in de uitdraai volgt, stuurt een sollicitant een lang bericht (31 regels op een smalle telefoon) met onderaan \"Liever meteen solliciteren?\". Op de teampagina gaat het goed: daar is \"Een sollicitatie\" een eigen knop. (2) Noemde de sollicitant na het automatische bericht al een tijd, dan vraagt dit bericht de volgende ochtend weer \"Wanneer komt het uit?\". (3) Wie alleen \"ik wil graag solliciteren\" appt, past niet in de beschrijving. (4) Zolang het formulier niet zelf mailt, appen mensen straks dat ze op de website solliciteerden en niets hoorden. Daarover staat er niets, terwijl alleen de collega zo iemand dan nog kan bellen.",
+          "fix": "when_to_use (294 tekens): \"Als iemand appt. Geen vraag? Gebruik dan 'Ik wil graag meer weten'. Een sollicitatie? Daar is een apart bericht voor. Antwoord binnen een paar uur, vanaf het nummer van het bedrijf. Op een volgende vraag stuur je alleen het vaste antwoord. Reageert iemand niet meer, stuur dan geen herinnering.\" De aanwijzing bij het sollicitatiebericht: \"Als iemand via WhatsApp solliciteert. Dat kan op drie manieren. Iemand stuurt zijn sollicitatie door: zo'n appje begint met 'Hoi! Ik wil graag solliciteren.' en noemt naam, telefoonnummer en woonplaats. Iemand appt alleen dat hij wil solliciteren: stuur dit dan ook, en vraag de rest aan de telefoon. Of iemand appt na je eerste antwoord naam, woonplaats en dagen: laat dan '[naam] van True Culture hier.' weg. Noemde iemand al een tijd, schrijf dan 'Ik bel je [dag] om [tijd].' in plaats van de laatste twee zinnen. Bel ook echt binnen 24 uur nadat het appje binnenkwam. Kwam het gisteren al, schrijf dan 'Ik bel je vandaag' in plaats van 'Ik bel je binnen 24 uur'. Zegt iemand dat hij op de website solliciteerde, maar vind je niets in WhatsApp of in de mail? Zeg dat eerlijk en bel dezelfde dag.\""
+        },
+        {
+          "severity": "minor",
+          "where": "answers: \"Hoe vaak haal je €300+?\" ontbreekt, en Een andere vraag",
+          "problem": "Elke vacature opent met €300+ per dag, dus wie twijfelt, vraagt: \"hoe vaak haal je dat?\" \"Wat verdien ik?\" geeft daar geen antwoord op, en bij \"Een andere vraag\" staat \"beantwoord hem zelf\". Appt een collega dan \"meestal wel\", dan staat er een belofte op schrift die het bedrijf niet heeft onderbouwd. Voor Facebook is er al een goedgekeurde zin (bij fb-groep-1), hier niet. Verder valt er op de teampagina bij \"Een andere vraag\" niets te kopiëren. Je naam en de vraag om te bellen vallen dan ook weg.",
+          "fix": "Zet na \"Wat verdien ik?\" een nieuw antwoord, \"Hoe vaak haal je €300+?\": \"Dat kan ik je niet beloven: het hangt af van je resultaat. Je vaste uurloon krijg je ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie. Wat realistisch is voor jou, rekenen we samen uit als ik je bel. [Noem niet wat jij of een collega verdient.]\" En bij \"Een andere vraag\", na \"kort en eerlijk.\": \"Is dit je eerste antwoord, noem dan ook je naam en vraag of je even mag bellen.\""
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes: waar iemand de vacature zag, en de tikfout",
+          "problem": "De poster en de Facebook-post rekenen erop dat \"wie de telefoon of WhatsApp beantwoordt\" vraagt waar iemand de vacature zag. Alleen zo weet je of ze werken bij mensen die appen of bellen. In het belleidraad staat die vraag, hier niet, en de wekelijkse mail uit deze aanwijzing vraagt er ook niet om. En \"één tikfout geeft een foutpagina\" klopt niet meer: lokaal opende een verkeerd getypt adres het overzicht /werk, en alleen met een punt erachter kwam de foutpagina.",
+          "fix": "\"... hoeveel mensen er appten en belden, waar ze de vacature zagen (vraag dat aan de telefoon), en welke vragen niet in de lijst staan, met het antwoord erbij.\" En: \"Typ een adres nooit zelf over: met een tikfout opent een andere pagina.\""
+        }
+      ]
+    }
+  ],
+  "overall": "Deze versie mag zo op klaar: wie vraagt naar het uurloon, zijn verdiensten of deur-aan-deur, krijgt meteen een eerlijk antwoord met een duidelijke volgende stap, en wie 17 is, krijgt geen bedrag en geen afspraak. Het grootste risico zit na het eerste antwoord: bij \"22\", bij een beltijd die al is genoemd en bij \"hoe vaak haal je die 300?\" moet een collega het zelf bedenken. Neem de kleine punten mee in een volgende versie. Alle voorgestelde teksten staan als patch in tmp-criticus/voorstel.diff en zijn uitgeprobeerd in een kopie: check-content.mjs en alle 69 tests slagen. WhatsApp zelf en de echte site kon ik niet nakijken.",
+  "questions_for_company": [
+    "Vanaf welke leeftijd kan iemand beginnen, en wat kan iemand van 16 of 17 bij jullie doen? Wie jonger is dan 18, krijgt nu te lezen \"Ik zoek uit wat er voor jou kan en laat het je vandaag weten\". Dat lukt alleen als het team het antwoord heeft. (Open sinds ronde 1.)",
+    "Heeft wie de appjes beantwoordt een lijst met het uurloon per leeftijd, en zijn het uurloon, de €300+ en de €320 bruto? \"Dan zeg ik je meteen wat het is\" staat nu in twee antwoorden. (Open sinds ronde 2 en 4.)",
+    "Hoe vaak haalt een promotor €300 of meer op een dag, en hoeveel nieuwe klanten haalt een beginner gemiddeld? Dan kan er een echt antwoord komen op \"hoe vaak haal je dat?\"."
+  ]
+}

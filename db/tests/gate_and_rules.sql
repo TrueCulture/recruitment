@@ -18,6 +18,7 @@
 -- EXPECT {"29_goals": {"bezoekers-per-week": 800, "sollicitaties-per-week": 1, "doorklik-naar-formulier": 14}}
 -- EXPECT {"30_week": {"visitors": 800, "read_half": 0, "apply_clicks": 112, "apply_click_rate": 14, "whatsapp_clicks": 0, "contact_clicks": 112, "contact_rate": 14, "applications": 1, "overview_visitors": 0, "overview_to_vacancy": 0, "overview_apply_clicks": 0, "overview_contact_clicks": 0}}
 -- EXPECT {"31_next_test": {"decision": "wait", "arms": [{"key": "T2", "control": true, "visitors": 0}, {"key": "T3", "control": false, "visitors": 0}]}}
+-- EXPECT {"35_application_outside_the_site": {"recorded": ["recorded", "duplicate", "recorded"], "post": 3, "goal_went_up_by": 2, "no_page": true}}
 -- EXPECT {"32_contact_counts_form_message_and_call": 5, "33_form_metric_counts_the_form_only": 2, "34_contact_goal": 14.4}
 do $$
 declare
@@ -214,6 +215,19 @@ begin
   res := res || jsonb_build_object('33_form_metric_counts_the_form_only', (select r.apply_clicks from recruitment.experiment_report('zz-test-2') r where r.variant_key = 'T3'));
   update recruitment.goals set metric = 'contact_rate_28d' where key = 'doorklik-naar-formulier';
   res := res || jsonb_build_object('34_contact_goal', (select g -> 'value' from jsonb_array_elements(recruitment.goal_progress()) g where g ->> 'key' = 'doorklik-naar-formulier'));
+
+  -- Someone who applies on Indeed itself never saw the site: no page, no variant. It counts for the vacancy (which already
+  -- had one) and for the goal, and the same mail read twice counts once.
+  d := (select g from jsonb_array_elements(recruitment.goal_progress()) g where g ->> 'metric' like 'applications%' limit 1);
+  res := res || jsonb_build_object('35_application_outside_the_site', jsonb_build_object(
+    'recorded', jsonb_build_array(
+      recruitment.record_application('zz-mail-1', now() - interval '2 hours', 'indeed', 'job', '', 'zz-test-post'),
+      recruitment.record_application('zz-mail-1', now() - interval '2 hours', 'indeed', 'job', '', 'zz-test-post'),
+      recruitment.record_application('zz-mail-1-2', now() - interval '2 hours', 'indeed', 'job', '', 'zz-test-post'))));
+  res := jsonb_set(res, '{35_application_outside_the_site}', (res -> '35_application_outside_the_site') || jsonb_build_object(
+    'post', (select p.applications from recruitment.v_posts p where p.code = 'zz-test-post'),
+    'goal_went_up_by', (select (g ->> 'value')::numeric from jsonb_array_elements(recruitment.goal_progress()) g where g ->> 'metric' like 'applications%' limit 1) - (d ->> 'value')::numeric,
+    'no_page', (select bool_and(e.landing_slug is null and e.variant_id is null and e.visitor is null) from recruitment.events e where e.meta ->> 'ref' like 'zz-mail-1%')));
 
   raise exception 'TESTRESULT %', res;
 end $$;

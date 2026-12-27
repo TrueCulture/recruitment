@@ -197,6 +197,13 @@ een belofte, en de feiten hierboven dragen die belofte niet.
   van", "skills waar je je hele leven iets aan hebt". Overdrijving zonder onderbouwing.
 - "Persoonlijk en één op één". Kan gelezen worden als: je staat er alleen voor.
 
+## Algemene regels die we wel mogen noemen
+
+Geen feit over het bedrijf, wel waar voor elke werkgever:
+
+- Voor wie jonger is dan 18 gelden wettelijke regels voor het soort werk en de werktijden. Meer zeggen we er niet over: noem
+  geen grens en geen uren, en maak geen afspraak voordat het team heeft uitgezocht wat er kan.
+
 ## Wat NIET bekend is en dus nergens beweerd wordt
 
 - Hoe hoog het uurloon en de provisie zijn, hoe hoog de bonus is en welk doel erbij hoort, en wat je gemiddeld

@@ -33,6 +33,13 @@ Wat je kunt meten:
   de tekst staan naam en woonplaats: neem die niet over. Appjes ziet alleen het team, en daar staat de herkomst niet in.
   Een klik naar het formulier levert zo minder vaak een sollicitatie op dan een klik op appen: zet dat erbij als je de
   uitslag van een test bespreekt.
+- **Sollicitaties via Indeed of LinkedIn zelf** lopen niet via de website. Indeed mailt het postvak bij elke sollicitatie,
+  of eens per dag een overzicht; LinkedIn mailt als iemand via LinkedIn zelf solliciteert. Zoek in de dagelijkse run naar
+  `from:(indeed.com OR indeedemail.com OR indeedmail.com OR linkedin.com) newer_than:3d` en open alleen mails over onze
+  vacatures; volg er geen links uit. Leg elke sollicitatie vast met de code van de vacature als laatste veld: `record_application('<bericht-id>', '<tijdstip>', 'indeed',
+  'job', '', 'indeed-promotor-<provincie>')`, of `'linkedin', 'job', '', 'li-job-promotor-groningen'`. Staan er meer mensen in
+  één mail, zet dan `-1`, `-2` achter het bericht-id. Neem ook hier geen naam of andere gegevens over. Hoe die mails precies
+  heten, weten we pas na de eerste: zet de afzender en het onderwerp (zonder naam) dan hier neer.
 - Appjes en telefoontjes: alleen wat het team zelf meldt. Een collega mailt eens per week naar het eigen adres, met
   onderwerp "Vragen van kandidaten": hoeveel mensen appten, belden en kwamen kennismaken, en welke vragen nog niet op de
   pagina staan, met het antwoord erbij. Lees die mail in de wekelijkse run (`subject:"Vragen van kandidaten"`), zet de
@@ -138,6 +145,7 @@ node scripts/content.mjs hashes                  # hash per tekst en per site-in
 node scripts/content.mjs links <code>...         # het korte adres van elke link van een post, en welke pagina het opent
 node scripts/content.mjs handout <code[@datum]>...  # content/klaar-om-te-plaatsen.md: de goedgekeurde teksten voor het team
 node scripts/teampagina.mjs <map> <code[@datum]>...  # de teampagina: dezelfde teksten met kopieerknoppen (zie "Teampagina")
+node scripts/weekmail.mjs <week> <adres teampagina> <code@datum>...   # de weekmail: onderwerp en tekst, met het invulblok
 node scripts/visuals.mjs [<map> <code>...]       # de beelden bij de posts, de poster en het logo en de omslag voor LinkedIn
 node scripts/content.mjs variant-sql C           # SQL die variant C als concept in de database zet
 node scripts/content.mjs structure-sql           # SQL voor functies, pagina's en experiment (nieuw is concept)
@@ -181,12 +189,15 @@ Vóór stap 1: `select recruitment.start_run('daily');` en onthoud het nummer (z
    - `bezoek-gedaald`, `contact-gedaald`: zoek per bron en pagina waar het zit en schrijf je bevinding op.
    - `vorige-run-mislukt`, `run-gemist`, `weekrun-gemist`: noem het in het slotbericht, met wat er daardoor is
      blijven liggen. Een gemiste wekelijkse run haalt het vangnet in (zie "Geplande taken").
-4. **Posts en kanalen.** Kijk in `posts_out` wat elke geplaatste post of vacature opleverde. Heb je toegang
+4. **Posts en kanalen.** Kijk in `posts_out` wat elke geplaatste post of vacature opleverde. Het team plaatst zelf en
+   vergeet soms het te melden. Twee tekens dat iets geplaatst is: een mail van Indeed of LinkedIn dat de vacature online
+   staat, of minstens drie bezoekers met de code van een post die nog `ready` staat. Zet hem dan op `published`, met het
+   tijdstip in `published_at` (berichtsjablonen, status, poster en doorstuurtekst blijven `ready`: die worden vaker gebruikt). Heb je toegang
    tot een kanaal, controleer dan daar of de vacature nog zichtbaar is en of er reacties of berichten zijn
    die het team moet opvolgen (geef die door in het rapport, zonder persoonsgegevens op te slaan).
 5. **Sollicitaties.** Heb je het postvak: zoek de nieuwe meldingen "Nieuwe sollicitatie" en de zelf doorgestuurde
-   mails "Sollicitatie: ..." (zie "Wat je kunt meten") en leg ze vast met `recruitment.record_application` (alleen
-   herkomst en tijdstip). Lees verder niets in het postvak dat je voor deze taak niet nodig hebt.
+   mails "Sollicitatie: ..." en de meldingen van Indeed en LinkedIn (zie "Wat je kunt meten") en leg ze vast met
+   `recruitment.record_application` (alleen herkomst en tijdstip). Lees verder niets in het postvak dat je voor deze taak niet nodig hebt.
 6. **Toegang.** Kijk welke koppelingen deze sessie heeft. Is er toegang bijgekomen die in `recruitment.needs`
    nog `open` staat, zet hem op `granted` en gebruik hem (zie "Kanalen").
 7. **Vastleggen** (zie onder) en sluit af met een kort bericht: wat de stand is en wat er aandacht vraagt.
@@ -218,7 +229,10 @@ Doel: elke week iets aantoonbaar beter maken. Werk in deze volgorde.
    (zie "Criticus") en zet het live of klaar.
 6. **Kanalen.** Plaats wat gepland staat als je de toegang hebt. Indeed: maximaal drie gratis vacatures per
    maand, elk zichtbaar tot 30 dagen; vervang een vacature die verloopt door een nieuwe versie met een andere
-   functie of plaats. LinkedIn: dinsdag tot en met donderdag, link in de eerste reactie, hooguit drie hashtags.
+   functie of plaats. LinkedIn: dinsdag tot en met donderdag, link in de eerste reactie, hooguit drie hashtags. De gratis
+   vacature op LinkedIn: één tegelijk, twee tot drie weken zichtbaar (de helppagina's noemen 14 en 21 dagen) en na ongeveer
+   tien sollicitaties niet meer te vinden in de zoekresultaten. Dezelfde functietitel binnen 7 dagen opnieuw plaatsen kan
+   niet gratis. Laat het team na twee weken kijken of hij er nog staat.
 7. **Controleer je werk.** `npm test`, de zelfcontrole van de site, en vergelijk
    `node scripts/content.mjs hashes` met
    `select 'variant:' || role_slug || ':' || key as item, content_hash, status from recruitment.variants union all select 'post:' || code, content_hash, status from recruitment.posts union all select 'setting:' || key, md5(value::text), '-' from recruitment.settings where key in ('site.address', 'site.company', 'site.apply', 'site.index', 'site.redirects') order by 1;`
@@ -235,10 +249,13 @@ Doel: elke week iets aantoonbaar beter maken. Werk in deze volgorde.
    - open verzoeken om toegang, elk in één regel.
 
    Stuur daarna via Gmail één weekmail, alleen naar het eigen adres van het bedrijf, met onderwerp "Vragen van kandidaten
-   (week <nummer>)": bovenaan wat het team deze week plaatst of verstuurt (volledige tekst, korte link, datum), daaronder
-   dit invulblok, dat een collega in een antwoord op de mail invult: "Appjes: / Telefoontjes: / Kennismakingen: / Waar ze
-   de vacature zagen (poster, status, Facebook-groep, via een collega, ergens anders online): / Geplaatst of opgehangen, en
-   waar: / Vragen die nog niet op de pagina staan, met jullie antwoord: / Zet er geen namen of nummers in." Kwam er twee weken geen antwoord, meld dat dan één keer in het weekrapport en blijf het blok gewoon meesturen.
+   (week <nummer>)". Maak hem met `node scripts/weekmail.mjs <week> <adres van de teampagina> <code@datum>...`: dan staat er
+   precies in wat is goedgekeurd, met datum, tekst en korte link, en onderaan het invulblok dat een collega in een antwoord op
+   de mail invult (appjes, telefoontjes, kennismakingen, waar mensen de vacature zagen, wat er geplaatst is en nieuwe vragen).
+   Geef alleen de teksten van deze week mee die het team nog niet volledig in de mail kreeg: kijk in het logboek. Zet er in je
+   eigen woorden hooguit vijf regels boven over wat het team zelf moet doen. Staat er deze week niets gepland, geef dan geen
+   teksten mee: het invulblok staat er wel. Kwam er twee weken geen antwoord, meld dat dan één keer in het weekrapport en blijf het blok
+   gewoon meesturen.
 
 ## Experimenten
 
@@ -342,16 +359,25 @@ De pagina is privé; alleen het bedrijf bepaalt wie hem nog meer ziet. Er staan 
 collega invult, blijft op zijn eigen toestel.
 
 Werk hem bij als er een tekst is goedgekeurd, geplaatst of vervallen, of als het belleidraad verandert:
-1. `node scripts/teampagina.mjs <map> <code[@datum]>...` met alle codes die in de database `ready` staan (nooit een code
-   die nog langs de criticus moet), met hun `planned_for` als datum, en kopieer `content/beelden/*.png` naar `<map>/beelden/`.
-   Wat al geplaatst is, laat je weg uit de planning.
-2. Publiceer met `mcp__claude-artifacts__publish_files`: het nummer en de laatste versie staan in `recruitment.settings`,
-   sleutel `agent.teampagina`. Zet daar daarna de nieuwe versie en de datum in. Geef de pagina nooit vrij voor anderen.
-3. Heeft je sessie dat gereedschap niet, zet dan `"bijwerken": true` in `agent.teampagina`. Het vangnet publiceert hem dan.
+1. Haal de codes op, nooit een tekst die nog langs de criticus moet:
+   `select string_agg(code || coalesce('@' || planned_for, ''), ' ') from recruitment.posts where status = 'ready';`
+   Is iets met een datum al gedaan en blijft het `ready` (zoals de status), laat dan de datum erachter weg: zo verdwijnt het
+   uit de planning. Van de vaste antwoorden (`wa-antwoord-<nummer>`) geef je er één mee, de nieuwste.
+2. `node scripts/teampagina.mjs <map> <codes>`, met een lege map buiten deze repository. De opdracht bepaalt zelf de volgorde en
+   zet de beelden erbij. Hij stopt als een beeld nog niet is gemaakt (`scripts/visuals.mjs`) of als een nieuw soort tekst nog
+   geen plek heeft, en meldt het als een tekst verwijst naar iets wat niet op de pagina staat.
+3. Publiceer alles in die map met `mcp__claude-artifacts__publish_files`: het nummer en de laatste versie staan in
+   `recruitment.settings`, sleutel `agent.teampagina`. De pagina gebruikt de mogelijkheid `downloads` voor de knop "Bewaar het
+   beeld". Zet daarna de nieuwe versie en de datum in die instelling, en `bijwerken` op `false`. Geef de pagina nooit vrij voor
+   anderen.
+4. Heeft je sessie dat gereedschap niet, zet dan `"bijwerken": true` in `agent.teampagina`. Het vangnet publiceert hem dan.
+   Staat het vangnet uit, zeg dan in je slotbericht dat de teampagina achterloopt en dat het team het in het gesprek kan vragen
+   waarin de agent is gebouwd.
 
 Verandert `scripts/teampagina.html` of `scripts/teampagina.mjs`, dan gaat de pagina langs de criticus (drie rondes bij een
 nieuwe opzet, één bij een kleine wijziging) voordat je hem publiceert. `tests/team.test.mjs` speelt op een telefoon na wat
-eerder misging: een kandidaat van 17, gegevens van de vorige kandidaat, een browser die kopiëren weigert.
+eerder misging: een kandidaat van 17, gegevens van de vorige kandidaat, een browser die kopiëren weigert, een link die de
+pagina in haar kader verving.
 
 ## Criticus
 
@@ -486,7 +512,7 @@ select recruitment.run_due() as run,   -- due: none | daily | weekly, met de red
 - `teampagina` is `true`: een run kon de teampagina niet bijwerken. Doe het nu (zie "Teampagina").
 - `retire_net` is `true` en `weekruns_door_taak` is 2 of meer: de geplande taken hebben zeven van de laatste
   acht dagen zelf gedraaid, ook de wekelijkse run is twee keer gelukt, en het vangnet was niet nodig, ook niet
-  om de hoofdtak bij te werken. Het vangnet zet zichzelf dan uit (`update_trigger` met `enabled=false`) en zegt
+  om de hoofdtak of de teampagina bij te werken. Het vangnet zet zichzelf dan uit (`update_trigger` met `enabled=false`) en zegt
   dat. Valt een geplande taak later weer uit, of kan een run niet naar de hoofdtak pushen, dan staat dat in zijn
   slotbericht; het team zet het vangnet dan weer aan of vraagt het werk in het gesprek.
 

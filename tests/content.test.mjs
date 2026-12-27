@@ -7,7 +7,8 @@ import { checkPost, checkSettings, checkVariant } from '../scripts/check-content
 import { contentHash, pgJsonbText } from '../scripts/pgjson.mjs';
 import { buildSite, handout, publicLink, shortLinks } from '../scripts/content.mjs';
 import { posts } from '../content/posts.mjs';
-import { teamPage } from '../scripts/teampagina.mjs';
+import { esc, teamPage } from '../scripts/teampagina.mjs';
+import { weekMail } from '../scripts/weekmail.mjs';
 
 test('every vacancy text passes the content rules', () => {
   for (const role of roles) for (const key of variantKeys) assert.deepEqual(checkVariant(variantContent(role, key)), [], `${role.slug} ${key}`);
@@ -313,6 +314,34 @@ test('the page for the team shows the approved texts and nothing else', () => {
   // The remarks were written for the printed list; what the page does differently is said in the words of the page.
   const remarks = data.items.map((x) => [x.when, x.notes, ...x.facts.map(([, v]) => v)].join(' ')).join(' ');
   assert.doesNotMatch(remarks, /andere openingszin|andere alinea hieronder|tweede haken/);
+  // The agent counts applications on a job board from the mails it sends, so whoever places a vacancy has to turn those on.
+  for (const post of posts.filter((p) => p.kind === 'job_listing')) {
+    assert.match(data.items.find((x) => x.code === post.code).facts.at(-1)[1], /info@trueculture\.nl/, post.code);
+    assert.match(handout([post.code]), /naar info@trueculture\.nl|vul dan info@trueculture\.nl/, post.code);
+  }
   // For someone under 18 there is one answer, and it is the only one that leaves out the closing.
   assert.deepEqual(data.reply.answers.filter((a) => a.alone).map((a) => a.question), ['Ik ben jonger dan 18']);
+});
+
+test('the weekly mail holds the approved texts in full, in the order of the week, and lines to fill in', () => {
+  const team = 'https://voorbeeld.nl/team';
+  const { subject, html } = weekMail({ week: '1', team, selection: ['li-post-05-start@2027-01-07', 'li-profiel-2@2027-01-04', 'li-job-promotor-groningen@2027-01-05'] });
+  assert.equal(subject, 'Vragen van kandidaten (week 1)');
+  const read = html.replace(/<br>|<\/(p|li|h2)>/g, '\n').replace(/<li>/g, '- ').replace(/<[^>]+>/g, '');
+  const lines = new Set(read.split('\n').map((l) => l.replace(/^- /, '').trim()));
+  const content = (code) => posts.find((p) => p.code === code).content;
+  for (const text of [content('li-post-05-start').text, content('li-profiel-2').about, content('li-job-promotor-groningen').description]) {
+    for (const line of text.split('\n').filter(Boolean)) assert.ok(lines.has(esc(line.replace(/^- /, '')).trim()), line);
+  }
+  assert.doesNotMatch(html, /\[link\]|undefined|null/);
+  assert.ok(html.includes(`href="${publicLink(content('li-post-05-start').link_path)}"`));
+  const order = ['Maandag 4 januari', 'Dinsdag 5 januari', 'Donderdag 7 januari'].map((day) => html.indexOf(`<h2>${day}`));
+  assert.ok(order.every((at, n) => at > (order[n - 1] ?? 0)), String(order));
+  for (const line of ['Appjes:', 'Telefoontjes:', 'Kennismakingen:', 'Geplaatst of opgehangen, en waar:', 'Zet er geen namen of nummers in.']) assert.ok(read.includes(line), line);
+  const quiet = weekMail({ week: '2', team, selection: [] }).html;
+  assert.match(quiet, /niets nieuws/);
+  assert.match(quiet, /Appjes:/);
+  // Without a date the team does not know when, and a text that does not exist is a typing error.
+  assert.throws(() => weekMail({ week: '1', team, selection: ['li-post-05-start'] }), /datum/);
+  assert.throws(() => weekMail({ week: '1', team, selection: ['bestaat-niet@2027-01-05'] }), /Onbekende post/);
 });

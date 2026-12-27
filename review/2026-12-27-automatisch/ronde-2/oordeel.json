@@ -1,0 +1,39 @@
+{
+  "round": 2,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:wa-automatisch-1",
+      "content_hash": "ff1b2c9a6a41e6ca81676c501ecc06ad",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: de drie grote punten uit ronde 1 zijn echt opgelost en het bericht klopt in alle nagespeelde gesprekken. De aanwijzingen kunnen nog scherper.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "posting_notes: de proef en de 24 uur",
+          "problem": "Er staat niet wat je doet als het bericht twee keer komt, alleen dat je het doorgeeft. Veel mensen appen in korte stukjes (\"Hoi\", \"ik zag jullie vacature\", \"wat is het uurloon?\") en krijgen dan zolang steeds ruim een half scherm tekst terug. Ook staat er niet dat je de link aantikt. En \"Dan bellen we je binnen 24 uur\" gaat juist uit als er niemand is, ook op zaterdagavond. Het team dat dit instelt, weet of dat klopt, maar krijgt die vraag hier niet.",
+          "fix": "Vervang de aanwijzingen in één keer; de twee punten hieronder zitten er ook in: \"Bellen jullie sollicitanten in het weekend of op een feestdag niet binnen 24 uur? Zet het bericht dan nog niet aan en geef het door aan de agent. Heten de knoppen in de app anders, kies dan wat er het meest op lijkt. Wie in je contacten staat, zoals een opdrachtgever of collega, krijgt dit bericht niet. De tijden in het bedrijfsprofiel ziet iedereen die het opent. Laat de telefoon ook buiten die tijden aan staan, met internet: anders gaat het bericht niet weg. Zet het begroetingsbericht niet aan: dan krijgt iemand twee berichten achter elkaar en lijkt ook je eigen antwoord automatisch. Test het buiten de ingestelde tijden met een telefoon die niet in je contacten staat. Stuur daarmee twee appjes na elkaar. Kijk of de hele tekst aankomt en of de link opent. Komt het bericht twee keer, zet het dan uit en geef het door aan de agent. Beantwoord elk appje daarna gewoon zelf, met de vaste antwoorden uit wa-antwoord-2. Luister elke dag de voicemail af en bel dezelfde dag terug, ook wie ophing zonder iets in te spreken. Wis het voicemailbericht daarna. Wie via deze link solliciteert, telt als bron 'whatsapp', ook als diegene ons via een post of poster vond. Klopt een tekst niet meer, bijvoorbeeld door een ander nummer, geef het dan door aan de agent.\" Uitgeprobeerd in een kopie: check-content.mjs en alle tests in content.test.mjs slagen."
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes: gemiste oproep",
+          "problem": "Wie ophangt zodra hij de voicemail hoort, wordt niet meer genoemd. \"Bel een gemiste oproep dezelfde dag terug\" is weg; er staat alleen nog dat je de voicemail afluistert. Die kandidaat staat alleen als gemiste oproep in de telefoon. In het belleidraad staat het nog wel, maar wie deze aanwijzingen volgt, slaat hem over.",
+          "fix": "\"Luister elke dag de voicemail af en bel dezelfde dag terug, ook wie ophing zonder iets in te spreken. Wis het voicemailbericht daarna.\" (Zit al in de vervangende aanwijzingen hierboven.)"
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes, eerste twee zinnen",
+          "problem": "\"In de app kunnen de namen iets anders zijn. Opdrachtgevers, collega's en kandidaten die in je contacten staan, krijgen dit bericht zo niet.\" In de uitdraai staat dit onder de voicemail, ver van \"Tools, Afwezigheidsbericht\". Los gelezen lijken \"de namen\" over je contacten te gaan, en \"zo\" verwijst nergens naar.",
+          "fix": "\"Heten de knoppen in de app anders, kies dan wat er het meest op lijkt. Wie in je contacten staat, zoals een opdrachtgever of collega, krijgt dit bericht niet.\" (Zit al in de vervangende aanwijzingen hierboven.)"
+        }
+      ]
+    }
+  ],
+  "overall": "De tekst en de voicemail zijn goed zoals ze er staan: wie solliciteerde, weet dat hij klaar is; wie naar het uurloon vraagt, krijgt geen belofte die de link niet nakomt; en wie gebeld wil worden, weet dat de tijd nog wordt afgesproken. Ook een opdrachtgever kan ermee uit de voeten. De link opent lokaal de goede pagina, met een eigen code. Er is volgens de regels nog een derde ronde nodig: neem de kleine punten dan meteen mee. Het grootste risico is een sollicitatie op zaterdagavond, als niemand op zondag belt. Hoe vaak WhatsApp het bericht aan dezelfde persoon stuurt, kon ik niet nakijken.",
+  "questions_for_company": [
+    "Bellen jullie sollicitanten ook in het weekend en op feestdagen binnen 24 uur? Dit bericht belooft dat juist als er niemand is. (Open sinds ronde 1.)",
+    "Op welke dagen en tijden beantwoorden jullie appjes en de telefoon? Dan kan er staan wanneer iemand antwoord krijgt, in plaats van \"zo snel we kunnen\". (Open sinds ronde 1.)",
+    "Is 06 42787443 een telefoon van het bedrijf of iemands eigen telefoon, en wie luistert de voicemail elke dag af? (Open sinds ronde 1.)"
+  ]
+}

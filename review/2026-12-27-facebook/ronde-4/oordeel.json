@@ -1,0 +1,20 @@
+{
+  "round": 4,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:fb-groep-1",
+      "content_hash": "004e5e936338fa11b87824ed4500aea4",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: op \"voor welk bedrijf of product?\" heeft een collega nu een eerlijk antwoord, zonder naam van een opdrachtgever. Post en beeld zijn nog net zo goed.",
+      "findings": []
+    }
+  ],
+  "overall": "De post kan zo de deur uit. De nieuwe aanwijzing verwijst naar een antwoord dat er echt staat en dat ook onder een openbare post past: geen opdrachtgever, geen uurloon, geen leeftijd en geen link. Zet wa-doorsturen-1 en wa-antwoord-2 in dezelfde uitdraai, want de aanwijzingen verwijzen naar allebei. Het grootste risico blijft dat iemand in de groep doorvraagt naar het product en alleen \"verschillende producten en diensten\" als antwoord krijgt.",
+  "questions_for_company": [
+    "Mag een collega onder de post zeggen om wat voor product of dienst het gaat, zonder naam van de opdrachtgever? In een groep is dat waarschijnlijk een van de eerste vragen. (Open sinds ronde 3.)",
+    "Hoe vaak haalt een promotor €300 of meer op een dag, en is dat bruto? (Open sinds eerdere rondes.)",
+    "Vanaf welke leeftijd kan iemand beginnen? (Open sinds eerdere rondes.)"
+  ]
+}

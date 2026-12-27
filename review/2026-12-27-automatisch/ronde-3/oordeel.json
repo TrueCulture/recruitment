@@ -1,0 +1,39 @@
+{
+  "round": 3,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:wa-automatisch-1",
+      "content_hash": "7ef8d0f9105a1629fcb8660ca1f6a625",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: bericht en voicemail kloppen in elk nagespeeld avondgesprek. Klein: hoe de collega daarna antwoordt, en wat het team doet als 24 uur in het weekend niet lukt.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "posting_notes: antwoorden na het automatische bericht, en de teampagina",
+          "problem": "\"Beantwoord elk appje daarna gewoon zelf, met de vaste antwoorden uit wa-antwoord-2\" laat open of je naam en \"Zal ik je even bellen?\" erbij horen. De teampagina maakt er iets verkeerds van: daar staat bij deze tekst '\"Iemand appt ons\" (kies daar \"Een vervolgvraag\")'. Volgt een collega dat, dan krijgt Kim na een nacht wachten alleen \"Je uurloon hangt af van je leeftijd: hoe oud ben je? ...\", zonder groet, zonder naam en zonder belafspraak. En wa-antwoord-2 zegt juist: \"Het hele bericht is voor je eerste antwoord.\"",
+          "fix": "\"Beantwoord elk appje daarna gewoon zelf, met het hele bericht uit wa-antwoord-2: het automatische bericht telt niet als je eerste antwoord.\" En op de teampagina bij deze tekst: (kies daar \"Het eerste appje\"). Daarvoor krijgen named() en sentences() in scripts/teampagina.html een tweede argument; de regels staan in tmp-criticus/voorstel.diff en zijn uitgeprobeerd. Dat deel verandert de hash niet: doe het voordat de teampagina opnieuw wordt gepubliceerd."
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes, eerste twee zinnen: 24 uur in het weekend",
+          "problem": "De vraag is goed, maar er staat geen uitweg bij. Belt het team op zondag of op 1 januari niet, dan blijft het bericht uit. Dan krijgt iedereen die 's avonds of in het weekend appt niets terug, en er ligt geen zin klaar die wel klopt. Dat speelt nu: vandaag is het zondag en vrijdag is het 1 januari.",
+          "fix": "Vraag het bedrijf dit meteen, en houd deze alinea achter de hand voor als het antwoord nee is: \"Heb je net je sollicitatie geappt? Die is binnen en we bellen je. Je hoeft niets meer te doen.\" De rest van het bericht blijft gelijk. (Komt door check-content.mjs; het is wel een andere tekst, dus eerst langs de criticus.) De 24 uur op de vacaturepagina's moet dan ook worden aangepast."
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes: een vrije dag door de week",
+          "problem": "Het bericht gaat uit \"buiten openingstijden\". Voor zover ik weet kent de app geen feestdagen: op vrijdag 1 januari denkt hij dat jullie gewoon open zijn. Wie dan overdag appt, krijgt niets, terwijl er niemand is. (Uit mijn geheugen; zonder internet niet na te kijken.)",
+          "fix": "Na \"anders gaat het bericht niet weg.\" erbij: \"Zijn jullie op een gewone werkdag dicht, zoals op 1 januari? Zet het bericht dan voor die dag op altijd versturen.\""
+        }
+      ]
+    }
+  ],
+  "overall": "Bericht en voicemail zijn goed zoals ze er staan: wie solliciteerde, weet dat hij klaar is, wie naar het uurloon vraagt, wordt niet met een belofte weggestuurd, en wie een tijd noemt, weet dat die nog wordt afgesproken. Met je eigen appje erboven past het op één klein telefoonscherm, en de link opent lokaal de goede pagina met een eigen code. Het grootste risico is de 24 uur op een zondag of feestdag. De grootste winst is dat de collega de volgende ochtend met het hele bericht antwoordt: zet dat op de teampagina goed. Hoe vaak WhatsApp het bericht aan dezelfde persoon stuurt, kon ik niet nakijken.",
+  "questions_for_company": [
+    "Bellen jullie sollicitanten ook in het weekend en op feestdagen, zoals 1 januari, binnen 24 uur? Hiervan hangt af of dit bericht aan kan. (Open sinds ronde 1.)",
+    "Op welke dagen en tijden beantwoorden jullie appjes en de telefoon? Dan kan er staan wanneer iemand antwoord krijgt, in plaats van \"zo snel we kunnen\". (Open sinds ronde 1.)",
+    "Is 06 42787443 een telefoon van het bedrijf of iemands eigen telefoon, en wie luistert de voicemail elke dag af? (Open sinds ronde 1.)"
+  ]
+}

@@ -131,6 +131,12 @@ export function postLinks(codes = []) {
 export const UNDER_POST =
   'Antwoord je onder de post op een vraag, zet er dan geen link bij: de link staat al in de eerste reactie. Vraagt iemand op wat voor plekken je werkt, antwoord dan meteen en eerlijk met het vaste antwoord op "Waar werk ik?" uit wa-antwoord-2. Vraagt iemand hoe vaak je €300+ haalt, schrijf dan: "Dat kunnen we je niet beloven: het hangt af van je resultaat. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou." Vraagt iemand vanaf welke leeftijd het kan, noem dan geen grens: vraag het na in het team en kom er dezelfde dag op terug.';
 
+/** Where the notifications of a job board go. The agent counts the applications from those mails, so without them it is blind. */
+export const JOB_MAIL = {
+  indeed: 'Vraagt Indeed of je een e-mail wilt bij elke sollicitatie of één overzicht per dag, kies dan bij elke sollicitatie, naar info@trueculture.nl. Uit die mails telt de agent hoeveel mensen solliciteren.',
+  linkedin_job: 'Solliciteren mensen via LinkedIn zelf, vul dan info@trueculture.nl in als adres voor de meldingen.',
+};
+
 const block = (text) => ['```text', text, '```'];
 const asSentence = (line) => (/[.?!]$/.test(line) ? line : `${line}.`);
 /** What a screen reader says about the image: the headline runs over two lines but is one sentence. */
@@ -149,7 +155,7 @@ export const ANSWER_SPOT = '[antwoord op de vraag: zie de vaste antwoorden]';
 export const fileLink = (name) => `https://raw.githubusercontent.com/TrueCulture/recruitment/claude/laughing-noether-060xnj/content/beelden/${name}`;
 /** What the LinkedIn page needs besides its text: made by scripts/visuals.mjs. */
 export const PAGE_IMAGES = [['Logo', 'li-logo.png'], ['Omslag', 'li-omslag.png']];
-const dutchDate = (date) => new Date(`${date}T12:00:00Z`).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+export const dutchDate = (date) => new Date(`${date}T12:00:00Z`).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const CHANNELS = { linkedin_page: 'LinkedIn-bedrijfspagina', linkedin_personal: 'LinkedIn, vanaf je eigen profiel', linkedin_job: 'LinkedIn-vacature', indeed: 'Indeed', whatsapp: 'WhatsApp', facebook: 'Facebook, vanaf je eigen profiel', other: 'Op papier' };
 
 /**
@@ -225,7 +231,7 @@ export function handout(selection = []) {
       if (c.when_to_use) out.push(`**Eerst regelen, voordat je iets plaatst:** ${c.when_to_use}`, '');
       out.push('Titel', ...block(c.title), '', `Plaats: ${c.location}`, '', `Dienstverband: ${c.job_type}`, '');
       if (c.workplace) out.push(`Werkplek: ${c.workplace}`, '');
-      out.push(`Loon: ${c.pay_field}`, '', 'Tekst van de vacature', ...block(c.description), '', `Zo solliciteren mensen: ${c.apply_method}`, '');
+      out.push(`Loon: ${c.pay_field}`, '', 'Tekst van de vacature', ...block(c.description), '', `Zo solliciteren mensen: ${c.apply_method}`, '', JOB_MAIL[post.channel], '');
       if (c.link_path) out.push('Link naar de vacature', ...block(publicLink(c.link_path)), '');
       if (c.solliciteren_via_linkedin) out.push('Andere alinea onder "Solliciteren", als mensen via LinkedIn zelf solliciteren', ...block(c.solliciteren_via_linkedin), '', `Wanneer: ${c.when_to_use_solliciteren_via_linkedin}`, '');
     } else throw new Error(`Onbekende soort: ${post.kind}`);

@@ -1,0 +1,82 @@
+{
+  "round": 5,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:li-job-promotor-groningen",
+      "content_hash": "8304654ba0d9f10d6c9ea940d4bc524f",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: de vraag over appen en bellen is een eigen blok en zegt hoe je er komt. De ruil bij solliciteren via LinkedIn klopt nu helemaal.",
+      "findings": []
+    },
+    {
+      "item": "post:li-post-08-bijbaan",
+      "content_hash": "1bd6788d440f35c31e0588af4a2a7a74",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: \"Weet je nog niet hoeveel?\" slaat nu duidelijk op de dagen. De hele post leest vlot en eerlijk op een telefoon.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "scripts/teampagina.mjs, entry()",
+          "problem": "Geen fout in de tekst. De antwoorden op \"op wat voor plekken\", \"hoe vaak haal je €300+\" en \"vanaf welke leeftijd\" staan alleen in de uitdraai. Op de teampagina ontbreken ze bij de LinkedIn-posts, terwijl een collega daar op zijn telefoon kijkt als er een reactie binnenkomt.",
+          "fix": "De hash blijft gelijk, dus dit kan zonder nieuwe ronde voor de post. Importeer UNDER_POST uit content.mjs en maak in entry() van notes: c.first_comment ? `${c.posting_notes} ${UNDER_POST}` : c.posting_notes ?? null. Uitgeprobeerd in een kopie: de vier zinnen staan op de pagina en alle tests in content.test.mjs slagen."
+        }
+      ]
+    },
+    {
+      "item": "post:li-bericht-2",
+      "content_hash": "1d7ee03d01a3acc75e4705f552090e67",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: een collega zonder loonlijst vraagt geen leeftijd meer en heeft een antwoord dat klopt. Eerlijk over aanspreken, nee horen en provisie.",
+      "findings": []
+    },
+    {
+      "item": "post:wa-antwoord-2",
+      "content_hash": "5cbbf2cb8ffdeb198afca90029a6ecb8",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: de tegenspraak over jonger dan 18 is weg en elk antwoord klopt. Klein: een beltijd die al is genoemd, de vraag naar het uurloon en de 24 uur.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "posting_notes, eerste twee zinnen",
+          "problem": "Wie na het automatische bericht al een beltijd appte, krijgt de volgende ochtend toch weer \"Wanneer komt het uit?\". Nagespeeld: om 22.31 uur \"Hoi, wat is het uurloon?\", daarna het automatische bericht, en om 22.34 uur precies wat dat vraagt: \"Kim, morgen na 4 uur\". Het hele bericht van de collega eindigt dan met \"Zal ik je even bellen? ... Wanneer komt het uit?\" De zin die dit oplost staat er wel (\"Noemt iemand een tijd, app dan terug: ...\"), maar leest alsof hij pas na het eerste antwoord geldt.",
+          "fix": "\"Het hele bericht is voor je eerste antwoord. Noemt iemand een tijd, app dan terug: 'Top, dan bel ik je [dag] om [tijd].' Deed iemand dat al na het automatische bericht, zet deze zin dan in je eerste antwoord, in plaats van het slot.\" Uitgeprobeerd in een kopie: check-content.mjs en alle tests in content.test.mjs slagen."
+        },
+        {
+          "severity": "minor",
+          "where": "answers: \"Wat is het uurloon?\" ontbreekt",
+          "problem": "De vacaturepagina's en de meeste posts zeggen: vraag ons naar je uurloon. Wie dat doet, krijgt het antwoord op \"Wat verdien ik?\": op een telefoon eerst 11 regels over provisie, €300+, €320 en bonus, en pas daarna \"hoe oud ben je?\". Alles klopt, maar op zo'n korte vraag leest het als een omweg.",
+          "fix": "Zet boven \"Wat verdien ik?\" een eigen antwoord, \"Wat is het uurloon?\": \"Je uurloon hangt af van je leeftijd: hoe oud ben je? Dan zeg ik je meteen wat het is. Je vaste uurloon krijg je ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie, en die hangt af van je resultaat. [Is iemand jonger dan 18, stuur dit dan niet, maar het antwoord op 'Ik ben jonger dan 18'. Staat de leeftijd al in het bericht, noem dan meteen het bedrag in plaats van de eerste twee zinnen, en zeg erbij of het bruto is.]\" Uitgeprobeerd in een kopie: check-content.mjs en alle tests in content.test.mjs slagen."
+        },
+        {
+          "severity": "minor",
+          "where": "teampagina: slot bij jonger dan 18",
+          "problem": "Geen fout in de tekst. Op de teampagina in deze kopie plakt \"Eerste antwoord\" het slot achter elk antwoord. Met één tik op Kopieer krijgt iemand van 17: \"Ik zoek uit wat er voor jou kan ... Zal ik je even bellen? ... Liever meteen solliciteren?\" Eronder staat \"Laat het slot van het bericht weg\", maar dat moet de collega dan met de hand doen. In de uitdraai gaat het goed: daar zijn het losse blokken. Kleiner: bij \"Iemand solliciteert per appje\" breken de aanwijzingen midden in een zin af (\"weg.\" staat als los punt).",
+          "fix": "Zet op de teampagina bij dit antwoord alleen begin en antwoord klaar, zonder slot, en plaats de pagina pas daarna. Voor de afgebroken zinnen: begin in sentences() pas een nieuw punt als het volgende woord niet met een kleine letter begint (dat laatste heb ik in een browser uitgeprobeerd). De hash blijft gelijk."
+        },
+        {
+          "severity": "minor",
+          "where": "answers: Ik ben jonger dan 18",
+          "problem": "Iemand van 17 vraagt wat hij verdient en krijgt: \"Leuk dat je appt! Ik zoek uit wat er voor jou kan en laat het je vandaag weten.\" Eerlijk, maar er staat niet waarom. En bij \"Wat verdien ik?\" komt de regel voor onder de 18 pas na \"Staat de leeftijd al in het bericht, noem dan direct het uurloon\": wie van boven naar beneden werkt, heeft het bedrag dan al genoemd.",
+          "fix": "Antwoord: \"Tot je 18 bent, gelden er extra regels voor werk. Ik zoek uit wat er voor jou kan en laat het je vandaag weten.\" Dat er wettelijke regels gelden, staat al in het belleidraad (stap 4); zet het eerst ook in feiten.md. Zet bij \"Wat verdien ik?\" de zin \"Is iemand jonger dan 18, stuur dit dan niet, maar het antwoord op 'Ik ben jonger dan 18'.\" direct achter \"... en zeg erbij of het bruto is.\" Uitgeprobeerd in een kopie: check-content.mjs en alle tests in content.test.mjs slagen. (Helemaal vooraan zetten kan niet: dan faalt een test.)"
+        },
+        {
+          "severity": "minor",
+          "where": "bericht na doorgestuurde sollicitatie",
+          "problem": "De klok van 24 uur lijkt twee keer te beginnen. Wie om 22.31 uur zijn sollicitatie appt, leest meteen \"Dan bellen we je binnen 24 uur\". Om 09.12 uur stuurt een collega weer \"Ik bel je binnen 24 uur\". Telt hij vanaf zijn eigen appje, dan belt hij tot bijna elf uur te laat: \"Bel ook echt binnen 24 uur\" zegt niet vanaf wanneer. Verder: laat je \"[naam] van True Culture hier.\" weg, zoals de aanwijzing zegt, dan blijft er \"Hoi Kim, Je sollicitatie is binnen\" staan.",
+          "fix": "Bericht: \"Hoi [voornaam]! [naam] van True Culture hier. Je sollicitatie is binnen, leuk! Ik bel je binnen 24 uur. Wanneer komt het uit?\" Laatste zin van de aanwijzing: \"Bel ook echt binnen 24 uur nadat het appje binnenkwam. Kwam het gisteren al, schrijf dan 'Ik bel je vandaag' in plaats van 'Ik bel je binnen 24 uur'.\" Uitgeprobeerd in een kopie: check-content.mjs en alle tests in content.test.mjs slagen."
+        }
+      ]
+    }
+  ],
+  "overall": "Alle vier kunnen zo de deur uit: de punten uit ronde 4 zijn echt opgelost, elke bewering staat in feiten.md en de links openen lokaal de goede pagina met de goede code. Verander je wa-antwoord-2 nu niet, dan mag deze versie gewoon op klaar; neem de kleine punten mee in een volgende versie, samen met de derde ronde die wa-automatisch-1 toch nog nodig heeft. Het grootste risico zit in hoe de teksten op elkaar volgen: het automatische bericht vraagt om een beltijd en het eerste antwoord vraagt er de volgende ochtend weer naar. Zet wa-antwoord-2 en wa-doorsturen-1 in dezelfde uitdraai als li-bericht-2 en de LinkedIn-posts, want die verwijzen ernaar.",
+  "questions_for_company": [
+    "Vanaf welke leeftijd kan iemand beginnen, en wat kan iemand van 16 of 17 bij jullie doen? Nu krijgt zo iemand alleen te horen dat het wordt uitgezocht. (Open sinds ronde 1.)",
+    "Zijn het uurloon, de €300+ en de €320 bruto? De collega moet het erbij zeggen, maar feiten.md heeft het antwoord niet. (Open sinds ronde 4.)",
+    "Wie heeft de lijst met het uurloon per leeftijd? De meeste teksten nodigen uit om ernaar te vragen, dus wie appjes en LinkedIn-berichten beantwoordt, heeft hem nodig."
+  ]
+}

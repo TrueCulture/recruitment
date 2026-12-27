@@ -87,6 +87,91 @@ test('what was filled in for one candidate or region never ends up with the next
   await close();
 });
 
+test('every remark in a list is a whole sentence', options, async () => {
+  const { page, close } = await open();
+  await page.getByRole('button', { name: 'Een sollicitatie' }).tap();
+  // The call guide and the plan have lists of their own.
+  const items = await page.locator('section:not(#bellen):not(#planning) li').allTextContents();
+  assert.ok(items.length > 50);
+  for (const item of items) assert.match(item.trim(), /^["'(]?[A-ZÀ-Ý0-9€#]/, item);
+  await close();
+});
+
+test('leaving clears only the card that was used, and one tap brings the details back', options, async () => {
+  const { page, copied, close } = await open();
+  const lisa = page.locator('#wa-geen-gehoor-2-t0');
+  const bram = page.locator('#wa-afspraak-1-t0 [data-f$="|tijd"]');
+  for (const field of await lisa.locator('input').all()) await field.fill('Lisa');
+  await copy(lisa);
+  const sent = await copied();
+  await bram.fill('10.00 uur');
+  // To WhatsApp and back again.
+  await page.evaluate(() => { for (const hidden of [true, false]) { Object.defineProperty(document, 'hidden', { value: hidden, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); } });
+  assert.equal(await bram.inputValue(), '10.00 uur', 'the next candidate, on another card, stays');
+  await lisa.getByRole('button', { name: 'Zet Lisa terug' }).tap();
+  await copy(lisa);
+  assert.equal(await copied(), sent);
+  await close();
+});
+
+test('a link to another site never takes the place of the page, which stands in a frame', options, async () => {
+  const { page, close } = await open();
+  const links = await page.locator('a[href^="http"], a[data-wa]').all();
+  assert.ok(links.length > 3);
+  for (const link of links) assert.equal(await link.getAttribute('target'), '_blank', await link.getAttribute('href'));
+  await close();
+});
+
+test('the page says which answer belongs where, in whole sentences', options, async () => {
+  const { page, close } = await open();
+  // After the automatic message comes a whole first answer, with the offer to call. Someone's own friends get the answer only.
+  assert.match(await page.locator('#wa-automatisch-1').textContent(), /kies daar "Het eerste appje"/);
+  assert.match(await page.locator('#wa-status-1').textContent(), /kies daar "Een vervolgvraag"/);
+  assert.match(await page.locator('#antwoord').textContent(), /Je eerste antwoord/);
+  await page.getByRole('button', { name: 'Een vervolgvraag' }).tap();
+  assert.match(await page.locator('#antwoord').textContent(), /Vervolg: alleen het antwoord/);
+  for (const line of await page.locator('main li').allTextContents()) assert.doesNotMatch(line, /^[a-z]+\.$/, 'a remark fell apart halfway');
+  // The remarks stand above the messages here, and the page leaves the closing out by itself.
+  assert.doesNotMatch(await page.locator('main').textContent(), /antwoord dat hierboven staat|slot van het bericht weg/);
+  await close();
+});
+
+test('the page has its own order, and refuses what it cannot show', () => {
+  const given = ['li-bericht-2', 'wa-afspraak-1', 'wa-antwoord-2', 'li-profiel-2', 'wa-geen-gehoor-2'];
+  const html = teamPage(given, '2026-12-27');
+  const { items } = JSON.parse(html.match(/<script type="application\/json" id="data">(.*?)<\/script>/s)[1]);
+  assert.deepEqual(items.map((x) => x.code), ['wa-geen-gehoor-2', 'wa-afspraak-1', 'li-profiel-2', 'li-bericht-2']);
+  assert.doesNotMatch(html, /href=\\"#wa-herinnering-1/, 'the call guide names a message that is not on the page, but does not link to it');
+  assert.throws(() => teamPage(['wa-geen-gehoor-2'], '2026-12-27'), /vaste antwoorden/);
+});
+
+test('someone names a time or applies: the page has the whole message ready, with and without an introduction', options, async () => {
+  const { page, copied, close } = await open();
+  const messages = page.locator('#antwoord .txt');
+  const write = async (n) => {
+    for (const [field, value] of [['naam', 'Sam'], ['voornaam', 'Lisa'], ['dag', 'morgen'], ['tijd', '16.00 uur']]) {
+      const input = messages.nth(n).locator(`[data-f="${field}"], [data-f$="|${field}"]`);
+      if (await input.count()) await input.fill(value);
+    }
+    await copy(messages.nth(n));
+    return copied();
+  };
+  // Whoever starts with the standard answer sees it too: that one ends by asking for a time.
+  await page.getByRole('button', { name: 'Antwoord met de beltijd' }).tap();
+  assert.equal(await page.getByRole('button', { name: 'Iemand noemt een tijd' }).getAttribute('aria-pressed'), 'true');
+  assert.equal(await write(0), 'Top, dan bel ik je morgen om 16.00 uur.');
+  assert.match(await page.locator('#antwoord').textContent(), /"morgen" in een appje van gisteravond is vandaag/);
+  assert.equal(await write(1), 'Hoi! Sam van True Culture hier. Leuk dat je appt!\n\nTop, dan bel ik je morgen om 16.00 uur.');
+  await page.getByRole('button', { name: 'Een sollicitatie' }).tap();
+  const applied = posts.find((p) => p.code === 'wa-antwoord-2').content.bericht_na_doorgestuurde_sollicitatie;
+  assert.equal(await write(0), applied.replace('[voornaam]', 'Lisa').replace('[naam]', 'Sam'));
+  assert.equal(await write(1), applied.replace('[voornaam]', 'Lisa').replace('[naam] van True Culture hier. ', ''));
+  // Both are there already, so nobody has to be told to cut a sentence out.
+  assert.doesNotMatch(await page.locator('#antwoord').textContent(), /laat dan/);
+  assert.match(await page.locator('#antwoord').textContent(), /Bel ook echt binnen 24 uur/);
+  await close();
+});
+
 test('copying works in a frame that refuses the clipboard', options, async () => {
   const { page, copied, close } = await open({ clipboard: false });
   await copy(page.locator('#li-post-07-nee-t0'));
