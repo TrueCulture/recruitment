@@ -504,9 +504,13 @@ export function selfCheck({ site, origin }) {
   const settings = settingsOf(site);
   const problems = [];
   const pages = [];
+  // One address to forward a vacancy puts the line on its page: then every page should have it.
+  const forwards = Object.keys(site.settings?.['site.links'] ?? {}).some((code) => code.startsWith('deel-'));
   for (const landing of site.landings.filter((l) => l.status === 'live')) {
     const role = site.roles.find((r) => r.slug === landing.role_slug);
     const variants = site.variants.filter((v) => v.role_slug === landing.role_slug && v.status === 'live');
+    // A page without a version, or one that cannot be built, was not looked at: that is not a yes.
+    let forward = forwards && Boolean(role) && variants.length > 0;
     const fail = (key, text) => problems.push(`${landing.slug} ${key}: ${text}`);
     if (!role) problems.push(`${landing.slug}: functie ${landing.role_slug} ontbreekt`);
     if (!variants.length) problems.push(`${landing.slug}: geen live variant`);
@@ -516,6 +520,7 @@ export function selfCheck({ site, origin }) {
       try {
         html = renderLanding({ site, landing, role, variant, attribution: { source: 'direct', medium: '', campaign: '', content: '' }, origin, preview: false, track: false, nonce: 'check' });
       } catch (error) {
+        forward = false;
         fail(variant.key, `pagina kan niet worden opgebouwd (${error.message})`);
         continue;
       }
@@ -534,6 +539,10 @@ export function selfCheck({ site, origin }) {
       }
       if (!/href="https:\/\/wa\.me\/\d+[^"]*"[^>]* data-pos="hero"/.test(text)) fail(variant.key, 'de knop om te appen ontbreekt');
       if (!/href="tel:\+\d+"[^>]* data-pos="bel-hero"/.test(text)) fail(variant.key, 'de knop om te bellen ontbreekt');
+      if (forwards && !text.includes('<p class="pass">')) {
+        forward = false;
+        fail(variant.key, 'de regel om de vacature door te sturen ontbreekt');
+      }
       if (landing.indexable === false) continue;
       try {
         const job = JSON.parse(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/.exec(html)[1]);
@@ -543,7 +552,7 @@ export function selfCheck({ site, origin }) {
         fail(variant.key, 'vacaturegegevens voor zoekmachines ontbreken of zijn ongeldig');
       }
     }
-    pages.push({ slug: landing.slug, variants: variants.map((v) => v.key).sort().join('') });
+    pages.push({ slug: landing.slug, variants: variants.map((v) => v.key).sort().join(''), forward });
   }
   // A short address in a message or on paper must keep opening a page that is live.
   const live = new Set(pages.map((page) => page.slug));

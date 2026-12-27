@@ -1,0 +1,156 @@
+diff --git a/CLAUDE.md b/CLAUDE.md
+index c6c5d73..9516f20 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -182,7 +182,8 @@ teksten hoort bij de wekelijkse run. Houd het kort; lees geen hele pagina's als
+ Vóór stap 1: `select recruitment.start_run('daily');` en onthoud het nummer (zie "Vastleggen").
+ 
+ 1. **Site en formulier.** Haal `https://trueculture-werk.vercel.app/werk/gezondheid?diep=1` op. Verwacht
+-   `"ok":true`, `"tracker":true`, geen `problems`, en evenveel `pages` als er live horen te staan. De site bouwt
++   `"ok":true`, `"tracker":true`, geen `problems`, en evenveel `pages` als er live horen te staan, elk met
++   `"forward":true` (de regel om de vacature door te sturen staat erop). De site bouwt
+    daarbij zelf elke live pagina in elke variant op en controleert kop, plaats, de knoppen voor het formulier,
+    appen en bellen, en de vacaturegegevens, en haalt het beeld bij een gedeelde link op. Controleer ook of het formulier opent:
+    `curl -sS -m 20 -o /dev/null -w '%{http_code}\n' https://trueculture.nl/solliciteren` geeft 200. Zo niet, en geeft
+diff --git a/site/assets/styles.css b/site/assets/styles.css
+index 8efbee3..268485a 100644
+--- a/site/assets/styles.css
++++ b/site/assets/styles.css
+@@ -12,6 +12,8 @@ h1{font-size:clamp(2.6rem,12vw,5rem)}
+ h2{font-size:clamp(2rem,8vw,3.25rem)}
+ h3{font-size:1.6rem;line-height:1}
+ p{margin:0}
++/* No single word left over on the last line, where the browser can do that. */
++p,li,dd,.region-text{text-wrap:pretty}
+ a{color:inherit}
+ em{font-style:normal;color:var(--accent)}
+ .wrap{width:100%;max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
+@@ -193,6 +195,21 @@ footer strong{color:var(--paper)}
+   .sticky .btn-primary,.sticky.app-first .btn-primary,.sticky .btn-ghost{font-size:.8125rem;padding-left:.25rem;padding-right:.25rem}
+   .sticky .btn-primary svg,.talk svg{display:none}
+ }
++/* Letters set to almost twice their size, on a phone. The bar at the top keeps only the logo:
++   the same buttons stand right below it, and in the bar at the bottom. */
++@media (max-width:14.5rem){
++  :root{--pad:.85rem}
++  .top .btn{display:none}
++  h1 .eyebrow{padding:.35rem .5rem;font-size:.6875rem;letter-spacing:0}
++  .steps li{padding:3.1rem .7rem 1rem}
++  .card,.box,.role,.undecided{padding:1rem}
++  .region strong,.undecided h2{font-size:1.35rem}
++  .steps strong{font-size:1rem}
++  .sticky{gap:.35rem;padding-left:.5rem;padding-right:.5rem}
++  .sticky .btn{min-height:2.75rem}
++  .sticky .btn-wa,.sticky .btn-call{width:1.8rem}
++  .sticky .btn-primary,.sticky.app-first .btn-primary,.sticky .btn-ghost{font-size:.6875rem;padding-left:.1rem;padding-right:.1rem}
++}
+ /* Phones: the overview shows the first regions without scrolling. */
+ @media (max-width:47.99rem){
+   .roles{margin-top:.5rem}
+diff --git a/site/lib/render.js b/site/lib/render.js
+index 3ddcd12..7104d40 100644
+--- a/site/lib/render.js
++++ b/site/lib/render.js
+@@ -504,9 +504,12 @@ export function selfCheck({ site, origin }) {
+   const settings = settingsOf(site);
+   const problems = [];
+   const pages = [];
++  // One address to forward a vacancy puts the line on its page: then every page should have it.
++  const forwards = Object.keys(site.settings?.['site.links'] ?? {}).some((code) => code.startsWith('deel-'));
+   for (const landing of site.landings.filter((l) => l.status === 'live')) {
+     const role = site.roles.find((r) => r.slug === landing.role_slug);
+     const variants = site.variants.filter((v) => v.role_slug === landing.role_slug && v.status === 'live');
++    let forward = forwards;
+     const fail = (key, text) => problems.push(`${landing.slug} ${key}: ${text}`);
+     if (!role) problems.push(`${landing.slug}: functie ${landing.role_slug} ontbreekt`);
+     if (!variants.length) problems.push(`${landing.slug}: geen live variant`);
+@@ -534,6 +537,10 @@ export function selfCheck({ site, origin }) {
+       }
+       if (!/href="https:\/\/wa\.me\/\d+[^"]*"[^>]* data-pos="hero"/.test(text)) fail(variant.key, 'de knop om te appen ontbreekt');
+       if (!/href="tel:\+\d+"[^>]* data-pos="bel-hero"/.test(text)) fail(variant.key, 'de knop om te bellen ontbreekt');
++      if (forwards && !text.includes('<p class="pass">')) {
++        forward = false;
++        fail(variant.key, 'de regel om de vacature door te sturen ontbreekt');
++      }
+       if (landing.indexable === false) continue;
+       try {
+         const job = JSON.parse(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/.exec(html)[1]);
+@@ -543,7 +550,7 @@ export function selfCheck({ site, origin }) {
+         fail(variant.key, 'vacaturegegevens voor zoekmachines ontbreken of zijn ongeldig');
+       }
+     }
+-    pages.push({ slug: landing.slug, variants: variants.map((v) => v.key).sort().join('') });
++    pages.push({ slug: landing.slug, variants: variants.map((v) => v.key).sort().join(''), forward });
+   }
+   // A short address in a message or on paper must keep opening a page that is live.
+   const live = new Set(pages.map((page) => page.slug));
+diff --git a/tests/browser.test.mjs b/tests/browser.test.mjs
+index 52832fb..22d4e9b 100644
+--- a/tests/browser.test.mjs
++++ b/tests/browser.test.mjs
+@@ -120,6 +120,39 @@ test('a page that is zoomed in on a phone never scrolls sideways', { skip: !chro
+   }
+ });
+ 
++// The limits in the stylesheet are in rem, and those follow the letter size a visitor has set in the browser itself.
++// A style rule on the page (html{font-size:200%}) does not move them, so that would measure a page nobody sees.
++test('letters at twice their size, set in the browser itself, keep every page within the screen of a phone', { skip: !chromium }, async () => {
++  const large = await chromium.launch({ args: ['--blink-settings=defaultFontSize=32'] });
++  try {
++    await eachVariant(async (key) => {
++      for (const width of [320, 390]) {
++        const context = await large.newContext({ viewport: { width, height: 720 }, userAgent: PHONE });
++        const page = await context.newPage();
++        for (const path of [PATH, '/werk']) {
++          await page.goto(base + path, { waitUntil: 'networkidle' });
++          await page.evaluate(() => scrollTo(0, 2600));
++          await page.waitForTimeout(300);
++          const seen = await page.evaluate((w) => ({
++            letters: getComputedStyle(document.documentElement).fontSize,
++            wide: document.documentElement.scrollWidth,
++            cut: [...document.querySelectorAll('.btn, h1, h2, h3, strong')].filter((e) => {
++              const box = e.getBoundingClientRect();
++              return getComputedStyle(e).visibility !== 'hidden' && box.width > 1 && (box.right > w + 1 || box.left < -1);
++            }).map((e) => e.textContent.trim()),
++          }), width);
++          assert.equal(seen.letters, '32px', 'the browser setting has no effect here');
++          assert.ok(seen.wide <= width, `${path} in version ${key} is ${seen.wide} wide on a screen of ${width}`);
++          assert.deepEqual(seen.cut, [], `${path} in version ${key}, a screen of ${width}: cut off at the edge`);
++        }
++        await context.close();
++      }
++    });
++  } finally {
++    await large.close();
++  }
++});
++
+ test('on a phone the apply button is visible without scrolling, in every variant of every vacancy', { skip: !chromium }, async () => {
+   // What the browser of a common phone shows (390x664), an older iPhone (375x548), a small Android phone
+   // (360x560) and the smallest screen still in use (320x480), each with the browser's own bars in place.
+diff --git a/tests/site.test.mjs b/tests/site.test.mjs
+index 8a75b2e..a0918a7 100644
+--- a/tests/site.test.mjs
++++ b/tests/site.test.mjs
+@@ -583,6 +583,12 @@ test('a visitor can forward the vacancy, with an address that says so in the num
+     assert.equal(page.status, 200);
+     const apply = applyLink(await page.text()).searchParams;
+     assert.deepEqual([apply.get('utm_source'), apply.get('utm_medium'), apply.get('utm_content').endsWith('-deelknop')], ['whatsapp', 'doorgestuurd', true]);
++    // The site itself tells which pages have the line: the daily run reads that instead of downloading every page.
++    const health = await (await get('/werk/gezondheid?diep=1')).json();
++    const pages = Object.fromEntries(health.pages.map((p) => [p.slug, p.forward]));
++    assert.deepEqual([pages[PAGE.split('/').pop()], health.ok], [true, false], 'one page has the line, others do not');
++    assert.ok(health.problems.some((text) => text.endsWith('de regel om de vacature door te sturen ontbreekt')), health.problems.join('\n'));
++    assert.ok(!health.problems.some((text) => text.startsWith(`${PAGE.split('/').pop()} `)), health.problems.join('\n'));
+     // An address that would not open this page (here: a space in the code) is not handed to anyone.
+     site.settings['site.links']['deel-groningen'] += ' 2';
+     writeFileSync(fixturePath, JSON.stringify(site));
+@@ -631,7 +637,7 @@ test('the site can check all of its own pages', async () => {
+   assert.equal(good.tracker, true);
+   assert.deepEqual(good.problems, []);
+   assert.equal(good.pages.length, 9);
+-  assert.deepEqual(good.pages[0], { slug: 'promotor-deur-aan-deur-groningen', variants: 'AB' });
++  assert.deepEqual(good.pages[0], { slug: 'promotor-deur-aan-deur-groningen', variants: 'AB', forward: false });
+ 
+   const broken = JSON.parse(original);
+   broken.variants.find((v) => v.role_slug === 'straatwerving' && v.key === 'B').content.hero.h1 = '';

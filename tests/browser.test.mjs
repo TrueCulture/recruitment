@@ -120,6 +120,83 @@ test('a page that is zoomed in on a phone never scrolls sideways', { skip: !chro
   }
 });
 
+// The limits in the stylesheet are in rem, and those follow the letter size a visitor has set in the browser itself.
+// A style rule on the page (html{font-size:200%}) does not move them, so that would measure a page nobody sees.
+test('letters at twice their size, set in the browser itself, keep every page within the screen of a phone', { skip: !chromium }, async () => {
+  const large = await chromium.launch({ args: ['--blink-settings=defaultFontSize=32'] });
+  try {
+    await eachVariant(async (key) => {
+      for (const width of [320, 390]) {
+        const context = await large.newContext({ viewport: { width, height: 720 }, userAgent: PHONE });
+        const page = await context.newPage();
+        // The page every post opens: "Noord-Nederland" is the longest name in the line above the headline.
+        for (const path of ['/werk/promotor-noord-nederland', '/werk']) {
+          await page.goto(base + path, { waitUntil: 'networkidle' });
+          await page.waitForTimeout(300);
+          // Before any scrolling: the overview has the two round buttons at the top, a vacancy page the bar with all three ways.
+          const first = await page.evaluate(() => [...document.querySelectorAll('.top .btn, .sticky.show .btn')].filter((e) => {
+            const box = e.getBoundingClientRect();
+            return box.width >= 44 && box.height >= 44 && box.left >= 0 && box.right <= innerWidth && box.bottom <= innerHeight;
+          }).map((e) => e.dataset.pos));
+          assert.deepEqual(first.sort(), path === '/werk' ? ['bel-index-top', 'index-top'] : ['bel-sticky', 'sticky', 'sticky'], `${path} in version ${key}, a screen of ${width}: contact in the first screen`);
+          await page.evaluate(() => scrollTo(0, 2600));
+          await page.waitForTimeout(300);
+          const seen = await page.evaluate((w) => ({
+            letters: getComputedStyle(document.documentElement).fontSize,
+            wide: document.documentElement.scrollWidth,
+            cut: [...document.querySelectorAll('.btn, h1, h2, h3, strong')].filter((e) => {
+              const box = e.getBoundingClientRect();
+              return getComputedStyle(e).visibility !== 'hidden' && box.width > 1 && (box.right > w + 1 || box.left < -1);
+            }).map((e) => e.textContent.trim()),
+            // A word that starts on one line and ends on the next, like "Sollicitee-r".
+            split: [...document.querySelectorAll('.btn, h1, h2, h3')].flatMap((part) => {
+              const walker = document.createTreeWalker(part, NodeFilter.SHOW_TEXT);
+              const found = [];
+              for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                for (const match of node.data.matchAll(/[\p{L}\d]{4,}/gu)) {
+                  const range = document.createRange();
+                  range.setStart(node, match.index);
+                  range.setEnd(node, match.index + match[0].length);
+                  if (new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1) found.push(match[0]);
+                }
+              }
+              return found;
+            }),
+          }), width);
+          assert.equal(seen.letters, '32px', 'the browser setting has no effect here');
+          assert.ok(seen.wide <= width, `${path} in version ${key} is ${seen.wide} wide on a screen of ${width}`);
+          assert.deepEqual(seen.cut, [], `${path} in version ${key}, a screen of ${width}: cut off at the edge`);
+          assert.deepEqual(seen.split, [], `${path} in version ${key}, a screen of ${width}: broken in two in a button or heading`);
+        }
+        await context.close();
+      }
+    });
+  } finally {
+    await large.close();
+  }
+});
+
+test('the last line of the introduction is never one single word', { skip: !chromium }, async () => {
+  await Promise.all([412, 430].map(async (width) => {
+    const { context, page } = await open({ width, height: 732 }, PHONE);
+    const last = await page.locator('.lead').evaluate((lead) => {
+      const words = [];
+      const walker = document.createTreeWalker(lead, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        for (const match of node.data.matchAll(/\S+/g)) {
+          const range = document.createRange();
+          range.setStart(node, match.index);
+          range.setEnd(node, match.index + match[0].length);
+          words.push({ text: match[0], top: Math.round(range.getBoundingClientRect().top) });
+        }
+      }
+      return words.filter((word) => Math.abs(word.top - words.at(-1).top) < 6).map((word) => word.text);
+    });
+    assert.ok(last.length > 1, `${width}px wide: "${last.join(' ')}" stands alone`);
+    await context.close();
+  }));
+});
+
 test('on a phone the apply button is visible without scrolling, in every variant of every vacancy', { skip: !chromium }, async () => {
   // What the browser of a common phone shows (390x664), an older iPhone (375x548), a small Android phone
   // (360x560) and the smallest screen still in use (320x480), each with the browser's own bars in place.

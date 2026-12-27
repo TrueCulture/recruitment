@@ -583,6 +583,15 @@ test('a visitor can forward the vacancy, with an address that says so in the num
     assert.equal(page.status, 200);
     const apply = applyLink(await page.text()).searchParams;
     assert.deepEqual([apply.get('utm_source'), apply.get('utm_medium'), apply.get('utm_content').endsWith('-deelknop')], ['whatsapp', 'doorgestuurd', true]);
+    // The site itself tells which pages have the line: the daily run reads that instead of downloading every page.
+    const health = await (await get('/werk/gezondheid?diep=1')).json();
+    const pages = Object.fromEntries(health.pages.map((p) => [p.slug, p.forward]));
+    assert.deepEqual([Object.keys(pages).filter((slug) => pages[slug]), health.ok], [[PAGE.split('/').pop()], false], 'one page has the line, others do not');
+    assert.ok(health.problems.some((text) => text.endsWith('de regel om de vacature door te sturen ontbreekt')), health.problems.join('\n'));
+    assert.ok(!health.problems.some((text) => text.startsWith(`${PAGE.split('/').pop()} `)), health.problems.join('\n'));
+    // Without a version there is nothing to look at: that never counts as "the line is there".
+    writeFileSync(fixturePath, JSON.stringify({ ...site, variants: [] }));
+    assert.ok((await (await get('/werk/gezondheid?diep=1')).json()).pages.every((p) => p.forward === false));
     // An address that would not open this page (here: a space in the code) is not handed to anyone.
     site.settings['site.links']['deel-groningen'] += ' 2';
     writeFileSync(fixturePath, JSON.stringify(site));
@@ -631,7 +640,7 @@ test('the site can check all of its own pages', async () => {
   assert.equal(good.tracker, true);
   assert.deepEqual(good.problems, []);
   assert.equal(good.pages.length, 9);
-  assert.deepEqual(good.pages[0], { slug: 'promotor-deur-aan-deur-groningen', variants: 'AB' });
+  assert.deepEqual(good.pages[0], { slug: 'promotor-deur-aan-deur-groningen', variants: 'AB', forward: false });
 
   const broken = JSON.parse(original);
   broken.variants.find((v) => v.role_slug === 'straatwerving' && v.key === 'B').content.hero.h1 = '';

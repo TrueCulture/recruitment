@@ -182,7 +182,9 @@ teksten hoort bij de wekelijkse run. Houd het kort; lees geen hele pagina's als 
 Vóór stap 1: `select recruitment.start_run('daily');` en onthoud het nummer (zie "Vastleggen").
 
 1. **Site en formulier.** Haal `https://trueculture-werk.vercel.app/werk/gezondheid?diep=1` op. Verwacht
-   `"ok":true`, `"tracker":true`, geen `problems`, en evenveel `pages` als er live horen te staan. De site bouwt
+   `"ok":true`, `"tracker":true`, geen `problems`, en evenveel `pages` als er live horen te staan, elk met
+   `"forward":true` (de regel om de vacature door te sturen staat erop). Is hij `false`, dan ontbreekt het adres `deel-<regio>` in
+   `site.links` of klopt het niet: zet het terug met `links-sql deel`. Pauzeer er geen versie voor. De site bouwt
    daarbij zelf elke live pagina in elke variant op en controleert kop, plaats, de knoppen voor het formulier,
    appen en bellen, en de vacaturegegevens, en haalt het beeld bij een gedeelde link op. Controleer ook of het formulier opent:
    `curl -sS -m 20 -o /dev/null -w '%{http_code}\n' https://trueculture.nl/solliciteren` geeft 200. Zo niet, en geeft

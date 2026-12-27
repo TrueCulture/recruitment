@@ -12,6 +12,8 @@ h1{font-size:clamp(2.6rem,12vw,5rem)}
 h2{font-size:clamp(2rem,8vw,3.25rem)}
 h3{font-size:1.6rem;line-height:1}
 p{margin:0}
+/* No single word left over on the last line, where the browser can do that. */
+p,li,dd,.region-text{text-wrap:pretty}
 a{color:inherit}
 em{font-style:normal;color:var(--accent)}
 .wrap{width:100%;max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
@@ -200,6 +202,32 @@ footer strong{color:var(--paper)}
   .role p{margin-top:.5rem}
   .cities{margin-top:1rem}
   .undecided{padding:1.25rem}
+}
+/* Letters set to almost twice their size, on a phone. A vacancy page keeps only the logo at the top: the bar at the bottom
+   is there at once, with all three ways to get in touch. The overview has no such bar, so there the two round buttons stay,
+   next to a logo that does not grow along. After the block for phones, which sets some of the same spaces. */
+@media (max-width:14.5rem){
+  :root{--pad:.85rem}
+  .has-sticky .top .btn{display:none}
+  .logo img{height:40px}
+  .top-talk .btn{width:2rem}
+  h2,.box h2{font-size:1.5rem}
+  h1 .eyebrow{padding:.35rem .5rem;font-size:.6875rem;letter-spacing:0}
+  .talk{grid-template-columns:repeat(auto-fit,minmax(5.1rem,1fr))}
+  .actions .btn{text-align:center}
+  .actions .btn svg{display:none}
+  .card li{padding-left:1.1rem}
+  .steps li{padding:3.1rem .7rem 1rem}
+  .card{padding:.9rem}
+  .box,.role,.undecided{padding:1rem}
+  .region strong{font-size:1.35rem}
+  .undecided h2{font-size:1.25rem}
+  .undecided .btn{padding-left:.4rem;padding-right:.4rem}
+  .steps strong{font-size:1rem}
+  .sticky{gap:.35rem;padding-left:.5rem;padding-right:.5rem}
+  .sticky .btn{min-height:2.75rem}
+  .sticky .btn-wa,.sticky .btn-call{width:1.8rem}
+  .sticky .btn-primary,.sticky.app-first .btn-primary,.sticky .btn-ghost{font-size:.6875rem;padding-left:.1rem;padding-right:.1rem}
 }
 /* A tablet held upright: three narrow cards, and a long word still fits on one line. */
 @media (min-width:48rem) and (max-width:61.99rem){
