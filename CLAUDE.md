@@ -326,6 +326,21 @@ op (`git fetch origin <tak>` en `git merge`) voordat je iets verandert. Tekstwij
 nodig; alleen wijzigingen in `site/` wel, en die rollen uit vanaf de hoofdtak. Maak geen pull request tenzij
 het bedrijf erom vraagt.
 
+## Geplande taken
+
+Twee geplande taken in Claude starten elke run in een nieuwe sessie; het slotbericht van elke run wordt naar
+het team gemaild.
+
+| Taak | Wanneer (Nederlandse tijd) | Wat |
+| --- | --- | --- |
+| Recruitment: dagelijkse controle | dinsdag tot en met zondag, 06:43 | "Dagelijkse run" |
+| Recruitment: wekelijkse verbeterronde | maandag, 05:37 | "Wekelijkse run" (met de dagelijkse controle erin) |
+
+Elke taak heeft in zijn instellingen drie dingen nodig: de koppelingen Supabase en Vercel en de repository
+`TrueCulture/recruitment`. Die voegt het bedrijf toe in de instellingen van de taak; een sessie kan dat niet
+zelf. Ontbreekt er een, dan stopt de run direct en zegt het slotbericht wat er ontbreekt. De opdracht van een
+taak wijzig je alleen als het draaiboek verandert op een punt dat in de opdracht staat.
+
 ## Als iets misgaat
 
 - **Hash in de database wijkt af van de werkkopie.** De database is waar wat live staat. Zoek het verschil

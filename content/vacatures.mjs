@@ -316,4 +316,14 @@ export const needs = [
     description: 'Akkoord om drie kleine wijzigingen op trueculture.nl te publiceren',
     why: 'Verzonden sollicitaties per paginavariant meten, de vacaturepagina\'s onder trueculture.nl/werk tonen en het juiste webadres doorgeven aan Google.',
   },
+  {
+    key: 'eigen-adres-vacaturesite',
+    description: 'Een eigen adres voor de vacaturesite, bijvoorbeeld werk.trueculture.nl: één DNS-regel (CNAME) bij de beheerder van het domein trueculture.nl',
+    why: 'Een link op vercel.app in een post of persoonlijk bericht wekt minder vertrouwen dan een adres van het bedrijf zelf. De agent koppelt het adres daarna zelf aan de vacaturesite.',
+  },
+  {
+    key: 'netwerktoegang-trueculture-nl',
+    description: 'De werkomgeving van de agent toestaan om trueculture.nl te bereiken (netwerkinstelling van de omgeving in Claude)',
+    why: 'De sollicitatieknop opent het formulier op trueculture.nl. Nu kan de dagelijkse controle niet zien of dat formulier werkt en de juiste vacature kiest; het team moet dat met de hand nakijken.',
+  },
 ];
