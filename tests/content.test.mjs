@@ -2,10 +2,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { campaignPage, pathOf, regions, roles, settings, variantContent, variantKeys, variants } from '../content/vacatures.mjs';
-import { DEFAULTS, selfCheck } from '../site/lib/render.js';
+import { DEFAULTS, SHARE, selfCheck } from '../site/lib/render.js';
 import { checkPost, checkSettings, checkVariant } from '../scripts/check-content.mjs';
 import { contentHash, pgJsonbText } from '../scripts/pgjson.mjs';
-import { buildSite, handout, publicLink, shortLinks } from '../scripts/content.mjs';
+import { REPLY_CODE, WEEK_FORM, buildSite, handout, linksSql, nowCalled, publicLink, shortLinks } from '../scripts/content.mjs';
 import { posts } from '../content/posts.mjs';
 import { esc, teamPage } from '../scripts/teampagina.mjs';
 import { weekMail } from '../scripts/weekmail.mjs';
@@ -146,7 +146,7 @@ test('a headline with the amount is explained in the first two sentences under i
 });
 
 test('someone who asks straight out gets a straight answer', () => {
-  const post = posts.find((p) => p.code === 'wa-antwoord-2');
+  const post = posts.find((p) => p.code === REPLY_CODE);
   const { answers } = post.content;
   for (const question of ['Is dit deur-aan-deur?', 'Is dit verkoop?']) assert.match(answers[question], /^Ja, dat hoort erbij\./, question);
   assert.match(answers['Is dit deur-aan-deur?'], /langs de deuren/);
@@ -164,7 +164,7 @@ test('someone who asks straight out gets a straight answer', () => {
 });
 
 test('every fixed answer fits in the message it is sent with', () => {
-  const { text, answers } = posts.find((p) => p.code === 'wa-antwoord-2').content;
+  const { text, answers } = posts.find((p) => p.code === REPLY_CODE).content;
   // The site prepares a message without a question in it: there is an answer to that one too.
   assert.match(settings['site.apply'].whatsapp_text, /wil graag meer weten/);
   assert.ok(answers['Ik wil graag meer weten']);
@@ -206,6 +206,7 @@ test('softer words do not hide what the work is', () => {
 test('every vacancy says that everyone can apply', () => {
   for (const post of posts.filter((p) => ['organic_post', 'job_listing', 'profile'].includes(p.kind))) assert.match(JSON.stringify(post.content), /\(m\/v\/x\)/, post.code);
   for (const role of roles) for (const key of variantKeys) assert.match(JSON.stringify(variantContent(role, key)), /\(m\/v\/x\)/, key);
+  assert.match(SHARE.about, /\(m\/v\/x\)/, 'the words under a shared link');
 });
 
 test('every link in a post or message leads to a page that exists', () => {
@@ -247,6 +248,16 @@ test('every link the team gets is a short address that the site knows', () => {
   assert.deepEqual(selfCheck({ site: buildSite(), origin: 'https://werk.trueculture.nl' }).problems, []);
 });
 
+test('a new post does not switch on the line with which a visitor forwards the vacancy', () => {
+  // The line stands on the page as soon as its address is in the database, so that address only goes along when asked for.
+  assert.doesNotMatch(linksSql(), /"deel-/);
+  for (const region of regions) {
+    const path = `/werk/${roles[0].landing_prefix}-${region.slug}?utm_source=whatsapp&utm_medium=doorgestuurd&utm_content=deelknop`;
+    assert.equal(shortLinks()[`deel-${region.slug}`], path);
+    assert.ok(linksSql({ share: true }).includes(`"deel-${region.slug}":"${path}"`));
+  }
+});
+
 test('what the team copies from the handout can be sent as it is', () => {
   const text = handout(posts.map((p) => p.code));
   const blocks = [...text.matchAll(/```text\n([\s\S]*?)\n```/g)].map((m) => m[1]);
@@ -258,7 +269,7 @@ test('what the team copies from the handout can be sent as it is', () => {
   for (const [, b] of answers.matchAll(/```text\n([\s\S]*?)\n```/g)) assert.doesNotMatch(b, /[\[\]]/, `an answer with square brackets in it: ${b.slice(0, 80)}`);
   assert.match(answers, /Let op: Houd de lijst met het uurloon per leeftijd bij de hand[^\n]+Staat de leeftijd al in het bericht, noem dan direct het uurloon\./);
   // The first answer is cut where the fixed answer goes, so nobody has to edit a message on a telephone.
-  const reply = handout(['wa-antwoord-2']);
+  const reply = handout([REPLY_CODE]);
   assert.match(reply, /Begin van je bericht\n```text\nHoi! \[naam\] van True Culture hier\. Leuk dat je appt!\n```/);
   assert.match(reply, /Plak hieronder het vaste antwoord[^\n]+\n\nSlot van je bericht\n```text\nZal ik je even bellen\?/);
   assert.doesNotMatch(reply, /zie de vaste antwoorden\]/);
@@ -281,9 +292,15 @@ test('what the team copies from the handout can be sent as it is', () => {
   assert.throws(() => handout(['bestaat-niet']), /Onbekende post/);
 });
 
+test('an approved text that names an older version of the fixed answers leads to the current one', () => {
+  assert.equal(nowCalled('De vaste antwoorden staan in wa-antwoord-1.'), `De vaste antwoorden staan in ${REPLY_CODE}.`);
+  // An address that was sent earlier stays what it is.
+  assert.equal(nowCalled('https://werk.trueculture.nl/wa-antwoord-1-groningen'), 'https://werk.trueculture.nl/wa-antwoord-1-groningen');
+});
+
 test('the page for the team shows the approved texts and nothing else', () => {
-  const codes = posts.filter((p) => p.code !== 'wa-antwoord-2').map((p) => p.code);
-  const html = teamPage(['wa-antwoord-2', ...codes], '2026-12-27');
+  const codes = posts.filter((p) => p.code !== REPLY_CODE).map((p) => p.code);
+  const html = teamPage([REPLY_CODE, ...codes], '2026-12-27');
   const data = JSON.parse(html.match(/<script type="application\/json" id="data">(.*?)<\/script>/s)[1]);
   assert.equal(data.items.length, codes.length);
   for (const item of data.items) {
@@ -303,7 +320,7 @@ test('the page for the team shows the approved texts and nothing else', () => {
   assert.notEqual(message[0].text.split('\n\n')[0], message[1].text.split('\n\n')[0]);
   assert.deepEqual(message[0].text.split('\n\n').slice(1), message[1].text.split('\n\n').slice(1));
   // The first reply: opening, answer and closing together are the approved message.
-  const reply = posts.find((p) => p.code === 'wa-antwoord-2').content;
+  const reply = posts.find((p) => p.code === REPLY_CODE).content;
   assert.equal([data.reply.begin, '[antwoord op de vraag: zie de vaste antwoorden]', data.reply.end].join('\n\n'), reply.text);
   assert.equal(data.reply.answers.length, Object.keys(reply.answers).length);
   // Every message the call guide mentions is a link on the page, by its name.
@@ -317,10 +334,28 @@ test('the page for the team shows the approved texts and nothing else', () => {
   // The agent counts applications on a job board from the mails it sends, so whoever places a vacancy has to turn those on.
   for (const post of posts.filter((p) => p.kind === 'job_listing')) {
     assert.match(data.items.find((x) => x.code === post.code).facts.at(-1)[1], /info@trueculture\.nl/, post.code);
-    assert.match(handout([post.code]), /naar info@trueculture\.nl|vul dan info@trueculture\.nl/, post.code);
+    assert.match(handout([post.code]), /bij de meldingen info@trueculture\.nl in|vul dan info@trueculture\.nl in/, post.code);
   }
   // For someone under 18 there is one answer, and it is the only one that leaves out the closing.
   assert.deepEqual(data.reply.answers.filter((a) => a.alone).map((a) => a.question), ['Ik ben jonger dan 18']);
+});
+
+test('the image of a shared link says what the page behind it says', () => {
+  // The overview uses the same image, so its headline and intro count too.
+  const heroes = [['overview', settings['site.index']], ...roles.flatMap((role) => variantKeys.map((key) => [key, variantContent(role, key).hero]))];
+  for (const [name, { h1, intro }] of heroes) {
+    assert.equal(h1.replaceAll('*', ''), `${SHARE.headline} ${SHARE.accent}`, `${name}: the headline`);
+    for (const part of SHARE.sub.split(/(?<=\.) /)) assert.ok(intro.toLowerCase().includes(part.toLowerCase()), `${name}: ${part}`);
+  }
+});
+
+test('the words under a shared link say what the work is, and follow the content rules', () => {
+  assert.match(SHARE.about, /spreekt mensen aan.*klant te worden\. Vast uurloon plus provisie/);
+  // WhatsApp shows two or three lines: what you do comes first.
+  assert.ok(SHARE.about.indexOf('klant te worden') < 80, 'what you do stands in the first two lines');
+  assert.ok(SHARE.about.length <= 160);
+  // The page only lends its rules here; how long the page itself is does not matter for this sentence.
+  assert.deepEqual(checkVariant(withText(variantContent(roles[0], controlKey), SHARE.about)).filter((problem) => !problem.startsWith('lengte:')), []);
 });
 
 test('the weekly mail holds the approved texts in full, in the order of the week, and lines to fill in', () => {
@@ -330,16 +365,31 @@ test('the weekly mail holds the approved texts in full, in the order of the week
   const read = html.replace(/<br>|<\/(p|li|h2)>/g, '\n').replace(/<li>/g, '- ').replace(/<[^>]+>/g, '');
   const lines = new Set(read.split('\n').map((l) => l.replace(/^- /, '').trim()));
   const content = (code) => posts.find((p) => p.code === code).content;
+  // What the team has to send back stands above the texts: below them, a telephone shows it after thirteen screens.
+  assert.ok(html.indexOf('Vul dit in en stuur het terug') < html.indexOf('<h2>Maandag 4 januari'));
   for (const text of [content('li-post-05-start').text, content('li-profiel-2').about, content('li-job-promotor-groningen').description]) {
     for (const line of text.split('\n').filter(Boolean)) assert.ok(lines.has(esc(line.replace(/^- /, '')).trim()), line);
   }
   assert.doesNotMatch(html, /\[link\]|undefined|null/);
   assert.ok(html.includes(`href="${publicLink(content('li-post-05-start').link_path)}"`));
+  // One long address without a place to break makes the whole mail wider than a telephone, and every letter smaller.
+  for (const [link] of html.matchAll(/<a href="[^"]+"[^>]*>https?:[^<]{40,}/g)) assert.match(link, /word-break:break-all/);
+  // The same vacancy with another paragraph stays on the team page, and the mail says where it is.
+  assert.equal(html.split('Over True Culture Marketing<br>').length, 2);
+  assert.match(html, /laatste tekst bij deze vacature op de teampagina/);
   const order = ['Maandag 4 januari', 'Dinsdag 5 januari', 'Donderdag 7 januari'].map((day) => html.indexOf(`<h2>${day}`));
   assert.ok(order.every((at, n) => at > (order[n - 1] ?? 0)), String(order));
-  for (const line of ['Appjes:', 'Telefoontjes:', 'Kennismakingen:', 'Geplaatst of opgehangen, en waar:', 'Zet er geen namen of nummers in.']) assert.ok(read.includes(line), line);
+  for (const line of [...WEEK_FORM.map((l) => `${l}:`), 'Zet er geen namen of nummers in.']) assert.ok(read.includes(line), line);
+  // The applications are added to the week they belong to, and as a total: otherwise the most important number is wrong.
+  assert.match(read, /Het gaat om vorige week, van maandag tot en met zondag/);
+  assert.ok(WEEK_FORM.some((l) => /^Sollicitaties, alles bij elkaar/.test(l)));
+  // The run-book leaves an answer from another address alone, so whoever answers has to know that.
+  assert.match(read, /vanuit info@trueculture\.nl: van een ander adres neem ik niets over/);
   const quiet = weekMail({ week: '2', team, selection: [] }).html;
-  assert.match(quiet, /niets nieuws/);
+  assert.match(quiet, /geen nieuwe teksten/);
+  assert.match(quiet, /Planning/, 'a text that was mailed before can still be planned for this week');
+  // The fixed answers are too many for a mail: it says that they changed, not a heading with nothing under it.
+  assert.match(weekMail({ week: '2', team, selection: [`${REPLY_CODE}@2027-01-11`] }).html, /Vaste antwoorden voor WhatsApp<\/h2>\n<p>Deze zijn vernieuwd/);
   assert.match(quiet, /Appjes:/);
   // Without a date the team does not know when, and a text that does not exist is a typing error.
   assert.throws(() => weekMail({ week: '1', team, selection: ['li-post-05-start'] }), /datum/);

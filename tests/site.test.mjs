@@ -4,7 +4,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -16,8 +16,9 @@ process.env.TCW_FIXTURE = fixturePath;
 delete process.env.SITE_ORIGIN;
 
 const { default: handler } = await import('../site/api/app.js');
-const { fixtureEvents } = await import('../site/lib/data.js');
+const { fixtureEvents, imageReachable } = await import('../site/lib/data.js');
 const { pickVariant } = await import('../site/lib/util.js');
+const { SHARE_IMAGE } = await import('../site/lib/render.js');
 
 const BROWSER = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
 const fixture = JSON.parse(original);
@@ -345,7 +346,10 @@ test('a variant that is not live can be previewed, without being indexed or coun
   writeFileSync(fixturePath, JSON.stringify(concept));
   try {
     assert.equal((await get(PAGE)).status, 404, 'a concept page is not public');
-    assert.match(await (await get('/werk')).text(), /geen vacatures open/);
+    const empty = await (await get('/werk')).text();
+    assert.match(empty, /geen vacatures open/);
+    assert.match(empty, /og:image" content="[^"]*og-default\.jpg"/, 'no offer in the preview when there is no vacancy');
+    assert.match(empty, /og:description" content="Er staan op dit moment geen vacatures open/);
     const id = concept.variants.find((v) => v.role_slug === 'deur-aan-deur' && v.key === 'B').id;
     const response = await get(`${PAGE}?v=${id}`);
     assert.equal(response.status, 200);
@@ -547,6 +551,32 @@ test('a short address opens the page of a post, with the codes of that post', as
   }
 });
 
+test('a visitor can forward the vacancy, with an address that says so in the numbers', async () => {
+  const site = JSON.parse(original);
+  const link = (html) => /<p class="pass">[^<]*<a href="([^"]+)"/.exec(html)?.[1];
+  assert.equal(link(await (await get(PAGE)).text()), undefined, 'no address in the setting: no line on the page');
+  site.settings['site.links'] = { groningen: PAGE, 'deel-groningen': `${PAGE}?utm_source=whatsapp&utm_medium=doorgestuurd&utm_content=deelknop`, 'deel-drenthe': '/werk/promotor-deur-aan-deur-drenthe?utm_source=whatsapp' };
+  site.settings['site.address'] = { url: 'https://werk.voorbeeld.nl' };
+  writeFileSync(fixturePath, JSON.stringify(site));
+  try {
+    const share = new URL(link(await (await get(PAGE)).text()));
+    // Without a number WhatsApp asks whom to send it to.
+    assert.equal(`${share.origin}${share.pathname}`, 'https://wa.me/');
+    assert.equal(share.searchParams.get('text'), `Is dit iets voor jou? ${site.roles.find((r) => r.slug === 'deur-aan-deur').job_title} in Groningen, als bijbaan of fulltime: https://werk.voorbeeld.nl/deel-groningen`);
+    // Whoever opens it is counted as someone who got the vacancy forwarded, up to and including the application.
+    const page = await get((await get('/deel-groningen')).headers.get('location'));
+    assert.equal(page.status, 200);
+    const apply = applyLink(await page.text()).searchParams;
+    assert.deepEqual([apply.get('utm_source'), apply.get('utm_medium'), apply.get('utm_content').endsWith('-deelknop')], ['whatsapp', 'doorgestuurd', true]);
+    // An address that would not open this page (here: a space in the code) is not handed to anyone.
+    site.settings['site.links']['deel-groningen'] += ' 2';
+    writeFileSync(fixturePath, JSON.stringify(site));
+    assert.equal(link(await (await get(PAGE)).text()), undefined, 'a broken address: no line on the page');
+  } finally {
+    writeFileSync(fixturePath, original);
+  }
+});
+
 test('the public address is a setting: search engines get it on whichever address the site is opened', async () => {
   const site = JSON.parse(original);
   site.settings['site.address'] = { url: 'https://werk.voorbeeld.nl' };
@@ -554,7 +584,7 @@ test('the public address is a setting: search engines get it on whichever addres
   try {
     const html = await (await get(PAGE, { dnt: '1' })).text();
     assert.match(html, /<link rel="canonical" href="https:\/\/werk\.voorbeeld\.nl\/werk\/promotor-deur-aan-deur-groningen">/);
-    assert.match(html, /<meta property="og:image" content="https:\/\/werk\.voorbeeld\.nl\/werk\/_\/og-default\.jpg">/);
+    assert.ok(html.includes(`<meta property="og:image" content="https://werk.voorbeeld.nl/werk/_/${SHARE_IMAGE}">`));
     assert.match(await (await get('/robots.txt')).text(), /Sitemap: https:\/\/werk\.voorbeeld\.nl\/sitemap\.xml/);
     assert.match(await (await get('/sitemap.xml')).text(), /<loc>https:\/\/werk\.voorbeeld\.nl\/werk<\/loc>/);
     // Something that is not an address is ignored.
@@ -612,4 +642,39 @@ test('the site can check all of its own pages', async () => {
   } finally {
     writeFileSync(fixturePath, original);
   }
+});
+
+test('a shared link to a vacancy shows the offer, any other page only the name of the company', async () => {
+  const image = async (path) => {
+    const html = await (await get(path, { dnt: '1' })).text();
+    const meta = (name) => html.match(new RegExp(`<meta property="og:image${name}" content="([^"]*)">`))?.[1];
+    return { file: meta('')?.split('/').pop(), alt: meta(':alt'), size: `${meta(':width')}x${meta(':height')}`, about: html.match(/<meta property="og:description" content="([^"]*)">/)?.[1] };
+  };
+  for (const path of [PAGE, '/werk']) {
+    const { file, alt, size, about } = await image(path);
+    assert.match(about, /spreekt mensen aan.*klant te worden/, 'the text under the image says what you do');
+    assert.equal(file, SHARE_IMAGE, path);
+    assert.equal(size, '1200x630');
+    // Whoever cannot see the image hears the same: the amount never stands without what it depends on.
+    assert.match(alt, /per dag.*uurloon.*provisie.*hangt af van je resultaat/i);
+  }
+  assert.equal((await image('/werk/niet-meten')).file, 'og-default.jpg');
+  assert.equal((await image('/werk/bestaat-niet')).file, 'og-default.jpg');
+  // The self-check of the site fetches the image. This server has no files, so it answers as the site does when the file was not rolled out.
+  assert.equal(await imageReachable(`${base}/werk/_/${SHARE_IMAGE}`), false);
+  const files = createServer((req, res) => res.writeHead(200, { 'content-type': 'image/jpeg' }).end());
+  await new Promise((resolve) => files.listen(0, '127.0.0.1', resolve));
+  assert.equal(await imageReachable(`http://127.0.0.1:${files.address().port}/${SHARE_IMAGE}`), true);
+  files.close();
+  // On the real site (no fixture) the self-check says so, with the address that failed.
+  delete process.env.TCW_FIXTURE;
+  try {
+    const health = await (await get('/werk/gezondheid?diep=1')).json();
+    assert.deepEqual([health.ok, health.problems], [false, [`het beeld bij een gedeelde link is niet op te halen: ${base}/werk/_/${SHARE_IMAGE}`]]);
+  } finally {
+    process.env.TCW_FIXTURE = fixturePath;
+  }
+  // WhatsApp leaves out an image that is too heavy.
+  assert.ok(existsSync(join(root, 'site/public/werk/_', SHARE_IMAGE)), 'the words changed: make the image again with node scripts/visuals.mjs site/public/werk/_ deelbeeld');
+  for (const file of [SHARE_IMAGE, 'og-default.jpg']) assert.ok(readFileSync(join(root, 'site/public/werk/_', file)).length < 300_000, file);
 });

@@ -8,7 +8,8 @@
 //   node scripts/content.mjs sql                   db/003_seed.sql: first load of the database, everything as concept
 //   node scripts/content.mjs structure-sql         statements for the roles, the pages (as concept) and the experiment
 //   node scripts/content.mjs settings-sql          statements that put the texts of the overview, footer and links in the database
-//   node scripts/content.mjs links-sql             statement that adds the short addresses (post-sql and settings-sql include it)
+//   node scripts/content.mjs links-sql [deel]      statement that adds the short addresses (post-sql and settings-sql include it);
+//                                                  with "deel" also the ones that put the line "Ken je iemand ..." on every page
 //   node scripts/content.mjs variant-sql B         statements that put variant B (of every role) in the database
 //   node scripts/content.mjs post-sql [code...]    statements that put posts in the database
 //   node scripts/content.mjs packet review/ronde-1 [B] [post-code...]
@@ -21,7 +22,7 @@ import { join } from 'node:path';
 import { experiment, goals, hypothesisOf, needs, pathOf, regions, roles, settings, siteUrl, variantContent, variantKeys, variants } from '../content/vacatures.mjs';
 import { posts } from '../content/posts.mjs';
 import { contentHash } from './pgjson.mjs';
-import { measureNotice } from '../site/lib/render.js';
+import { SHARE, measureNotice } from '../site/lib/render.js';
 
 const root = new URL('..', import.meta.url).pathname;
 
@@ -38,7 +39,8 @@ const slugOf = (name) => name.split(',')[0].toLowerCase().replace(/[^a-z0-9]+/g,
 
 /**
  * Short addresses, so that a message does not carry a long link with campaign codes: /<code> opens the page behind
- * a post, /<code>-<name> its other links, and /<region> the page of a region. The site reads them from 'site.links'.
+ * a post, /<code>-<name> its other links, /<region> the page of a region and /deel-<region> the same page, forwarded by
+ * a visitor. The site reads them from 'site.links'.
  */
 export function shortLinks() {
   const links = Object.fromEntries(regions.map((c) => [c.slug, `/werk/${roles[0].landing_prefix}-${c.slug}`]));
@@ -50,6 +52,8 @@ export function shortLinks() {
     if (content.link_path) add(code, content.link_path);
     for (const [name, path] of Object.entries(content.links ?? {})) if (path !== content.link_path) add(`${code}-${slugOf(name)}`, path);
   }
+  // Under every vacancy page a visitor can forward it. The code in the link shows how many people come in that way.
+  for (const c of regions) add(`deel-${c.slug}`, `/werk/${roles[0].landing_prefix}-${c.slug}?utm_source=whatsapp&utm_medium=doorgestuurd&utm_content=deelknop`);
   return links;
 }
 
@@ -127,15 +131,30 @@ export function postLinks(codes = []) {
   return out;
 }
 
+/** The fixed answers for WhatsApp. Approved texts mention them by name and cannot change any more, so a new version takes over the name. */
+export const REPLY_CODE = posts.find((p) => /^wa-antwoord-\d+$/.test(p.code)).code;
+export const nowCalled = (text) => text.replace(/\bwa-antwoord-\d+(?!-?\w)/g, REPLY_CODE);
+
 /** What a colleague answers under a post: as public as the post itself, so nothing here is left to improvise. */
 export const UNDER_POST =
-  'Antwoord je onder de post op een vraag, zet er dan geen link bij: de link staat al in de eerste reactie. Vraagt iemand op wat voor plekken je werkt, antwoord dan meteen en eerlijk met het vaste antwoord op "Waar werk ik?" uit wa-antwoord-2. Vraagt iemand hoe vaak je €300+ haalt, schrijf dan: "Dat kunnen we je niet beloven: het hangt af van je resultaat. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou." Vraagt iemand vanaf welke leeftijd het kan, noem dan geen grens: vraag het na in het team en kom er dezelfde dag op terug.';
+  'Antwoord je onder de post op een vraag, zet er dan geen link bij: de link staat al in de eerste reactie. Vraagt iemand op wat voor plekken je werkt, antwoord dan meteen en eerlijk met het vaste antwoord op "Waar werk ik?" uit ' + REPLY_CODE + '. Vraagt iemand hoe vaak je €300+ haalt, schrijf dan: "Dat kunnen we je niet beloven: het hangt af van je resultaat. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou." Vraagt iemand vanaf welke leeftijd het kan, noem dan geen grens: vraag het na in het team en kom er dezelfde dag op terug.';
 
 /** Where the notifications of a job board go. The agent counts the applications from those mails, so without them it is blind. */
 export const JOB_MAIL = {
-  indeed: 'Vraagt Indeed of je een e-mail wilt bij elke sollicitatie of één overzicht per dag, kies dan bij elke sollicitatie, naar info@trueculture.nl. Uit die mails telt de agent hoeveel mensen solliciteren.',
-  linkedin_job: 'Solliciteren mensen via LinkedIn zelf, vul dan info@trueculture.nl in als adres voor de meldingen.',
+  indeed: 'Vul bij de meldingen info@trueculture.nl in en vink aan dat je bij elke sollicitatie een losse e-mail krijgt. Anders stuurt Indeed na de eerste paar alleen nog één overzicht per dag. Uit die mails telt de agent hoeveel mensen solliciteren.',
+  linkedin_job: 'Solliciteren mensen via LinkedIn zelf, vul dan info@trueculture.nl in als adres voor de meldingen. Kan dat niet, zet dan in de weekmail hoeveel mensen er via LinkedIn solliciteerden.',
 };
+
+/** What a colleague counts once a week. The weekly mail and the team page ask the same, so every answer fits. The applications are
+ *  a total: the agent compares it with what was recorded for that week, and only adds the difference. */
+export const WEEK_FORM = [
+  'Appjes', 'Telefoontjes', 'Sollicitaties, alles bij elkaar (formulier, WhatsApp, Indeed, LinkedIn)', 'Kennismakingen',
+  'Waar ze de vacature zagen (poster, status, Facebook-groep, via een collega, ergens anders online)',
+  'Geplaatst of opgehangen, en waar', 'Vragen die nog niet op de pagina staan, met jullie antwoord',
+];
+
+/** What has to be there before the LinkedIn page can be made. On its card, so it disappears from the team page once the page exists. */
+export const PAGE_MAKER = 'Maak de pagina vanaf een LinkedIn-profiel op je eigen naam. Een profiel op de naam van het bedrijf mag niet van LinkedIn, en twee profielen ook niet. Zet True Culture Marketing in je profiel bij je werk. Heb je nog geen profiel? Maak het dan nu aan en voeg een paar bekenden toe. LinkedIn laat een nieuw profiel soms een week wachten: dan schuift de rest van de planning mee.';
 
 const block = (text) => ['```text', text, '```'];
 const asSentence = (line) => (/[.?!]$/.test(line) ? line : `${line}.`);
@@ -187,7 +206,7 @@ export function handout(selection = []) {
     const c = post.content;
     out.push('---', '', `## ${post.code}`, '', `Waar: ${CHANNELS[post.channel] ?? post.channel}${date ? `   Wanneer: ${dutchDate(date)}` : ''}`, '');
     if (post.kind === 'profile') {
-      out.push('Naam', ...block(c.name), '', 'Slogan', ...block(c.tagline), '', 'Over ons', ...block(c.about), '');
+      out.push(PAGE_MAKER, '', 'Naam', ...block(c.name), '', 'Slogan', ...block(c.tagline), '', 'Over ons', ...block(c.about), '');
       for (const [name, file] of PAGE_IMAGES) out.push(`${name}: open dit adres en bewaar het beeld`, ...block(fileLink(file)), '');
       out.push(`Branche: ${c.industry}`, '', `Specialismen: ${c.specialties.join(', ')}`, '', `Knop "${c.button}", met dit adres`, ...block(publicLink(c.link_path)), '');
     } else if (c.type === 'poster') {
@@ -237,12 +256,18 @@ export function handout(selection = []) {
     } else throw new Error(`Onbekende soort: ${post.kind}`);
     if (c.posting_notes) out.push(`Aanwijzingen: ${c.posting_notes}`, '');
   }
-  return out.join('\n');
+  return nowCalled(out.join('\n'));
 }
 
-/** Adds the short addresses and never takes one away: an old message or poster must keep opening its page. */
-export const linksSql = () =>
-  `insert into recruitment.settings (key, value) values ('site.links', ${j(shortLinks())}) on conflict (key) do update set value = recruitment.settings.value || excluded.value, updated_at = now();`;
+/**
+ * Adds the short addresses and never takes one away: an old message or poster must keep opening its page. An address that
+ * starts with "deel-" also puts a line on every live page, so it only goes along when asked for ("links-sql deel"), after
+ * the critic: a new post must not switch that line on.
+ */
+export const linksSql = ({ share = false } = {}) => {
+  const links = Object.fromEntries(Object.entries(shortLinks()).filter(([code]) => share || !code.startsWith('deel-')));
+  return `insert into recruitment.settings (key, value) values ('site.links', ${j(links)}) on conflict (key) do update set value = recruitment.settings.value || excluded.value, updated_at = now();`;
+};
 
 /** The texts of the overview page, the footer, the links and the address of the site. */
 export const settingsSql = () => [
@@ -368,6 +393,8 @@ export function packet(selection = []) {
     '[lead_contact] welke knop de grote gele is: "form" = het sollicitatieformulier (daaronder appen en bellen), "app" = WhatsApp (daaronder "Solliciteer" en bellen). Zo ook halverwege de pagina, in het slotblok en in de plakbalk',
     '[plakbalk onderaan op een telefoon] bij "form": knop "Solliciteer" en twee ronde pictogrammen, WhatsApp (voorgelezen als "App ons via WhatsApp") en telefoon ("Bel ons: +31 6 42787443"). Bij "app": knop "App ons", knop "Solliciteer" en het pictogram van de telefoon',
     `[vooringevuld WhatsApp-bericht] ${settings['site.apply'].whatsapp_text} / ${settings['site.index'].whatsapp_text}`,
+    '[slotblok, onder de drie knoppen, alleen als site.links een adres deel-<regio> heeft] Ken je iemand die dit leuk vindt? [link met het pictogram van WhatsApp] Stuur het door via WhatsApp   [bericht dat dan klaarstaat] Is dit iets voor jou? Promotor in Groningen, als bijbaan of fulltime: https://werk.trueculture.nl/deel-groningen',
+    `[voorbeeld bij een gedeelde link, op elke pagina gelijk] op het beeld: ${SHARE.headline} ${SHARE.accent}. ${SHARE.sub}   [zin onder het beeld] ${SHARE.about}`,
     '[pagina bestaat niet] Deze pagina bestaat niet. De vacature die je zoekt is er niet (meer). Bekijk de vacatures die nu openstaan.',
     '[geen vacatures] Er staan op dit moment geen vacatures open. Kijk binnenkort nog eens.',
     '',
@@ -441,7 +468,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   } else if (command === 'settings-sql') {
     console.log(settingsSql().join('\n'));
   } else if (command === 'links-sql') {
-    console.log(linksSql());
+    console.log(linksSql({ share: args.includes('deel') }));
   } else if (command === 'variant-sql') {
     console.log(args.flatMap((key) => variantSql(key)).join('\n'));
   } else if (command === 'post-sql') {

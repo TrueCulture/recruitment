@@ -66,7 +66,11 @@
       "wa-status-1-instagram-story": "/werk/promotor-noord-nederland?utm_source=instagram&utm_medium=story&utm_content=wa-status-1",
       "wa-doorsturen-1": "/werk/promotor-noord-nederland?utm_source=whatsapp&utm_medium=vrienden&utm_content=wa-doorsturen-1",
       "fb-groep-1": "/werk/promotor-noord-nederland?utm_source=facebook&utm_medium=groep&utm_content=fb-groep-1",
-      "poster-1": "/werk/promotor-noord-nederland?utm_source=poster&utm_medium=print&utm_content=poster-1"
+      "poster-1": "/werk/promotor-noord-nederland?utm_source=poster&utm_medium=print&utm_content=poster-1",
+      "deel-groningen": "/werk/promotor-groningen?utm_source=whatsapp&utm_medium=doorgestuurd&utm_content=deelknop",
+      "deel-friesland": "/werk/promotor-friesland?utm_source=whatsapp&utm_medium=doorgestuurd&utm_content=deelknop",
+      "deel-drenthe": "/werk/promotor-drenthe?utm_source=whatsapp&utm_medium=doorgestuurd&utm_content=deelknop",
+      "deel-noord-nederland": "/werk/promotor-noord-nederland?utm_source=whatsapp&utm_medium=doorgestuurd&utm_content=deelknop"
     }
   },
   "roles": [

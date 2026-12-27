@@ -1,8 +1,8 @@
 // The whole vacancy site in one function: overview, vacancy pages, anonymous event tracking and feeds.
 import { randomBytes } from 'node:crypto';
-import { getPreview, getSite, track, trackerReachable } from '../lib/data.js';
+import { getPreview, getSite, imageReachable, track, trackerReachable } from '../lib/data.js';
 import { indeedFeed, liveJobs, robots, sitemap } from '../lib/feed.js';
-import { renderIndex, renderLanding, renderMeasureSwitch, renderMessage, selfCheck } from '../lib/render.js';
+import { SHARE_IMAGE, renderIndex, renderLanding, renderMeasureSwitch, renderMessage, selfCheck } from '../lib/render.js';
 import { cleanTag, deviceOf, isBot, isUuid, isVisitorId, newVisitorId, parseCookies, pickVariant, shortLink, sourceFromReferrer } from '../lib/util.js';
 
 const VISITOR_COOKIE = 'tcw';
@@ -187,7 +187,10 @@ export default async function handler(req, res) {
       // ?diep=1: the site also builds every live page in every variant and checks that the tracker can store events.
       if (url.searchParams.has('diep')) {
         const check = selfCheck({ site, origin });
-        const tracker = await trackerReachable();
+        // The image of a shared link is a file of its own: a page can name one that was never rolled out. A local run has no public address.
+        const imageUrl = `${origin}/werk/_/${SHARE_IMAGE}`;
+        const [tracker, image] = await Promise.all([trackerReachable(), process.env.TCW_FIXTURE ? true : imageReachable(imageUrl)]);
+        if (!image) check.problems.push(`het beeld bij een gedeelde link is niet op te halen: ${imageUrl}`);
         Object.assign(health, { ok: check.problems.length === 0 && tracker, tracker, pages: check.pages, problems: check.problems });
       }
       return send(res, 200, JSON.stringify(health), { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });

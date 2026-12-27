@@ -1,0 +1,601 @@
+diff --git a/CLAUDE.md b/CLAUDE.md
+index 8417182..6234209 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -86,7 +86,7 @@ Wat je kunt meten:
+    haken daarop af voordat ze weten wat het werk is. De lijst staat in `content/feiten.md` onder "Woordkeuze" en
+    `npm test` weigert ze. Anders verwoorden is iets anders dan verzwijgen: elke pagina en vacature zegt dat je
+    mensen aanspreekt en helpt om klant te worden, en dat je op de plekken zelf in het eerste gesprek uitleg krijgt.
+-   Vraagt een kandidaat ernaar, dan is het antwoord een eerlijk "ja" (`wa-antwoord-2`). Ontken nooit iets.
++   Vraagt een kandidaat ernaar, dan is het antwoord een eerlijk "ja" (`wa-antwoord-<nummer>`). Ontken nooit iets.
+ 
+ ## Hoe het in elkaar zit
+ 
+@@ -110,6 +110,10 @@ ze er vanzelf bij en haalt er nooit een weg, want een oud bericht of een poster
+ pagina, zet haar dan in `site.redirects`: de zelfcontrole meldt elke korte link die nergens meer uitkomt. Een verkeerd
+ getypt kort adres opent het overzicht `/werk`.
+ 
++Onderaan elke vacaturepagina kan een bezoeker de vacature doorsturen via WhatsApp ("Ken je iemand die dit leuk vindt?"). In dat
++bericht staat `https://werk.trueculture.nl/deel-<regio>`. Wie zo binnenkomt, heeft in de cijfers bron `whatsapp`, medium
++`doorgestuurd` en code `deelknop`. Een tik op de knop zelf meten we niet. Zonder `deel-<regio>` in `site.links` staat de regel er niet.
++
+ De sollicitatieknop opent `https://trueculture.nl/solliciteren?vacature=...` met de pagina (`utm_campaign`) en
+ de variant plus eventueel de post (`utm_content`) in de link. Zo is elke sollicitatie terug te voeren. Appen en
+ bellen staan er met even grote knoppen bij; welke van de drie de grote gele knop is, bepaalt `lead_contact` in de
+@@ -147,6 +151,7 @@ node scripts/content.mjs handout <code[@datum]>...  # content/klaar-om-te-plaats
+ node scripts/teampagina.mjs <map> <code[@datum]>...  # de teampagina: dezelfde teksten met kopieerknoppen (zie "Teampagina")
+ node scripts/weekmail.mjs <week> <adres teampagina> <code@datum>...   # de weekmail: onderwerp en tekst, met het invulblok
+ node scripts/visuals.mjs [<map> <code>...]       # de beelden bij de posts, de poster en het logo en de omslag voor LinkedIn
++node scripts/visuals.mjs site/public/werk/_ deelbeeld   # het beeld bij een gedeelde link; hoort bij de site
+ node scripts/content.mjs variant-sql C           # SQL die variant C als concept in de database zet
+ node scripts/content.mjs structure-sql           # SQL voor functies, pagina's en experiment (nieuw is concept)
+ node scripts/content.mjs settings-sql            # SQL voor de site-instellingen; staat meteen live, dus eerst de criticus
+@@ -167,7 +172,7 @@ Vóór stap 1: `select recruitment.start_run('daily');` en onthoud het nummer (z
+ 1. **Site en formulier.** Haal `https://trueculture-werk.vercel.app/werk/gezondheid?diep=1` op. Verwacht
+    `"ok":true`, `"tracker":true`, geen `problems`, en evenveel `pages` als er live horen te staan. De site bouwt
+    daarbij zelf elke live pagina in elke variant op en controleert kop, plaats, de knoppen voor het formulier,
+-   appen en bellen, en de vacaturegegevens. Controleer ook of het formulier opent:
++   appen en bellen, en de vacaturegegevens, en haalt het beeld bij een gedeelde link op. Controleer ook of het formulier opent:
+    `curl -sS -m 20 -o /dev/null -w '%{http_code}\n' https://trueculture.nl/solliciteren` geeft 200. Zo niet, en geeft
+    `https://trueculture-wheat.vercel.app/solliciteren` (zelfde website, via `web_fetch_vercel_url`) wel de pagina,
+    zet dan dat adres in `site.apply` (`update recruitment.settings set value = jsonb_set(value, '{url}', '"https://trueculture-wheat.vercel.app/solliciteren"'), updated_at = now() where key = 'site.apply';`)
+@@ -300,7 +305,22 @@ select recruitment.start_experiment('<slug>');
+ Schrijf de hypothese zo dat hij fout kan zijn: "Als X, dan nemen meer bezoekers contact op, omdat Y."
+ 
+ De kop "€300+ per dag" en de uitleg eronder zijn een keuze van het bedrijf. Test dus geen versie zonder die kop of
+-zonder die uitleg; wat je wel kunt testen, is wat erachter of eronder komt, de volgorde en de manier van contact.
++zonder die uitleg; wat je wel kunt testen, is wat er na die uitleg komt, de volgorde en de manier van contact.
++
++Wie een link naar een vacature doorstuurt, stuurt een beeld en een zin mee. Het beeld (`site/public/werk/_/deelbeeld-<code>.jpg`)
++heeft de kop van de pagina met de uitleg eronder, de zin zegt wat je doet. Beide staan in `SHARE` in `site/lib/render.js` en zijn
++voor elke pagina en elke versie gelijk. Een uitdager houdt daarom de kop en de twee zinnen eronder letterlijk zo. Verandert het
++bedrag, de kop of de uitleg in de controle:
++1. Pas `SHARE` aan en maak het beeld opnieuw: `node scripts/visuals.mjs site/public/werk/_ deelbeeld`. `npm test` weigert een beeld
++   dat iets anders zegt dan de pagina. De code in de naam volgt uit de woorden, want apps bewaren een beeld dat al is gedeeld.
++   Verander je alleen de opmaak, dan blijft de naam gelijk en waarschuwt geen test: maak het beeld dan uit jezelf opnieuw.
++2. Bekijk het beeld. Een langere kop loopt buiten het vierkant in het midden, en apps snijden dat vierkant soms uit.
++3. Neem het nieuwe bestand mee in de commit (`git commit -a` slaat het over; de test op je eigen computer merkt dat niet) en haal
++   het oude weg.
++4. Het beeld gaat pas mee met een uitrol, een tekst in de database is er binnen een minuut: rol eerst uit, controleer of het beeld
++   op de site opent en zet dan de tekst live.
++
++Komt er een functie bij met een andere kop, geef die dan een eigen beeld.
+ 
+ ## Een nieuwe variant
+ 
+@@ -322,7 +342,16 @@ hypothese zegt.
+ Een uitdager verschilt alleen waar zijn hypothese dat zegt. Kleine verbeteringen aan de controle die daar
+ los van staan (de ideeën van het soort `page` in de backlog) neem je er dus niet ongemerkt in mee: maak er
+ tussen twee tests een nieuwe controle van (nieuwe letter, eigen criticus-rondes, daarna
+-`control: true`), of noem ze uitdrukkelijk in de hypothese van de uitdager.
++`control: true`), of noem ze uitdrukkelijk in de hypothese van de uitdager. Heeft de lopende test nog geen
++bezoekers, dan mag je beide varianten op dezelfde manier vervangen. Doe het in één opdracht, dan ziet een bezoeker altijd een
++pagina (`db/tests/gate_and_rules.sql`, stap 36, bewijst deze volgorde):
++```sql
++select recruitment.close_experiment('<lopende test>', '<oude controle>', '<waarom>');
++update recruitment.variants set status = 'retired' where role_slug = 'promotor' and key = '<oude controle>';
++update recruitment.variants set status = 'live' where role_slug = 'promotor' and key = '<nieuwe controle>';
++update recruitment.variants set status = 'live' where role_slug = 'promotor' and key = '<nieuwe uitdager>';
++select recruitment.start_experiment('<nieuwe test>');
++```
+ 
+ De pagina's zijn per provincie (Groningen, Friesland, Drenthe): dat is het werkgebied dat het bedrijf noemt. Het
+ kantoor is in Groningen. Een pagina voor een plaats maak je pas als het bedrijf heeft bevestigd dat het team daar op
+@@ -428,9 +457,9 @@ wijzigt. `tests/fixture.json` zijn de huidige teksten en wordt door `npm test` z
+ | Kanaal | Wat er klaarstaat | Wat nodig is om zelf te plaatsen |
+ | --- | --- | --- |
+ | Eigen vacaturepagina's | Staan live; Google kan ze vinden via de sitemap en de vacaturegegevens op elke pagina. | Niets. |
+-| Indeed | Drie vacatureteksten (`indeed-*`), klaar om te plaatsen, plus een feed op `/werk/feed/indeed.xml` die uit staat (aanzetten: instelling `site.feeds` op `{"indeed": true}` in `recruitment.settings`, pas als de vacatures geplaatst mogen worden). | Inloggen in het werkgeversaccount: dat heeft het bedrijf, de agent niet. Indeed heeft geen koppeling om gratis vacatures te plaatsen. Plaatsen gaat in het account zelf, via een browser op de computer van het bedrijf als de sessie die heeft; anders plakt het team de teksten. Vraagt Indeed om welk product of welke dienst het gaat, leg dat dan aan het bedrijf voor (vraag 12): het bedrijf noemt het liever niet. |
+-| LinkedIn | Bedrijfsprofiel met logo en omslag, vier posts met beeld (`node scripts/visuals.mjs` maakt de beelden in `content/beelden/`), berichtsjablonen en één gratis vacature. | Een bedrijfspagina (aangemaakt vanaf een persoonlijk profiel) en een koppeling of browser om te plaatsen. Berichten en uitnodigingen aan personen verstuurt een collega zelf, met de hand, vanaf het eigen profiel: LinkedIn staat geautomatiseerd versturen niet toe. Jij levert de tekst en zegt wie in aanmerking komt (regio en het signaal dat iemand openstaat voor werk; nooit foto, naam of leeftijd). |
+-| WhatsApp en telefoon | Vaste antwoorden (`wa-antwoord-2`), een bericht na een gemiste oproep, een bevestiging en herinnering voor de kennismaking (`wa-afspraak-1`, `wa-herinnering-1`), een automatisch antwoord en een voicemailtekst voor als niemand kan antwoorden (`wa-automatisch-1`) en het belleidraad `content/belscript.md` voor het eerste gesprek. | Niets: het team antwoordt en belt zelf, en stelt het automatische antwoord één keer in. Het belleidraad heeft geen poort in de database: leg een wijziging daarin wel aan de criticus voor. |
++| Indeed | Drie vacatureteksten (`indeed-*`), klaar om te plaatsen, plus een feed op `/werk/feed/indeed.xml` die uit staat (aanzetten: instelling `site.feeds` op `{"indeed": true}` in `recruitment.settings`, pas als de vacatures geplaatst mogen worden). | Inloggen in het werkgeversaccount: dat heeft het bedrijf, de agent niet. Indeed heeft geen koppeling om gratis vacatures te plaatsen. Plaatsen gaat in het account zelf, via een browser op de computer van het bedrijf als de sessie die heeft; anders plakt het team de teksten. Vraagt Indeed om welk product of welke dienst het gaat, leg dat dan aan het bedrijf voor (vraag 12): het bedrijf noemt het liever niet. Een vacature wordt pas zichtbaar als Indeed het account en de vacature heeft gecontroleerd: volgens Indeed meestal binnen 24 tot 48 uur, en er komt een mail als hij online staat. Vraagt Indeed in een mail om een document of een telefoontje, geef dat dan dezelfde dag door aan het team. |
++| LinkedIn | Bedrijfsprofiel met logo en omslag, vier posts met beeld (`node scripts/visuals.mjs` maakt de beelden in `content/beelden/`), berichtsjablonen en één gratis vacature. | Een bedrijfspagina en een koppeling of browser om te plaatsen. Een collega maakt de pagina vanaf een profiel op de eigen naam: een profiel op bedrijfsnaam mag niet van LinkedIn en kan worden geblokkeerd. Dat profiel heeft een paar contacten nodig en True Culture Marketing als huidig werk; een nieuw profiel moet volgens LinkedIn één tot zeven dagen wachten. De gratis vacature hoort bij de bedrijfspagina en komt van zo'n eigen profiel. Berichten en uitnodigingen aan personen verstuurt een collega zelf, met de hand, vanaf het eigen profiel: LinkedIn staat geautomatiseerd versturen niet toe. Jij levert de tekst en zegt wie in aanmerking komt (regio en het signaal dat iemand openstaat voor werk; nooit foto, naam of leeftijd). |
++| WhatsApp en telefoon | Vaste antwoorden (`wa-antwoord-<nummer>`; een goedgekeurde tekst die een oudere versie noemt, krijgt in de uitdraai en op de teampagina vanzelf de nieuwste), een bericht na een gemiste oproep, een bevestiging en herinnering voor de kennismaking (`wa-afspraak-1`, `wa-herinnering-1`), een automatisch antwoord en een voicemailtekst voor als niemand kan antwoorden (`wa-automatisch-1`) en het belleidraad `content/belscript.md` voor het eerste gesprek. | Niets: het team antwoordt en belt zelf, en stelt het automatische antwoord één keer in. Het belleidraad heeft geen poort in de database: leg een wijziging daarin wel aan de criticus voor. |
+ | Collega's en eigen kring | Een beeld voor een status of verhaal (`wa-status-1`), een tekst om door te sturen (`wa-doorsturen-1`), een post voor Facebook-groepen (`fb-groep-1`) en een A4-poster met QR-code (`poster-1`, ook als pdf). Alle vier hebben een eigen code in de link. | Niets: een collega plaatst, stuurt door of hangt op. Een beloning voor wie iemand aandraagt, noem je pas als het bedrijf die heeft. |
+ | E-mail aan het team | Het slotbericht van elke run wordt gemaild. Nieuwe vacatures en posts mail je ook los, met de volledige tekst, alleen naar het eigen adres van het bedrijf. | De Gmail-koppeling (staat in alle taken). Verstuur nooit een e-mail aan een kandidaat of iemand anders. |
+ 
+diff --git a/scripts/content.mjs b/scripts/content.mjs
+index 1c5f102..fb83cb8 100644
+--- a/scripts/content.mjs
++++ b/scripts/content.mjs
+@@ -38,7 +38,8 @@ const slugOf = (name) => name.split(',')[0].toLowerCase().replace(/[^a-z0-9]+/g,
+ 
+ /**
+  * Short addresses, so that a message does not carry a long link with campaign codes: /<code> opens the page behind
+- * a post, /<code>-<name> its other links, and /<region> the page of a region. The site reads them from 'site.links'.
++ * a post, /<code>-<name> its other links, /<region> the page of a region and /deel-<region> the same page, forwarded by
++ * a visitor. The site reads them from 'site.links'.
+  */
+ export function shortLinks() {
+   const links = Object.fromEntries(regions.map((c) => [c.slug, `/werk/${roles[0].landing_prefix}-${c.slug}`]));
+@@ -50,6 +51,8 @@ export function shortLinks() {
+     if (content.link_path) add(code, content.link_path);
+     for (const [name, path] of Object.entries(content.links ?? {})) if (path !== content.link_path) add(`${code}-${slugOf(name)}`, path);
+   }
++  // Under every vacancy page a visitor can forward it. The code in the link shows how many people come in that way.
++  for (const c of regions) add(`deel-${c.slug}`, `/werk/${roles[0].landing_prefix}-${c.slug}?utm_source=whatsapp&utm_medium=doorgestuurd&utm_content=deelknop`);
+   return links;
+ }
+ 
+@@ -127,9 +130,13 @@ export function postLinks(codes = []) {
+   return out;
+ }
+ 
++/** The fixed answers for WhatsApp. Approved texts mention them by name and cannot change any more, so a new version takes over the name. */
++export const REPLY_CODE = posts.find((p) => /^wa-antwoord-\d+$/.test(p.code)).code;
++export const nowCalled = (text) => text.replace(/\bwa-antwoord-\d+(?!-?\w)/g, REPLY_CODE);
++
+ /** What a colleague answers under a post: as public as the post itself, so nothing here is left to improvise. */
+ export const UNDER_POST =
+-  'Antwoord je onder de post op een vraag, zet er dan geen link bij: de link staat al in de eerste reactie. Vraagt iemand op wat voor plekken je werkt, antwoord dan meteen en eerlijk met het vaste antwoord op "Waar werk ik?" uit wa-antwoord-2. Vraagt iemand hoe vaak je €300+ haalt, schrijf dan: "Dat kunnen we je niet beloven: het hangt af van je resultaat. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou." Vraagt iemand vanaf welke leeftijd het kan, noem dan geen grens: vraag het na in het team en kom er dezelfde dag op terug.';
++  'Antwoord je onder de post op een vraag, zet er dan geen link bij: de link staat al in de eerste reactie. Vraagt iemand op wat voor plekken je werkt, antwoord dan meteen en eerlijk met het vaste antwoord op "Waar werk ik?" uit ' + REPLY_CODE + '. Vraagt iemand hoe vaak je €300+ haalt, schrijf dan: "Dat kunnen we je niet beloven: het hangt af van je resultaat. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou." Vraagt iemand vanaf welke leeftijd het kan, noem dan geen grens: vraag het na in het team en kom er dezelfde dag op terug.';
+ 
+ /** Where the notifications of a job board go. The agent counts the applications from those mails, so without them it is blind. */
+ export const JOB_MAIL = {
+@@ -237,7 +244,7 @@ export function handout(selection = []) {
+     } else throw new Error(`Onbekende soort: ${post.kind}`);
+     if (c.posting_notes) out.push(`Aanwijzingen: ${c.posting_notes}`, '');
+   }
+-  return out.join('\n');
++  return nowCalled(out.join('\n'));
+ }
+ 
+ /** Adds the short addresses and never takes one away: an old message or poster must keep opening its page. */
+diff --git a/scripts/visuals.mjs b/scripts/visuals.mjs
+index 9f82b60..1dc2584 100644
+--- a/scripts/visuals.mjs
++++ b/scripts/visuals.mjs
+@@ -4,13 +4,16 @@
+ //   story    upright, for a WhatsApp status or an Instagram story, with the three key points
+ //   poster   A4 to print, with a QR code to the post's own link; also saved as PDF
+ // The LinkedIn page itself needs a logo and a cover: li-logo.png and li-omslag.png, made along with the profile text.
++// A link to a vacancy shows an image of its own (deelbeeld-<words>.jpg). It belongs to the site, so it is only made when asked for.
+ //
+ //   node scripts/visuals.mjs                      -> content/beelden/<code>.png for every post with a visual
+ //   node scripts/visuals.mjs <map> <code>...      -> the same, in another folder or for some posts
++//   node scripts/visuals.mjs site/public/werk/_ deelbeeld   -> the image of a shared link
+ import { mkdirSync, readFileSync } from 'node:fs';
+ import { createRequire } from 'node:module';
+ import { isAbsolute, join } from 'node:path';
+ import { posts } from '../content/posts.mjs';
++import { SHARE, SHARE_IMAGE } from '../site/lib/render.js';
+ import { publicLink } from './content.mjs';
+ import { qrSvg } from './qr.mjs';
+ 
+@@ -115,6 +118,19 @@ body{width:2100px;height:350px;position:relative;overflow:hidden;background:radi
+ <img class="ape" src="${asset('gorilla-mark.webp', 'image/webp')}" alt=""><img class="word" src="${asset('wordmark.png', 'image/png')}" alt="">` },
+ };
+ 
++/** The image of a shared link, 1200 x 630. WhatsApp shows it about as wide as a thumb is long, so it holds the
++ *  headline and its explanation and nothing else. A small preview is the square in the middle (x 285 to 915): everything
++ *  fits in there, so neither of them is cut in two. Every line ends at a comma or a full stop. */
++const share = `<style>${FONTS}
++body{width:1200px;height:630px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(90% 130% at 100% 0,#2f2b10 0,#050505 62%);color:#fff;font-family:Inter,sans-serif}
++.ape{position:absolute;z-index:-1;right:-60px;top:-24px;height:720px;opacity:.1}
++.word{height:62px;width:auto}
++h1{margin-top:24px;font-family:Archivo,sans-serif;font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:900;text-transform:uppercase;line-height:.93;letter-spacing:-.005em;word-spacing:.08em;font-size:101px}
++h1 em{display:block;font-style:normal;color:#fece00}
++p{margin-top:22px;width:600px;font-family:Archivo,sans-serif;font-variation-settings:"wdth" 80;font-size:53px;line-height:1.14;font-weight:600;text-wrap:balance}
++</style><img class="ape" src="${asset('gorilla-mark.webp', 'image/webp')}" alt=""><img class="word" src="${asset('wordmark.png', 'image/png')}" alt="">
++<h1>${esc(SHARE.headline)}<em>${esc(SHARE.accent)}</em></h1><p>${lines(SHARE.sub).replaceAll(', ', ',<br>')}</p>`;
++
+ /** Per format: the page, its size, how dense the pixels are and how large the heading may get. */
+ const FORMATS = {
+   square: { html: square, width: SIZE, height: SIZE, scale: 1, largest: 200, smallest: 72, tallest: 560 },
+@@ -162,4 +178,12 @@ if (!codes.length || codes.some((code) => code.startsWith('li-profiel'))) {
+     console.log(`${name}.png`);
+   }
+ }
++if (codes.includes('deelbeeld')) {
++  const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
++  await page.setContent(`<!doctype html><html lang="nl"><head><meta charset="utf-8"></head><body>${share}</body></html>`, { waitUntil: 'load' });
++  await page.evaluate(() => document.fonts.ready);
++  await page.screenshot({ path: join(out, SHARE_IMAGE), type: 'jpeg', quality: 86 });
++  await page.close();
++  console.log(SHARE_IMAGE);
++}
+ await browser.close();
+diff --git a/site/api/app.js b/site/api/app.js
+index a2c28ad..e884ee4 100644
+--- a/site/api/app.js
++++ b/site/api/app.js
+@@ -1,8 +1,8 @@
+ // The whole vacancy site in one function: overview, vacancy pages, anonymous event tracking and feeds.
+ import { randomBytes } from 'node:crypto';
+-import { getPreview, getSite, track, trackerReachable } from '../lib/data.js';
++import { getPreview, getSite, imageReachable, track, trackerReachable } from '../lib/data.js';
+ import { indeedFeed, liveJobs, robots, sitemap } from '../lib/feed.js';
+-import { renderIndex, renderLanding, renderMeasureSwitch, renderMessage, selfCheck } from '../lib/render.js';
++import { SHARE_IMAGE, renderIndex, renderLanding, renderMeasureSwitch, renderMessage, selfCheck } from '../lib/render.js';
+ import { cleanTag, deviceOf, isBot, isUuid, isVisitorId, newVisitorId, parseCookies, pickVariant, shortLink, sourceFromReferrer } from '../lib/util.js';
+ 
+ const VISITOR_COOKIE = 'tcw';
+@@ -187,7 +187,9 @@ export default async function handler(req, res) {
+       // ?diep=1: the site also builds every live page in every variant and checks that the tracker can store events.
+       if (url.searchParams.has('diep')) {
+         const check = selfCheck({ site, origin });
+-        const tracker = await trackerReachable();
++        // The image of a shared link is a file of its own: a page can name one that was never rolled out. A local run has no public address.
++        const [tracker, image] = await Promise.all([trackerReachable(), process.env.TCW_FIXTURE ? true : imageReachable(`${origin}/werk/_/${SHARE_IMAGE}`)]);
++        if (!image) check.problems.push(`het beeld bij een gedeelde link is niet op te halen: ${SHARE_IMAGE}`);
+         Object.assign(health, { ok: check.problems.length === 0 && tracker, tracker, pages: check.pages, problems: check.problems });
+       }
+       return send(res, 200, JSON.stringify(health), { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+diff --git a/site/assets/styles.css b/site/assets/styles.css
+index 4f29e42..4c2686a 100644
+--- a/site/assets/styles.css
++++ b/site/assets/styles.css
+@@ -107,6 +107,8 @@ section{padding:3.5rem 0}
+ .cta-band{background:var(--accent);color:var(--ink);text-align:left}
+ .cta-band p{margin-top:1rem;max-width:36rem;font-size:1.125rem;font-weight:500}
+ .cta-band .actions{max-width:26rem}
++.cta-band .pass{display:flex;flex-wrap:wrap;align-items:center;column-gap:.5rem;margin-top:1.75rem;font-size:1rem}
++.pass a{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+ .light .btn-ghost,.cta-band .btn-ghost{border-color:rgba(5,5,5,.35);color:var(--ink)}
+ .light .btn-ghost:hover,.cta-band .btn-ghost:hover{border-color:var(--ink)}
+ 
+diff --git a/site/lib/data.js b/site/lib/data.js
+index 39e74da..3385886 100644
+--- a/site/lib/data.js
++++ b/site/lib/data.js
+@@ -70,6 +70,16 @@ export async function track(event) {
+   }
+ }
+ 
++/** Can an app fetch this image? When the file was not rolled out, the site answers with its own "not found" page. */
++export async function imageReachable(url) {
++  try {
++    const response = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(TIMEOUT_MS) });
++    return response.ok && String(response.headers.get('content-type')).startsWith('image/');
++  } catch {
++    return false;
++  }
++}
++
+ /**
+  * Checks that the tracker can reach the database, without storing anything: the database ignores events
+  * it does not know. Used by the self-check of the site.
+diff --git a/site/lib/render.js b/site/lib/render.js
+index a2fee70..b4d2208 100644
+--- a/site/lib/render.js
++++ b/site/lib/render.js
+@@ -1,4 +1,5 @@
+ // Turns the vacancy content from the database into HTML pages.
++import { createHash } from 'node:crypto';
+ import { readFileSync } from 'node:fs';
+ import { join } from 'node:path';
+ import { esc, fill, jsonForScript, shortLink } from './util.js';
+@@ -119,6 +120,18 @@ function callButton({ settings, pos, label, round = false, size = '' }) {
+   return `<a class="btn ${round ? 'btn-call' : 'btn-ghost'}${size}" href="tel:${esc(phone)}" data-t="wa_click" data-pos="bel-${pos}" aria-label="${esc(text)}: ${esc(number)}">${ICON.phone}${round ? `<span class="lbl">${esc(text)}</span>` : `${esc(text)}<span class="num">${esc(number)}</span>`}</a>`;
+ }
+ 
++/**
++ * For whom this is not a job often knows someone who would like it. The message carries a short address of its own (a
++ * code that starts with "deel-" in the setting 'site.links'), so the numbers show how many people come in this way.
++ * Without such an address the line is not there.
++ */
++function passOn({ site, landing, role, origin }) {
++  const code = Object.entries(site.settings?.['site.links'] ?? {}).find(([name, path]) => name.startsWith('deel-') && String(path).startsWith(`/werk/${landing.slug}?`))?.[0];
++  if (!code) return '';
++  const message = `Is dit iets voor jou? ${role.job_title} in ${landing.city}, als bijbaan of fulltime: ${origin}/${code}`;
++  return `<p class="pass">Ken je iemand die dit leuk vindt? <a href="${esc(`https://wa.me/?text=${encodeURIComponent(message)}`)}" target="_blank" rel="noopener" aria-label="Stuur de vacature door via WhatsApp">${ICON.whatsapp}Stuur de vacature door</a></p>`;
++}
++
+ /** The vacancy text as plain HTML, used for search engines and the Indeed feed. */
+ export function jobDescriptionHtml(content) {
+   const parts = [];
+@@ -168,7 +181,24 @@ export function jobPostingJsonLd({ settings, role, landing, content, pageUrl, or
+   };
+ }
+ 
+-function head({ title, description, canonical, origin, noindex, jsonLd }) {
++/** What people see of a link to a vacancy in WhatsApp or on Facebook. The words are those of the page itself (a test keeps
++ *  them equal); after a change: node scripts/visuals.mjs site/public/werk/_ deelbeeld */
++export const SHARE = {
++  headline: '€300+ per dag',
++  accent: 'als promotor',
++  sub: 'Vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.',
++  // Under or next to the image, in the letters of the app itself. First what you do, because the image does not say it; then
++  // how you are paid, because in a small preview the explanation on the image cannot be read.
++  about: 'Op pad met je team: je spreekt mensen aan en helpt ze om klant te worden. Vast uurloon plus provisie, geen ervaring of cv nodig (m/v/x).',
++};
++
++/** The words are part of the name: change them and the old image no longer counts, not here and not in an app that remembers it. */
++export const SHARE_IMAGE = `deelbeeld-${createHash('md5').update([SHARE.headline, SHARE.accent, SHARE.sub].join('|')).digest('hex').slice(0, 8)}.jpg`;
++
++function head({ title, description, canonical, origin, noindex, jsonLd, vacancy = false }) {
++  const image = vacancy
++    ? { file: SHARE_IMAGE, alt: `${SHARE.headline} ${SHARE.accent}. ${SHARE.sub}` }
++    : { file: 'og-default.jpg', alt: 'True Culture Marketing' };
+   return `<!doctype html>
+ <html lang="nl">
+ <head>
+@@ -182,9 +212,12 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : `<link rel="can
+ <meta property="og:locale" content="nl_NL">
+ <meta property="og:site_name" content="True Culture Marketing">
+ <meta property="og:title" content="${esc(title)}">
+-<meta property="og:description" content="${esc(description)}">
++<meta property="og:description" content="${esc(vacancy ? SHARE.about : description)}">
+ <meta property="og:url" content="${esc(canonical)}">
+-<meta property="og:image" content="${esc(origin)}/werk/_/og-default.jpg">
++<meta property="og:image" content="${esc(origin)}/werk/_/${image.file}">
++<meta property="og:image:width" content="1200">
++<meta property="og:image:height" content="630">
++<meta property="og:image:alt" content="${esc(image.alt)}">
+ <meta name="twitter:card" content="summary_large_image">
+ <link rel="icon" href="/werk/_/favicon.png">
+ <link rel="apple-touch-icon" href="/werk/_/apple-icon.png">
+@@ -321,6 +354,7 @@ ${section.note ? `<p class="faq-note">${esc(section.note)}</p>` : ''}
+     description: content.seo?.description || hero.intro || '',
+     canonical: pageUrl,
+     origin,
++    vacancy: true,
+     noindex: preview || landing.indexable === false,
+     // A page that is not for search engines repeats a vacancy that has its own page: no second set of vacancy data.
+     jsonLd: preview || landing.indexable === false ? [] : [jobPostingJsonLd({ settings, role, landing, content, pageUrl, origin })],
+@@ -345,6 +379,7 @@ ${blocks.join('\n')}
+ <h2>${esc(closing.heading || 'Zin om te beginnen?')}</h2>
+ <p>${esc(closing.text || '')}</p>
+ <div class="actions">${lead('bottom', 'btn-dark')}${others('bottom')}</div>
++${passOn({ site, landing, role, origin })}
+ </div></section>
+ </main>
+ ${footer(settings)}
+@@ -386,7 +421,8 @@ export function renderIndex({ site, origin, controlByRole, attribution, track, n
+     })
+     .join('');
+ 
+-  return `${head({ title: index.seo.title, description: index.seo.description, canonical: `${origin}/werk`, origin })}
++  const none = 'Er staan op dit moment geen vacatures open. Kijk binnenkort nog eens.';
++  return `${head({ title: index.seo.title, description: roles.length ? index.seo.description : none, canonical: `${origin}/werk`, origin, vacancy: roles.length > 0 })}
+ <body>
+ <a class="skip" href="#inhoud">Naar inhoud</a>
+ ${topBar(settings, `<div class="top-talk">${talk({ pos: 'index-top', round: true, size: ' btn-sm' })}</div>`)}
+@@ -396,7 +432,7 @@ ${topBar(settings, `<div class="top-talk">${talk({ pos: 'index-top', round: true
+ <h1>${rich(index.h1)}</h1>
+ <p class="lead">${rich(index.intro)}</p>
+ ${cards && index.jump ? `<p class="jump"><a href="#solliciteer">${esc(index.jump)}</a></p>` : ''}
+-${cards ? (roles.length === 1 ? `<div class="regions">${tiles(roles[0])}</div>` : `<div class="roles">${cards}</div>`) : '<p class="lead">Er staan op dit moment geen vacatures open. Kijk binnenkort nog eens.</p>'}
++${cards ? (roles.length === 1 ? `<div class="regions">${tiles(roles[0])}</div>` : `<div class="roles">${cards}</div>`) : `<p class="lead">${none}</p>`}
+ ${cards ? `<div class="undecided" id="solliciteer"><h2>${esc(index.apply_heading || 'Liever meteen solliciteren?')}</h2>
+ <p class="sub">${esc(index.apply_text || 'Solliciteer in 2 minuten. In het eerste gesprek kijken we samen wat bij je past.')}</p>
+ <div class="actions"><a class="btn btn-primary" href="${esc(apply)}" data-t="cta_click" data-pos="index">${esc(index.cta || 'Solliciteer in 2 minuten')} ${ICON.arrow}</a><p class="note">${esc(index.cta_note || 'Geen cv nodig. We bellen je binnen 24 uur.')}</p><div class="talk">${talk({ pos: 'index' })}</div></div></div>` : ''}
+diff --git a/tests/browser.test.mjs b/tests/browser.test.mjs
+index 8661f65..ddbca35 100644
+--- a/tests/browser.test.mjs
++++ b/tests/browser.test.mjs
+@@ -319,6 +319,25 @@ test('the WhatsApp button opens a chat about this vacancy', { skip: !chromium },
+   });
+ });
+ 
++test('at the bottom a visitor can forward the vacancy: easy to tap, on one line, and not in the way of the three buttons', { skip: !chromium }, async () => {
++  for (const width of [320, 390, 1280]) {
++    const { context, page } = await open({ width, height: 640 });
++    const share = page.locator('.pass a');
++    await share.scrollIntoViewIfNeeded();
++    const box = await share.boundingBox();
++    assert.ok(box.height >= 44, `${width}px: ${box.height}px high`);
++    assert.ok(box.x >= 0 && box.x + box.width <= width, `${width}px: inside the screen`);
++    assert.equal(await share.evaluate((a) => new Set([...a.getClientRects()].map((r) => r.top)).size), 1);
++    const buttons = await page.locator('.cta-band .actions').boundingBox();
++    assert.ok(box.y >= buttons.y + buttons.height, `${width}px: under the buttons`);
++    // On a wide screen the question and the link stand on one line: then their middles are level.
++    if (width > 800) assert.ok(Math.abs((await page.locator('.pass').evaluate((p) => { const r = document.createRange(); r.selectNode(p.firstChild); const b = r.getBoundingClientRect(); return b.y + b.height / 2; })) - (box.y + box.height / 2)) <= 1);
++    const text = new URL(await share.getAttribute('href')).searchParams.get('text');
++    assert.match(text, /^Is dit iets voor jou\? Promotor in Friesland, als bijbaan of fulltime: https?:\/\/[^ ]+\/deel-friesland$/);
++    await context.close();
++  }
++});
++
+ test('on a desktop the key facts stand next to the headline', { skip: !chromium }, async () => {
+   const { context, page, errors } = await open({ width: 1280, height: 800 }, DESKTOP);
+   const heading = await page.locator('h1').boundingBox();
+diff --git a/tests/content.test.mjs b/tests/content.test.mjs
+index fc083b8..e951aee 100644
+--- a/tests/content.test.mjs
++++ b/tests/content.test.mjs
+@@ -2,10 +2,10 @@
+ import { test } from 'node:test';
+ import assert from 'node:assert/strict';
+ import { campaignPage, pathOf, regions, roles, settings, variantContent, variantKeys, variants } from '../content/vacatures.mjs';
+-import { DEFAULTS, selfCheck } from '../site/lib/render.js';
++import { DEFAULTS, SHARE, selfCheck } from '../site/lib/render.js';
+ import { checkPost, checkSettings, checkVariant } from '../scripts/check-content.mjs';
+ import { contentHash, pgJsonbText } from '../scripts/pgjson.mjs';
+-import { buildSite, handout, publicLink, shortLinks } from '../scripts/content.mjs';
++import { REPLY_CODE, buildSite, handout, nowCalled, publicLink, shortLinks } from '../scripts/content.mjs';
+ import { posts } from '../content/posts.mjs';
+ import { esc, teamPage } from '../scripts/teampagina.mjs';
+ import { weekMail } from '../scripts/weekmail.mjs';
+@@ -146,7 +146,7 @@ test('a headline with the amount is explained in the first two sentences under i
+ });
+ 
+ test('someone who asks straight out gets a straight answer', () => {
+-  const post = posts.find((p) => p.code === 'wa-antwoord-2');
++  const post = posts.find((p) => p.code === REPLY_CODE);
+   const { answers } = post.content;
+   for (const question of ['Is dit deur-aan-deur?', 'Is dit verkoop?']) assert.match(answers[question], /^Ja, dat hoort erbij\./, question);
+   assert.match(answers['Is dit deur-aan-deur?'], /langs de deuren/);
+@@ -164,7 +164,7 @@ test('someone who asks straight out gets a straight answer', () => {
+ });
+ 
+ test('every fixed answer fits in the message it is sent with', () => {
+-  const { text, answers } = posts.find((p) => p.code === 'wa-antwoord-2').content;
++  const { text, answers } = posts.find((p) => p.code === REPLY_CODE).content;
+   // The site prepares a message without a question in it: there is an answer to that one too.
+   assert.match(settings['site.apply'].whatsapp_text, /wil graag meer weten/);
+   assert.ok(answers['Ik wil graag meer weten']);
+@@ -206,6 +206,7 @@ test('softer words do not hide what the work is', () => {
+ test('every vacancy says that everyone can apply', () => {
+   for (const post of posts.filter((p) => ['organic_post', 'job_listing', 'profile'].includes(p.kind))) assert.match(JSON.stringify(post.content), /\(m\/v\/x\)/, post.code);
+   for (const role of roles) for (const key of variantKeys) assert.match(JSON.stringify(variantContent(role, key)), /\(m\/v\/x\)/, key);
++  assert.match(SHARE.about, /\(m\/v\/x\)/, 'the words under a shared link');
+ });
+ 
+ test('every link in a post or message leads to a page that exists', () => {
+@@ -258,7 +259,7 @@ test('what the team copies from the handout can be sent as it is', () => {
+   for (const [, b] of answers.matchAll(/```text\n([\s\S]*?)\n```/g)) assert.doesNotMatch(b, /[\[\]]/, `an answer with square brackets in it: ${b.slice(0, 80)}`);
+   assert.match(answers, /Let op: Houd de lijst met het uurloon per leeftijd bij de hand[^\n]+Staat de leeftijd al in het bericht, noem dan direct het uurloon\./);
+   // The first answer is cut where the fixed answer goes, so nobody has to edit a message on a telephone.
+-  const reply = handout(['wa-antwoord-2']);
++  const reply = handout([REPLY_CODE]);
+   assert.match(reply, /Begin van je bericht\n```text\nHoi! \[naam\] van True Culture hier\. Leuk dat je appt!\n```/);
+   assert.match(reply, /Plak hieronder het vaste antwoord[^\n]+\n\nSlot van je bericht\n```text\nZal ik je even bellen\?/);
+   assert.doesNotMatch(reply, /zie de vaste antwoorden\]/);
+@@ -281,9 +282,15 @@ test('what the team copies from the handout can be sent as it is', () => {
+   assert.throws(() => handout(['bestaat-niet']), /Onbekende post/);
+ });
+ 
++test('an approved text that names an older version of the fixed answers leads to the current one', () => {
++  assert.equal(nowCalled('De vaste antwoorden staan in wa-antwoord-1.'), `De vaste antwoorden staan in ${REPLY_CODE}.`);
++  // An address that was sent earlier stays what it is.
++  assert.equal(nowCalled('https://werk.trueculture.nl/wa-antwoord-1-groningen'), 'https://werk.trueculture.nl/wa-antwoord-1-groningen');
++});
++
+ test('the page for the team shows the approved texts and nothing else', () => {
+-  const codes = posts.filter((p) => p.code !== 'wa-antwoord-2').map((p) => p.code);
+-  const html = teamPage(['wa-antwoord-2', ...codes], '2026-12-27');
++  const codes = posts.filter((p) => p.code !== REPLY_CODE).map((p) => p.code);
++  const html = teamPage([REPLY_CODE, ...codes], '2026-12-27');
+   const data = JSON.parse(html.match(/<script type="application\/json" id="data">(.*?)<\/script>/s)[1]);
+   assert.equal(data.items.length, codes.length);
+   for (const item of data.items) {
+@@ -303,7 +310,7 @@ test('the page for the team shows the approved texts and nothing else', () => {
+   assert.notEqual(message[0].text.split('\n\n')[0], message[1].text.split('\n\n')[0]);
+   assert.deepEqual(message[0].text.split('\n\n').slice(1), message[1].text.split('\n\n').slice(1));
+   // The first reply: opening, answer and closing together are the approved message.
+-  const reply = posts.find((p) => p.code === 'wa-antwoord-2').content;
++  const reply = posts.find((p) => p.code === REPLY_CODE).content;
+   assert.equal([data.reply.begin, '[antwoord op de vraag: zie de vaste antwoorden]', data.reply.end].join('\n\n'), reply.text);
+   assert.equal(data.reply.answers.length, Object.keys(reply.answers).length);
+   // Every message the call guide mentions is a link on the page, by its name.
+@@ -323,6 +330,24 @@ test('the page for the team shows the approved texts and nothing else', () => {
+   assert.deepEqual(data.reply.answers.filter((a) => a.alone).map((a) => a.question), ['Ik ben jonger dan 18']);
+ });
+ 
++test('the image of a shared link says what the page behind it says', () => {
++  // The overview uses the same image, so its headline and intro count too.
++  const heroes = [['overview', settings['site.index']], ...roles.flatMap((role) => variantKeys.map((key) => [key, variantContent(role, key).hero]))];
++  for (const [name, { h1, intro }] of heroes) {
++    assert.equal(h1.replaceAll('*', ''), `${SHARE.headline} ${SHARE.accent}`, `${name}: the headline`);
++    for (const part of SHARE.sub.split(/(?<=\.) /)) assert.ok(intro.toLowerCase().includes(part.toLowerCase()), `${name}: ${part}`);
++  }
++});
++
++test('the words under a shared link say what the work is, and follow the content rules', () => {
++  assert.match(SHARE.about, /spreekt mensen aan.*klant te worden\. Vast uurloon plus provisie/);
++  // WhatsApp shows two or three lines: what you do comes first.
++  assert.ok(SHARE.about.indexOf('klant te worden') < 80, 'what you do stands in the first two lines');
++  assert.ok(SHARE.about.length <= 160);
++  // The page only lends its rules here; how long the page itself is does not matter for this sentence.
++  assert.deepEqual(checkVariant(withText(variantContent(roles[0], controlKey), SHARE.about)).filter((problem) => !problem.startsWith('lengte:')), []);
++});
++
+ test('the weekly mail holds the approved texts in full, in the order of the week, and lines to fill in', () => {
+   const team = 'https://voorbeeld.nl/team';
+   const { subject, html } = weekMail({ week: '1', team, selection: ['li-post-05-start@2027-01-07', 'li-profiel-2@2027-01-04', 'li-job-promotor-groningen@2027-01-05'] });
+diff --git a/tests/site.test.mjs b/tests/site.test.mjs
+index 3e36f0e..7b8d0ba 100644
+--- a/tests/site.test.mjs
++++ b/tests/site.test.mjs
+@@ -4,7 +4,7 @@
+ import { test, before, after } from 'node:test';
+ import assert from 'node:assert/strict';
+ import { createServer } from 'node:http';
+-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
++import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+ import { tmpdir } from 'node:os';
+ import { join } from 'node:path';
+ 
+@@ -16,8 +16,9 @@ process.env.TCW_FIXTURE = fixturePath;
+ delete process.env.SITE_ORIGIN;
+ 
+ const { default: handler } = await import('../site/api/app.js');
+-const { fixtureEvents } = await import('../site/lib/data.js');
++const { fixtureEvents, imageReachable } = await import('../site/lib/data.js');
+ const { pickVariant } = await import('../site/lib/util.js');
++const { SHARE_IMAGE } = await import('../site/lib/render.js');
+ 
+ const BROWSER = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
+ const fixture = JSON.parse(original);
+@@ -345,7 +346,10 @@ test('a variant that is not live can be previewed, without being indexed or coun
+   writeFileSync(fixturePath, JSON.stringify(concept));
+   try {
+     assert.equal((await get(PAGE)).status, 404, 'a concept page is not public');
+-    assert.match(await (await get('/werk')).text(), /geen vacatures open/);
++    const empty = await (await get('/werk')).text();
++    assert.match(empty, /geen vacatures open/);
++    assert.match(empty, /og:image" content="[^"]*og-default\.jpg"/, 'no offer in the preview when there is no vacancy');
++    assert.match(empty, /og:description" content="Er staan op dit moment geen vacatures open/);
+     const id = concept.variants.find((v) => v.role_slug === 'deur-aan-deur' && v.key === 'B').id;
+     const response = await get(`${PAGE}?v=${id}`);
+     assert.equal(response.status, 200);
+@@ -547,6 +551,28 @@ test('a short address opens the page of a post, with the codes of that post', as
+   }
+ });
+ 
++test('a visitor can forward the vacancy, with an address that says so in the numbers', async () => {
++  const site = JSON.parse(original);
++  const link = (html) => /<p class="pass">[^<]*<a href="([^"]+)"/.exec(html)?.[1];
++  assert.equal(link(await (await get(PAGE)).text()), undefined, 'no address in the setting: no line on the page');
++  site.settings['site.links'] = { groningen: PAGE, 'deel-groningen': `${PAGE}?utm_source=whatsapp&utm_medium=doorgestuurd&utm_content=deelknop`, 'deel-drenthe': '/werk/promotor-deur-aan-deur-drenthe?utm_source=whatsapp' };
++  site.settings['site.address'] = { url: 'https://werk.voorbeeld.nl' };
++  writeFileSync(fixturePath, JSON.stringify(site));
++  try {
++    const share = new URL(link(await (await get(PAGE)).text()));
++    // Without a number WhatsApp asks whom to send it to.
++    assert.equal(`${share.origin}${share.pathname}`, 'https://wa.me/');
++    assert.equal(share.searchParams.get('text'), `Is dit iets voor jou? ${site.roles.find((r) => r.slug === 'deur-aan-deur').job_title} in Groningen, als bijbaan of fulltime: https://werk.voorbeeld.nl/deel-groningen`);
++    // Whoever opens it is counted as someone who got the vacancy forwarded, up to and including the application.
++    const page = await get((await get('/deel-groningen')).headers.get('location'));
++    assert.equal(page.status, 200);
++    const apply = applyLink(await page.text()).searchParams;
++    assert.deepEqual([apply.get('utm_source'), apply.get('utm_medium'), apply.get('utm_content').endsWith('-deelknop')], ['whatsapp', 'doorgestuurd', true]);
++  } finally {
++    writeFileSync(fixturePath, original);
++  }
++});
++
+ test('the public address is a setting: search engines get it on whichever address the site is opened', async () => {
+   const site = JSON.parse(original);
+   site.settings['site.address'] = { url: 'https://werk.voorbeeld.nl' };
+@@ -554,7 +580,7 @@ test('the public address is a setting: search engines get it on whichever addres
+   try {
+     const html = await (await get(PAGE, { dnt: '1' })).text();
+     assert.match(html, /<link rel="canonical" href="https:\/\/werk\.voorbeeld\.nl\/werk\/promotor-deur-aan-deur-groningen">/);
+-    assert.match(html, /<meta property="og:image" content="https:\/\/werk\.voorbeeld\.nl\/werk\/_\/og-default\.jpg">/);
++    assert.ok(html.includes(`<meta property="og:image" content="https://werk.voorbeeld.nl/werk/_/${SHARE_IMAGE}">`));
+     assert.match(await (await get('/robots.txt')).text(), /Sitemap: https:\/\/werk\.voorbeeld\.nl\/sitemap\.xml/);
+     assert.match(await (await get('/sitemap.xml')).text(), /<loc>https:\/\/werk\.voorbeeld\.nl\/werk<\/loc>/);
+     // Something that is not an address is ignored.
+@@ -613,3 +639,30 @@ test('the site can check all of its own pages', async () => {
+     writeFileSync(fixturePath, original);
+   }
+ });
++
++test('a shared link to a vacancy shows the offer, any other page only the name of the company', async () => {
++  const image = async (path) => {
++    const html = await (await get(path, { dnt: '1' })).text();
++    const meta = (name) => html.match(new RegExp(`<meta property="og:image${name}" content="([^"]*)">`))?.[1];
++    return { file: meta('')?.split('/').pop(), alt: meta(':alt'), size: `${meta(':width')}x${meta(':height')}`, about: html.match(/<meta property="og:description" content="([^"]*)">/)?.[1] };
++  };
++  for (const path of [PAGE, '/werk']) {
++    const { file, alt, size, about } = await image(path);
++    assert.match(about, /spreekt mensen aan.*klant te worden/, 'the text under the image says what you do');
++    assert.equal(file, SHARE_IMAGE, path);
++    assert.equal(size, '1200x630');
++    // Whoever cannot see the image hears the same: the amount never stands without what it depends on.
++    assert.match(alt, /per dag.*uurloon.*provisie.*hangt af van je resultaat/i);
++  }
++  assert.equal((await image('/werk/niet-meten')).file, 'og-default.jpg');
++  assert.equal((await image('/werk/bestaat-niet')).file, 'og-default.jpg');
++  // The self-check of the site fetches the image. This server has no files, so it answers as the site does when the file was not rolled out.
++  assert.equal(await imageReachable(`${base}/werk/_/${SHARE_IMAGE}`), false);
++  const files = createServer((req, res) => res.writeHead(200, { 'content-type': 'image/jpeg' }).end());
++  await new Promise((resolve) => files.listen(0, '127.0.0.1', resolve));
++  assert.equal(await imageReachable(`http://127.0.0.1:${files.address().port}/${SHARE_IMAGE}`), true);
++  files.close();
++  // WhatsApp leaves out an image that is too heavy.
++  assert.ok(existsSync(join(root, 'site/public/werk/_', SHARE_IMAGE)), 'the words changed: make the image again with node scripts/visuals.mjs site/public/werk/_ deelbeeld');
++  for (const file of [SHARE_IMAGE, 'og-default.jpg']) assert.ok(readFileSync(join(root, 'site/public/werk/_', file)).length < 300_000, file);
++});

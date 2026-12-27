@@ -148,8 +148,8 @@ leeftijd verder nooit mee.
   ergens anders online. Zonder naam: het is alleen om te tellen, voor de mail hieronder.
 - Wordt het niets, gooi dan alles weg wat je van diegene hebt, uiterlijk vier weken later: je aantekeningen, het
   appgesprek, de mail met de sollicitatie en het nummer in je telefoon. Dat beloven we in onze privacyverklaring.
-- Mail eens per week naar info@trueculture.nl, met als onderwerp "Vragen van kandidaten", of beantwoord de mail met dat
-  onderwerp. Zet erin hoeveel mensen er appten, belden en kwamen kennismaken, waar ze de vacature zagen (poster, status,
-  Facebook-groep, via een collega, ergens anders online), en welke vragen niet op de vacaturepagina staan, met het
-  antwoord erbij. Geen naam of nummer. De recruitment agent leest die mail: de antwoorden komen op de pagina, en de
-  aantallen laten zien wat de vacature echt oplevert.
+- Beantwoord eens per week de mail "Vragen van kandidaten", die elke maandag bij info@trueculture.nl binnenkomt. Zet erin
+  hoeveel mensen er in de week ervoor appten, belden, solliciteerden en kwamen kennismaken, waar ze de vacature zagen
+  (poster, status, Facebook-groep, via een collega, ergens anders online), en welke vragen niet op de vacaturepagina
+  staan, met het antwoord erbij. Geen naam of nummer. De recruitment agent leest die mail: de antwoorden komen op de
+  pagina, en de aantallen laten zien wat de vacature echt oplevert.

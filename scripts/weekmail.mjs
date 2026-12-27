@@ -3,20 +3,15 @@
 // approved text. The mail only goes to the company's own address and holds nothing about candidates.
 //
 //   node scripts/weekmail.mjs <weeknummer> <adres van de teampagina> [<code@datum>...]    -> the subject, then the mail as HTML
-import { dutchDate, fileLink } from './content.mjs';
+import { WEEK_FORM, dutchDate, fileLink } from './content.mjs';
 import { entry, esc } from './teampagina.mjs';
 
-const FORM = [
-  'Appjes', 'Telefoontjes', 'Kennismakingen',
-  'Waar ze de vacature zagen (poster, status, Facebook-groep, via een collega, ergens anders online)',
-  'Geplaatst of opgehangen, en waar', 'Vragen die nog niet op de pagina staan, met jullie antwoord',
-];
-
-/** A text as mail: every paragraph and every line stays where it is, a list becomes a list, an address a link. */
+/** A text as mail: every paragraph and every line stays where it is, a list becomes a list, an address a link. A long address
+ *  may break anywhere: otherwise the whole mail is as wide as that address, and a telephone makes every letter smaller. */
 const asHtml = (text) => text.split(/\n{2,}/).map((part) => {
   const out = [];
   for (const line of part.split('\n')) {
-    const html = esc(line.replace(/^- /, '')).replace(/https?:\/\/\S+/g, (url) => `<a href="${url}">${url}</a>`);
+    const html = esc(line.replace(/^- /, '')).replace(/https?:\/\/\S+/g, (url) => `<a href="${url}" style="word-break:break-all">${url}</a>`);
     const list = line.startsWith('- ');
     if (list && out.at(-1)?.list) out.at(-1).html.push(html);
     else if (!list && out.length && !out.at(-1).list) out.at(-1).html.push(html);
@@ -25,32 +20,40 @@ const asHtml = (text) => text.split(/\n{2,}/).map((part) => {
   return out.map((o) => (o.list ? `<ul>${o.html.map((h) => `<li>${h}</li>`).join('')}</ul>` : `<p>${o.html.join('<br>')}</p>`)).join('');
 }).join('\n');
 
+/** Shows where a text to copy begins and ends, and takes less room on a telephone than the usual margin of a quote. */
+const quote = (html) => `<blockquote style="margin:6px 0 16px;padding:0 0 0 12px;border-left:3px solid #fece00">${html}</blockquote>`;
+
 export function weekMail({ week, team, selection }) {
   const items = selection.map((e) => entry(...e.split('@')));
   const undated = items.filter((i) => !/^\d{4}-\d{2}-\d{2}$/.test(i.date ?? ''));
   if (undated.length) throw new Error(`Zet een datum achter: ${undated.map((i) => i.code).join(', ')} (bijvoorbeeld ${undated[0].code}@2027-01-05)`);
   items.sort((a, b) => a.date.localeCompare(b.date));
   const day = (i) => dutchDate(i.date).replace(/ \d{4}$/, '').replace(/^./, (c) => c.toUpperCase());
-  // A vacancy comes with what the form asks for; the other remarks stay on the team page, where there is room for them.
+  // A vacancy comes with what the form asks for; the other remarks stay on the team page, where there is room for them. So does
+  // the second version of a vacancy, which only differs in one paragraph.
+  const second = (c) => c.label?.startsWith('Dezelfde tekst');
+  const inMail = (value) => value.replace('kopieer dan de laatste tekst hieronder', 'neem dan de laatste tekst bij deze vacature op de teampagina');
   const block = (i) => [
-    `<h2>${day(i)}: ${esc(i.title)}</h2>`,
+    `<h2>${day(i)}: ${esc(i.plan)}</h2>`,
+    i.answers && !i.copies.length && '<p>Deze zijn vernieuwd. Ze staan al op de teampagina: kies daar een vraag en kopieer het antwoord.</p>',
     i.facts.length && i.when && `<p><b>Eerst regelen:</b> ${esc(i.when)}</p>`,
-    i.facts.length && `<ul>${i.facts.map(([name, value]) => `<li><b>${esc(name)}:</b> ${esc(value)}</li>`).join('')}</ul>`,
+    i.facts.length && `<ul>${i.facts.map(([name, value]) => `<li><b>${esc(name)}:</b> ${esc(inMail(value))}</li>`).join('')}</ul>`,
     ...i.images.map(({ name, src }) => `<p><b>${esc(name ?? 'Beeld')}:</b> <a href="${fileLink(src.split('/').pop())}">open en bewaar</a></p>`),
     i.print && `<p><b>Printen:</b> <a href="${i.print}">open de pdf</a></p>`,
-    ...i.copies.map((c) => `<p><b>${esc(c.label)}</b>${c.when ? `<br><i>${esc(c.when)}</i>` : ''}</p>\n<blockquote>${asHtml(c.text)}</blockquote>`),
+    ...i.copies.filter((c) => !second(c)).map((c) => `<p><b>${esc(c.label)}</b>${c.when ? `<br><i>${esc(c.when)}</i>` : ''}</p>\n${quote(asHtml(c.text))}`),
   ].filter(Boolean).join('\n');
   return {
     subject: `Vragen van kandidaten (week ${week})`,
     html: `<p>Hoi,</p>
-${items.length ? `<p>Dit staat er deze week klaar:</p>
-<ul>${items.map((i) => `<li>${day(i)}: ${esc(i.title)}</li>`).join('')}</ul>
-<p>Kopieer de teksten het liefst van <a href="${esc(team)}">de teampagina</a>. Daar staan ook de aanwijzingen die erbij horen: lees die eerst.</p>
-${items.map(block).join('\n')}` : `<p>Er hoeft deze week niets nieuws geplaatst te worden. Alle teksten staan op <a href="${esc(team)}">de teampagina</a>.</p>`}
+${items.length ? `<p>Dit kunnen jullie deze week plaatsen. De teksten staan onderaan deze mail:</p>
+<ul>${items.map((i) => `<li>${day(i)}: ${esc(i.plan)}</li>`).join('')}</ul>
+<p>Kopieer ze het liefst van <a href="${esc(team)}">de teampagina</a>. Daar staan ook de aanwijzingen die erbij horen: lees die eerst.` : `<p>Er zijn deze week geen nieuwe teksten.`} ${items.length ? 'Wat er nog meer gepland staat, zie je daar' : `Wat er gepland staat, zie je op <a href="${esc(team)}">de teampagina</a>`} onder "Planning".</p>
 <h2>Vul dit in en stuur het terug</h2>
-<p>Antwoord op deze mail. Een ruwe telling is genoeg.</p>
-<p>${FORM.map((line) => `${esc(line)}:`).join('<br><br>')}</p>
-<p>Zet er geen namen of nummers in.</p>`,
+<p>Het gaat om vorige week, van maandag tot en met zondag. Antwoord op deze mail, het liefst vandaag. In je eigen woorden mag ook, en een ruwe telling is genoeg. Zet er geen namen of nummers in.</p>
+<p>Zo zie ik wat de vacature oplevert, en met jullie antwoorden vul ik de vacaturepagina aan. Antwoord wel vanuit info@trueculture.nl: van een ander adres neem ik niets over.</p>
+<p>${WEEK_FORM.map((line) => `${esc(line)}:`).join('<br><br>')}</p>
+${items.map(block).join('\n')}
+<p>Groet,<br>de recruitment agent</p>`,
   };
 }
 

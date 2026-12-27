@@ -8,7 +8,7 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { isAbsolute, join } from 'node:path';
 import { posts } from '../content/posts.mjs';
 import { settings } from '../content/vacatures.mjs';
-import { ANSWER_SPOT, JOB_MAIL, PAGE_IMAGES, UNDER_POST, altText, fileLink, publicLink } from './content.mjs';
+import { ANSWER_SPOT, JOB_MAIL, PAGE_IMAGES, PAGE_MAKER, UNDER_POST, WEEK_FORM, altText, fileLink, publicLink } from './content.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const UNDER_18 = 'Ik ben jonger dan 18';
@@ -18,11 +18,14 @@ const template = readFileSync(join(root, 'scripts/teampagina.html'), 'utf8');
 
 /** What a colleague calls a text: the code means nothing to someone with a phone in his hand. */
 const TITLES = [
+  [/^wa-antwoord/, 'Vaste antwoorden voor WhatsApp'],
   [/^wa-geen-gehoor/, 'Iemand neemt niet op'], [/^wa-afspraak/, 'Kennismaking bevestigen'], [/^wa-herinnering/, 'Herinnering, een dag ervoor'], [/^wa-automatisch/, 'Automatisch antwoord en voicemail'],
   [/^wa-status/, 'Je WhatsApp-status of Instagram-story'], [/^wa-doorsturen/, 'Doorsturen aan iemand die je kent'], [/^fb-groep/, 'Post in een Facebook-groep'], [/^poster/, 'Poster ophangen'],
   [/^li-profiel/, 'De bedrijfspagina'], [/^li-job/, 'Vacature op LinkedIn'], [/^li-uitnodiging/, 'Uitnodiging aan iemand die werk zoekt'], [/^li-bericht/, 'Bericht nadat iemand je uitnodiging accepteert'],
   [/^indeed-promotor-(.)(.*)$/, (_, a, b) => `Vacature ${a.toUpperCase()}${b}`],
 ];
+/** What it is called in the plan and in the weekly mail: with the place, so nobody has to guess where it goes. */
+const planName = (code, title) => `${title.replace(/^Post: /, '')}${/^indeed/.test(code) ? ' (Indeed)' : /^li-post/.test(code) ? ' (post op de LinkedIn-pagina)' : /^li-prof/.test(code) ? ' op LinkedIn aanmaken' : ''}`;
 const titleOf = (code, c) => {
   if (/^li-post/.test(code)) return `Post: ${c.visual.headline} ${c.visual.accent}`;
   for (const [pattern, title] of TITLES) if (pattern.test(code)) return code.replace(new RegExp(pattern.source.includes('$') ? pattern : `${pattern.source}.*$`), title);
@@ -108,7 +111,7 @@ export function entry(code, date) {
     ? [['Plaats', c.location], ['Dienstverband', c.job_type], ['Werkplek', c.workplace], ['Loon', c.pay_field], ['Solliciteren', onPage(c.apply_method)], ['Meldingen', JOB_MAIL[post.channel]]].filter(([, v]) => v)
     : post.kind === 'profile' ? [['Branche', c.industry], ['Specialismen', c.specialties.join(', ')]] : [];
   return {
-    code, title: titleOf(code, c), date: date ?? null, when: onPage(c.when_to_use) ?? null, notes: [onPage(c.posting_notes), /^li-post/.test(code) && UNDER_POST].filter(Boolean).join('\n\n') || null, copies, facts,
+    code, title: titleOf(code, c), plan: planName(code, titleOf(code, c)), date: date ?? null, when: onPage(c.when_to_use) ?? (post.kind === 'profile' ? PAGE_MAKER : null), notes: [onPage(c.posting_notes), /^li-post/.test(code) && UNDER_POST].filter(Boolean).join('\n\n') || null, copies, facts,
     images: post.kind === 'profile' ? PAGE_IMAGES.map(([name, file]) => ({ name, src: `beelden/${file}` })) : c.visual || c.type === 'poster' ? [{ src: `beelden/${code}.png` }] : [],
     print: c.type === 'poster' ? fileLink(`${code}.pdf`) : null,
     answers: c.answers ? Object.entries(c.answers).map(([question, answer]) => {
@@ -131,7 +134,9 @@ export function reply(code) {
   // The page shows both messages for an application, each under its own heading: what is left is how to recognise one and what to do.
   const when = c.when_to_use_bericht_na_doorgestuurde_sollicitatie ?? '';
   const sign = when.match(/zo'n (appje begint met '[^']+' en noemt [^.]+\.)/)?.[1];
-  return { ...own, begin, end, applied: c.bericht_na_doorgestuurde_sollicitatie, applied_sign: sign && `Zo'n ${sign}`, applied_when: when.replace(/ Dat kan op twee manieren\..*? weg\.(?= )/, ''), links: Object.entries(c.links).map(([name, path]) => [name, publicLink(path)]) };
+  // The page takes these sentences out of the approved remarks. In another wording a choice would be gone, and nobody would notice.
+  if (!sign || !/app dan terug: '[^']+'/.test(own.notes)) throw new Error(`${code}: de aanwijzingen over een beltijd of een sollicitatie zijn anders verwoord. Pas reply() (teampagina.mjs) en TIME (teampagina.html) aan.`);
+  return { ...own, begin, end, applied: c.bericht_na_doorgestuurde_sollicitatie, applied_sign: `Zo'n ${sign}`, applied_when: when.replace(/^.*? weg\. /, ''), links: Object.entries(c.links).map(([name, path]) => [name, publicLink(path)]) };
 }
 
 export function teamPage(selection, today) {
@@ -145,6 +150,7 @@ export function teamPage(selection, today) {
     quiet: `${settings['site.address'].url}/werk/niet-meten`,
     reply: reply(answers),
     guide: guideHtml(readFileSync(join(root, 'content/belscript.md'), 'utf8'), cards.map((card) => card.code)),
+    week: WEEK_FORM,
     items: cards,
   };
   return template.replace('%WORDMARK%', wordmark).replace('%DATA%', () => JSON.stringify(data).replace(/</g, '\\u003c'));

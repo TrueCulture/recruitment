@@ -4,13 +4,16 @@
 //   story    upright, for a WhatsApp status or an Instagram story, with the three key points
 //   poster   A4 to print, with a QR code to the post's own link; also saved as PDF
 // The LinkedIn page itself needs a logo and a cover: li-logo.png and li-omslag.png, made along with the profile text.
+// A link to a vacancy shows an image of its own (deelbeeld-<words>.jpg). It belongs to the site, so it is only made when asked for.
 //
 //   node scripts/visuals.mjs                      -> content/beelden/<code>.png for every post with a visual
 //   node scripts/visuals.mjs <map> <code>...      -> the same, in another folder or for some posts
+//   node scripts/visuals.mjs site/public/werk/_ deelbeeld   -> the image of a shared link
 import { mkdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { isAbsolute, join } from 'node:path';
 import { posts } from '../content/posts.mjs';
+import { SHARE, SHARE_IMAGE } from '../site/lib/render.js';
 import { publicLink } from './content.mjs';
 import { qrSvg } from './qr.mjs';
 
@@ -115,6 +118,19 @@ body{width:2100px;height:350px;position:relative;overflow:hidden;background:radi
 <img class="ape" src="${asset('gorilla-mark.webp', 'image/webp')}" alt=""><img class="word" src="${asset('wordmark.png', 'image/png')}" alt="">` },
 };
 
+/** The image of a shared link, 1200 x 630. WhatsApp shows it about as wide as a thumb is long, so it holds the
+ *  headline and its explanation and nothing else. A small preview is the square in the middle (x 285 to 915): everything
+ *  fits in there, so neither of them is cut in two. Every line ends at a comma or a full stop. */
+const share = `<style>${FONTS}
+body{width:1200px;height:630px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(90% 130% at 100% 0,#2f2b10 0,#050505 62%);color:#fff;font-family:Inter,sans-serif}
+.ape{position:absolute;z-index:-1;right:-60px;top:-24px;height:720px;opacity:.1}
+.word{height:62px;width:auto}
+h1{margin-top:24px;font-family:Archivo,sans-serif;font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:900;text-transform:uppercase;line-height:.93;letter-spacing:-.005em;word-spacing:.08em;font-size:101px}
+h1 em{display:block;font-style:normal;color:#fece00}
+p{margin-top:22px;width:600px;font-family:Archivo,sans-serif;font-variation-settings:"wdth" 80;font-size:53px;line-height:1.14;font-weight:600;text-wrap:balance}
+</style><img class="ape" src="${asset('gorilla-mark.webp', 'image/webp')}" alt=""><img class="word" src="${asset('wordmark.png', 'image/png')}" alt="">
+<h1>${esc(SHARE.headline)}<em>${esc(SHARE.accent)}</em></h1><p>${lines(SHARE.sub).replaceAll(', ', ',<br>')}</p>`;
+
 /** Per format: the page, its size, how dense the pixels are and how large the heading may get. */
 const FORMATS = {
   square: { html: square, width: SIZE, height: SIZE, scale: 1, largest: 200, smallest: 72, tallest: 560 },
@@ -161,5 +177,13 @@ if (!codes.length || codes.some((code) => code.startsWith('li-profiel'))) {
     await page.close();
     console.log(`${name}.png`);
   }
+}
+if (codes.includes('deelbeeld')) {
+  const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+  await page.setContent(`<!doctype html><html lang="nl"><head><meta charset="utf-8"></head><body>${share}</body></html>`, { waitUntil: 'load' });
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: join(out, SHARE_IMAGE), type: 'jpeg', quality: 86 });
+  await page.close();
+  console.log(SHARE_IMAGE);
 }
 await browser.close();

@@ -70,6 +70,16 @@ export async function track(event) {
   }
 }
 
+/** Can an app fetch this image? When the file was not rolled out, the site answers with its own "not found" page. */
+export async function imageReachable(url) {
+  try {
+    const response = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(TIMEOUT_MS) });
+    return response.ok && String(response.headers.get('content-type')).startsWith('image/');
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Checks that the tracker can reach the database, without storing anything: the database ignores events
  * it does not know. Used by the self-check of the site.

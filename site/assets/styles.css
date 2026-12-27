@@ -107,6 +107,9 @@ section{padding:3.5rem 0}
 .cta-band{background:var(--accent);color:var(--ink);text-align:left}
 .cta-band p{margin-top:1rem;max-width:36rem;font-size:1.125rem;font-weight:500}
 .cta-band .actions{max-width:26rem}
+.cta-band .pass{display:flex;flex-wrap:wrap;align-items:center;column-gap:.5rem;margin-top:1.75rem;font-size:1rem}
+.pass a{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+.pass svg{flex:none}
 .light .btn-ghost,.cta-band .btn-ghost{border-color:rgba(5,5,5,.35);color:var(--ink)}
 .light .btn-ghost:hover,.cta-band .btn-ghost:hover{border-color:var(--ink)}
 

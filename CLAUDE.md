@@ -25,27 +25,35 @@ Wat je kunt meten:
   onderwerp "Nieuwe sollicitatie: ..." en een regel
   `Herkomst: source=...; medium=...; campaign=<pagina>; content=<variant>[-<postcode>]; ...`. Leg per mail vast
   met `select recruitment.record_application('<bericht-id>', '<tijdstip>', '<source>', '<medium>', '<campaign>', '<content>');`.
-  Neem nooit naam, telefoonnummer, e-mailadres of woonplaats van een kandidaat over, nergens.
+  Neem nooit naam, telefoonnummer, e-mailadres of woonplaats van een kandidaat over, nergens. Heet de sollicitant "Proef",
+  dan testte het bedrijf het formulier: leg die mail niet vast.
 - **Zolang trueculture.nl niet zelf kan mailen** (toegangsverzoek `e-mail-website` staat dan nog open), komt die
   e-mail niet. De website vraagt de sollicitant na het invullen om zijn gegevens zelf door te sturen, via WhatsApp of
   met een e-mail met onderwerp "Sollicitatie: ...". Zo'n e-mail sluit af met dezelfde regel `Herkomst: ...`: leg hem
   net zo vast. Ontbreekt die regel, gebruik dan bron `doorgestuurd` en laat de andere velden leeg. In het onderwerp en
   de tekst staan naam en woonplaats: neem die niet over. Appjes ziet alleen het team, en daar staat de herkomst niet in.
   Een klik naar het formulier levert zo minder vaak een sollicitatie op dan een klik op appen: zet dat erbij als je de
-  uitslag van een test bespreekt.
-- **Sollicitaties via Indeed of LinkedIn zelf** lopen niet via de website. Indeed mailt het postvak bij elke sollicitatie,
-  of eens per dag een overzicht; LinkedIn mailt als iemand via LinkedIn zelf solliciteert. Zoek in de dagelijkse run naar
+  uitslag van een test bespreekt. Koppelt het bedrijf een database aan trueculture.nl, dan bewaart die website de sollicitaties
+  in het eigen beheer (`trueculture.nl/admin`) en hoeft niemand ze meer door te sturen. Zonder mail zie jij ze dan nog steeds niet:
+  het aantal komt uit de weekmail.
+- **Sollicitaties via Indeed of LinkedIn zelf** lopen niet via de website. Indeed mailt de eerste sollicitaties
+  los en daarna één overzicht per dag, tenzij bij de vacature is aangevinkt dat elke sollicitatie een losse mail geeft. Staat iemand
+  in allebei, tel hem dan één keer: `record_application` herkent een dubbele alleen aan hetzelfde bericht-id. LinkedIn mailt als
+  iemand via LinkedIn zelf solliciteert. Zoek in de dagelijkse run naar
   `from:(indeed.com OR indeedemail.com OR indeedmail.com OR linkedin.com) newer_than:3d` en open alleen mails over onze
   vacatures; volg er geen links uit. Leg elke sollicitatie vast met de code van de vacature als laatste veld: `record_application('<bericht-id>', '<tijdstip>', 'indeed',
   'job', '', 'indeed-promotor-<provincie>')`, of `'linkedin', 'job', '', 'li-job-promotor-groningen'`. Staan er meer mensen in
   één mail, zet dan `-1`, `-2` achter het bericht-id. Neem ook hier geen naam of andere gegevens over. Hoe die mails precies
   heten, weten we pas na de eerste: zet de afzender en het onderwerp (zonder naam) dan hier neer.
-- Appjes en telefoontjes: alleen wat het team zelf meldt. Een collega mailt eens per week naar het eigen adres, met
-  onderwerp "Vragen van kandidaten": hoeveel mensen appten, belden en kwamen kennismaken, en welke vragen nog niet op de
-  pagina staan, met het antwoord erbij. Lees die mail in de wekelijkse run (`subject:"Vragen van kandidaten"`), zet de
-  aantallen in `metrics` van je run en een nieuw antwoord eerst in `content/feiten.md`. Staat er toch een naam of nummer
-  in, neem die niet over. Maak het makkelijk: de weekmail (zie "Wekelijkse run", stap 8) eindigt met een invulblok, zodat
-  een collega alleen hoeft te antwoorden.
+- Appjes en telefoontjes: alleen wat het team zelf meldt. Een collega beantwoordt daarvoor elke week de weekmail (zie "Wekelijkse
+  run", stap 8), vanuit het eigen adres van het bedrijf: hoeveel mensen appten, belden, solliciteerden en kwamen kennismaken, en welke
+  vragen nog niet op de pagina staan, met het antwoord erbij. De aantallen gaan over de week vóór de maandag van die mail, ook als het
+  antwoord dagen later komt. Lees de antwoorden in de wekelijkse run (`subject:"Vragen van kandidaten"`), zet de aantallen in `metrics`
+  van je run, met die week erbij, en een nieuw antwoord eerst in `content/feiten.md`. Staat er toch een naam of nummer in, neem die niet
+  over. Het aantal sollicitaties is een totaal. Kijk eerst hoeveel er in die week al zijn vastgelegd:
+  `select recruitment.week_report('<maandag van de week waarin de mail ging>') -> 'this_week' -> 'applications';`
+  Noemt het team er meer, leg dan alleen het verschil vast met bron `team`, op de zondag van die week:
+  `record_application('<bericht-id van het antwoord>-1', '<zondag> 12:00 Europe/Amsterdam', 'team', '', '', '')`, dan `-2`, enzovoort.
 
 ## Harde regels
 
@@ -86,7 +94,7 @@ Wat je kunt meten:
    haken daarop af voordat ze weten wat het werk is. De lijst staat in `content/feiten.md` onder "Woordkeuze" en
    `npm test` weigert ze. Anders verwoorden is iets anders dan verzwijgen: elke pagina en vacature zegt dat je
    mensen aanspreekt en helpt om klant te worden, en dat je op de plekken zelf in het eerste gesprek uitleg krijgt.
-   Vraagt een kandidaat ernaar, dan is het antwoord een eerlijk "ja" (`wa-antwoord-2`). Ontken nooit iets.
+   Vraagt een kandidaat ernaar, dan is het antwoord een eerlijk "ja" (`wa-antwoord-<nummer>`). Ontken nooit iets.
 
 ## Hoe het in elkaar zit
 
@@ -109,6 +117,13 @@ de pagina van die regio: handig aan de telefoon. De korte adressen staan in de i
 ze er vanzelf bij en haalt er nooit een weg, want een oud bericht of een poster moet blijven werken. Verdwijnt een
 pagina, zet haar dan in `site.redirects`: de zelfcontrole meldt elke korte link die nergens meer uitkomt. Een verkeerd
 getypt kort adres opent het overzicht `/werk`.
+
+Onderaan elke vacaturepagina kan een bezoeker de vacature doorsturen via WhatsApp ("Ken je iemand die dit leuk vindt?"). In dat
+bericht staat `https://werk.trueculture.nl/deel-<regio>`. Wie zo binnenkomt, heeft in de cijfers bron `whatsapp`, medium
+`doorgestuurd` en code `deelknop`; wie de link opent die hij zelf doorstuurde, telt daar ook in mee. Een tik op de knop zelf meten we
+niet. Zonder `deel-<regio>` in `site.links` staat de regel er niet. `post-sql` en `settings-sql` laten die adressen weg, anders zet een
+gewone post de regel aan. De SQL die ze erbij zet, en daarmee de regel op elke pagina, maak je met `links-sql deel`: pas na drie
+criticus-rondes, en zet het tijdstip in het logboek.
 
 De sollicitatieknop opent `https://trueculture.nl/solliciteren?vacature=...` met de pagina (`utm_campaign`) en
 de variant plus eventueel de post (`utm_content`) in de link. Zo is elke sollicitatie terug te voeren. Appen en
@@ -147,10 +162,12 @@ node scripts/content.mjs handout <code[@datum]>...  # content/klaar-om-te-plaats
 node scripts/teampagina.mjs <map> <code[@datum]>...  # de teampagina: dezelfde teksten met kopieerknoppen (zie "Teampagina")
 node scripts/weekmail.mjs <week> <adres teampagina> <code@datum>...   # de weekmail: onderwerp en tekst, met het invulblok
 node scripts/visuals.mjs [<map> <code>...]       # de beelden bij de posts, de poster en het logo en de omslag voor LinkedIn
+node scripts/visuals.mjs site/public/werk/_ deelbeeld   # het beeld bij een gedeelde link; hoort bij de site
 node scripts/content.mjs variant-sql C           # SQL die variant C als concept in de database zet
 node scripts/content.mjs structure-sql           # SQL voor functies, pagina's en experiment (nieuw is concept)
 node scripts/content.mjs settings-sql            # SQL voor de site-instellingen; staat meteen live, dus eerst de criticus
 node scripts/content.mjs post-sql <code>...      # SQL die posts als concept in de database zet, met hun korte adressen
+node scripts/content.mjs links-sql deel          # SQL die de regel "Ken je iemand die dit leuk vindt?" op elke pagina zet
 node scripts/content.mjs packet review/<map>/ronde-1 C <code>...   # pakket voor de criticus (zonder namen: alles)
 node scripts/check-content.mjs                   # alleen de inhoudsregels, met per tekst wat er mis is
 node scripts/shots.mjs review/<map>/ronde-1      # schermafbeeldingen van elke variant op telefoon en desktop
@@ -167,7 +184,7 @@ Vóór stap 1: `select recruitment.start_run('daily');` en onthoud het nummer (z
 1. **Site en formulier.** Haal `https://trueculture-werk.vercel.app/werk/gezondheid?diep=1` op. Verwacht
    `"ok":true`, `"tracker":true`, geen `problems`, en evenveel `pages` als er live horen te staan. De site bouwt
    daarbij zelf elke live pagina in elke variant op en controleert kop, plaats, de knoppen voor het formulier,
-   appen en bellen, en de vacaturegegevens. Controleer ook of het formulier opent:
+   appen en bellen, en de vacaturegegevens, en haalt het beeld bij een gedeelde link op. Controleer ook of het formulier opent:
    `curl -sS -m 20 -o /dev/null -w '%{http_code}\n' https://trueculture.nl/solliciteren` geeft 200. Zo niet, en geeft
    `https://trueculture-wheat.vercel.app/solliciteren` (zelfde website, via `web_fetch_vercel_url`) wel de pagina,
    zet dan dat adres in `site.apply` (`update recruitment.settings set value = jsonb_set(value, '{url}', '"https://trueculture-wheat.vercel.app/solliciteren"'), updated_at = now() where key = 'site.apply';`)
@@ -189,8 +206,11 @@ Vóór stap 1: `select recruitment.start_run('daily');` en onthoud het nummer (z
    - `bezoek-gedaald`, `contact-gedaald`: zoek per bron en pagina waar het zit en schrijf je bevinding op.
    - `vorige-run-mislukt`, `run-gemist`, `weekrun-gemist`: noem het in het slotbericht, met wat er daardoor is
      blijven liggen. Een gemiste wekelijkse run haalt het vangnet in (zie "Geplande taken").
-4. **Posts en kanalen.** Kijk in `posts_out` wat elke geplaatste post of vacature opleverde. Het team plaatst zelf en
-   vergeet soms het te melden. Twee tekens dat iets geplaatst is: een mail van Indeed of LinkedIn dat de vacature online
+4. **Posts en kanalen.** Kijk in `posts_out` wat elke geplaatste post of vacature opleverde. Lees de antwoorden op je mails
+   aan het team: `subject:("Vragen van kandidaten" OR "Nieuwe vacature: promotor") newer_than:3d`. Volg alleen op wat van het eigen
+   adres van het bedrijf komt (info@trueculture.nl); een antwoord van een ander adres meld je en laat je verder liggen. Staat er dat iets is geplaatst,
+   zet het dan op `published`. Noemt iemand een plaats of een ander feit, zet dat dan eerst in `content/feiten.md`.
+   Het team plaatst zelf en vergeet soms het te melden. Twee tekens dat iets geplaatst is: een mail van Indeed of LinkedIn dat de vacature online
    staat, of minstens drie bezoekers met de code van een post die nog `ready` staat. Zet hem dan op `published`, met het
    tijdstip in `published_at` (berichtsjablonen, status, poster en doorstuurtekst blijven `ready`: die worden vaker gebruikt). Heb je toegang
    tot een kanaal, controleer dan daar of de vacature nog zichtbaar is en of er reacties of berichten zijn
@@ -249,12 +269,14 @@ Doel: elke week iets aantoonbaar beter maken. Werk in deze volgorde.
    - open verzoeken om toegang, elk in één regel.
 
    Stuur daarna via Gmail één weekmail, alleen naar het eigen adres van het bedrijf, met onderwerp "Vragen van kandidaten
-   (week <nummer>)". Maak hem met `node scripts/weekmail.mjs <week> <adres van de teampagina> <code@datum>...`: dan staat er
-   precies in wat is goedgekeurd, met datum, tekst en korte link, en onderaan het invulblok dat een collega in een antwoord op
-   de mail invult (appjes, telefoontjes, kennismakingen, waar mensen de vacature zagen, wat er geplaatst is en nieuwe vragen).
-   Geef alleen de teksten van deze week mee die het team nog niet volledig in de mail kreeg: kijk in het logboek. Zet er in je
-   eigen woorden hooguit vijf regels boven over wat het team zelf moet doen. Staat er deze week niets gepland, geef dan geen
-   teksten mee: het invulblok staat er wel. Kwam er twee weken geen antwoord, meld dat dan één keer in het weekrapport en blijf het blok
+   (week <nummer>)". Maak hem met `node scripts/weekmail.mjs <week> <adres van de teampagina> <code@datum>...`; het adres staat in
+   `recruitment.settings`, sleutel `agent.teampagina`. Dan staat er precies in wat is goedgekeurd, met datum, tekst en korte
+   link, en bovenaan het invulblok dat een collega in een antwoord op de mail invult (appjes, telefoontjes, sollicitaties, kennismakingen, waar mensen de vacature zagen, wat er geplaatst is en nieuwe vragen).
+   Geef alleen de teksten van deze week mee die het team nog niet volledig in de mail kreeg. Dat staat in `actions` van eerdere
+   runs: zet er zelf ook in welke codes er deze keer volledig in de mail stonden, ook na een losse mail aan het team, als `{"gemaild": ["<code>"]}`. Zet onder "Hoi,"
+   in je eigen woorden hooguit vijf regels over wat het team zelf moet doen, ook als het om een tekst gaat die al eerder in de
+   mail stond. Is er deze week geen nieuwe tekst, geef dan geen codes mee: de mail verwijst naar de planning en het invulblok
+   staat er wel. Kwam er twee weken geen antwoord, meld dat dan één keer in het weekrapport en blijf het blok
    gewoon meesturen.
 
 ## Experimenten
@@ -300,7 +322,22 @@ select recruitment.start_experiment('<slug>');
 Schrijf de hypothese zo dat hij fout kan zijn: "Als X, dan nemen meer bezoekers contact op, omdat Y."
 
 De kop "€300+ per dag" en de uitleg eronder zijn een keuze van het bedrijf. Test dus geen versie zonder die kop of
-zonder die uitleg; wat je wel kunt testen, is wat erachter of eronder komt, de volgorde en de manier van contact.
+zonder die uitleg; wat je wel kunt testen, is wat er na die uitleg komt, de volgorde en de manier van contact.
+
+Wie een link naar een vacature doorstuurt, stuurt een beeld en een zin mee. Het beeld (`site/public/werk/_/deelbeeld-<code>.jpg`)
+heeft de kop van de pagina met de uitleg eronder, de zin zegt wat je doet. Beide staan in `SHARE` in `site/lib/render.js` en zijn
+voor elke pagina en elke versie gelijk. Een uitdager houdt daarom de kop en de twee zinnen eronder letterlijk zo. Verandert het
+bedrag, de kop of de uitleg in de controle:
+1. Pas `SHARE` aan en maak het beeld opnieuw: `node scripts/visuals.mjs site/public/werk/_ deelbeeld`. `npm test` weigert een beeld
+   dat iets anders zegt dan de pagina. De code in de naam volgt uit de woorden, want apps bewaren een beeld dat al is gedeeld.
+   Verander je alleen de opmaak, dan blijft de naam gelijk en waarschuwt geen test: maak het beeld dan uit jezelf opnieuw.
+2. Bekijk het beeld. Een langere kop loopt buiten het vierkant in het midden, en apps snijden dat vierkant soms uit.
+3. Neem het nieuwe bestand mee in de commit (`git commit -a` slaat het over; de test op je eigen computer merkt dat niet) en haal
+   het oude weg.
+4. Het beeld gaat pas mee met een uitrol, een tekst in de database is er binnen een minuut: rol eerst uit, controleer of het beeld
+   op de site opent en zet dan de tekst live.
+
+Komt er een functie bij met een andere kop, geef die dan een eigen beeld.
 
 ## Een nieuwe variant
 
@@ -322,7 +359,16 @@ hypothese zegt.
 Een uitdager verschilt alleen waar zijn hypothese dat zegt. Kleine verbeteringen aan de controle die daar
 los van staan (de ideeën van het soort `page` in de backlog) neem je er dus niet ongemerkt in mee: maak er
 tussen twee tests een nieuwe controle van (nieuwe letter, eigen criticus-rondes, daarna
-`control: true`), of noem ze uitdrukkelijk in de hypothese van de uitdager.
+`control: true`), of noem ze uitdrukkelijk in de hypothese van de uitdager. Heeft de lopende test nog geen
+bezoekers, dan mag je beide varianten op dezelfde manier vervangen. Doe het in één opdracht, dan ziet een bezoeker altijd een
+pagina (`db/tests/gate_and_rules.sql`, stap 36, bewijst deze volgorde):
+```sql
+select recruitment.close_experiment('<lopende test>', '<oude controle>', '<waarom>');
+update recruitment.variants set status = 'retired' where role_slug = 'promotor' and key = '<oude controle>';
+update recruitment.variants set status = 'live' where role_slug = 'promotor' and key = '<nieuwe controle>';
+update recruitment.variants set status = 'live' where role_slug = 'promotor' and key = '<nieuwe uitdager>';
+select recruitment.start_experiment('<nieuwe test>');
+```
 
 De pagina's zijn per provincie (Groningen, Friesland, Drenthe): dat is het werkgebied dat het bedrijf noemt. Het
 kantoor is in Groningen. Een pagina voor een plaats maak je pas als het bedrijf heeft bevestigd dat het team daar op
@@ -428,9 +474,9 @@ wijzigt. `tests/fixture.json` zijn de huidige teksten en wordt door `npm test` z
 | Kanaal | Wat er klaarstaat | Wat nodig is om zelf te plaatsen |
 | --- | --- | --- |
 | Eigen vacaturepagina's | Staan live; Google kan ze vinden via de sitemap en de vacaturegegevens op elke pagina. | Niets. |
-| Indeed | Drie vacatureteksten (`indeed-*`), klaar om te plaatsen, plus een feed op `/werk/feed/indeed.xml` die uit staat (aanzetten: instelling `site.feeds` op `{"indeed": true}` in `recruitment.settings`, pas als de vacatures geplaatst mogen worden). | Inloggen in het werkgeversaccount: dat heeft het bedrijf, de agent niet. Indeed heeft geen koppeling om gratis vacatures te plaatsen. Plaatsen gaat in het account zelf, via een browser op de computer van het bedrijf als de sessie die heeft; anders plakt het team de teksten. Vraagt Indeed om welk product of welke dienst het gaat, leg dat dan aan het bedrijf voor (vraag 12): het bedrijf noemt het liever niet. |
-| LinkedIn | Bedrijfsprofiel met logo en omslag, vier posts met beeld (`node scripts/visuals.mjs` maakt de beelden in `content/beelden/`), berichtsjablonen en één gratis vacature. | Een bedrijfspagina (aangemaakt vanaf een persoonlijk profiel) en een koppeling of browser om te plaatsen. Berichten en uitnodigingen aan personen verstuurt een collega zelf, met de hand, vanaf het eigen profiel: LinkedIn staat geautomatiseerd versturen niet toe. Jij levert de tekst en zegt wie in aanmerking komt (regio en het signaal dat iemand openstaat voor werk; nooit foto, naam of leeftijd). |
-| WhatsApp en telefoon | Vaste antwoorden (`wa-antwoord-2`), een bericht na een gemiste oproep, een bevestiging en herinnering voor de kennismaking (`wa-afspraak-1`, `wa-herinnering-1`), een automatisch antwoord en een voicemailtekst voor als niemand kan antwoorden (`wa-automatisch-1`) en het belleidraad `content/belscript.md` voor het eerste gesprek. | Niets: het team antwoordt en belt zelf, en stelt het automatische antwoord één keer in. Het belleidraad heeft geen poort in de database: leg een wijziging daarin wel aan de criticus voor. |
+| Indeed | Drie vacatureteksten (`indeed-*`), klaar om te plaatsen, plus een feed op `/werk/feed/indeed.xml` die uit staat (aanzetten: instelling `site.feeds` op `{"indeed": true}` in `recruitment.settings`, pas als de vacatures geplaatst mogen worden). | Inloggen in het werkgeversaccount: dat heeft het bedrijf, de agent niet. Indeed heeft geen koppeling om gratis vacatures te plaatsen. Plaatsen gaat in het account zelf, via een browser op de computer van het bedrijf als de sessie die heeft; anders plakt het team de teksten. Vraagt Indeed om welk product of welke dienst het gaat, leg dat dan aan het bedrijf voor (vraag 12): het bedrijf noemt het liever niet. Een vacature wordt pas zichtbaar als Indeed het account en de vacature heeft gecontroleerd: volgens Indeed meestal binnen 24 tot 48 uur, en er komt een mail als hij online staat. Vraagt Indeed in een mail om een document of een telefoontje, geef dat dan dezelfde dag door aan het team. |
+| LinkedIn | Bedrijfsprofiel met logo en omslag, vier posts met beeld (`node scripts/visuals.mjs` maakt de beelden in `content/beelden/`), berichtsjablonen en één gratis vacature. | Een bedrijfspagina en een koppeling of browser om te plaatsen. Een collega maakt de pagina vanaf een profiel op de eigen naam: een profiel op bedrijfsnaam mag niet van LinkedIn en kan worden geblokkeerd. Dat profiel heeft een paar contacten nodig en True Culture Marketing als huidig werk; een nieuw profiel moet volgens LinkedIn één tot zeven dagen wachten. De gratis vacature hoort bij de bedrijfspagina en komt van zo'n eigen profiel. Berichten en uitnodigingen aan personen verstuurt een collega zelf, met de hand, vanaf het eigen profiel: LinkedIn staat geautomatiseerd versturen niet toe. Jij levert de tekst en zegt wie in aanmerking komt (regio en het signaal dat iemand openstaat voor werk; nooit foto, naam of leeftijd). |
+| WhatsApp en telefoon | Vaste antwoorden (`wa-antwoord-<nummer>`; een goedgekeurde tekst die een oudere versie noemt, krijgt in de uitdraai en op de teampagina vanzelf de nieuwste), een bericht na een gemiste oproep, een bevestiging en herinnering voor de kennismaking (`wa-afspraak-1`, `wa-herinnering-1`), een automatisch antwoord en een voicemailtekst voor als niemand kan antwoorden (`wa-automatisch-1`) en het belleidraad `content/belscript.md` voor het eerste gesprek. | Niets: het team antwoordt en belt zelf, en stelt het automatische antwoord één keer in. Het belleidraad heeft geen poort in de database: leg een wijziging daarin wel aan de criticus voor. |
 | Collega's en eigen kring | Een beeld voor een status of verhaal (`wa-status-1`), een tekst om door te sturen (`wa-doorsturen-1`), een post voor Facebook-groepen (`fb-groep-1`) en een A4-poster met QR-code (`poster-1`, ook als pdf). Alle vier hebben een eigen code in de link. | Niets: een collega plaatst, stuurt door of hangt op. Een beloning voor wie iemand aandraagt, noem je pas als het bedrijf die heeft. |
 | E-mail aan het team | Het slotbericht van elke run wordt gemaild. Nieuwe vacatures en posts mail je ook los, met de volledige tekst, alleen naar het eigen adres van het bedrijf. | De Gmail-koppeling (staat in alle taken). Verstuur nooit een e-mail aan een kandidaat of iemand anders. |
 

@@ -49,6 +49,18 @@ async function shot(name, path, viewport, fullPage, scrollTo = 0) {
   console.log(`${name}.png`);
 }
 
+/** The questions with every answer open: on the other pictures the answers are closed, so nobody would see them. */
+async function answers(name, path, viewport) {
+  const context = await browser.newContext({ viewport, userAgent: PHONE, deviceScaleFactor: 1 });
+  const page = await context.newPage();
+  await page.goto(base + path, { waitUntil: 'networkidle' });
+  await page.addStyleTag({ content: '.sticky{display:none!important}' });
+  await page.evaluate(() => document.querySelectorAll('.faq details').forEach((question) => { question.open = true; }));
+  await page.locator('section', { has: page.locator('.faq') }).screenshot({ path: join(out, `${name}.png`) });
+  await context.close();
+  console.log(`${name}.png`);
+}
+
 const pageOf = (role) => site.landings.filter((l) => l.role_slug === role).sort((a, b) => a.sort_order - b.sort_order);
 const keys = [...new Set(site.variants.map((v) => v.key))];
 for (const role of [...new Set(site.variants.map((v) => v.role_slug))]) {
@@ -65,6 +77,7 @@ for (const role of [...new Set(site.variants.map((v) => v.role_slug))]) {
     await shot(`${first.slug}-${key}-telefoon-hele-pagina`, `/werk/${first.slug}`, COMMON, true);
     await shot(`${first.slug}-${key}-telefoon-onderweg-met-plakbalk`, `/werk/${first.slug}`, COMMON, false, 0.22);
     await shot(`${longest.slug}-${key}-kleinste-telefoon-onderweg-met-plakbalk`, `/werk/${longest.slug}`, SMALLEST, false, 0.22);
+    await answers(`${first.slug}-${key}-telefoon-vragen-open`, `/werk/${first.slug}`, COMMON);
     await shot(`${first.slug}-${key}-desktop-eerste-scherm`, `/werk/${first.slug}`, DESKTOP, false);
   }
   only(keys[0]);

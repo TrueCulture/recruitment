@@ -1,4 +1,5 @@
 // Turns the vacancy content from the database into HTML pages.
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { esc, fill, jsonForScript, shortLink } from './util.js';
@@ -119,6 +120,18 @@ function callButton({ settings, pos, label, round = false, size = '' }) {
   return `<a class="btn ${round ? 'btn-call' : 'btn-ghost'}${size}" href="tel:${esc(phone)}" data-t="wa_click" data-pos="bel-${pos}" aria-label="${esc(text)}: ${esc(number)}">${ICON.phone}${round ? `<span class="lbl">${esc(text)}</span>` : `${esc(text)}<span class="num">${esc(number)}</span>`}</a>`;
 }
 
+/**
+ * For whom this is not a job often knows someone who would like it. The message carries a short address of its own (a
+ * code that starts with "deel-" in the setting 'site.links'), so the numbers show how many people come in this way.
+ * Without such an address, or with one that does not open this page, the line is not there.
+ */
+function passOn({ site, landing, role, origin }) {
+  const code = Object.keys(site.settings?.['site.links'] ?? {}).find((name) => name.startsWith('deel-') && shortLink(site, `/${name}`)?.startsWith(`/werk/${landing.slug}?`));
+  if (!code) return '';
+  const message = `Is dit iets voor jou? ${role.job_title} in ${landing.city}, als bijbaan of fulltime: ${origin}/${code}`;
+  return `<p class="pass">Ken je iemand die dit leuk vindt? <a href="${esc(`https://wa.me/?text=${encodeURIComponent(message)}`)}" target="_blank" rel="noopener">${ICON.whatsapp}Stuur het door via WhatsApp</a></p>`;
+}
+
 /** The vacancy text as plain HTML, used for search engines and the Indeed feed. */
 export function jobDescriptionHtml(content) {
   const parts = [];
@@ -168,7 +181,24 @@ export function jobPostingJsonLd({ settings, role, landing, content, pageUrl, or
   };
 }
 
-function head({ title, description, canonical, origin, noindex, jsonLd }) {
+/** What people see of a link to a vacancy in WhatsApp or on Facebook. The words are those of the page itself (a test keeps
+ *  them equal); after a change: node scripts/visuals.mjs site/public/werk/_ deelbeeld */
+export const SHARE = {
+  headline: '€300+ per dag',
+  accent: 'als promotor',
+  sub: 'Vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.',
+  // Under or next to the image, in the letters of the app itself. First what you do, because the image does not say it; then
+  // how you are paid, because in a small preview the explanation on the image cannot be read.
+  about: 'Op pad met je team: je spreekt mensen aan en helpt ze om klant te worden. Vast uurloon plus provisie, geen ervaring of cv nodig (m/v/x).',
+};
+
+/** The words are part of the name: change them and the old image no longer counts, not here and not in an app that remembers it. */
+export const SHARE_IMAGE = `deelbeeld-${createHash('md5').update([SHARE.headline, SHARE.accent, SHARE.sub].join('|')).digest('hex').slice(0, 8)}.jpg`;
+
+function head({ title, description, canonical, origin, noindex, jsonLd, vacancy = false }) {
+  const image = vacancy
+    ? { file: SHARE_IMAGE, alt: `${SHARE.headline} ${SHARE.accent}. ${SHARE.sub}` }
+    : { file: 'og-default.jpg', alt: 'True Culture Marketing' };
   return `<!doctype html>
 <html lang="nl">
 <head>
@@ -182,9 +212,12 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : `<link rel="can
 <meta property="og:locale" content="nl_NL">
 <meta property="og:site_name" content="True Culture Marketing">
 <meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(description)}">
+<meta property="og:description" content="${esc(vacancy ? SHARE.about : description)}">
 <meta property="og:url" content="${esc(canonical)}">
-<meta property="og:image" content="${esc(origin)}/werk/_/og-default.jpg">
+<meta property="og:image" content="${esc(origin)}/werk/_/${image.file}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(image.alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/werk/_/favicon.png">
 <link rel="apple-touch-icon" href="/werk/_/apple-icon.png">
@@ -321,6 +354,7 @@ ${section.note ? `<p class="faq-note">${esc(section.note)}</p>` : ''}
     description: content.seo?.description || hero.intro || '',
     canonical: pageUrl,
     origin,
+    vacancy: true,
     noindex: preview || landing.indexable === false,
     // A page that is not for search engines repeats a vacancy that has its own page: no second set of vacancy data.
     jsonLd: preview || landing.indexable === false ? [] : [jobPostingJsonLd({ settings, role, landing, content, pageUrl, origin })],
@@ -345,6 +379,7 @@ ${blocks.join('\n')}
 <h2>${esc(closing.heading || 'Zin om te beginnen?')}</h2>
 <p>${esc(closing.text || '')}</p>
 <div class="actions">${lead('bottom', 'btn-dark')}${others('bottom')}</div>
+${passOn({ site, landing, role, origin })}
 </div></section>
 </main>
 ${footer(settings)}
@@ -386,7 +421,8 @@ export function renderIndex({ site, origin, controlByRole, attribution, track, n
     })
     .join('');
 
-  return `${head({ title: index.seo.title, description: index.seo.description, canonical: `${origin}/werk`, origin })}
+  const none = 'Er staan op dit moment geen vacatures open. Kijk binnenkort nog eens.';
+  return `${head({ title: index.seo.title, description: roles.length ? index.seo.description : none, canonical: `${origin}/werk`, origin, vacancy: roles.length > 0 })}
 <body>
 <a class="skip" href="#inhoud">Naar inhoud</a>
 ${topBar(settings, `<div class="top-talk">${talk({ pos: 'index-top', round: true, size: ' btn-sm' })}</div>`)}
@@ -396,7 +432,7 @@ ${topBar(settings, `<div class="top-talk">${talk({ pos: 'index-top', round: true
 <h1>${rich(index.h1)}</h1>
 <p class="lead">${rich(index.intro)}</p>
 ${cards && index.jump ? `<p class="jump"><a href="#solliciteer">${esc(index.jump)}</a></p>` : ''}
-${cards ? (roles.length === 1 ? `<div class="regions">${tiles(roles[0])}</div>` : `<div class="roles">${cards}</div>`) : '<p class="lead">Er staan op dit moment geen vacatures open. Kijk binnenkort nog eens.</p>'}
+${cards ? (roles.length === 1 ? `<div class="regions">${tiles(roles[0])}</div>` : `<div class="roles">${cards}</div>`) : `<p class="lead">${none}</p>`}
 ${cards ? `<div class="undecided" id="solliciteer"><h2>${esc(index.apply_heading || 'Liever meteen solliciteren?')}</h2>
 <p class="sub">${esc(index.apply_text || 'Solliciteer in 2 minuten. In het eerste gesprek kijken we samen wat bij je past.')}</p>
 <div class="actions"><a class="btn btn-primary" href="${esc(apply)}" data-t="cta_click" data-pos="index">${esc(index.cta || 'Solliciteer in 2 minuten')} ${ICON.arrow}</a><p class="note">${esc(index.cta_note || 'Geen cv nodig. We bellen je binnen 24 uur.')}</p><div class="talk">${talk({ pos: 'index' })}</div></div></div>` : ''}

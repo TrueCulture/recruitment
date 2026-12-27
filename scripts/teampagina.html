@@ -48,7 +48,7 @@ footer{padding:28px 0 48px;color:var(--soft);font-size:15px}footer a{color:inher
 </style></head><body>
 <header class="top"><div class="w"><img src="%WORDMARK%" alt="True Culture">
 <h1>Klaar om te plaatsen</h1>
-<p>Elke tekst hier is goedgekeurd. Vul de vakjes boven een tekst in, tik op Kopieer en plak de tekst precies zo. Moet er iets anders staan? Mail dat naar info@trueculture.nl, met als onderwerp "Vragen van kandidaten". De recruitment agent leest die mail.</p></div></header>
+<p>Elke tekst hier is goedgekeurd. Vul de vakjes boven een tekst in, tik op Kopieer en plak de tekst precies zo. Moet er iets anders staan, of wil je iets doorgeven aan de recruitment agent? Zet dat in een antwoord op de laatste mail "Vragen van kandidaten", in het postvak info@trueculture.nl.</p></div></header>
 <nav aria-label="Onderdelen"><div class="w" id="nav"></div></nav>
 <main>
 <section id="appen"><div class="w"><h2>Iemand appt ons</h2>
@@ -62,7 +62,7 @@ footer{padding:28px 0 48px;color:var(--soft);font-size:15px}footer a{color:inher
 <div class="sum" id="som" role="status"></div></div></div></section>
 <section id="planning"><div class="w"><h2>Wat we wanneer plaatsen</h2><p>Spreek af wie het doet. Tik op een regel, dan zie je de tekst en het beeld.</p><p>Eerste keer op dit toestel? Open dan eerst één keer <a id="stil" target="_blank" rel="noopener"></a>, in de browser die je altijd gebruikt. Dan tellen je eigen bezoeken aan de vacaturepagina's niet mee.</p><p id="eerder" hidden>Staat er "Eerder gepland"? Vraag dan eerst na of het al gedaan is.</p><ul class="plan" id="plan"></ul></div></section>
 <div id="groepen"></div>
-<section id="weekmail"><div class="w"><h2>Eén keer per week</h2><p>Mail dit naar info@trueculture.nl, met als onderwerp "Vragen van kandidaten". De agent zet de antwoorden op de vacaturepagina en telt de aantallen mee.</p><div class="card" id="week"></div></div></section>
+<section id="weekmail"><div class="w"><h2>Eén keer per week</h2><p>Elke maandag komt er bij info@trueculture.nl een mail binnen met deze vragen over de week ervoor. Beantwoord die mail vanuit dat postvak: van een ander adres neemt de agent niets over. Kun je er niet bij? Kopieer dit dan en stuur het ingevuld naar een collega die er wel bij kan. De agent telt de aantallen mee en vult met jullie antwoorden de vacaturepagina aan.</p><div class="card" id="week"></div></div></section>
 </main>
 <footer><div class="w"><p id="gemaakt"></p></div></footer>
 <script type="application/json" id="data">%DATA%</script>
@@ -73,7 +73,7 @@ const data = JSON.parse($('data').textContent);
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const GAP = /\[([^\]]+)\]/g;
 const LABELS = { naam: 'Jouw naam', voornaam: 'Voornaam', tijd: 'Tijd', 'dag en datum': 'Dag en datum', adres: 'Adres', duur: 'Hoe lang het duurt', regio: 'Regio', 'één eigen zin: waarom je aan diegene denkt': 'Waarom je aan diegene denkt (één zin, zonder punt)' };
-const HINTS = { 'dag en datum': 'donderdag 7 januari', dag: 'morgen', tijd: '16.00 uur', duur: 'een half uur', 'soort product of dienst': 'krantenabonnementen', 'op wat voor plekken': 'bij hen thuis, op straat en op evenementen' };
+const HINTS = { 'dag en datum': 'donderdag 7 januari', dag: 'vandaag', tijd: '16.00 uur', duur: 'een half uur', 'soort product of dienst': 'krantenabonnementen', 'op wat voor plekken': 'bij hen thuis, op straat en op evenementen' };
 const OPTIONS = { regio: ['Groningen', 'Friesland', 'Drenthe'] };
 const store = { get: (k) => { try { return localStorage.getItem(k) ?? ''; } catch { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* the page works without it */ } } };
 const start = (saved) => {
@@ -129,20 +129,25 @@ const answer = () => {
   $('soort').innerHTML = KINDS.map(([v, t]) => `<button data-first="${v}" aria-pressed="${state.first === v}">${t}</button>`).join('');
   $('k2').hidden = !asks;
   $('vragen').innerHTML = asks ? R.answers.map((x, i) => `<button data-q="${i}" aria-pressed="${i === state.q}">${esc(x.question)}</button>`).join('') : '';
+  // Whoever comes from an answer already chose the question, and we know whether he greeted before: those two messages, in that order.
+  const chosen = typeof state.from === 'boolean', times = [{ label: 'Je hebt al geantwoord', text: TIME }, { label: 'Dit is je eerste antwoord', when: 'Ook als diegene het automatische antwoord al kreeg.', text: `${R.begin}\n\n${TIME}` }];
   const made = state.first === 'ja' ? [{ label: 'Iemand stuurt zijn sollicitatie door', when: R.applied_sign, text: R.applied }, { label: 'Iemand appt na je eerste antwoord naam, woonplaats en dagen', text: anew(R.applied) }]
-    : state.first === 'tijd' ? [{ label: 'Je hebt al geantwoord', text: TIME }, { label: 'Diegene kreeg alleen het automatische antwoord', text: `${R.begin}\n\n${TIME}` }]
+    : state.first === 'tijd' ? (chosen ? [times[state.from ? 1 : 0], ...(state.q && a.text ? [{ label: `Stuur daarna het antwoord op "${a.question}"`, text: a.text }] : [])] : times)
     : !a.text ? [] : state.first ? [{ label: 'Je eerste antwoord, met begroeting', text: [R.begin, a.text, a.alone ? '' : R.end].filter(Boolean).join('\n\n') }] : [{ label: 'Vervolg: alleen het antwoord', text: a.text }];
-  const notes = asks ? a.notes : state.first === 'ja' ? [R.applied_when] : ['Let op: "morgen" in een appje van gisteravond is vandaag.', 'Kun je dan niet, of is die tijd al voorbij? Stel dan zelf een tijd voor.', 'Stelde diegene ook een vraag? Stuur dan daarna het antwoord bij "Een vervolgvraag".'];
+  // What decides how the fields are filled in stands above the messages. Below them it is read when the message has gone.
+  const before = state.first === 'ja' ? R.applied_when : state.first === 'tijd' ? 'Is het appje van gisteren? Dan is "morgen" vandaag. Staat er "na 4 uur"? Kies dan zelf één tijd. Kun je dan niet, of is die tijd al voorbij? Stel dan zelf een tijd voor.' : '';
+  const known = asks || (state.first === 'tijd' && chosen && state.q); // the question has been chosen, so its remarks belong here
+  const notes = known ? a.notes : state.first === 'tijd' && !chosen ? ['Stelde diegene ook een vraag? Stuur dan daarna het antwoord bij "Een vervolgvraag".'] : [];
   // Two things to look for in the message before sending the standard answer. Both have an answer of their own.
-  const first = !asks || a.alone ? '' : `<div class="tip" style="margin-bottom:12px"><b>Is iemand jonger dan 18?</b> Stuur dan alleen dit:<br><button data-q="${R.answers.findIndex((x) => x.alone)}" style="margin-top:8px">Antwoord voor onder de 18</button>${TIME ? '<p style="margin-top:12px"><b>Noemt iemand al een tijd om te bellen?</b> Vraag daar dan niet nog eens naar:<br><button data-first="tijd" style="margin-top:8px">Antwoord met de beltijd</button></p>' : ''}</div>`;
-  $('antwoord').innerHTML = first + made.map((m, i) => block({ ...m, whole: true }, i ? `antw-t${i}` : 'antw', i)).join('') + (notes.length ? `<div class="tip" style="margin-top:12px">${asks && a.text ? '<b>Let op</b>' : ''}${sentences(notes.join(' '))}</div>` : '');
+  const first = before ? `<div class="tip" style="margin-bottom:14px">${sentences(before)}</div>` : !asks || a.alone ? '' : `<div class="tip" style="margin-bottom:12px"><b>Staat dit in het appje? Tik er dan op:</b><div class="pick" style="margin-top:8px"><button data-q="${R.answers.findIndex((x) => x.alone)}">Een leeftijd onder de 18</button>${TIME ? '<button data-first="tijd">Een tijd om te bellen</button>' : ''}</div></div>`;
+  $('antwoord').innerHTML = first + made.map((m, i) => block({ ...m, whole: true }, i ? `antw-t${i}` : 'antw', i)).join('') + (notes.length ? `<div class="tip" style="margin-top:12px">${known && a.text ? '<b>Let op</b>' : ''}${sentences(notes.join(' '))}</div>` : '');
   paint();
 };
 texts.push('', ''); cards.push('antw', 'antw'); // the first two places belong to this tool
 $('links').innerHTML = R.links.map(([name, url]) => `<button data-link="${esc(url)}">${esc(name)}</button>`).join('');
 $('regels').innerHTML = `<details><summary>Afspraken bij het appen</summary>${sentences(`${R.when} ${R.notes}`)}</details>`;
 $('gids').innerHTML = data.guide.map((g, i) => `<details${i ? '' : ' open'}><summary>${esc(g.title)}</summary>${g.html}</details>`).join('');
-const GROUPS = [['kennismaken', 'Na het belletje', 'Voor na een gemiste oproep en rond de kennismaking.', /^wa-(geen|afspraak|herinnering)/], ['delen', 'Delen met je eigen kring', 'Delen is vrijwillig. Elke tekst heeft een eigen link, zodat we zien wat werkt.', /^(wa-(status|doorsturen)|fb-|poster)/], ['afwezig', 'Als niemand kan antwoorden', 'Eén keer instellen. Daarna krijgt ook wie \'s avonds appt of belt meteen iets terug.', /^wa-automatisch/], ['linkedin', 'LinkedIn', 'Eerst moet de bedrijfspagina er zijn. Berichten verstuur je met de hand, vanaf je eigen profiel.', /^li-/], ['indeed', 'Indeed', 'Indeed wil weten wat je promoot en op wat voor plekken. Vul je dat niet in, plaats de vacature daar dan niet.', /^indeed-/]];
+const GROUPS = [['kennismaken', 'Na het belletje', 'Voor na een gemiste oproep en rond de kennismaking.', /^wa-(geen|afspraak|herinnering)/], ['delen', 'Delen met je eigen kring', 'Delen is vrijwillig. Elke tekst heeft een eigen link, zodat we zien wat werkt.', /^(wa-(status|doorsturen)|fb-|poster)/], ['afwezig', 'Als niemand kan antwoorden', 'Eén keer instellen. Daarna krijgt ook wie \'s avonds appt of belt meteen iets terug.', /^wa-automatisch/], ['linkedin', 'LinkedIn', `${data.items.some((x) => /^li-profiel/.test(x.code)) ? 'Eerst moet de bedrijfspagina er zijn: hoe je die maakt, staat hieronder. ' : ''}Posts plaats je vanaf de bedrijfspagina, niet vanaf je eigen profiel. Kun je daar niet bij? Vraag dan de collega die de pagina maakte om je beheerder te maken. Uitnodigingen en berichten aan één persoon verstuur je juist met de hand, vanaf je eigen profiel.`, /^li-/], ['indeed', 'Indeed', 'Indeed wil weten wat je promoot en op wat voor plekken. Vul je dat niet in, plaats de vacature daar dan niet. Na het plaatsen controleert Indeed je account en de vacature. Reken op een dag of twee, en let op een mail of telefoontje van Indeed.', /^indeed-/]];
 const used = GROUPS.map((g) => [...g, data.items.filter((x) => g[3].test(x.code))]).filter((g) => g[4].length);
 const card = (x) => `<article class="card" id="${x.code}"><h3>${esc(x.title)}${x.facts.some(([k, v]) => k === 'Plaats' && v.includes('[')) ? ': nog niet plaatsen' : ''}</h3>${!x.when ? '' : x.when.length > 320 ? `<div class="tip"><b>Eerst regelen</b>${sentences(x.when)}</div>` : `<p class="when">${named(x.when)}</p>`}
 ${x.notes ? `<details><summary>${/^wa-geen/.test(x.code) ? 'Als er geen reactie komt' : 'Lees dit voordat je begint'}</summary>${sentences(x.notes, /^wa-automatisch/.test(x.code) ? 'Het eerste appje' : undefined)}</details>` : ''}
@@ -153,13 +158,13 @@ ${x.copies.map((c, i) => block(c, `${x.code}-t${i}`)).join('')}
 ${x.answers ? `<details><summary>Antwoorden op vragen</summary>${x.answers.map((a, i) => `<h4 style="margin:12px 0 8px">${esc(a.question)}</h4>${block({ text: a.text }, `${x.code}-a${i}`)}`).join('')}</details>` : ''}
 </article>`;
 $('groepen').innerHTML = used.map(([id, title, intro, , items]) => `<section id="${id}"><div class="w"><h2>${title}</h2><p>${intro}</p>${items.map(card).join('')}</div></section>`).join('');
-$('week').innerHTML = block({ text: 'Appjes: \nTelefoontjes: \nKennismakingen: \nWaar ze de vacature zagen (poster, status, Facebook-groep, via een collega, ergens anders online): \nGeplaatst of opgehangen, en waar: \nVragen die nog niet op de pagina staan, met jullie antwoord: \n\nZet er geen namen of nummers in.' }, 'weekblok');
+$('week').innerHTML = block({ text: `${data.week.map((line) => `${line}: `).join('\n')}\n\nZet er geen namen of nummers in.` }, 'weekblok');
 $('nav').innerHTML = [['appen', 'Appje'], ['bellen', 'Bellen'], ['planning', 'Planning'], ...used.map((g) => [g[0], { kennismaken: 'Kennismaken', delen: 'Delen', afwezig: 'Automatisch', linkedin: 'LinkedIn', indeed: 'Indeed' }[g[0]]]), ['weekmail', 'Weekmail']].map(([id, t]) => `<a href="#${id}">${t}</a>`).join('');
 const day = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('nl-NL', { weekday: 'short', day: 'numeric', month: 'short' });
 // What is still to come stands first. An older date stays, because the page cannot know whether it was done.
 const now = new Date().toLocaleDateString('sv-SE'), past = (x) => x.date < now;
 $('eerder').hidden = !data.items.some((x) => x.date && past(x));
-$('plan').innerHTML = data.items.filter((x) => x.date).sort((a, b) => past(a) - past(b) || a.date.localeCompare(b.date)).map((x) => `<li${past(x) ? ' class="past"' : ''}><a href="#${x.code}"><b>${day(x.date)}</b><span>${past(x) ? 'Eerder gepland: ' : ''}${esc(x.title.replace(/^Post: /, ''))}${/^indeed/.test(x.code) ? ' (Indeed)' : /^li-post/.test(x.code) ? ' (post op LinkedIn)' : /^li-prof/.test(x.code) ? ' op LinkedIn aanmaken' : ''}</span></a></li>`).join('');
+$('plan').innerHTML = data.items.filter((x) => x.date).sort((a, b) => past(a) - past(b) || a.date.localeCompare(b.date)).map((x) => `<li${past(x) ? ' class="past"' : ''}><a href="#${x.code}"><b>${day(x.date)}</b><span>${past(x) ? 'Eerder gepland: ' : ''}${esc(x.plan)}</span></a></li>`).join('');
 $('stil').href = data.quiet; $('stil').textContent = data.quiet;
 $('gemaakt').textContent = `Bijgewerkt op ${new Date(`${data.made}T12:00:00`).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })}.`;
 const sum = () => {
@@ -199,11 +204,11 @@ const copy = async (text, say, el, n) => {
   try { await navigator.clipboard.writeText(text); } catch { ok = copyOld(text); }
   if (ok) {
     leaves(n, say);
-    const who = texts[n]?.includes('[voornaam]') ? own('voornaam', n) : '';
+    const person = gaps(texts[n] ?? '').filter((k) => PERSON.test(k)), who = person.includes('voornaam') ? own('voornaam', n) : '';
     // On a computer WhatsApp often stands next to this page: nothing is cleared then, so say it when a date was left standing.
-    const rest = who && gaps(texts[n]).filter((k) => k !== 'voornaam' && PERSON.test(k)).map((k) => own(k, n)).join('|');
-    say.textContent = who ? `Gekopieerd voor ${who}${rest && last?.rest === rest && last.card === cards[n] && last.who !== who ? `. Let op: de rest is nog hetzelfde als bij ${last.who}.` : ''}` : 'Gekopieerd';
-    if (who) last = { card: cards[n], who, rest };
+    const rest = person.filter((k) => k !== 'voornaam').map((k) => own(k, n)).join('|'), same = rest && last?.rest === rest && last.card === cards[n];
+    say.textContent = who ? `Gekopieerd voor ${who}${same && last.who !== who ? `. Let op: de rest is nog hetzelfde als bij ${last.who}.` : ''}` : same ? 'Gekopieerd. Let op: deze dag en tijd stuurde je net ook al.' : 'Gekopieerd';
+    if (rest) last = { card: cards[n], who, rest }; // an application in between has no time in it, and may not hide the one before
   } else say.textContent = el ? 'Kopiëren lukte niet. Houd de tekst hierboven ingedrukt en kies Kopiëren.' : text;
 };
 addEventListener('input', (e) => { const k = e.target.dataset?.f; if (k) { hush(); state.v[k] = e.target.value; if (k === 'naam') store.set('tc-naam', e.target.value.trim()); paint(); } else if (e.target.id?.startsWith('r-')) sum(); });
@@ -212,7 +217,7 @@ addEventListener('click', (e) => {
   const d = b.dataset, box = b.closest('.txt'), say = box?.querySelector('.say');
   if ('back' in d) { Object.assign(state.v, gone); hush(); paint(); }
   else if (d.q) { state.q = +d.q; answer(); $('vragen').querySelector(`[data-q="${d.q}"]`).focus({ preventScroll: true }); if ($('antwoord').getBoundingClientRect().bottom > innerHeight) $('antwoord').scrollIntoView(); }
-  else if (d.first) { state.first = { true: true, false: false }[d.first] ?? d.first; answer(); $('soort').querySelector(`[data-first="${d.first}"]`).focus(); }
+  else if (d.first) { const tip = !b.closest('#soort'); state.from = tip ? state.first : null; state.first = { true: true, false: false }[d.first] ?? d.first; answer(); $('soort').querySelector(`[data-first="${d.first}"]`).focus({ preventScroll: tip }); if (tip) $('antwoord').scrollIntoView(); }
   else if (d.link) copy(d.link, $('linksay'));
   else if ('open' in d) { const m = box.querySelector('.msg'); m.classList.toggle('cut'); b.textContent = m.classList.contains('cut') ? 'Toon alles' : 'Toon minder'; }
   else if (d.copy ?? d.wa) {

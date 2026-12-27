@@ -1,0 +1,142 @@
+diff --git a/scripts/visuals.mjs b/scripts/visuals.mjs
+index 9f82b60..0e2dad6 100644
+--- a/scripts/visuals.mjs
++++ b/scripts/visuals.mjs
+@@ -4,13 +4,16 @@
+ //   story    upright, for a WhatsApp status or an Instagram story, with the three key points
+ //   poster   A4 to print, with a QR code to the post's own link; also saved as PDF
+ // The LinkedIn page itself needs a logo and a cover: li-logo.png and li-omslag.png, made along with the profile text.
++// A link to a vacancy shows an image of its own (deelbeeld.jpg). It belongs to the site, so it is only made when asked for.
+ //
+ //   node scripts/visuals.mjs                      -> content/beelden/<code>.png for every post with a visual
+ //   node scripts/visuals.mjs <map> <code>...      -> the same, in another folder or for some posts
++//   node scripts/visuals.mjs site/public/werk/_ deelbeeld   -> the image of a shared link
+ import { mkdirSync, readFileSync } from 'node:fs';
+ import { createRequire } from 'node:module';
+ import { isAbsolute, join } from 'node:path';
+ import { posts } from '../content/posts.mjs';
++import { SHARE } from '../site/lib/render.js';
+ import { publicLink } from './content.mjs';
+ import { qrSvg } from './qr.mjs';
+ 
+@@ -115,6 +118,18 @@ body{width:2100px;height:350px;position:relative;overflow:hidden;background:radi
+ <img class="ape" src="${asset('gorilla-mark.webp', 'image/webp')}" alt=""><img class="word" src="${asset('wordmark.png', 'image/png')}" alt="">` },
+ };
+ 
++/** The image of a shared link, 1200 x 630. WhatsApp shows it about as wide as a thumb is long, so it holds three lines and
++ *  nothing else. Everything stands in the middle: a small preview cuts off the left and the right. */
++const share = `<style>${FONTS}
++body{width:1200px;height:630px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(90% 130% at 100% 0,#2f2b10 0,#050505 62%);color:#fff;font-family:Inter,sans-serif}
++.ape{position:absolute;right:-60px;top:-24px;height:720px;opacity:.1}
++.word{height:74px;width:auto}
++h1{margin-top:30px;font-family:Archivo,sans-serif;font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:900;text-transform:uppercase;line-height:.93;letter-spacing:-.005em;word-spacing:.08em;font-size:158px}
++h1 em{display:block;font-style:normal;color:#fece00}
++p{margin-top:30px;font-size:41px;line-height:1.32;font-weight:600;white-space:nowrap}
++</style><img class="ape" src="${asset('gorilla-mark.webp', 'image/webp')}" alt=""><img class="word" src="${asset('wordmark.png', 'image/png')}" alt="">
++<h1>${esc(SHARE.headline)}<em>${esc(SHARE.accent)}</em></h1><p>${lines(SHARE.sub)}</p>`;
++
+ /** Per format: the page, its size, how dense the pixels are and how large the heading may get. */
+ const FORMATS = {
+   square: { html: square, width: SIZE, height: SIZE, scale: 1, largest: 200, smallest: 72, tallest: 560 },
+@@ -162,4 +177,12 @@ if (!codes.length || codes.some((code) => code.startsWith('li-profiel'))) {
+     console.log(`${name}.png`);
+   }
+ }
++if (codes.includes('deelbeeld')) {
++  const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
++  await page.setContent(`<!doctype html><html lang="nl"><head><meta charset="utf-8"></head><body>${share}</body></html>`, { waitUntil: 'load' });
++  await page.evaluate(() => document.fonts.ready);
++  await page.screenshot({ path: join(out, 'deelbeeld.jpg'), type: 'jpeg', quality: 86 });
++  await page.close();
++  console.log('deelbeeld.jpg');
++}
+ await browser.close();
+diff --git a/site/lib/render.js b/site/lib/render.js
+index a2fee70..9503fe6 100644
+--- a/site/lib/render.js
++++ b/site/lib/render.js
+@@ -168,7 +168,18 @@ export function jobPostingJsonLd({ settings, role, landing, content, pageUrl, or
+   };
+ }
+ 
+-function head({ title, description, canonical, origin, noindex, jsonLd }) {
++/** What people see of a link to a vacancy in WhatsApp or on Facebook. The words are those of the page itself (a test keeps
++ *  them equal); after a change: node scripts/visuals.mjs site/public/werk/_ deelbeeld */
++export const SHARE = {
++  headline: '€300+ per dag',
++  accent: 'als promotor',
++  sub: 'Vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.',
++};
++
++function head({ title, description, canonical, origin, noindex, jsonLd, vacancy = false }) {
++  const image = vacancy
++    ? { file: 'deelbeeld.jpg', alt: `${SHARE.headline} ${SHARE.accent}. ${SHARE.sub}` }
++    : { file: 'og-default.jpg', alt: 'True Culture Marketing' };
+   return `<!doctype html>
+ <html lang="nl">
+ <head>
+@@ -184,7 +195,10 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : `<link rel="can
+ <meta property="og:title" content="${esc(title)}">
+ <meta property="og:description" content="${esc(description)}">
+ <meta property="og:url" content="${esc(canonical)}">
+-<meta property="og:image" content="${esc(origin)}/werk/_/og-default.jpg">
++<meta property="og:image" content="${esc(origin)}/werk/_/${image.file}">
++<meta property="og:image:width" content="1200">
++<meta property="og:image:height" content="630">
++<meta property="og:image:alt" content="${esc(image.alt)}">
+ <meta name="twitter:card" content="summary_large_image">
+ <link rel="icon" href="/werk/_/favicon.png">
+ <link rel="apple-touch-icon" href="/werk/_/apple-icon.png">
+@@ -321,6 +335,7 @@ ${section.note ? `<p class="faq-note">${esc(section.note)}</p>` : ''}
+     description: content.seo?.description || hero.intro || '',
+     canonical: pageUrl,
+     origin,
++    vacancy: true,
+     noindex: preview || landing.indexable === false,
+     // A page that is not for search engines repeats a vacancy that has its own page: no second set of vacancy data.
+     jsonLd: preview || landing.indexable === false ? [] : [jobPostingJsonLd({ settings, role, landing, content, pageUrl, origin })],
+@@ -386,7 +401,7 @@ export function renderIndex({ site, origin, controlByRole, attribution, track, n
+     })
+     .join('');
+ 
+-  return `${head({ title: index.seo.title, description: index.seo.description, canonical: `${origin}/werk`, origin })}
++  return `${head({ title: index.seo.title, description: index.seo.description, canonical: `${origin}/werk`, origin, vacancy: true })}
+ <body>
+ <a class="skip" href="#inhoud">Naar inhoud</a>
+ ${topBar(settings, `<div class="top-talk">${talk({ pos: 'index-top', round: true, size: ' btn-sm' })}</div>`)}
+diff --git a/tests/site.test.mjs b/tests/site.test.mjs
+index 3e36f0e..ed8f29b 100644
+--- a/tests/site.test.mjs
++++ b/tests/site.test.mjs
+@@ -554,7 +554,7 @@ test('the public address is a setting: search engines get it on whichever addres
+   try {
+     const html = await (await get(PAGE, { dnt: '1' })).text();
+     assert.match(html, /<link rel="canonical" href="https:\/\/werk\.voorbeeld\.nl\/werk\/promotor-deur-aan-deur-groningen">/);
+-    assert.match(html, /<meta property="og:image" content="https:\/\/werk\.voorbeeld\.nl\/werk\/_\/og-default\.jpg">/);
++    assert.match(html, /<meta property="og:image" content="https:\/\/werk\.voorbeeld\.nl\/werk\/_\/deelbeeld\.jpg">/);
+     assert.match(await (await get('/robots.txt')).text(), /Sitemap: https:\/\/werk\.voorbeeld\.nl\/sitemap\.xml/);
+     assert.match(await (await get('/sitemap.xml')).text(), /<loc>https:\/\/werk\.voorbeeld\.nl\/werk<\/loc>/);
+     // Something that is not an address is ignored.
+@@ -613,3 +613,22 @@ test('the site can check all of its own pages', async () => {
+     writeFileSync(fixturePath, original);
+   }
+ });
++
++test('a shared link to a vacancy shows the offer, any other page only the name of the company', async () => {
++  const image = async (path) => {
++    const html = await (await get(path, { dnt: '1' })).text();
++    const meta = (name) => html.match(new RegExp(`<meta property="og:image${name}" content="([^"]*)">`))?.[1];
++    return { file: meta('')?.split('/').pop(), alt: meta(':alt'), size: `${meta(':width')}x${meta(':height')}` };
++  };
++  for (const path of [PAGE, '/werk']) {
++    const { file, alt, size } = await image(path);
++    assert.equal(file, 'deelbeeld.jpg', path);
++    assert.equal(size, '1200x630');
++    // Whoever cannot see the image hears the same: the amount never stands without what it depends on.
++    assert.match(alt, /per dag.*uurloon.*provisie.*hangt af van je resultaat/i);
++  }
++  assert.equal((await image('/werk/niet-meten')).file, 'og-default.jpg');
++  assert.equal((await image('/werk/bestaat-niet')).file, 'og-default.jpg');
++  // WhatsApp leaves out an image that is too heavy.
++  for (const file of ['deelbeeld.jpg', 'og-default.jpg']) assert.ok(readFileSync(join(root, 'site/public/werk/_', file)).length < 300_000, file);
++});

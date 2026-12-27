@@ -77,7 +77,7 @@ True Culture Marketing is een marketingbureau uit Groningen. Met ons team van pr
 
 Zo solliciteren mensen: Solliciteren via Indeed, met meldingen naar het postvak van True Culture. Zet "cv verplicht" uit, maak "telefoonnummer" een verplichte vraag en voeg de vraag toe: "Hoeveel dagen per week ben je beschikbaar?"
 
-Vraagt Indeed of je een e-mail wilt bij elke sollicitatie of één overzicht per dag, kies dan bij elke sollicitatie, naar info@trueculture.nl. Uit die mails telt de agent hoeveel mensen solliciteren.
+Vul bij de meldingen info@trueculture.nl in en vink aan dat je bij elke sollicitatie een losse e-mail krijgt. Anders stuurt Indeed na de eerste paar alleen nog één overzicht per dag. Uit die mails telt de agent hoeveel mensen solliciteren.
 
 Aanwijzingen: Vraagt Indeed naar de soort beloning, kies dan: in loondienst, vast uurloon plus provisie en bonus. Vraagt Indeed naar uren per week, werktijden, aantal plekken, een startdatum of het soort plek waar je werkt, vul dan in wat klopt en niets op gevoel. Vraagt Indeed naar arbeidsvoorwaarden, vink dan alleen aan wat in de tekst staat: training, doorgroeien, uitjes en borrels. Geen reiskosten, pensioen of flexibele uren: daarover is niets bekend. Maak de kopjes vet en de opsommingen tot lijstjes. Kijk na het plaatsen, en een dag later nog eens, of Indeed zelf een bedrag bij de titel toont: laat dat weghalen of haal de vacature offline, want daar staat geen uitleg bij. Plaats deze functie één keer per plaats en niet ook via de feed: dubbele of telkens ververste vacatures verbergt Indeed. Verbergt of verwijdert Indeed de vacature, herschrijf hem dan niet om de controle heen, maar meld het aan de agent. Laat hem na 30 dagen verlopen: daarna komt er voor deze regio een nieuwe tekst. Elke sollicitatie komt als melding in het postvak; daaruit telt de agent ze, met deze code.
 
@@ -113,6 +113,8 @@ Aanwijzingen: Bekijk de status na het plaatsen zelf even: opent de link? Krijg j
 ## li-profiel-2
 
 Waar: LinkedIn-bedrijfspagina   Wanneer: maandag 4 januari 2027
+
+Maak de pagina vanaf een LinkedIn-profiel op je eigen naam. Een profiel op de naam van het bedrijf mag niet van LinkedIn, en twee profielen ook niet. Zet True Culture Marketing in je profiel bij je werk. Heb je nog geen profiel? Maak het dan nu aan en voeg een paar bekenden toe. LinkedIn laat een nieuw profiel soms een week wachten: dan schuift de rest van de planning mee.
 
 Naam
 ```text
@@ -236,7 +238,7 @@ True Culture Marketing is een marketingbureau uit Groningen. Met ons team van pr
 
 Zo solliciteren mensen: Solliciteren op de website van het bedrijf (externe link). Kan dat bij een gratis vacature niet, vervang dan alles tussen de kopjes "Solliciteren" en "Over True Culture Marketing" door de andere alinea hieronder.
 
-Solliciteren mensen via LinkedIn zelf, vul dan info@trueculture.nl in als adres voor de meldingen.
+Solliciteren mensen via LinkedIn zelf, vul dan info@trueculture.nl in als adres voor de meldingen. Kan dat niet, zet dan in de weekmail hoeveel mensen er via LinkedIn solliciteerden.
 
 Link naar de vacature
 ```text
@@ -874,7 +876,7 @@ True Culture Marketing is een marketingbureau uit Groningen. Met ons team van pr
 
 Zo solliciteren mensen: Solliciteren via Indeed, met meldingen naar het postvak van True Culture. Zet "cv verplicht" uit, maak "telefoonnummer" een verplichte vraag en voeg de vraag toe: "Hoeveel dagen per week ben je beschikbaar?"
 
-Vraagt Indeed of je een e-mail wilt bij elke sollicitatie of één overzicht per dag, kies dan bij elke sollicitatie, naar info@trueculture.nl. Uit die mails telt de agent hoeveel mensen solliciteren.
+Vul bij de meldingen info@trueculture.nl in en vink aan dat je bij elke sollicitatie een losse e-mail krijgt. Anders stuurt Indeed na de eerste paar alleen nog één overzicht per dag. Uit die mails telt de agent hoeveel mensen solliciteren.
 
 Aanwijzingen: Vraagt Indeed naar de soort beloning, kies dan: in loondienst, vast uurloon plus provisie en bonus. Vraagt Indeed naar uren per week, werktijden, aantal plekken, een startdatum of het soort plek waar je werkt, vul dan in wat klopt en niets op gevoel. Vraagt Indeed naar arbeidsvoorwaarden, vink dan alleen aan wat in de tekst staat: training, doorgroeien, uitjes en borrels. Geen reiskosten, pensioen of flexibele uren: daarover is niets bekend. Maak de kopjes vet en de opsommingen tot lijstjes. Kijk na het plaatsen, en een dag later nog eens, of Indeed zelf een bedrag bij de titel toont: laat dat weghalen of haal de vacature offline, want daar staat geen uitleg bij. Plaats deze functie één keer per plaats en niet ook via de feed: dubbele of telkens ververste vacatures verbergt Indeed. Verbergt of verwijdert Indeed de vacature, herschrijf hem dan niet om de controle heen, maar meld het aan de agent. Laat hem na 30 dagen verlopen: daarna komt er voor deze regio een nieuwe tekst. Elke sollicitatie komt als melding in het postvak; daaruit telt de agent ze, met deze code.
 
@@ -942,6 +944,6 @@ True Culture Marketing is een marketingbureau uit Groningen. Met ons team van pr
 
 Zo solliciteren mensen: Solliciteren via Indeed, met meldingen naar het postvak van True Culture. Zet "cv verplicht" uit, maak "telefoonnummer" een verplichte vraag en voeg de vraag toe: "Hoeveel dagen per week ben je beschikbaar?"
 
-Vraagt Indeed of je een e-mail wilt bij elke sollicitatie of één overzicht per dag, kies dan bij elke sollicitatie, naar info@trueculture.nl. Uit die mails telt de agent hoeveel mensen solliciteren.
+Vul bij de meldingen info@trueculture.nl in en vink aan dat je bij elke sollicitatie een losse e-mail krijgt. Anders stuurt Indeed na de eerste paar alleen nog één overzicht per dag. Uit die mails telt de agent hoeveel mensen solliciteren.
 
 Aanwijzingen: Vraagt Indeed naar de soort beloning, kies dan: in loondienst, vast uurloon plus provisie en bonus. Vraagt Indeed naar uren per week, werktijden, aantal plekken, een startdatum of het soort plek waar je werkt, vul dan in wat klopt en niets op gevoel. Vraagt Indeed naar arbeidsvoorwaarden, vink dan alleen aan wat in de tekst staat: training, doorgroeien, uitjes en borrels. Geen reiskosten, pensioen of flexibele uren: daarover is niets bekend. Maak de kopjes vet en de opsommingen tot lijstjes. Kijk na het plaatsen, en een dag later nog eens, of Indeed zelf een bedrag bij de titel toont: laat dat weghalen of haal de vacature offline, want daar staat geen uitleg bij. Plaats deze functie één keer per plaats en niet ook via de feed: dubbele of telkens ververste vacatures verbergt Indeed. Verbergt of verwijdert Indeed de vacature, herschrijf hem dan niet om de controle heen, maar meld het aan de agent. Laat hem na 30 dagen verlopen: daarna komt er voor deze regio een nieuwe tekst. Elke sollicitatie komt als melding in het postvak; daaruit telt de agent ze, met deze code.

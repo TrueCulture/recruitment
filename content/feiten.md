@@ -38,7 +38,8 @@ verschillende locaties zelf mensen aan; je vertelt over het aanbod van een opdra
 worden; niet iedereen zegt ja; je hebt een vast uurloon, en wat je daarbovenop verdient hangt af van je resultaat.
 Op wat voor plekken en hoe dat precies gaat, hoort iemand in het eerste gesprek, voordat hij ergens aan vastzit:
 dat staat er ook bij. Vraagt iemand er eerder naar, bijvoorbeeld waar hij werkt, of het deur-aan-deur is of verkoop, dan
-is het antwoord eerlijk: ja, dat hoort erbij. Ontken het nooit. De vaste antwoorden staan in `wa-antwoord-2`.
+is het antwoord eerlijk: ja, dat hoort erbij. Ontken het nooit. De vaste antwoorden staan in `content/posts.mjs`,
+`wa-antwoord-<nummer>`.
 
 **Het eerste gesprek is het belletje** binnen 24 uur nadat iemand zijn nummer heeft achtergelaten. De collega vertelt
 dan uit zichzelf op wat voor plekken het werk is, wat het uurloon is en welke projecten er lopen

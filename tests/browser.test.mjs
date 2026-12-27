@@ -319,6 +319,27 @@ test('the WhatsApp button opens a chat about this vacancy', { skip: !chromium },
   });
 });
 
+test('at the bottom a visitor can forward the vacancy: easy to tap, on one line, and not in the way of the three buttons', { skip: !chromium }, async () => {
+  for (const width of [320, 390, 1280]) {
+    const { context, page } = await open({ width, height: 640 });
+    const share = page.locator('.pass a');
+    await share.scrollIntoViewIfNeeded();
+    const box = await share.boundingBox();
+    assert.ok(box.height >= 44, `${width}px: ${box.height}px high`);
+    assert.ok(box.x >= 0 && box.x + box.width <= width, `${width}px: inside the screen`);
+    // The words themselves are measured: the link is one box, also when its text takes two lines.
+    assert.equal(await share.evaluate((a) => { const r = document.createRange(); r.selectNode(a.lastChild); return r.getClientRects().length; }), 1, `${width}px: on one line`);
+    assert.equal(await share.getAttribute('data-t'), null, 'forwarding is not contact, so a tap is not counted');
+    const buttons = await page.locator('.cta-band .actions').boundingBox();
+    assert.ok(box.y >= buttons.y + buttons.height, `${width}px: under the buttons`);
+    // On a wide screen the question and the link stand on one line: then their middles are level.
+    if (width > 800) assert.ok(Math.abs((await page.locator('.pass').evaluate((p) => { const r = document.createRange(); r.selectNode(p.firstChild); const b = r.getBoundingClientRect(); return b.y + b.height / 2; })) - (box.y + box.height / 2)) <= 1);
+    const text = new URL(await share.getAttribute('href')).searchParams.get('text');
+    assert.match(text, /^Is dit iets voor jou\? Promotor in Friesland, als bijbaan of fulltime: https?:\/\/[^ ]+\/deel-friesland$/);
+    await context.close();
+  }
+});
+
 test('on a desktop the key facts stand next to the headline', { skip: !chromium }, async () => {
   const { context, page, errors } = await open({ width: 1280, height: 800 }, DESKTOP);
   const heading = await page.locator('h1').boundingBox();

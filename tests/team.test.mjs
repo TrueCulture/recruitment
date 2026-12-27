@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { posts } from '../content/posts.mjs';
-import { ANSWER_SPOT, publicLink } from '../scripts/content.mjs';
+import { ANSWER_SPOT, REPLY_CODE, WEEK_FORM, publicLink } from '../scripts/content.mjs';
 import { teamPage } from '../scripts/teampagina.mjs';
 
 let chromium;
@@ -18,7 +18,7 @@ try {
 }
 const options = { skip: chromium ? false : 'geen browser' };
 const file = join(mkdtempSync(join(tmpdir(), 'tcw-team-')), 'index.html');
-const reply = posts.find((p) => p.code === 'wa-antwoord-2').content;
+const reply = posts.find((p) => p.code === REPLY_CODE).content;
 const answerTo = (question) => reply.answers[question].replace(/\s*\[[^\]]+\]/g, '').trim();
 const [begin, end] = reply.text.split(ANSWER_SPOT).map((part) => part.trim());
 
@@ -26,8 +26,8 @@ let browser;
 before(async () => {
   if (!chromium) return;
   // With a date behind most texts, so the plan is as long as it can get.
-  const rest = posts.filter((p) => p.code !== 'wa-antwoord-2').map((p, i) => (i < 9 ? `${p.code}@2027-01-0${i + 1}` : p.code));
-  writeFileSync(file, teamPage(['wa-antwoord-2', ...rest], '2026-12-27'));
+  const rest = posts.filter((p) => p.code !== REPLY_CODE).map((p, i) => (i < 9 ? `${p.code}@2027-01-0${i + 1}` : p.code));
+  writeFileSync(file, teamPage([REPLY_CODE, ...rest], '2026-12-27'));
   browser = await chromium.launch();
 });
 after(() => browser?.close());
@@ -65,7 +65,7 @@ test('someone under 18 gets the short answer, without an amount and without a ca
   const { page, copied, close } = await open();
   await page.locator('#antwoord input').fill('Sanne');
   await page.getByRole('button', { name: 'Wat verdien ik?' }).tap();
-  await page.getByRole('button', { name: 'Antwoord voor onder de 18' }).tap();
+  await page.getByRole('button', { name: 'Een leeftijd onder de 18' }).tap();
   await copy(page.locator('#antwoord'));
   assert.equal(await copied(), [begin.replace('[naam]', 'Sanne'), answerTo('Ik ben jonger dan 18')].join('\n\n'));
   await close();
@@ -137,7 +137,7 @@ test('the page says which answer belongs where, in whole sentences', options, as
 });
 
 test('the page has its own order, and refuses what it cannot show', () => {
-  const given = ['li-bericht-2', 'wa-afspraak-1', 'wa-antwoord-2', 'li-profiel-2', 'wa-geen-gehoor-2'];
+  const given = ['li-bericht-2', 'wa-afspraak-1', REPLY_CODE, 'li-profiel-2', 'wa-geen-gehoor-2'];
   const html = teamPage(given, '2026-12-27');
   const { items } = JSON.parse(html.match(/<script type="application\/json" id="data">(.*?)<\/script>/s)[1]);
   assert.deepEqual(items.map((x) => x.code), ['wa-geen-gehoor-2', 'wa-afspraak-1', 'li-profiel-2', 'li-bericht-2']);
@@ -156,19 +156,68 @@ test('someone names a time or applies: the page has the whole message ready, wit
     await copy(messages.nth(n));
     return copied();
   };
-  // Whoever starts with the standard answer sees it too: that one ends by asking for a time.
-  await page.getByRole('button', { name: 'Antwoord met de beltijd' }).tap();
+  const plain = 'Top, dan bel ik je morgen om 16.00 uur.', greeted = `Hoi! Sam van True Culture hier. Leuk dat je appt!\n\n${plain}`;
+  // Whoever starts with the standard answer sees it too: that one ends by asking for a time. Nobody has greeted yet then.
+  await page.getByRole('button', { name: 'Een tijd om te bellen' }).tap();
   assert.equal(await page.getByRole('button', { name: 'Iemand noemt een tijd' }).getAttribute('aria-pressed'), 'true');
-  assert.equal(await write(0), 'Top, dan bel ik je morgen om 16.00 uur.');
-  assert.match(await page.locator('#antwoord').textContent(), /"morgen" in een appje van gisteravond is vandaag/);
-  assert.equal(await write(1), 'Hoi! Sam van True Culture hier. Leuk dat je appt!\n\nTop, dan bel ik je morgen om 16.00 uur.');
+  // What decides which day it is, is in view together with the first field, and the example does not show the mistake.
+  const seen = async (locator) => { const box = await locator.boundingBox(); return box.y >= 48 && box.y + box.height <= 844; };
+  assert.ok(await seen(page.locator('#antwoord .tip').first()) && await seen(messages.nth(0).locator('[data-copy]')), 'the remark, the fields and the button are in one view');
+  assert.match(await page.locator('#antwoord .tip').first().textContent(), /Dan is "morgen" vandaag/);
+  assert.doesNotMatch(await messages.nth(0).locator('[data-f$="|dag"]').getAttribute('placeholder'), /morgen/);
+  assert.equal(await write(0), greeted);
+  assert.equal(await messages.count(), 1, 'nobody asked a question');
+  // Lisa: "wat is het uurloon? je kunt me morgen na 4 uur bellen". First the time, and her question is not forgotten.
+  await page.getByRole('button', { name: 'Het eerste appje' }).tap();
+  await page.locator('#vragen').getByRole('button', { name: 'Wat is het uurloon?' }).tap();
+  await page.getByRole('button', { name: 'Een tijd om te bellen' }).tap();
+  assert.equal(await write(0), greeted);
+  assert.equal(await write(1), answerTo('Wat is het uurloon?'));
+  // The same in a later message: "morgen om 4 uur, en wat is het uurloon?" Nobody introduces himself twice.
+  await page.getByRole('button', { name: 'Een vervolgvraag' }).tap();
+  await page.getByRole('button', { name: 'Een tijd om te bellen' }).tap();
+  assert.equal(await write(0), plain);
+  assert.equal(await write(1), answerTo('Wat is het uurloon?'));
+  // The other way in: the colleague only knows that there is a time.
+  await page.getByRole('button', { name: 'Iemand noemt een tijd' }).tap();
+  assert.equal(await write(0), plain);
+  assert.equal(await write(1), greeted);
+  // Next to WhatsApp on a computer nothing is cleared: this message has no name in it, so the day and the time have to warn.
+  assert.match(await messages.nth(1).locator('.say').textContent(), /deze dag en tijd stuurde je net ook al/);
   await page.getByRole('button', { name: 'Een sollicitatie' }).tap();
-  const applied = posts.find((p) => p.code === 'wa-antwoord-2').content.bericht_na_doorgestuurde_sollicitatie;
+  const applied = posts.find((p) => p.code === REPLY_CODE).content.bericht_na_doorgestuurde_sollicitatie;
   assert.equal(await write(0), applied.replace('[voornaam]', 'Lisa').replace('[naam]', 'Sam'));
   assert.equal(await write(1), applied.replace('[voornaam]', 'Lisa').replace('[naam] van True Culture hier. ', ''));
   // Both are there already, so nobody has to be told to cut a sentence out.
   assert.doesNotMatch(await page.locator('#antwoord').textContent(), /laat dan/);
-  assert.match(await page.locator('#antwoord').textContent(), /Bel ook echt binnen 24 uur/);
+  assert.match(await page.locator('#antwoord .tip').textContent(), /^Bel ook echt binnen 24 uur/);
+  // An application in between has no time in it. The next candidate can still get the time of the one before.
+  await page.getByRole('button', { name: 'Iemand noemt een tijd' }).tap();
+  await copy(messages.nth(0));
+  assert.match(await messages.nth(0).locator('.say').textContent(), /deze dag en tijd stuurde je net ook al/);
+  await close();
+});
+
+test('the page says from which account a post goes, also when the card about the LinkedIn page is gone', options, async () => {
+  const { page, close } = await open();
+  const intro = page.locator('#linkedin h2 + p');
+  assert.match(await intro.textContent(), /hoe je die maakt, staat hieronder/);
+  const later = join(mkdtempSync(join(tmpdir(), 'tcw-team-')), 'index.html');
+  writeFileSync(later, teamPage([REPLY_CODE, 'li-post-05-start@2027-01-07'], '2027-01-05'));
+  await page.goto(`file://${later}`);
+  assert.doesNotMatch(await intro.textContent(), /staat hieronder/);
+  assert.match(await intro.textContent(), /Posts plaats je vanaf de bedrijfspagina, niet vanaf je eigen profiel/);
+  assert.match(await page.locator('#plan').textContent(), /\(post op de LinkedIn-pagina\)/);
+  await close();
+});
+
+test('once a week the page asks the same as the weekly mail, and says from which address it counts', options, async () => {
+  const { page, copied, close } = await open();
+  await copy(page.locator('#weekmail'));
+  assert.equal(await copied(), `${WEEK_FORM.map((line) => `${line}: `).join('\n')}\n\nZet er geen namen of nummers in.`);
+  assert.match(await page.locator('#weekmail').textContent(), /over de week ervoor.+van een ander adres neemt de agent niets over/);
+  // Many remarks on the page say "geef het door aan de agent". The top of the page says how, in a way the run-book follows up.
+  assert.match(await page.locator('header').textContent(), /doorgeven aan de recruitment agent\? Zet dat in een antwoord op de laatste mail "Vragen van kandidaten", in het postvak info@trueculture\.nl/);
   await close();
 });
 

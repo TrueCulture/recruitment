@@ -19,6 +19,7 @@
 -- EXPECT {"30_week": {"visitors": 800, "read_half": 0, "apply_clicks": 112, "apply_click_rate": 14, "whatsapp_clicks": 0, "contact_clicks": 112, "contact_rate": 14, "applications": 1, "overview_visitors": 0, "overview_to_vacancy": 0, "overview_apply_clicks": 0, "overview_contact_clicks": 0}}
 -- EXPECT {"31_next_test": {"decision": "wait", "arms": [{"key": "T2", "control": true, "visitors": 0}, {"key": "T3", "control": false, "visitors": 0}]}}
 -- EXPECT {"35_application_outside_the_site": {"recorded": ["recorded", "duplicate", "recorded"], "post": 3, "goal_went_up_by": 2, "no_page": true}}
+-- EXPECT {"36_new_control": {"next_to_the_old_one": "blocked", "first_test": "stopped", "decision": "wait", "live": [{"key": "T5", "control": true}, {"key": "T6", "control": false}], "page_shows": ["T5", "T6"], "visitors": 0}}
 -- EXPECT {"32_contact_counts_form_message_and_call": 5, "33_form_metric_counts_the_form_only": 2, "34_contact_goal": 14.4}
 do $$
 declare
@@ -29,9 +30,14 @@ declare
   v_p uuid := gen_random_uuid();
   v_ex uuid;
   v_ex2 uuid;
+  v_ex3 uuid;
+  v_d uuid := gen_random_uuid();
+  v_e uuid := gen_random_uuid();
   c jsonb := '{"hero":{"h1":"Test","intro":"Test"},"sections":[],"facts":[],"seo":{}}'::jsonb;
   c2 jsonb := '{"hero":{"h1":"Test twee","intro":"Test"},"sections":[],"facts":[],"seo":{}}'::jsonb;
   c3 jsonb := '{"hero":{"h1":"Test drie","intro":"Test"},"sections":[],"facts":[],"seo":{}}'::jsonb;
+  c5 jsonb := '{"hero":{"h1":"Test vijf","intro":"Test"},"sections":[],"facts":[],"seo":{}}'::jsonb;
+  c6 jsonb := '{"hero":{"h1":"Test zes","intro":"Test"},"sections":[],"facts":[],"seo":{}}'::jsonb;
   pc jsonb := '{"title":"Test"}'::jsonb;
   d jsonb;
   page text := (select l.slug from recruitment.landings l where l.role_slug = 'deur-aan-deur' order by l.slug limit 1);
@@ -228,6 +234,30 @@ begin
     'post', (select p.applications from recruitment.v_posts p where p.code = 'zz-test-post'),
     'goal_went_up_by', (select (g ->> 'value')::numeric from jsonb_array_elements(recruitment.goal_progress()) g where g ->> 'metric' like 'applications%' limit 1) - (d ->> 'value')::numeric,
     'no_page', (select bool_and(e.landing_slug is null and e.variant_id is null and e.visitor is null) from recruitment.events e where e.meta ->> 'ref' like 'zz-mail-1%')));
+
+  -- A better text for both arms between two tests: the running test closes, and in the same statement block the old
+  -- control retires and the new pair goes live, so a visitor always gets a page. The new test starts counting at zero.
+  d := recruitment.close_experiment('zz-test-2', 'T2', 'nieuwe tekst voor beide varianten');
+  insert into recruitment.experiments (slug, name, hypothesis, metric) values ('zz-test-3', 'Test', 'Test', 'contact_rate') returning id into v_ex3;
+  insert into recruitment.variants (id, role_slug, key, experiment_id, hypothesis, content, is_control) values
+    (v_d, 'deur-aan-deur', 'T5', v_ex3, 'test', c5, true), (v_e, 'deur-aan-deur', 'T6', v_ex3, 'test', c6, false);
+  insert into recruitment.critic_reviews (item_type, item_id, round, content_hash, score, verdict, summary, findings, reviewer)
+  select 'variant', v.id, g, v.content_hash, 9, 'approve', 't', '[]', 'test' from recruitment.variants v, generate_series(1, 3) g where v.id in (v_d, v_e);
+  begin
+    update recruitment.variants set status = 'live' where id = v_d;
+    res := res || jsonb_build_object('36_new_control', jsonb_build_object('next_to_the_old_one', 'ALLOWED'));
+  exception when unique_violation then res := res || jsonb_build_object('36_new_control', jsonb_build_object('next_to_the_old_one', 'blocked'));
+  end;
+  update recruitment.variants set status = 'retired' where id = v_b;
+  update recruitment.variants set status = 'live' where id = v_d;
+  update recruitment.variants set status = 'live' where id = v_e;
+  d := recruitment.start_experiment('zz-test-3');
+  res := jsonb_set(res, '{36_new_control}', (res -> '36_new_control') || jsonb_build_object(
+    'first_test', (select x.status from recruitment.experiments x where x.id = v_ex2),
+    'decision', d -> 'decision',
+    'live', (select jsonb_agg(jsonb_build_object('key', v.key, 'control', v.is_control) order by v.key) from recruitment.variants v where v.role_slug = 'deur-aan-deur' and v.status = 'live'),
+    'page_shows', (select jsonb_agg(v ->> 'key' order by v ->> 'key') from jsonb_array_elements(public.rec_site() -> 'variants') v where v ->> 'role_slug' = 'deur-aan-deur'),
+    'visitors', (select sum((r ->> 'visitors')::int) from jsonb_array_elements(d -> 'report') r)));
 
   raise exception 'TESTRESULT %', res;
 end $$;
