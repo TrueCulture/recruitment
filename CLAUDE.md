@@ -371,7 +371,8 @@ select recruitment.run_due();   -- due: none | daily | weekly, met de reden
   geplande taak later weer uit, dan staat dat in zijn slotbericht; het team zet het vangnet dan weer aan of
   vraagt de run in het gesprek.
 
-De opdracht van een taak wijzig je alleen als het draaiboek verandert op een punt dat in de opdracht staat.
+De nummers van de drie taken staan in `recruitment.settings`, sleutel `agent.taken`. De opdracht van een taak
+wijzig je alleen als het draaiboek verandert op een punt dat in de opdracht staat.
 
 ## Als iets misgaat
 

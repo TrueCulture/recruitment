@@ -326,4 +326,9 @@ export const needs = [
     description: 'De werkomgeving van de agent toestaan om trueculture.nl te bereiken (netwerkinstelling van de omgeving in Claude)',
     why: 'De sollicitatieknop opent het formulier op trueculture.nl. Nu kan de dagelijkse controle niet zien of dat formulier werkt en de juiste vacature kiest; het team moet dat met de hand nakijken.',
   },
+  {
+    key: 'koppelingen-geplande-taken',
+    description: 'De koppelingen Supabase en Vercel en de repository TrueCulture/recruitment toevoegen in de instellingen van de twee geplande taken in Claude (dagelijkse controle en wekelijkse verbeterronde)',
+    why: 'Een geplande taak start in een nieuwe sessie zonder koppelingen, en een sessie kan ze niet zelf meegeven. Tot ze erin staan doet het vangnet in het bouwgesprek de runs, en komt het rapport daar binnen in plaats van per e-mail.',
+  },
 ];
