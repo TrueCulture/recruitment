@@ -1,0 +1,97 @@
+{
+  "round": 2,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "variant:promotor:A",
+      "content_hash": "024d4093c393e249fb82bf238d51dcce",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Bijna klaar: de punten uit ronde 1 zijn opgelost of met een goede reden anders gedaan, maar het blok \"Wat je verdient\" zegt nu dat het vaste uurloon in de €320 zit, en juist dat mag volgens feiten.md niet beweerd worden.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "sections[1].body[1], het blok \"Wat je verdient\" (payText[1], content/vacatures.mjs:109)",
+          "problem": "Er staat: \"Met je vaste uurloon en provisie samen kun je op een dag €300+ verdienen. Hoeveel het wordt, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is het €320.\" Met \"het\" bedoelt de zin uurloon en provisie samen. De pagina zegt dus dat het vaste uurloon in de €320 zit. feiten.md, onder \"Wat NIET bekend is\": \"Of het vaste uurloon in de €320 zit. Zeg dus niet dat het er nog bovenop komt, en ook niet dat het erin zit.\" Het gaat om geld, op de plek waar een kandidaat gaat rekenen: zit het anders, dan wordt het bedrijf hierop aangesproken. Het voorbeeld zelf is goed; de fout zit in de zin ervoor en in het woord \"het\". Nieuw sinds ronde 1.",
+          "fix": "Vervang de alinea door: \"Op een dag kun je €300+ verdienen, maar dat is geen vast bedrag. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat €320. In het eerste gesprek rekenen we samen uit wat voor jou realistisch is, met je vaste uurloon en provisie.\" De zin met €320 is zo letterlijk die van trueculture.nl. Getoetst met check-content: A komt op 696 woorden en B op 700, zonder meldingen. payText staat ook in indeed-promotor-groningen, indeed-promotor-friesland, indeed-promotor-drenthe, li-job-promotor-groningen; daar past hij ook. Dezelfde bewering staat los in li-post-08-bijbaan (content/posts.mjs:282) en in wa-antwoord-2 bij \"Wat verdien ik?\" (content/posts.mjs:351): pas die mee aan. Andere weg: laat het bedrijf bevestigen dat het uurloon in de €320 zit en zet dat eerst in feiten.md. Dan mag de zin blijven."
+        },
+        {
+          "severity": "minor",
+          "where": "voettekst, link \"Privacyverklaring\" (site/lib/render.js:226)",
+          "problem": "De link heette \"Privacyverklaring van trueculture.nl\", omdat die verklaring deze vacaturepagina's niet noemde (afspraak uit eerdere rondes). Nu staat er \"Privacyverklaring\", alsof zij ook voor deze site geldt. In de broncode van trueculture.nl is vandaag een tekst over werk.trueculture.nl en de twee cookies toegevoegd, maar alleen in de standaardtekst, niet in het bestand met inhoudswijzigingen voor de website. Of hij live staat, kon ik zonder internet niet nakijken. Staat er nog \"Deze website gebruikt geen tracking- of marketingcookies\", dan lijkt de verklaring onze voettekst tegen te spreken.",
+          "fix": "Open https://trueculture.nl/privacy vlak voor de uitrol. Noemt zij werk.trueculture.nl en de twee cookies, dan is \"Privacyverklaring\" goed. Zo niet, laat de link dan \"Privacyverklaring van trueculture.nl\" heten (site/lib/render.js:226 en tests/site.test.mjs:509) tot het klopt."
+        },
+        {
+          "severity": "minor",
+          "where": "volgorde van livezetten (site-wijziging.diff, de instellingen en de teksten)",
+          "problem": "Sitecode en teksten kunnen niet los van elkaar live. De code die nu live staat, kent lead_contact en site.redirects nog niet. Gaan de teksten eerst, dan houdt B het formulier als grote knop en vergelijkt de test dus niet wat hij moet vergelijken, en geven de oude adressen een foutpagina zodra die pagina's weg zijn. Gaat de code ruim eerder, dan werkt alles wel, maar loopt \"Eerst een vraag? App ons\" uit de huidige teksten in een halve knop over drie regels (nagekeken op 390 en 320 breed).",
+          "fix": "Doe het in één keer, in deze volgorde: eerst de sitecode, dan de instellingen met site.redirects, dan de teksten en pagina's, en pas daarna het experiment starten. Controleer op het eind met /werk/gezondheid?diep=1 en open één oud adres."
+        },
+        {
+          "severity": "minor",
+          "where": "sections[0].body[1] en sections[5].items[1].text (\"In gesprek\")",
+          "problem": "\"Niet iedereen zegt ja, en dat is normaal.\" staat twee keer woord voor woord op de pagina. De tweede keer leest als een kopieerfout.",
+          "fix": "Laat de zin staan in \"Over de functie\" en maak van de werkdag: \"Op locatie spreek je mensen aan en maak je een praatje. Een nee hoort erbij.\" Dat scheelt vier woorden."
+        },
+        {
+          "severity": "minor",
+          "where": "sections[6].items[1].text (stap 2) en de vraag \"Hoe snel hoor ik iets?\"",
+          "problem": "\"Zodra je sollicitatie bij ons binnen is, bellen we je binnen 24 uur\": twee keer \"binnen\" in één zin, met twee betekenissen. Dat leest stroef, juist bij de belofte die telt.",
+          "fix": "Stap 2: \"Zodra we je sollicitatie hebben, bellen we je binnen 24 uur. We vertellen hoe het werk eruitziet, op wat voor plekken je komt en wat je verdient. Je kunt al je vragen stellen.\" De vraag: \"Zodra we je sollicitatie hebben, bellen we je binnen 24 uur op het nummer dat je hebt opgegeven.\" Samen met de nieuwe alinea over verdienen en de kortere werkdag komt A op 690 woorden en B op 694."
+        },
+        {
+          "severity": "minor",
+          "where": "sections[1].body[2] en de vraag \"Krijg ik een vast uurloon?\"",
+          "problem": "\"Je uurloon hangt af van je leeftijd\" klopt met feiten.md, maar een herintreder van 45 weet niet wat dat voor hem betekent. Het raakt ook de wet: naar mijn weten mag loon onder de 21 met de leeftijd oplopen, zoals het wettelijk minimumjeugdloon, en is er daarboven een goede reden nodig voor verschil op leeftijd. De vraag aan het bedrijf staat open sinds ronde 1.",
+          "fix": "Laat de zin staan tot het bedrijf antwoordt. Krijgt iedereen vanaf 21 jaar hetzelfde uurloon, zet dat dan in feiten.md en schrijf: \"Ben je jonger dan 21, dan hangt je uurloon af van je leeftijd. Bel of app ons, dan vertellen we wat het voor jou is.\" Dat past: A 696 en B 700 woorden, met alle tekstwijzigingen hierboven erbij."
+        },
+        {
+          "severity": "minor",
+          "where": "stand van ronde 1 en mijn oordeel over de vijf punten die niet of anders zijn overgenomen",
+          "problem": "Nagekeken en opgelost: de 24 uur geldt alleen nog voor wie solliciteert; provisie en resultaat zijn uitgelegd; dat je zelf mensen aanspreekt staat in de functie, de taken, de eisen en de werkdag; dat je de plekken in het eerste gesprek hoort, staat open op de pagina; bonus en provisie worden niet te hard beloofd; halverwege staan alle drie de manieren van contact; training, regio, voettekst en de titel van het overzicht kloppen. De vijf punten: (1) terecht: de zin onder de kop zegt dat het dagbedrag van je resultaat afhangt, en met de alinea hierboven staat \"geen vast bedrag\" er ook. (2) Terecht voor het voorbeeld, niet voor de zin eromheen: zie de blocker. (3) Terecht: de opdrachtgevers staan in het eerste tekstblok, \"Over de functie\". (4) Terecht: wachten maakt niets beter, stap 2 klopt in beide situaties en de afspraak over de testklok staat in het nieuwste draaiboek. (5) Terecht: dit is een vraag aan het bedrijf.",
+          "fix": "Geen tekstwijziging."
+        }
+      ]
+    },
+    {
+      "item": "variant:promotor:B",
+      "content_hash": "beba78fd410521092f8df0c6be183318",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "De test is nu zuiver: de grote knop is op elke plek WhatsApp en de 24 uur geldt alleen nog voor wie solliciteert. Alleen de gedeelde bewering over de €320 houdt goedkeuring tegen.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "sections[1].body[1], het blok \"Wat je verdient\" (gedeeld met variant:promotor:A)",
+          "problem": "Er staat: \"Met je vaste uurloon en provisie samen kun je op een dag €300+ verdienen. Hoeveel het wordt, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is het €320.\" Met \"het\" bedoelt de zin uurloon en provisie samen. De pagina zegt dus dat het vaste uurloon in de €320 zit. feiten.md, onder \"Wat NIET bekend is\": \"Of het vaste uurloon in de €320 zit. Zeg dus niet dat het er nog bovenop komt, en ook niet dat het erin zit.\" B deelt deze tekst met A.",
+          "fix": "Vervang de alinea door: \"Op een dag kun je €300+ verdienen, maar dat is geen vast bedrag. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat €320. In het eerste gesprek rekenen we samen uit wat voor jou realistisch is, met je vaste uurloon en provisie.\" B komt daarmee op 700 woorden, precies de grens. Neem ook de kortere werkdag en stap 2 uit A over, dan zijn het er 694."
+        },
+        {
+          "severity": "minor",
+          "where": "hero.cta_note, closing.text en de vragen",
+          "problem": "Nergens staat wat er gebeurt nadat je een appje hebt gestuurd: hoe snel je antwoord krijgt, en of je daarmee al hebt gesolliciteerd. Voor de hoofdroute van B is dat de eerste vraag. Het antwoord staat niet in feiten.md; het punt staat open sinds ronde 1.",
+          "fix": "Vraag het bedrijf hoe snel het op een appje antwoordt. Staat dat in feiten.md, dan kan de regel onder de knop worden: \"Vraag wat je wilt weten. We antwoorden binnen <tijd>.\" Noem tot die tijd geen termijn; de regel die er nu staat, is goed."
+        },
+        {
+          "severity": "minor",
+          "where": "gedeeld met variant:promotor:A",
+          "problem": "De kleine punten bij A gelden hier ook, want tekst en site zijn gedeeld: de link naar de privacyverklaring, de volgorde van livezetten, de dubbele zin over \"niet iedereen zegt ja\", twee keer \"binnen\", en het uurloon dat van je leeftijd afhangt.",
+          "fix": "Zie de oplossingen bij variant:promotor:A. Voor B hoeft er niets extra te veranderen."
+        }
+      ]
+    }
+  ],
+  "overall": "Het grootste risico is het geld: de pagina zegt nu meer over de opbouw van de €320 dan het bedrijf heeft bevestigd, en dezelfde bewering staat in vier vacatures, een post en een vast antwoord. De grootste kans is dat de rest staat: eerlijk over aanspreken, nee en resultaat, op elk getest scherm de grote knop in beeld, en een test waarin A en B alleen verschillen op de plekken uit de hypothese. Met de voorgeschreven alinea zouden A en B van mij allebei een 8 krijgen.",
+  "questions_for_company": [
+    "Zit het vaste uurloon in de €320 bij 4 nieuwe klanten, of komt het er nog bovenop? 4 x €80 is precies €320, dus het kan ook alleen provisie zijn. En is het bruto?",
+    "Hoe vaak verdient een promotor €300+ op een dag, en wat haalt een beginner? Kunnen jullie dat met loonstroken laten zien? Naar mijn weten valt een personeelsadvertentie onder de Nederlandse Reclame Code en moet zo'n bedrag aannemelijk te maken zijn.",
+    "Krijgt iedereen vanaf 21 jaar hetzelfde uurloon? Dan kan de pagina zeggen dat alleen wie jonger is een ander uurloon heeft.",
+    "Hoort iedere kandidaat zijn uurloon vóór de kennismaking, ook als hij er niet zelf naar vraagt? De Nederlandse invoering van de Europese regels voor loontransparantie (richtlijn 2023/970) was aangekondigd voor 1 januari 2027; de huidige stand kon ik niet nakijken.",
+    "Hoe snel antwoorden jullie op een appje, en heb je met een appje al gesolliciteerd? En geldt \"binnen 24 uur\" ook in het weekend en rond de jaarwisseling?",
+    "Noemt de privacyverklaring op trueculture.nl de vacaturepagina's en hun twee cookies al?",
+    "Wanneer kan het formulier op trueculture.nl zelf mailen, en kan \"Promotor\" daar een keuze worden in de lijst met vacatures? Nu staat die keuze op \"Nog geen voorkeur\" voor wie van deze pagina's komt.",
+    "Wat zijn het KvK-nummer en het vestigingsadres? Naar mijn weten moeten die op een bedrijfswebsite te vinden zijn; ze ontbreken nu in de voettekst.",
+    "Wat zijn de werktijden, wanneer word je uitbetaald, hoe kom je op de locatie, vanaf welke leeftijd kun je beginnen, en krijg je tijdens de training je uurloon?",
+    "Hoeveel mensen spreek je ongeveer op een dag aan, en hoeveel daarvan zeggen ja? Dat zegt een kandidaat meer dan \"niet iedereen zegt ja\"."
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "round": 1,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:fb-groep-1",
+      "content_hash": "7338d1ff3467e9c734a38473bf956acd",
+      "score": 6,
+      "verdict": "revise",
+      "summary": "Alle feiten kloppen en de toon is eerlijk, maar ingeklapt ziet niemand wat het werk is, bij €300+ ontbreekt wat realistisch is, en de collega mist houvast voor lastige reacties.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "text alinea 1, visual.sub",
+          "problem": "Wie niet op \"Meer weergeven\" tikt, ziet nergens wat het werk is. Zichtbaar zijn alleen \"Zoek je een bijbaan of fulltime werk in Groningen, Friesland of Drenthe? Ons team zoekt promotors (m/v/x).\" en het beeld met \"Word promotor (m/v/x) in Groningen, Friesland of Drenthe. Je krijgt een vast uurloon, met provisie erbovenop\", \"Geen ervaring of cv nodig\" en een nummer om te appen. Niet iedereen weet wat een promotor doet. Werk zonder uitleg, met provisie en een appnummer, is precies waar leden en beheerders van een groep op letten. Dat je mensen aanspreekt, staat pas in alinea 2. (Nagebouwd op 390 px breed, ingeklapt na 3 en na 5 regels. Facebook zelf kon ik niet openen.)",
+          "fix": "Alinea 1: \"Zoek je een bijbaan of fulltime werk in Groningen, Friesland of Drenthe? Ons team zoekt promotors (m/v/x): je spreekt mensen aan en helpt ze om klant te worden.\" En visual.sub: \"Als promotor (m/v/x) spreek je mensen aan in Groningen, Friesland en Drenthe. Vast uurloon, met provisie erbovenop.\" Dat zijn drie regels en de kop blijft 200 px (getest met scripts/visuals.mjs); met vier regels wordt het beeld te krap.\n\nDe hele tekst, met alle punten uit dit oordeel verwerkt (1139 tekens; de inhoudsregels en de 16 tests in tests/content.test.mjs slagen ermee in mijn proefkopie):\n\nZoek je een bijbaan of fulltime werk in Groningen, Friesland of Drenthe? Ons team zoekt promotors (m/v/x): je spreekt mensen aan en helpt ze om klant te worden.\n\nIk werk bij True Culture, een marketingbureau uit Groningen. We gaan met een team op pad naar verschillende locaties. Daar maak je een praatje, vertel je over het aanbod van een van onze opdrachtgevers en beantwoord je vragen. Niet iedereen zegt ja, en dat is normaal.\n\nJe bent in loondienst en krijgt een vast uurloon, ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie. Samen kan dat op een dag €300+ zijn. Hoeveel het wordt, hangt af van je resultaat. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.\n\nHet kan vanaf 1 à 2 dagen per week, ook naast je studie of een andere baan. Ervaring of een cv heb je niet nodig: je krijgt gratis training. Het team is gezellig, met bedrijfsuitjes en borrels.\n\nOp wat voor plekken we werken en wat je uurloon is, vertellen we je ook in het eerste gesprek. Je zit dan nog nergens aan vast. Wil je het nu al weten? App of bel ons: 06 42787443.\n\nBekijk de vacature en solliciteer in 2 minuten: [link]"
+        },
+        {
+          "severity": "major",
+          "where": "text alinea 3 (€300+)",
+          "problem": "Bij \"Samen kan dat op een dag €300+ zijn\" staat niet of een beginner dat op een gewone dag haalt of alleen op een topdag. Het vaste uurloon, de provisie en \"hangt af van je resultaat\" staan er goed bij, dus de regel uit feiten.md is gehaald. Maar de zin over wat realistisch is, staat in alle zeven andere teksten die €300+ in de lopende tekst noemen (drie keer Indeed, de LinkedIn-vacature, li-post-05, li-post-08 en wa-antwoord-2), en alleen hier niet. In een groep waar mensen op misleidende banen letten, is dit bedrag het eerste waar ze over vallen.",
+          "fix": "Direct na \"Hoeveel het wordt, hangt af van je resultaat.\": \"In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.\" Het voorbeeld van €320 hoeft er niet bij: één bedrag is hier genoeg."
+        },
+        {
+          "severity": "major",
+          "where": "text alinea 5 (plekken)",
+          "problem": "\"Wil je eerst weten op wat voor plekken we werken of wat je uurloon is? App of bel ons\" klinkt alsof je het alleen hoort als je erom vraagt. Volgens feiten.md (\"Woordkeuze\") vertelt de collega het uit zichzelf in het eerste gesprek, voordat iemand ergens aan vastzit, en moet dat ook in elke post staan: \"dat staat er ook bij\". De vier LinkedIn-posts zeggen wel dat je het in het eerste gesprek hoort. Hier staat het half: wie meteen op de link tikt, leest het in deze post niet, en in een groep klinkt \"bel ons maar\" al snel als ontwijken.",
+          "fix": "Vervang alinea 5 door: \"Op wat voor plekken we werken en wat je uurloon is, vertellen we je ook in het eerste gesprek. Je zit dan nog nergens aan vast. Wil je het nu al weten? App of bel ons: 06 42787443.\""
+        },
+        {
+          "severity": "major",
+          "where": "posting_notes (reacties en berichten)",
+          "problem": "Voor drie reacties die in een groep te verwachten zijn, heeft de collega geen houvast. (1) \"En wat verdien jij?\": de post is in de ik-vorm, en de aanwijzing verbiedt alleen \"een uurloon\". Noemt de collega zijn eigen dagbedrag, dan staat er onder de vacature een belofte die niet in feiten.md staat en waar het bedrijf op wordt aangesproken. (2) \"Op wat voor plekken dan?\": de post roept die vraag zelf op, maar de aanwijzing noemt alleen \"deur-aan-deur of verkoop\". (3) Een privébericht aan de collega: er staat dat hij zelf niemand een bericht stuurt, niet wat hij doet als iemand hem schrijft. Zo iemand bereikt het bedrijf dan misschien nooit.",
+          "fix": "Vervang posting_notes door: Open de link eerst zelf op je telefoon, zonder wifi: openen de vacature en het formulier? Plaats dan het beeld en de tekst samen, onder je eigen naam. Is True Culture jouw bedrijf, schrijf dan \"True Culture is mijn bedrijf\" in plaats van \"Ik werk bij True Culture\". Onder de post leest iedereen mee: antwoord kort en eerlijk, noem nooit een uurloon of wat je zelf verdient, en vraag niemand naar zijn leeftijd. Schrijf bij een vraag over het uurloon: \"Dat hangt af van je leeftijd. App of bel ons op 06 42787443, dan vertellen we wat het voor jou is.\" Vraagt iemand wat jij verdient of hoe vaak zo'n dag voorkomt, schrijf dan: \"Dat hangt af van je resultaat. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.\" Vraagt iemand op wat voor plekken we werken, of het deur-aan-deur is of verkoop, antwoord dan meteen en eerlijk met het vaste antwoord uit wa-antwoord-2: ja, dat hoort erbij. Laat kritische reacties staan: antwoord één keer en ga niet in discussie. Stuur mensen die reageren geen bericht uit jezelf: vraag of ze willen appen of bellen. Stuurt iemand jou een privébericht, antwoord dan met de vaste antwoorden en laat diegene zelf appen, bellen of solliciteren. Geef een naam of nummer alleen door als diegene dat goedvindt. Haalt een beheerder de post weg, plaats hem dan niet opnieuw. Vraag wie appt of belt waar hij ons zag. Zet in de wekelijkse mail \"Vragen van kandidaten\" in welke groepen de post staat en sinds welke dag: alle groepen delen één code."
+        },
+        {
+          "severity": "minor",
+          "where": "visual.footer, visual.tag",
+          "problem": "Het nummer is de enige actie op het beeld en valt het minst op: \"App of bel +31 6 42787443\" staat er grijs in 30 px op 1200, dus nog geen 10 px op een telefoon. \"Geen ervaring of cv nodig\" staat er groter en geel naast. In een plaatselijke groep leest \"06\" ook vertrouwder dan \"+31 6\"; de poster en de aanwijzingen bij wa-status-1 gebruiken al 06 42787443.",
+          "fix": "footer: \"App of bel 06 42787443\", tag: \"Geen ervaring of cv nodig\" (getest, past). Gebruik ook in de tekst en in posting_notes 06 42787443."
+        },
+        {
+          "severity": "minor",
+          "where": "text alinea 4 en laatste regel",
+          "problem": "Hoeveel dagen je kunt werken, staat er niet, terwijl iemand met een studie of een andere baan dat als eerste wil weten. Het antwoord staat in feiten.md. En \"De vacature staat hier, solliciteren duurt 2 minuten: [link]\" plakt twee zinnen aan elkaar.",
+          "fix": "Begin alinea 4 met: \"Het kan vanaf 1 à 2 dagen per week, ook naast je studie of een andere baan.\" Laatste regel: \"Bekijk de vacature en solliciteer in 2 minuten: [link]\""
+        },
+        {
+          "severity": "minor",
+          "where": "text alinea 2 (Ik werk bij True Culture)",
+          "problem": "\"Ik werk bij True Culture\" klopt voor een collega en geeft de post vertrouwen. Plaatst de eigenaar hem, dan is het de halve waarheid. Komt dat uit onder de post, dan gelooft niemand \"Het team is gezellig\" nog. Ook kun je in sommige groepen, voor zover ik weet, anoniem plaatsen; dan is de zin niets waard.",
+          "fix": "In posting_notes, en al verwerkt in de tekst hierboven: \"Plaats dan het beeld en de tekst samen, onder je eigen naam. Is True Culture jouw bedrijf, schrijf dan \"True Culture is mijn bedrijf\" in plaats van \"Ik werk bij True Culture\".\""
+        },
+        {
+          "severity": "minor",
+          "where": "when_to_use, posting_notes (plaatsen, meten)",
+          "problem": "De basis is goed: eerst de regels lezen, bij twijfel de beheerder vragen, één keer per groep. Vijf dingen ontbreken nog. (1) Zitten er drie collega's in dezelfde groep, dan staat dezelfde tekst er drie keer en lijkt het spam. (2) Dat plaatsen vrijwillig is: dat staat wel bij wa-status-1, en ook hier gaat het om iemands eigen profiel. (3) De link wordt pas na het plaatsen gecontroleerd; bij de LinkedIn-posts gebeurt dat ervoor, zonder wifi. (4) Wat je met kritische reacties doet. (5) \"Geef door in welke groep hij staat\" zegt niet aan wie, en wie appt of belt na deze post is nergens terug te zien.",
+          "fix": "when_to_use (299 tekens, maximaal 300): \"Voor collega's die al in een Facebook-groep over werk of hun eigen plaats zitten. Plaatsen is vrijwillig. Lees eerst de groepsregels: mag een vacature met provisie, en op welke dag? Twijfel je, vraag de beheerder. Eén keer per groep, ook als er meer collega's in zitten, en hooguit een paar per dag.\" De punten 3, 4 en 5 zijn verwerkt in de posting_notes hierboven."
+        }
+      ]
+    }
+  ],
+  "overall": "Elke bewering in de post, op het beeld en in de aanwijzingen is terug te vinden in feiten.md, en de tekst zegt eerlijk dat je mensen aanspreekt, helpt om klant te worden en ook nee hoort. Het grootste risico zit in wat er niet staat: ingeklapt ziet niemand wat het werk is, bij €300+ ontbreekt wat realistisch is, en de collega weet niet wat hij moet zeggen als iemand vraagt wat hij zelf verdient. De grootste kans is dat een echte collega onder zijn eigen naam plaatst en meteen eerlijk antwoordt, ook met \"ja, dat hoort erbij\": dat laat in zo'n groep zien dat het een echte vacature van een echt bedrijf is.",
+  "questions_for_company": [
+    "Hoe vaak haalt een promotor €300 of meer op een dag, en wat verdient een beginner in de eerste weken gemiddeld op een dag? Die vraag komt onder een post in een groep, en nu kan de collega alleen naar het eerste gesprek verwijzen. (Open sinds eerdere rondes.)",
+    "In welke plaatsen gaan de teams op pad en waar verzamelen ze? In een groep over één plaats is dat een logische eerste vraag, en feiten.md heeft er geen antwoord op.",
+    "Vanaf welke leeftijd kan iemand beginnen, op welke dagen en tijden wordt er gewerkt, en is eigen vervoer nodig? Het antwoord staat niet in feiten.md, dus de post kan er niets over zeggen.",
+    "Wie gaat dit plaatsen: een promotor, iemand van kantoor of de eigenaar? Daarvan hangt af of \"Ik werk bij True Culture\" het hele verhaal is.",
+    "Wie beantwoordt 06 42787443, ook 's avonds en in het weekend? Reacties uit een groep houden zich niet aan kantooruren, en appen of bellen staat in deze post voor de link."
+  ]
+}

@@ -74,7 +74,7 @@ const steps = {
   items: [
     { title: 'Solliciteer, app of bel', text: 'Solliciteren duurt 2 minuten en kan zonder cv. Je vult je naam, telefoonnummer, e-mailadres, woonplaats en het aantal dagen per week in. Liever eerst een vraag stellen? App of bel ons.' },
     // The 24 hours are promised to who applied, counted from the moment the details have reached the company.
-    { title: 'Het eerste gesprek', text: 'Zodra je sollicitatie bij ons binnen is, bellen we je binnen 24 uur. We vertellen hoe het werk eruitziet, op wat voor plekken je komt en wat je verdient. Je kunt al je vragen stellen.' },
+    { title: 'Het eerste gesprek', text: 'Zodra we je sollicitatie hebben, bellen we je binnen 24 uur. We vertellen hoe het werk eruitziet, op wat voor plekken je komt en wat je verdient. Je kunt al je vragen stellen.' },
     { title: 'Kennismaken', text: 'We spreken af en kijken samen of het werk bij je past. Eerlijk en zonder verplichtingen.' },
     { title: 'Je eerste dag', text: 'Je begint met een training over gesprekken voeren en over het project waar je aan werkt. Daarna ga je met je team op pad.' },
   ],
@@ -86,7 +86,7 @@ const workday = {
   heading: 'Zo ziet je werkdag eruit',
   items: [
     { title: 'Samen van start', text: 'Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan is.' },
-    { title: 'In gesprek', text: 'Op locatie spreek je mensen aan en maak je een praatje. Niet iedereen zegt ja, en dat is normaal.' },
+    { title: 'In gesprek', text: 'Op locatie spreek je mensen aan en maak je een praatje. Een nee hoort erbij.' },
     { title: 'Samen afsluiten', text: 'Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?' },
   ],
 };
@@ -104,9 +104,10 @@ export const offer = [
 
 // What you earn is shown in full view, not behind a question: it is the first thing a candidate wants to
 // know. The fixed wage comes first, and the amount never stands without the sentence that it depends on results.
+// The sentence with €320 is the company's own. Whether the wage is part of it is not known, so no text adds the two up.
 export const payText = [
   'Je bent in loondienst en krijgt een vast uurloon, ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie: extra geld dat afhangt van hoeveel mensen er via jou klant worden. Haal je je doel, dan komt er een bonus bij.',
-  'Met je vaste uurloon en provisie samen kun je op een dag €300+ verdienen. Hoeveel het wordt, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is het €320. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.',
+  'Op een dag kun je €300+ verdienen, maar dat is geen vast bedrag. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat €320. In het eerste gesprek rekenen we samen uit wat voor jou realistisch is, met je vaste uurloon en provisie.',
   'Je uurloon hangt af van je leeftijd. Bel of app ons, dan vertellen we wat het voor jou is.',
 ];
 const pay = { type: 'text', style: 'box', heading: 'Wat je verdient', body: payText };
@@ -129,7 +130,7 @@ const questions = {
   clients: { q: 'Voor welke opdrachtgevers werk ik?', a: 'We werken voor verschillende opdrachtgevers. Welke projecten er nu lopen, hoor je in het eerste gesprek.' },
   no: { q: 'Wat als mensen nee zeggen?', a: 'Dat hoort erbij. Je leert om een nee niet persoonlijk op te vatten en je team houdt je scherp en gemotiveerd.' },
   cv: { q: 'Heb ik een cv nodig?', a: 'Nee. Je vult je naam, telefoonnummer, e-mailadres en woonplaats in en geeft aan hoeveel dagen per week je beschikbaar bent. De rest bespreken we in het eerste gesprek.' },
-  speed: { q: 'Hoe snel hoor ik iets?', a: 'Zodra je sollicitatie bij ons binnen is, bellen we je binnen 24 uur op het nummer dat je hebt opgegeven.' },
+  speed: { q: 'Hoe snel hoor ik iets?', a: 'Zodra we je sollicitatie hebben, bellen we je binnen 24 uur op het nummer dat je hebt opgegeven.' },
 };
 
 /** One role: the kinds of work the website lists are the same job in different places. */

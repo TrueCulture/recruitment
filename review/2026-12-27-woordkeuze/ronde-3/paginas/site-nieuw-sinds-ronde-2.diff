@@ -1,0 +1,226 @@
+diff -ru /tmp/claude-0/s/941740714951/scratchpad/r2-paginas/site/api/app.js site/api/app.js
+--- /tmp/claude-0/s/941740714951/scratchpad/r2-paginas/site/api/app.js	2026-12-27 12:59:21.000000000 +0000
++++ site/api/app.js	2026-12-27 13:23:04.384192357 +0000
+@@ -2,12 +2,15 @@
+ import { randomBytes } from 'node:crypto';
+ import { getPreview, getSite, track, trackerReachable } from '../lib/data.js';
+ import { indeedFeed, liveJobs, robots, sitemap } from '../lib/feed.js';
+-import { renderIndex, renderLanding, renderMessage, selfCheck } from '../lib/render.js';
+-import { cleanTag, deviceOf, isBot, isUuid, isVisitorId, newVisitorId, parseCookies, pickVariant, sourceFromReferrer } from '../lib/util.js';
++import { renderIndex, renderLanding, renderMeasureSwitch, renderMessage, selfCheck } from '../lib/render.js';
++import { cleanTag, deviceOf, isBot, isUuid, isVisitorId, newVisitorId, parseCookies, pickVariant, shortLink, sourceFromReferrer } from '../lib/util.js';
+ 
+ const VISITOR_COOKIE = 'tcw';
+ const SOURCE_COOKIE = 'tcw_src';
++/** Remembers that this visitor switched measuring off (/werk/niet-meten); it holds nothing else. */
++const OFF_COOKIE = 'tcw_uit';
+ const NINETY_DAYS = 60 * 60 * 24 * 90;
++const ONE_YEAR = 60 * 60 * 24 * 365;
+ const EVENTS = new Set(['view', 'scroll50', 'cta_click', 'wa_click', 'faq_open', 'nav_click']);
+ const SEARCH_ENGINES = new Set(['google', 'bing', 'duckduckgo']);
+ const AD_CLICKS = { gclid: 'google', fbclid: 'meta', ttclid: 'tiktok', li_fat_id: 'linkedin' };
+@@ -51,6 +54,9 @@
+   return `${name}=${encodeURIComponent(value)}; Path=/; SameSite=Lax${secure ? '; Secure' : ''}${maxAge ? `; Max-Age=${maxAge}` : ''}`;
+ }
+ 
++/** Tells the browser to forget a cookie. */
++const forget = (name, secure) => `${name}=; Path=/; SameSite=Lax${secure ? '; Secure' : ''}; Max-Age=0`;
++
+ /** Where this visitor came from: campaign tags win, then what we remembered this visit, then the referring site. */
+ function attributionOf(url, cookies, req, ownHost) {
+   const q = url.searchParams;
+@@ -98,16 +104,16 @@
+ }
+ 
+ /**
+- * Not counted and no cookies: crawlers, and visitors whose browser asks not to be followed (Global Privacy
+- * Control or Do Not Track). Both get the control variant.
++ * Not counted and no cookies: crawlers, visitors whose browser asks not to be followed (Global Privacy Control
++ * or Do Not Track), and visitors who switched measuring off. They get the control variant.
+  */
+-const untracked = (req) => isBot(req.headers['user-agent']) || req.headers['sec-gpc'] === '1' || req.headers.dnt === '1';
++const untracked = (req, cookies) => isBot(req.headers['user-agent']) || req.headers['sec-gpc'] === '1' || req.headers.dnt === '1' || cookies[OFF_COOKIE] === '1';
+ 
+ async function handleTrack(req, res, cookies) {
+   const userAgent = req.headers['user-agent'];
+   if (req.method !== 'POST') return send(res, 405, '', { Allow: 'POST' });
+   // Only count real browsers that we gave a visitor id on a page view.
+-  if (untracked(req) || !isVisitorId(cookies[VISITOR_COOKIE])) return send(res, 204, '');
++  if (untracked(req, cookies) || !isVisitorId(cookies[VISITOR_COOKIE])) return send(res, 204, '');
+   let data;
+   try {
+     data = JSON.parse(await readBody(req));
+@@ -150,10 +156,21 @@
+       return send(res, 200, robots(publicOrigin(known, origin)), { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
+     }
+ 
++    // The switch under the notice about measuring. The team uses it too: then its own visits do not count.
++    if (path === '/werk/niet-meten') {
++      const on = url.searchParams.get('weer') === 'aan';
++      const cookiesNow = on ? [forget(OFF_COOKIE, secure)] : [cookie(OFF_COOKIE, '1', secure, ONE_YEAR), forget(VISITOR_COOKIE, secure), forget(SOURCE_COOKIE, secure)];
++      return html(res, 200, renderMeasureSwitch({ site: await getSite().catch(() => null), origin, on }), nonce, { 'Set-Cookie': cookiesNow });
++    }
++
+     const previewId = isUuid(url.searchParams.get('v')) ? url.searchParams.get('v') : null;
+     const site = previewId ? await getPreview(previewId) : await getSite();
+     origin = publicOrigin(site, origin);
+ 
++    // A short address in a message or on the poster. Never cached: a changed link must work at once.
++    const short = shortLink(site, path);
++    if (short) return send(res, 302, '', { Location: short, 'Cache-Control': 'no-store' });
++
+     if (path === '/sitemap.xml' || path === '/werk/sitemap.xml') {
+       return send(res, 200, sitemap(site, origin), { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=600' });
+     }
+@@ -174,7 +191,7 @@
+       return send(res, 200, JSON.stringify(health), { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+     }
+ 
+-    const bot = untracked(req);
++    const bot = untracked(req, cookies);
+     const robot = isBot(req.headers['user-agent']);
+     const setCookies = [];
+     let visitor = cookies[VISITOR_COOKIE];
+diff -ru /tmp/claude-0/s/941740714951/scratchpad/r2-paginas/site/assets/styles.css site/assets/styles.css
+--- /tmp/claude-0/s/941740714951/scratchpad/r2-paginas/site/assets/styles.css	2026-12-27 12:59:21.000000000 +0000
++++ site/assets/styles.css	2026-12-27 13:11:55.669089583 +0000
+@@ -169,8 +169,20 @@
+ }
+ /* Narrower than any phone (a zoomed-in page): everything keeps fitting next to each other. */
+ @media (max-width:17.5rem){
+-  .sticky .btn-primary{font-size:.8125rem;padding-left:.25rem;padding-right:.25rem}
+-  .sticky .btn-ghost{font-size:.8125rem;padding-left:.25rem;padding-right:.25rem}
++  body{overflow-wrap:anywhere}
++  h1{font-size:14vw}
++  .top .wrap{gap:.4rem}
++  .top-talk{gap:.25rem}
++  .top-talk .btn{width:2.25rem}
++  .top .btn-primary{padding-left:.75rem;padding-right:.75rem;white-space:nowrap}
++  .top .btn-primary svg{display:none}
++  .facts div{flex-direction:column;gap:.1rem}
++  .facts dd{text-align:left}
++  .steps li{padding:1rem 1rem 1rem 3.75rem}
++  .steps li::before{left:1rem;top:.9rem}
++  .region{padding:1rem}
++  .region .go{display:none}
++  .sticky .btn-primary,.sticky.app-first .btn-primary,.sticky .btn-ghost{font-size:.8125rem;padding-left:.25rem;padding-right:.25rem}
+   .sticky .btn-primary svg,.talk svg{display:none}
+ }
+ /* Phones: the overview shows the first regions without scrolling. */
+diff -ru /tmp/claude-0/s/941740714951/scratchpad/r2-paginas/site/lib/render.js site/lib/render.js
+--- /tmp/claude-0/s/941740714951/scratchpad/r2-paginas/site/lib/render.js	2026-12-27 12:59:21.000000000 +0000
++++ site/lib/render.js	2026-12-27 13:23:04.384443254 +0000
+@@ -1,7 +1,7 @@
+ // Turns the vacancy content from the database into HTML pages.
+ import { readFileSync } from 'node:fs';
+ import { join } from 'node:path';
+-import { esc, fill, jsonForScript } from './util.js';
++import { esc, fill, jsonForScript, shortLink } from './util.js';
+ 
+ function asset(name) {
+   for (const base of [join(process.cwd(), 'assets'), new URL('../assets/', import.meta.url).pathname]) {
+@@ -205,7 +205,7 @@
+ /**
+  * What we tell visitors about measuring. It must match what the site really does: two cookies (see
+  * VISITOR_COOKIE and SOURCE_COOKIE in api/app.js), nothing stored that names a person, and no measuring at
+- * all for browsers that ask not to be followed.
++ * all for browsers that ask not to be followed and for visitors who switch it off (OFF_COOKIE).
+  */
+ /** The line above the headline: a word with a hyphen ("in-store") and the place never break in two, and the dot never starts a line. */
+ const eyebrowHtml = (text) => {
+@@ -215,7 +215,7 @@
+ };
+ 
+ export const measureNotice = (company) =>
+-  `We meten hoe deze pagina's worden gebruikt, zodat we ze kunnen verbeteren: welke pagina je bekijkt, hoe ver je leest, op welke knoppen en vragen je klikt, of je een telefoon of computer gebruikt en via welke link je kwam. Je ziet één van de versies van een pagina die we met elkaar vergelijken. Daarvoor plaatsen we twee cookies: één met een willekeurig nummer (90 dagen) en één die onthoudt via welke link je kwam (tot je de browser sluit). In die meting staat geen naam, e-mailadres of IP-adres, en er zijn geen advertentie- of volgcookies van andere partijen. Vraagt je browser om niet gevolgd te worden, dan meten we niets en plaatsen we geen cookies. We bewaren deze metingen 12 maanden. Solliciteer je, dan geven we aan het sollicitatieformulier door via welke pagina, versie en link je kwam. Op deze pagina's vul je geen gegevens in: dat doe je pas op het sollicitatieformulier van ${company.short || company.name}. App of bel je ons, dan zien we je telefoonnummer. Vragen over deze meting? Mail of app ons.`;
++  `We meten hoe deze pagina's worden gebruikt, zodat we ze kunnen verbeteren: welke pagina je bekijkt, hoe ver je leest, op welke knoppen en vragen je klikt, of je een telefoon of computer gebruikt en via welke link je kwam. Je ziet één van de versies van een pagina die we met elkaar vergelijken. Daarvoor plaatsen we twee cookies: één met een willekeurig nummer (90 dagen) en één die onthoudt via welke link je kwam (tot je de browser sluit). In die meting staat geen naam, e-mailadres of IP-adres, en er zijn geen advertentie- of volgcookies van andere partijen. Vraagt je browser om niet gevolgd te worden, dan meten we niets en plaatsen we geen cookies. Je kunt de meting ook zelf uitzetten met de link hieronder: dan onthouden we alleen die keuze, in één cookie (1 jaar). We bewaren deze metingen 12 maanden. Solliciteer je, dan geven we aan het sollicitatieformulier door via welke pagina, versie en link je kwam. Op deze pagina's vul je geen gegevens in: dat doe je pas op het sollicitatieformulier van ${company.short || company.name}. App of bel je ons, dan zien we je telefoonnummer. Vragen over deze meting? Mail of app ons.`;
+ 
+ function footer(settings) {
+   const c = settings.company;
+@@ -226,6 +226,7 @@
+ <div><strong>Meer weten</strong><p><a href="/werk">Alle vacatures</a><br><a href="${esc(websiteOf(settings))}">Website van ${esc(c.short || c.name)}</a><br><a href="${esc(websiteOf(settings))}/privacy">Privacyverklaring</a></p></div>
+ </div>
+ <p class="fine">${body(measureNotice(c))}</p>
++<p class="fine"><a href="/werk/niet-meten" rel="nofollow">Zet de meting uit</a></p>
+ <p class="fine">© ${new Date().getFullYear()} ${esc(c.name)}</p>
+ </div></footer>`;
+ }
+@@ -406,21 +407,41 @@
+ </body></html>`;
+ }
+ 
+-export function renderMessage({ site, origin, title, text, status }) {
++/** A page with one message. `eyebrow` is the short line above the title, `second` the button next to "all vacancies". */
++export function renderMessage({ site, origin, title, text, status, eyebrow = String(status), second }) {
+   const settings = settingsOf(site ?? {});
+   return `${head({ title: `${title} | True Culture`, description: text, canonical: `${origin}/werk`, origin, noindex: true })}
+ <body>
+ ${topBar(settings, '')}
+ <main id="inhoud"><section class="hero"><div class="wrap">
+-<p class="eyebrow">${esc(String(status))}</p>
++<p class="eyebrow">${esc(eyebrow)}</p>
+ <h1>${esc(title)}</h1>
+ <p class="lead">${esc(text)}</p>
+-<div class="actions"><a class="btn btn-primary" href="/werk">Bekijk alle vacatures ${ICON.arrow}</a><a class="btn btn-ghost" href="${esc(websiteOf(settings))}">Naar de website</a></div>
++<div class="actions"><a class="btn btn-primary" href="/werk">Bekijk alle vacatures ${ICON.arrow}</a><a class="btn btn-ghost" href="${esc(second?.href ?? websiteOf(settings))}">${esc(second?.label ?? 'Naar de website')}</a></div>
+ </div></section></main>
+ ${footer(settings)}
+ </body></html>`;
+ }
+ 
++/** What a visitor sees after switching measuring off (or on again) with the link in the footer. */
++export const renderMeasureSwitch = ({ site, origin, on }) =>
++  renderMessage({
++    site,
++    origin,
++    eyebrow: 'Meting',
++    ...(on
++      ? {
++          title: 'De meting staat weer aan',
++          text: "Dank je wel. Zo zien we hoe onze vacaturepagina's worden gebruikt en wat er beter kan. Uitzetten kan altijd weer, onderaan elke pagina.",
++          second: { href: '/werk/niet-meten', label: 'Zet de meting uit' },
++        }
++      : {
++          title: 'De meting staat uit',
++          text: 'In deze browser meten we je bezoek niet meer. De cookies van de meting zijn verwijderd; één cookie onthoudt een jaar lang alleen deze keuze.',
++          second: { href: '/werk/niet-meten?weer=aan', label: 'Zet de meting weer aan' },
++        }),
++  });
++
+ /**
+  * Renders every live vacancy page in every live variant and reports what is wrong with it. This is the
+  * site checking itself: the daily run reads the short result instead of downloading every page.
+@@ -470,5 +491,12 @@
+     }
+     pages.push({ slug: landing.slug, variants: variants.map((v) => v.key).sort().join('') });
+   }
++  // A short address in a message or on paper must keep opening a page that is live.
++  const live = new Set(pages.map((page) => page.slug));
++  for (const code of Object.keys(site.settings?.['site.links'] ?? {})) {
++    const target = shortLink(site, `/${code}`);
++    const slug = target?.split('?')[0].split('/')[2];
++    if (!target || (slug && !live.has(slug) && !live.has(site.settings['site.redirects']?.[slug]))) problems.push(`korte link ${code}: opent geen pagina die live staat`);
++  }
+   return { pages, problems };
+ }
+diff -ru /tmp/claude-0/s/941740714951/scratchpad/r2-paginas/site/lib/util.js site/lib/util.js
+--- /tmp/claude-0/s/941740714951/scratchpad/r2-paginas/site/lib/util.js	2026-12-26 14:11:19.000000000 +0000
++++ site/lib/util.js	2026-12-27 13:06:57.926141625 +0000
+@@ -25,6 +25,17 @@
+   return value;
+ }
+ 
++/**
++ * The page behind a short address: /<code> for a post or message, /<region> for a page (setting 'site.links',
++ * code -> path with campaign codes). Only paths on this site count, so the setting can never send anyone away.
++ */
++export function shortLink(site, path) {
++  const code = /^\/([a-z0-9]+(?:-[a-z0-9]+)*)$/i.exec(path)?.[1].toLowerCase();
++  const links = site?.settings?.['site.links'] ?? {};
++  const target = code && Object.hasOwn(links, code) ? String(links[code]) : '';
++  return /^\/werk(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?(?:\?[\w=&.-]+)?$/.test(target) ? target : null;
++}
++
+ export function parseCookies(header) {
+   const cookies = {};
+   for (const part of String(header ?? '').split(';')) {

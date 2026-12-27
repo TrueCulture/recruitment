@@ -1,0 +1,180 @@
+{
+  "round": 2,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:indeed-promotor-groningen",
+      "content_hash": "58e53335ca24626ea6b3ab4af9e7a645",
+      "score": 6,
+      "verdict": "revise",
+      "summary": "Veel beter dan ronde 1, maar de zin met €320 beweert iets wat feiten.md verbiedt, en van Indeeds regel is alleen de helft over het product geregeld.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "description, Wat je verdient",
+          "problem": "De tekst zegt dat het vaste uurloon in de €320 zit, en dat is niet bekend. \"Met je vaste uurloon en provisie samen kun je op een dag €300+ verdienen. Hoeveel het wordt, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is het €320.\" Door \"samen\" en \"het\" is €320 de optelsom van uurloon en provisie. feiten.md (\"Wat NIET bekend is\") verbiedt precies dat: \"Zeg dus niet dat het er nog bovenop komt, en ook niet dat het erin zit.\" Het kan ook niet voor iedereen kloppen, want twee zinnen later staat dat je uurloon van je leeftijd afhangt. Het voorbeeld zelf mag; het gaat om de zin eromheen. Dit is nieuw: in ronde 1 stond de €320 er nog niet in.",
+          "fix": "Vervang die twee zinnen door: \"Zo kun je op een dag €300+ verdienen. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat €320.\" De tweede zin is die van het bedrijf zelf, zonder optelsom. Getest: komt door de inhoudsregels. Vraag het bedrijf meteen of het uurloon in de €320 zit. Dezelfde bewering staat op de vacaturepagina's (payText[1] in content/vacatures.mjs), in li-post-08-bijbaan en in wa-antwoord-2 (\"Wat verdien ik?\"); in li-post-05-start staat het wel goed."
+        },
+        {
+          "severity": "blocker",
+          "where": "description, Over de functie (waar)",
+          "problem": "Van Indeeds regel is maar de helft geregeld. Volgens feiten.md schrijft Indeed voor \"dat in de vacature staat waar iemand gaat werken en welk product of welke dienst hij promoot\". Voor het product is er nu een invulplek. Over het waar zegt de tekst zelf dat hij het niet vertelt: \"Op wat voor plekken je werkt, waar je team verzamelt en welke projecten er nu lopen, vertellen we je in het eerste gesprek.\" Voor een kandidaat is dat eerlijk, maar een controleur van Indeed leest dat er iets ontbreekt. posting_notes noemt alleen het product, dus wie plaatst, weet dit niet. Indeed kan de vacature dan verbergen of verwijderen, en voor zover ik weet kan dat gevolgen hebben voor het hele werkgeversaccount. Of Indeed met 'waar' het soort plek bedoelt, kon ik zonder internet niet nalezen; zo ken ik de regel wel. Geen plekken noemen is een keuze van het bedrijf, dus dit gaat terug naar het bedrijf, net als het product.",
+          "fix": "Lees de regel op dit punt na. Is de provincie genoeg, zet dat dan met het citaat in feiten.md; deze bevinding vervalt dan. Moet het soort plek erin, geef het dan net als het product een invulplek, alleen op Indeed: \"Je spreekt mensen aan [op wat voor plekken]. Waar je team verzamelt en welke projecten er nu lopen, vertellen we je in het eerste gesprek. Je zit dan nog nergens aan vast.\" In de aanwijzing: \"Vul op de plek [op wat voor plekken] in waar je in deze regio mensen aanspreekt. Ook dat schrijft Indeed voor. Wil het bedrijf het niet noemen, plaats de vacature dan niet op Indeed.\" De controle kent nu één invulplek: zet de tweede erbij in FILL_IN (scripts/check-content.mjs, regels 75, 195 en 197). Uitgeprobeerd in een kopie: daarna slagen de inhoudsregels en alle 15 tests in content.test.mjs."
+        },
+        {
+          "severity": "major",
+          "where": "posting_notes, [soort product of dienst]",
+          "problem": "Wie het voorbeeld uit de aanwijzing volgt, plaatst een tekst die niet klopt. Met 'een goed doel' staat er: \"vertelt over een goed doel van een van onze opdrachtgevers\", en daarna dat je mensen helpt \"om klant te worden\" en wat je verdient \"bij 4 nieuwe klanten op een dag\". Bij een goed doel word je donateur. Ook 'één soortnaam' is te krap: promoot het team twee dingen, dan noemt de tekst er maar een. Na het invullen leest geen criticus de tekst meer, dus deze aanwijzing is de laatste controle. De aanpak zelf is goed: het bedrijf beslist, anders niet op Indeed.",
+          "fix": "\"Vul op de plek [soort product of dienst] in wat het team in deze regio nu promoot, in gewone woorden en zonder merknaam, bijvoorbeeld 'energiecontracten'. Zijn het er meer, noem ze allemaal. Is het een goed doel, plaats dan niet en meld het aan de agent: mensen worden dan donateur en geen klant, dus de tekst klopt niet. Indeed schrijft voor dat in de tekst staat welk product of welke dienst je promoot. Wil het bedrijf dat niet noemen, plaats de vacature dan niet op Indeed.\" Pas 'één soortnaam' ook aan in feiten.md, onder \"Regels van Indeed\"."
+        },
+        {
+          "severity": "major",
+          "where": "uitdraai (handout), posting_notes",
+          "problem": "Wat je waar plakt, is duidelijk. Wat je eerst moet regelen, staat onderaan. De uitdraai begint met \"goedgekeurd door de criticus. Plaats of verstuur ze precies zoals ze er staan\" en \"Staat er iets tussen [vierkante haken], dan vul je dat zelf in\". Pas na 560 woorden vacaturetekst, in een alinea van ruim 200 woorden, leest een collega dat het bedrijf moet beslissen en dat de vacature anders niet op Indeed mag. Dan heeft hij al geplakt en zelf iets ingevuld.",
+          "fix": "Haal deze voorwaarden uit posting_notes en zet ze in het veld when_to_use; de inhoudsregels staan dat veld al toe. Zet in handout() (scripts/content.mjs, regel 178) vóór \"Titel\": if (c.when_to_use) out.push(`**Eerst regelen, voordat je iets plaatst:** ${c.when_to_use}`, ''); Uitgeprobeerd in een kopie: de voorwaarden staan dan boven de titel en alle 15 tests in content.test.mjs slagen."
+        },
+        {
+          "severity": "minor",
+          "where": "description, volgorde",
+          "problem": "Het bedrijf wil bonus, gratis training, gezellig team, uitjes en doorgroeien naar voren. Op de vacaturepagina staat \"Wat je krijgt\" direct onder \"Wat je verdient\". Hier komt het pas na \"Wat je doet\" en \"Wat we vragen\", op 61% van de tekst.",
+          "fix": "Zet in listing() (content/posts.mjs, regel 57 tot en met 64) \"Wat je krijgt\" direct onder \"Wat je verdient\", net als op de pagina. Het staat dan op 44%."
+        },
+        {
+          "severity": "minor",
+          "where": "description, Solliciteren",
+          "problem": "Over werktijden, vervoer en contract staat niets, terwijl een kandidaat dat zeker wil weten. De antwoorden staan niet in feiten.md, dus verzinnen mag niet. Maar de vacature zegt ook niet waar je ze krijgt; de vacaturepagina doet dat onder de vragen wel.",
+          "fix": "\"In dat eerste gesprek vertellen we hoe het werk eruitziet en wat je uurloon is. Je kunt al je vragen stellen, bijvoorbeeld over werktijden, vervoer en je contract. Daarna maken we kennis en kijken we samen of het werk bij je past.\" (firstCall in content/posts.mjs, regel 77. Getest: komt door de inhoudsregels.)"
+        },
+        {
+          "severity": "minor",
+          "where": "apply_method, posting_notes",
+          "problem": "Twee dingen voor wie plaatst. (1) De tekst belooft een belletje binnen 24 uur, maar het telefoonnummer staat op Indeed alleen \"als vraag aan\". Bij LinkedIn staat wel dat het verplicht moet zijn. (2) Voor zover ik weet laat Indeed je arbeidsvoorwaarden aanvinken, die dan boven de tekst komen te staan. Daar is geen aanwijzing voor, en een vinkje bij reiskosten of flexibele uren is een belofte die niet in feiten.md staat.",
+          "fix": "apply_method: \"maak 'telefoonnummer' een verplichte vraag\". posting_notes: \"Vraagt Indeed naar arbeidsvoorwaarden, vink dan alleen aan wat in de tekst staat: training, doorgroeien, uitjes en borrels. Geen reiskosten, pensioen of flexibele uren: daarover is niets bekend.\""
+        }
+      ]
+    },
+    {
+      "item": "post:indeed-promotor-friesland",
+      "content_hash": "200bf44af6fdae9d3142c1c727ba6d89",
+      "score": 6,
+      "verdict": "revise",
+      "summary": "Zelfde tekst en zelfde twee blockers als Groningen; de plaats als invulveld is goed gekozen, maar de voorwaarde klopt niet en staat onder de tekst.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "description, Wat je verdient",
+          "problem": "De tekst zegt dat het vaste uurloon in de €320 zit, en dat is niet bekend: \"Met je vaste uurloon en provisie samen kun je op een dag €300+ verdienen. Hoeveel het wordt, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is het €320.\" feiten.md verbiedt dat (\"Zeg dus niet dat het er nog bovenop komt, en ook niet dat het erin zit\"). De onderbouwing staat bij indeed-promotor-groningen.",
+          "fix": "Vervang die twee zinnen door: \"Zo kun je op een dag €300+ verdienen. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat €320.\" Getest: komt door de inhoudsregels."
+        },
+        {
+          "severity": "blocker",
+          "where": "description, Over de functie (waar)",
+          "problem": "Van Indeeds regel is maar de helft geregeld: het product heeft een invulplek, het waar niet. De tekst zegt zelf dat hij het niet vertelt: \"Op wat voor plekken je werkt, waar je team verzamelt en welke projecten er nu lopen, vertellen we je in het eerste gesprek.\" posting_notes noemt alleen het product. De onderbouwing, en wat ik niet kon nalezen, staat bij indeed-promotor-groningen. Dit besluit hoort bij het bedrijf.",
+          "fix": "Zie indeed-promotor-groningen: eerst de regel op dit punt nalezen. Moet het soort plek erin, dan een tweede invulplek: \"Je spreekt mensen aan [op wat voor plekken]. Waar je team verzamelt en welke projecten er nu lopen, vertellen we je in het eerste gesprek. Je zit dan nog nergens aan vast.\" Het bedrijf vult die in, of plaatst de vacature niet op Indeed."
+        },
+        {
+          "severity": "major",
+          "where": "location, posting_notes (plaats)",
+          "problem": "De voorwaarde klopt niet en staat op de verkeerde plek. \"Pas plaatsen als het bedrijf heeft gezegd in welke plaats in Friesland het team werkt en of de functie daar openstaat\": ook als het bedrijf nee zegt, is daaraan voldaan. In de uitdraai komt die voorwaarde bovendien pas na de hele vacaturetekst, terwijl bovenaan staat dat de tekst is goedgekeurd en precies zo geplaatst mag worden. Wie van boven naar beneden werkt, heeft de plaats dan al zelf ingevuld. De plaats als invulveld is verder een goede oplossing: het bedrijf kiest en niemand gokt.",
+          "fix": "Zet de voorwaarden in when_to_use en laat de uitdraai dat veld boven de titel tonen (uitgewerkt bij indeed-promotor-groningen). Begin met: \"Pas plaatsen als het bedrijf heeft gezegd in welke plaats in Friesland het team werkt, en dat de functie daar nu openstaat. Vul die plaats in en geef hem door aan de agent, dan komt hij in de feiten. Kies hem nooit op gevoel.\" Daarna volgt de aanwijzing over de invulplek in de tekst."
+        },
+        {
+          "severity": "major",
+          "where": "posting_notes, [soort product of dienst]",
+          "problem": "Wie het voorbeeld 'een goed doel' uit de aanwijzing volgt, plaatst een tekst die niet klopt: bij een goed doel word je donateur, geen klant. Ook 'één soortnaam' is te krap als het team meer dan één ding promoot. Na het invullen leest geen criticus de tekst meer. Uitgewerkt bij indeed-promotor-groningen.",
+          "fix": "Neem de aanwijzing over die bij indeed-promotor-groningen staat."
+        },
+        {
+          "severity": "minor",
+          "where": "gedeeld met indeed-promotor-groningen",
+          "problem": "De drie kleine punten bij Groningen gelden hier letterlijk, want op de naam van de provincie na is de tekst dezelfde: \"Wat je krijgt\" staat pas op 61% van de tekst, er staat niet waar je antwoord krijgt op vragen over werktijden, vervoer en contract, en het telefoonnummer is niet verplicht.",
+          "fix": "Zie de oplossingen bij indeed-promotor-groningen; alleen de provincie verandert."
+        }
+      ]
+    },
+    {
+      "item": "post:indeed-promotor-drenthe",
+      "content_hash": "64b539cf96c06d8f8df1b61532a0141c",
+      "score": 6,
+      "verdict": "revise",
+      "summary": "Zelfde tekst en zelfde twee blockers als Groningen; de plaats als invulveld is goed gekozen, maar de voorwaarde klopt niet en staat onder de tekst.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "description, Wat je verdient",
+          "problem": "De tekst zegt dat het vaste uurloon in de €320 zit, en dat is niet bekend: \"Met je vaste uurloon en provisie samen kun je op een dag €300+ verdienen. Hoeveel het wordt, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is het €320.\" feiten.md verbiedt dat (\"Zeg dus niet dat het er nog bovenop komt, en ook niet dat het erin zit\"). De onderbouwing staat bij indeed-promotor-groningen.",
+          "fix": "Vervang die twee zinnen door: \"Zo kun je op een dag €300+ verdienen. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat €320.\" Getest: komt door de inhoudsregels."
+        },
+        {
+          "severity": "blocker",
+          "where": "description, Over de functie (waar)",
+          "problem": "Van Indeeds regel is maar de helft geregeld: het product heeft een invulplek, het waar niet. De tekst zegt zelf dat hij het niet vertelt: \"Op wat voor plekken je werkt, waar je team verzamelt en welke projecten er nu lopen, vertellen we je in het eerste gesprek.\" posting_notes noemt alleen het product. De onderbouwing, en wat ik niet kon nalezen, staat bij indeed-promotor-groningen. Dit besluit hoort bij het bedrijf.",
+          "fix": "Zie indeed-promotor-groningen: eerst de regel op dit punt nalezen. Moet het soort plek erin, dan een tweede invulplek: \"Je spreekt mensen aan [op wat voor plekken]. Waar je team verzamelt en welke projecten er nu lopen, vertellen we je in het eerste gesprek. Je zit dan nog nergens aan vast.\" Het bedrijf vult die in, of plaatst de vacature niet op Indeed."
+        },
+        {
+          "severity": "major",
+          "where": "location, posting_notes (plaats)",
+          "problem": "De voorwaarde klopt niet en staat op de verkeerde plek. \"Pas plaatsen als het bedrijf heeft gezegd in welke plaats in Drenthe het team werkt en of de functie daar openstaat\": ook als het bedrijf nee zegt, is daaraan voldaan. In de uitdraai komt die voorwaarde bovendien pas na de hele vacaturetekst, terwijl bovenaan staat dat de tekst is goedgekeurd en precies zo geplaatst mag worden. Wie van boven naar beneden werkt, heeft de plaats dan al zelf ingevuld. De plaats als invulveld is verder een goede oplossing: het bedrijf kiest en niemand gokt.",
+          "fix": "Zet de voorwaarden in when_to_use en laat de uitdraai dat veld boven de titel tonen (uitgewerkt bij indeed-promotor-groningen). Begin met: \"Pas plaatsen als het bedrijf heeft gezegd in welke plaats in Drenthe het team werkt, en dat de functie daar nu openstaat. Vul die plaats in en geef hem door aan de agent, dan komt hij in de feiten. Kies hem nooit op gevoel.\" Daarna volgt de aanwijzing over de invulplek in de tekst."
+        },
+        {
+          "severity": "major",
+          "where": "posting_notes, [soort product of dienst]",
+          "problem": "Wie het voorbeeld 'een goed doel' uit de aanwijzing volgt, plaatst een tekst die niet klopt: bij een goed doel word je donateur, geen klant. Ook 'één soortnaam' is te krap als het team meer dan één ding promoot. Na het invullen leest geen criticus de tekst meer. Uitgewerkt bij indeed-promotor-groningen.",
+          "fix": "Neem de aanwijzing over die bij indeed-promotor-groningen staat."
+        },
+        {
+          "severity": "minor",
+          "where": "gedeeld met indeed-promotor-groningen",
+          "problem": "De drie kleine punten bij Groningen gelden hier letterlijk, want op de naam van de provincie na is de tekst dezelfde: \"Wat je krijgt\" staat pas op 61% van de tekst, er staat niet waar je antwoord krijgt op vragen over werktijden, vervoer en contract, en het telefoonnummer is niet verplicht.",
+          "fix": "Zie de oplossingen bij indeed-promotor-groningen; alleen de provincie verandert."
+        }
+      ]
+    },
+    {
+      "item": "post:li-job-promotor-groningen",
+      "content_hash": "e502876687a7cbaabc612da14e4f49b9",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Op één zin na klaar: de tekst zegt dat het uurloon in de €320 zit, wat feiten.md verbiedt. De rest is eerlijk en goed te plaatsen.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "description, Wat je verdient",
+          "problem": "De tekst zegt dat het vaste uurloon in de €320 zit, en dat is niet bekend: \"Met je vaste uurloon en provisie samen kun je op een dag €300+ verdienen. Hoeveel het wordt, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is het €320.\" feiten.md verbiedt dat (\"Zeg dus niet dat het er nog bovenop komt, en ook niet dat het erin zit\"). De onderbouwing staat bij indeed-promotor-groningen.",
+          "fix": "Vervang die twee zinnen door: \"Zo kun je op een dag €300+ verdienen. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat €320.\" Getest: komt door de inhoudsregels."
+        },
+        {
+          "severity": "minor",
+          "where": "description, Solliciteren",
+          "problem": "De eerste zin is te lang: 33 woorden en twee dubbele punten. \"Solliciteren duurt 2 minuten: je vult je naam, telefoonnummer, e-mailadres en woonplaats in en geeft aan hoeveel dagen per week je beschikbaar bent: 1 à 2 dagen, 3 à 4 dagen of fulltime.\" \"Zodra je gegevens bij ons binnen zijn, bellen we je binnen 24 uur\" klopt in beide situaties, dus het grote punt uit ronde 1 is opgelost. Maar de kandidaat leest niet dat hij daar zelf nog iets voor moet doen. De website zegt dat pas op het laatste scherm (\"Nog één tik\"); wie het vooraf weet, haakt daar minder snel af.",
+          "fix": "\"Solliciteren duurt 2 minuten. Je vult je naam, telefoonnummer, e-mailadres en woonplaats in en geeft aan hoeveel dagen per week je beschikbaar bent: 1 à 2 dagen, 3 à 4 dagen of fulltime. Een cv of motivatiebrief is niet nodig. Doe ook de laatste stap op het scherm. Dan zijn je gegevens bij ons binnen en bellen we je binnen 24 uur.\" Ook dit klopt met en zonder mailaccount. Getest: komt door de inhoudsregels."
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes",
+          "problem": "Voor wie plaatst, ontbreken drie dingen. (1) \"Maak de kopjes vet en de opsommingen tot lijstjes\" staat alleen bij Indeed; zonder dat wordt de tekst op LinkedIn één blok. (2) Voor zover ik weet stelt LinkedIn zelf vaardigheden voor uit de tekst en toont het die bij de vacature. Dan kan daar \"Verkoop\" of \"Sales\" komen te staan, de woorden die het bedrijf niet wil. (3) Nakijken of LinkedIn zelf een bedrag toont, zonder de uitleg erbij. Bij de soort beloning ontbreekt ook de bonus.",
+          "fix": "\"Vraagt LinkedIn naar de soort beloning, kies dan: in loondienst, vast uurloon plus provisie en bonus. Maak de kopjes vet en de opsommingen tot lijstjes. Stelt LinkedIn vaardigheden voor, kies dan alleen wat in de tekst staat, zoals communicatie en samenwerken, en haal 'sales' en 'verkoop' weg. Kijk na het plaatsen, en een dag later nog eens, of LinkedIn zelf een bedrag toont: laat dat weghalen of haal de vacature offline.\""
+        },
+        {
+          "severity": "minor",
+          "where": "gedeeld met indeed-promotor-groningen",
+          "problem": "Twee kleine punten bij Groningen gelden hier ook: \"Wat je krijgt\" staat pas na \"Wat we vragen\", terwijl het bedrijf dat naar voren wil, en er staat niet waar je antwoord krijgt op vragen over werktijden, vervoer en contract.",
+          "fix": "Zie de oplossingen bij indeed-promotor-groningen. Pas firstCall aan, dan gaat het ook goed in solliciteren_via_linkedin."
+        }
+      ]
+    }
+  ],
+  "overall": "De grote punten uit ronde 1 zijn echt opgelost: elke tekst zegt nu meteen wat het werk is en dat iedereen kan solliciteren, en ook dat je in het eerste gesprek hoort op wat voor plekken je werkt. Het grootste risico is nieuw: de zin met €320 zegt dat het uurloon daarin zit, wat niemand heeft bevestigd, en van Indeeds regel is alleen het product geregeld en niet het waar; dat laatste moet terug naar het bedrijf. De grootste kans: met één andere zin is de LinkedIn-vacature zo goed als klaar, en met één besluit over Indeed ook Groningen.",
+  "questions_for_company": [
+    "Zit het vaste uurloon in de €320 bij 4 nieuwe klanten, of komt het er nog bij? Het uurloon hangt af van de leeftijd: zit het erin, dan kan het bedrag niet voor iedereen hetzelfde zijn.",
+    "Alleen voor Indeed: mag in gewone woorden in de tekst staan op wat voor plekken je mensen aanspreekt (bijvoorbeeld 'bij mensen thuis en op straat') en welk soort product of dienst je promoot? Volgens de regel in feiten.md schrijft Indeed voor dat er staat waar je werkt en wat je promoot. Willen jullie dat niet, plaats deze drie vacatures dan niet op Indeed.",
+    "In welke plaats in Friesland en in Drenthe werkt het team, en staat de functie daar nu open?",
+    "Hoeveel nieuwe klanten haalt iemand in de eerste weken gemiddeld op een dag? Het enige rekenvoorbeeld gaat over een dag met 4, en een kandidaat weet niet of dat veel is.",
+    "Nog open uit ronde 1: welke werktijden gelden, is eigen vervoer nodig, vanaf welke leeftijd mag je beginnen, wat voor contract is het en wanneer krijg je je loon? Dit ontbreekt in alle vier de vacatures.",
+    "Nog open uit ronde 1: krijg je tijdens de training je uurloon? Voor zover ik weet telt een training die je voor je werk moet volgen als werktijd.",
+    "Nog open uit ronde 1: hangt het uurloon alleen tot 21 jaar van de leeftijd af? Daarboven mag loonverschil op leeftijd voor zover ik weet alleen met een goede reden.",
+    "Nog open en dringend: laat nagaan of de Nederlandse regels voor loontransparantie op 1 januari 2027 ingaan. Voor zover ik weet moet een sollicitant dan vóór het sollicitatiegesprek weten wat het aanvangsloon is. De teksten beloven dat in het eerste belletje, dus vóór de kennismaking; is dat op tijd? De stand van die wet kon ik niet nalezen.",
+    "Nog open uit ronde 1: halen jullie bellen binnen 24 uur ook in het weekend en rond feestdagen, en ook voor sollicitaties via Indeed en LinkedIn?"
+  ]
+}

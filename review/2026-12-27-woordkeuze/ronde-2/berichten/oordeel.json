@@ -1,0 +1,123 @@
+{
+  "round": 2,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:li-uitnodiging-2",
+      "content_hash": "925552260437a3d9c2f0f3edb79731d9",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: het grote punt uit ronde 1 is echt opgelost. Er staat wie zoekt, wat je doet en dat het uurloon vast is, in 194 tekens met een lange voornaam, zonder druk.",
+      "findings": []
+    },
+    {
+      "item": "post:li-bericht-2",
+      "content_hash": "1f7c12d32a039acabed82c05d9ca15ab",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: eerlijk over aanspreken, nee horen en provisie, met appen en bellen erbij. De 24 uur weglaten is een goede oplossing zolang het formulier niet zelf mailt.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text, begin van de tweede alinea",
+          "problem": "Het woord promotor staat nergens in dit bericht, en er staat niet wat True Culture is. Het bedrijf wil de functie juist zo noemen, gevestigd in Groningen. De uitnodiging erboven zegt wel \"True Culture zoekt promotors\", daarom houdt dit niets tegen. Maar wie pas na een week accepteert, leest over \"het werk bij True Culture\" en kent dat bedrijf niet.",
+          "fix": "Begin de alinea zo: \"True Culture is een marketingbureau uit Groningen. Als promotor ga je met je team op pad naar verschillende locaties in Noord-Nederland.\" Daarna verder zoals het er staat. (Getest: komt door de inhoudsregels.)"
+        },
+        {
+          "severity": "minor",
+          "where": "text, de regel met de link",
+          "problem": "\"Hier staat de vacature, solliciteren kan zonder cv: [link]\" plakt twee losse zinnen met een komma aan elkaar. Daardoor lijkt de link bij het solliciteren te horen en niet bij de vacature.",
+          "fix": "\"Solliciteren kan zonder cv. Hier staat de vacature: [link]\" Zo blijft de link achteraan staan, zonder punt erachter."
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes, de controle vooraf",
+          "problem": "Vooraf controleren is goed, maar wie de link uit het bericht opent en op de gele knop tikt, telt zelf mee als bezoeker en als contact van li-bericht-2 (v_posts telt elke bezoeker met deze code). Bij een paar berichten per maand is dat al snel een groot deel van de uitslag. Dan lijkt het bericht te werken terwijl alleen de collega klikte.",
+          "fix": "\"Open vlak voor het versturen https://werk.trueculture.nl/werk op je telefoon, zonder wifi, en tik door tot het formulier. Opent er iets niet, verstuur dan niets en meld het. Open niet de link uit het bericht: dan tel je zelf mee in de cijfers van dit bericht.\""
+        }
+      ]
+    },
+    {
+      "item": "post:wa-antwoord-2",
+      "content_hash": "8f7698c8f9fedd6d59d7777cf01cae46",
+      "score": 6,
+      "verdict": "revise",
+      "summary": "De meeste punten uit ronde 1 zijn echt opgelost, maar het antwoord over geld zegt iets wat feiten.md verbiedt, en over de soort plekken en over leeftijd ontbreekt iets.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "answers: Wat verdien ik?",
+          "problem": "Nieuw sinds ronde 1: \"Samen kan dat op een dag €300+ zijn. Hoeveel het wordt, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is het €320.\" Dit zegt dat uurloon, provisie en bonus samen €320 zijn. Of het uurloon daarin zit, is niet bekend, en feiten.md schrijft voor: \"Zeg dus niet dat het er nog bovenop komt, en ook niet dat het erin zit.\" Het kan ook niet voor iedereen kloppen, want in dezelfde alinea hangt het uurloon af van je leeftijd. De vacaturepagina telt de bonus bovendien niet mee. En dit is een persoonlijk appje over loon: daar kan iemand het bedrijf later op aanspreken. Verder staat de enige vraag die de collega beantwoord moet krijgen (\"hoe oud ben je?\") weggestopt aan het eind van een blok van twaalf regels (nagebouwd op een telefoon).",
+          "fix": "\"Je krijgt een vast uurloon in loondienst, ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie: extra geld dat afhangt van hoeveel mensen er via jou klant worden. Op een dag kun je €300+ verdienen. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat €320. Haal je je doel, dan krijg je ook een bonus. Wat realistisch is voor jou, rekenen we samen uit als ik je bel.\" Dan een witregel, en: \"Je uurloon hangt af van je leeftijd: hoe oud ben je? Dan zeg ik je meteen wat het is.\" (Getest: komt door de inhoudsregels.) De zin over €320 staat zo in feiten.md. Kijk ook naar \"Met je vaste uurloon en provisie samen\" op de vacaturepagina (payText in content/vacatures.mjs): daar staat hetzelfde, zonder de bonus."
+        },
+        {
+          "severity": "major",
+          "where": "answers: Ik wil graag meer weten, Wat doe ik precies?",
+          "problem": "Akkoord dat de plekken hier niet ongevraagd worden opgesomd: dat is de keuze van het bedrijf, en wie naar de plek vraagt krijgt hem direct. Maar dan moet er staan dat die uitleg nog komt, en dat staat in geen van beide. feiten.md vraagt die zin van elke pagina, vacature en post (\"dat staat er ook bij\"): daar ligt de grens tussen anders verwoorden en liegen. Voor het eerste antwoord aan iemand die er zelf om vraagt, ligt dat niet anders. Wie wil weten wat hij \"precies\" doet, leest \"Je gaat met je team op pad en spreekt mensen aan\" en merkt niet dat er iets is weggelaten; \"Dan vertel ik je alles over het werk\" is daarvoor te algemeen. \"Ik wil graag meer weten\" is het antwoord op het appje dat de knop zelf klaarzet, dus waarschijnlijk het meest verstuurde. Daarin ontbreken ook \"Niet iedereen zegt ja\" en dat provisie van je resultaat afhangt. li-bericht-2 heeft die drie dingen wel.",
+          "fix": "\"Ik wil graag meer weten\": \"Kort wat het werk is: je gaat met je team op pad naar verschillende locaties. Je spreekt mensen aan en vertelt over het aanbod van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden. Niet iedereen zegt ja, en dat is normaal. Je bent in loondienst, met een vast uurloon. Daarbovenop krijg je provisie, en die hangt af van je resultaat. Ervaring heb je niet nodig: je krijgt gratis training. Op wat voor plekken je werkt en wat je uurloon is, vertel ik je graag: hier of aan de telefoon.\" Bij \"Wat doe ik precies?\" als laatste zin erbij: \"Op wat voor plekken dat is, vertel ik je graag: hier of aan de telefoon.\" (Beide getest, ook in het hele bericht.)"
+        },
+        {
+          "severity": "major",
+          "where": "answers: Wat verdien ik? en Een andere vraag (leeftijd)",
+          "problem": "Dit bericht vraagt naar iemands leeftijd, maar zegt niet wat je doet als iemand jonger is dan 18. Dat gaat gebeuren: de pagina laat mensen appen om hun uurloon te horen, en scholieren zoeken een bijbaan. Het belscript zegt dan: maak nog geen afspraak en vraag het na, want er gelden wettelijke regels voor het soort werk en de werktijden. Hier staat alleen \"noem dan direct het uurloon\". Bij \"Een andere vraag\" staat zelfs dat je een vraag over leeftijd zelf beantwoordt, terwijl een minimumleeftijd niet bekend is (feiten.md). Een collega die dan \"vanaf 18\" appt, stelt op schrift een leeftijdseis die het bedrijf niet heeft vastgesteld. Zo'n eis mag volgens de Wet gelijke behandeling op grond van leeftijd bij de arbeid alleen met een goede reden. Twee kleinere gaten: staat de leeftijd al in het appje, dan vraagt het blok er toch nog naar; en \"stel voor om te bellen\" helpt niet als je het antwoord zelf niet weet.",
+          "fix": "Aanwijzing bij \"Wat verdien ik?\": \"[Staat de leeftijd al in het bericht, noem dan direct het uurloon. Haal de vraag naar de leeftijd dan weg. Zegt iemand zijn leeftijd liever niet, noem dan de bedragen per leeftijd. Is iemand jonger dan 18, maak dan nog geen afspraak: app 'Ik zoek uit wat er voor jou kan en laat het je vandaag weten' en vraag het na in het team. Voor wie 18 of ouder is, telt de leeftijd verder nooit mee.]\" Bij \"Een andere vraag\": \"[Bijvoorbeeld over werktijden, reiskosten, het contract, of je tijdens de training betaald krijgt of wanneer het loon komt: beantwoord hem zelf, kort en eerlijk. Weet je het niet zeker, zeg dat dan, vraag het na in het team en kom er dezelfde dag op terug. Vraagt iemand vanaf welke leeftijd het kan, noem dan geen grens: vraag het eerst na.]\" (Getest; ook de bestaande controles op de uitdraai blijven kloppen.)"
+        },
+        {
+          "severity": "minor",
+          "where": "answers: Kan het als bijbaan?",
+          "problem": "In het echte bericht vraagt de collega twee keer hetzelfde: \"Hoeveel dagen per week ben je beschikbaar?\" en even verder \"App me dan je naam, je woonplaats en hoeveel dagen per week je beschikbaar bent.\" De nieuwe test vindt dit niet, want die zoekt alleen precies gelijke zinnen. En wat iemand eigenlijk wil weten, namelijk hoe weinig dagen het mag zijn, staat er niet.",
+          "fix": "\"Ja, ook naast je studie of een andere baan. Je kunt 1 à 2 dagen per week werken, 3 à 4 dagen of fulltime. We kijken samen wat past.\" (Getest. De dagen staan in feiten.md en op de vacaturepagina.)"
+        },
+        {
+          "severity": "minor",
+          "where": "when_to_use_bericht_na_doorgestuurde_sollicitatie",
+          "problem": "Het bericht nodigt uit om via WhatsApp te solliciteren (\"App me dan je naam, je woonplaats en hoeveel dagen per week je beschikbaar bent\"), maar voor wie dat doet, is er geen antwoord aangewezen. \"Je sollicitatie is binnen\" is volgens de aanwijzing alleen voor appjes die beginnen met \"Hoi! Ik wil graag solliciteren.\" Blijft een antwoord uit, dan weet iemand niet of hij nu heeft gesolliciteerd en of hij wordt gebeld.",
+          "fix": "\"Als iemand via WhatsApp solliciteert. Dat kan op twee manieren. Iemand stuurt zijn sollicitatie door: zo'n appje begint met 'Hoi! Ik wil graag solliciteren.' en noemt naam, telefoonnummer en woonplaats. Of iemand appt na je eerste antwoord naam, woonplaats en dagen: laat dan '[naam] van True Culture hier.' weg. Bel ook echt binnen 24 uur.\" Noem het in de uitdraai: \"Ander bericht, voor wie via WhatsApp solliciteert\"."
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes (gegevens van wie appt)",
+          "problem": "Er staat dat je gegevens niet in een lijst zet en iemand niet later opnieuw benadert, maar niet wanneer het gesprek weg moet. In zo'n gesprek staan straks naam, nummer, woonplaats en leeftijd. Het belscript zegt dat aantekeningen uiterlijk na vier weken weg zijn en dat de privacyverklaring dat ook belooft, maar noemt het appgesprek zelf niet.",
+          "fix": "Achter \"niet later opnieuw benaderen.\": \"Wordt het niets, verwijder het gesprek dan uiterlijk vier weken later.\" Zet het ook in content/belscript.md onder \"Na het gesprek\"."
+        },
+        {
+          "severity": "minor",
+          "where": "answers: Wat verdien ik? (via wa-doorsturen-1)",
+          "problem": "wa-doorsturen-1 laat collega's dit antwoord ook aan vrienden sturen, maar zegt er meteen bij: \"Het bedrag van het uurloon laat je aan het team over\". Dan vraagt de collega \"hoe oud ben je? Dan zeg ik je meteen wat het is\" en mag hij het daarna niet zeggen.",
+          "fix": "In posting_notes van wa-doorsturen-1: \"Laat bij 'Wat verdien ik?' de laatste alinea weg en schrijf: 'Je uurloon hangt af van je leeftijd. App of bel het team op 06 42787443, dan hoor je wat het voor jou is.'\" Dat kan zodra de vraag naar de leeftijd een eigen alinea is, zoals hierboven."
+        },
+        {
+          "severity": "minor",
+          "where": "uitdraai voor het team (handout)",
+          "problem": "Per blok is duidelijk wat je kopieert, en in de vaste antwoorden staat geen aanwijzing meer. Met een telefoon in de hand blijven twee dingen lastig. (1) In het blok \"Bericht\" staat \"[antwoord op de vraag: zie de vaste antwoorden]\". Dat moet je midden in WhatsApp met de hand vervangen, terwijl de toelichting bij handout() belooft dat er nooit een aanwijzing in een blok staat. (2) Dat het hele bericht alleen voor je eerste antwoord is, staat pas onderaan, onder de links: nagebouwd op 390 px ruim drie schermen lager dan het bericht.",
+          "fix": "(1) Laat handout() in scripts/content.mjs dit bericht op die plek knippen: een blok \"Begin\", dan \"Plak hier het vaste antwoord\", dan een blok \"Slot\". (2) Zet \"Op een volgende vraag stuur je alleen het vaste antwoord.\" in when_to_use, dat direct onder het bericht komt (286 van de 300 tekens, getest), en haal het uit posting_notes. Open de uitdraai ook één keer op een telefoon: breekt de weergave lange regels niet af (voor zover ik weet doet GitHub dat niet), dan zie je van elk antwoord alleen het begin."
+        }
+      ]
+    },
+    {
+      "item": "post:wa-geen-gehoor-2",
+      "content_hash": "8d8c7228eb906c7d2d2966af0847689a",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: de drie kleine punten uit ronde 1 zijn verwerkt, elke zin klopt met de feiten en het blijft één persoonlijk bericht met één vraag, zonder druk.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "uitdraai, label van de andere opening",
+          "problem": "In de uitdraai heet dit \"Andere openingszin\". Er staat niet dat hij de hele eerste alinea vervangt. Wie alleen de eerste zin vervangt, stuurt \"We zouden even bellen. Je hebt bij ons gesolliciteerd als promotor, leuk!\" naar iemand die niet heeft gesolliciteerd.",
+          "fix": "Label in EXTRA_MESSAGES (scripts/content.mjs): \"Andere eerste alinea, na een belafspraak met iemand die nog niet had gesolliciteerd\". Het label zit niet in de hash, dus de tekst zelf blijft zoals hij is."
+        }
+      ]
+    }
+  ],
+  "overall": "Drie van de vier berichten zijn goed zoals ze er staan: kort, eerlijk, zonder druk, en de punten uit ronde 1 zijn daar echt opgelost. Het grootste risico zit in wa-antwoord-2, juist waar een collega iets op schrift belooft: wat er in de €320 zit, en wat je doet als iemand onder de 18 is. De grootste kans zit in hetzelfde bericht: meteen je uurloon horen is de beste reden om te appen, en met één zin over de plekken is het antwoord ook helemaal eerlijk.",
+  "questions_for_company": [
+    "Zit het vaste uurloon in de €320 bij 4 nieuwe klanten, en telt de bonus mee? Het uurloon hangt af van de leeftijd, dus als het erin zit, kan het bedrag niet voor iedereen gelijk zijn. Wie \"Wat verdien ik?\" appt, vraagt dit waarschijnlijk als volgende.",
+    "Vanaf welke leeftijd kan iemand beginnen, en wat kan iemand van 16 of 17 bij jullie doen? Het team vraagt nu in de app naar de leeftijd en heeft daar nog geen antwoord op.",
+    "Heeft de collega die appjes beantwoordt een lijst bij de hand met het uurloon per leeftijd, met erbij of het bruto is? Het bericht belooft: \"Dan zeg ik je meteen wat het is.\" En krijgt iedereen vanaf 21 jaar hetzelfde uurloon? (Dat laatste staat open sinds ronde 1.)",
+    "Krijg je tijdens de training je uurloon? \"Gratis training\" staat in het LinkedIn-bericht en in twee vaste antwoorden, en roept die vraag op.",
+    "Gebruiken jullie de app WhatsApp Business? Voor zover ik weet kunnen de vaste antwoorden daar als snelle antwoorden in staan. Dan hoeft niemand iets uit een bestand te kopiëren.",
+    "Mag op het sollicitatieformulier staan dat jullie bellen of appen? wa-geen-gehoor-2 gaat naar iemand die in het formulier zijn telefoonnummer invulde om gebeld te worden, en voor zover ik weet vraagt WhatsApp van bedrijven dat iemand vooraf akkoord is met berichten via WhatsApp. (Open sinds ronde 1.)",
+    "Gaan de Nederlandse regels voor loontransparantie op 1 januari 2027 in? Ik kon dat hier niet nakijken; de vraag staat open sinds ronde 1. Iedereen het uurloon noemen in het eerste appje of belletje, dus vóór de kennismaking, past daar voor zover ik weet bij."
+  ]
+}

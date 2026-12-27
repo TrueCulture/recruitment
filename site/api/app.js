@@ -2,12 +2,15 @@
 import { randomBytes } from 'node:crypto';
 import { getPreview, getSite, track, trackerReachable } from '../lib/data.js';
 import { indeedFeed, liveJobs, robots, sitemap } from '../lib/feed.js';
-import { renderIndex, renderLanding, renderMessage, selfCheck } from '../lib/render.js';
+import { renderIndex, renderLanding, renderMeasureSwitch, renderMessage, selfCheck } from '../lib/render.js';
 import { cleanTag, deviceOf, isBot, isUuid, isVisitorId, newVisitorId, parseCookies, pickVariant, shortLink, sourceFromReferrer } from '../lib/util.js';
 
 const VISITOR_COOKIE = 'tcw';
 const SOURCE_COOKIE = 'tcw_src';
+/** Remembers that this visitor switched measuring off (/werk/niet-meten); it holds nothing else. */
+const OFF_COOKIE = 'tcw_uit';
 const NINETY_DAYS = 60 * 60 * 24 * 90;
+const ONE_YEAR = 60 * 60 * 24 * 365;
 const EVENTS = new Set(['view', 'scroll50', 'cta_click', 'wa_click', 'faq_open', 'nav_click']);
 const SEARCH_ENGINES = new Set(['google', 'bing', 'duckduckgo']);
 const AD_CLICKS = { gclid: 'google', fbclid: 'meta', ttclid: 'tiktok', li_fat_id: 'linkedin' };
@@ -50,6 +53,9 @@ function html(res, status, body, nonce, extra = {}) {
 function cookie(name, value, secure, maxAge) {
   return `${name}=${encodeURIComponent(value)}; Path=/; SameSite=Lax${secure ? '; Secure' : ''}${maxAge ? `; Max-Age=${maxAge}` : ''}`;
 }
+
+/** Tells the browser to forget a cookie. */
+const forget = (name, secure) => `${name}=; Path=/; SameSite=Lax${secure ? '; Secure' : ''}; Max-Age=0`;
 
 /** Where this visitor came from: campaign tags win, then what we remembered this visit, then the referring site. */
 function attributionOf(url, cookies, req, ownHost) {
@@ -98,16 +104,16 @@ async function readBody(req, limit = 2048) {
 }
 
 /**
- * Not counted and no cookies: crawlers, and visitors whose browser asks not to be followed (Global Privacy
- * Control or Do Not Track). Both get the control variant.
+ * Not counted and no cookies: crawlers, visitors whose browser asks not to be followed (Global Privacy Control
+ * or Do Not Track), and visitors who switched measuring off. They get the control variant.
  */
-const untracked = (req) => isBot(req.headers['user-agent']) || req.headers['sec-gpc'] === '1' || req.headers.dnt === '1';
+const untracked = (req, cookies) => isBot(req.headers['user-agent']) || req.headers['sec-gpc'] === '1' || req.headers.dnt === '1' || cookies[OFF_COOKIE] === '1';
 
 async function handleTrack(req, res, cookies) {
   const userAgent = req.headers['user-agent'];
   if (req.method !== 'POST') return send(res, 405, '', { Allow: 'POST' });
   // Only count real browsers that we gave a visitor id on a page view.
-  if (untracked(req) || !isVisitorId(cookies[VISITOR_COOKIE])) return send(res, 204, '');
+  if (untracked(req, cookies) || !isVisitorId(cookies[VISITOR_COOKIE])) return send(res, 204, '');
   let data;
   try {
     data = JSON.parse(await readBody(req));
@@ -150,6 +156,13 @@ export default async function handler(req, res) {
       return send(res, 200, robots(publicOrigin(known, origin)), { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
     }
 
+    // The switch under the notice about measuring. The team uses it too: then its own visits do not count.
+    if (path === '/werk/niet-meten') {
+      const on = url.searchParams.get('weer') === 'aan';
+      const cookiesNow = on ? [forget(OFF_COOKIE, secure)] : [cookie(OFF_COOKIE, '1', secure, ONE_YEAR), forget(VISITOR_COOKIE, secure), forget(SOURCE_COOKIE, secure)];
+      return html(res, 200, renderMeasureSwitch({ site: await getSite().catch(() => null), origin, on }), nonce, { 'Set-Cookie': cookiesNow });
+    }
+
     const previewId = isUuid(url.searchParams.get('v')) ? url.searchParams.get('v') : null;
     const site = previewId ? await getPreview(previewId) : await getSite();
     origin = publicOrigin(site, origin);
@@ -178,7 +191,7 @@ export default async function handler(req, res) {
       return send(res, 200, JSON.stringify(health), { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
     }
 
-    const bot = untracked(req);
+    const bot = untracked(req, cookies);
     const robot = isBot(req.headers['user-agent']);
     const setCookies = [];
     let visitor = cookies[VISITOR_COOKIE];

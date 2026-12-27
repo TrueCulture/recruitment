@@ -205,7 +205,7 @@ ${cta ?? ''}
 /**
  * What we tell visitors about measuring. It must match what the site really does: two cookies (see
  * VISITOR_COOKIE and SOURCE_COOKIE in api/app.js), nothing stored that names a person, and no measuring at
- * all for browsers that ask not to be followed.
+ * all for browsers that ask not to be followed and for visitors who switch it off (OFF_COOKIE).
  */
 /** The line above the headline: a word with a hyphen ("in-store") and the place never break in two, and the dot never starts a line. */
 const eyebrowHtml = (text) => {
@@ -215,7 +215,7 @@ const eyebrowHtml = (text) => {
 };
 
 export const measureNotice = (company) =>
-  `We meten hoe deze pagina's worden gebruikt, zodat we ze kunnen verbeteren: welke pagina je bekijkt, hoe ver je leest, op welke knoppen en vragen je klikt, of je een telefoon of computer gebruikt en via welke link je kwam. Je ziet één van de versies van een pagina die we met elkaar vergelijken. Daarvoor plaatsen we twee cookies: één met een willekeurig nummer (90 dagen) en één die onthoudt via welke link je kwam (tot je de browser sluit). In die meting staat geen naam, e-mailadres of IP-adres, en er zijn geen advertentie- of volgcookies van andere partijen. Vraagt je browser om niet gevolgd te worden, dan meten we niets en plaatsen we geen cookies. We bewaren deze metingen 12 maanden. Solliciteer je, dan geven we aan het sollicitatieformulier door via welke pagina, versie en link je kwam. Op deze pagina's vul je geen gegevens in: dat doe je pas op het sollicitatieformulier van ${company.short || company.name}. App of bel je ons, dan zien we je telefoonnummer. Vragen over deze meting? Mail of app ons.`;
+  `We meten hoe deze pagina's worden gebruikt, zodat we ze kunnen verbeteren: welke pagina je bekijkt, hoe ver je leest, op welke knoppen en vragen je klikt, of je een telefoon of computer gebruikt en via welke link je kwam. Je ziet één van de versies van een pagina die we met elkaar vergelijken. Daarvoor plaatsen we twee cookies: één met een willekeurig nummer (90 dagen) en één die onthoudt via welke link je kwam (tot je de browser sluit). In die meting staat geen naam, e-mailadres of IP-adres, en er zijn geen advertentie- of volgcookies van andere partijen. Vraagt je browser om niet gevolgd te worden, dan meten we niets en plaatsen we geen cookies. Je kunt de meting ook zelf uitzetten met de link hieronder: dan onthouden we alleen die keuze, in één cookie (1 jaar). We bewaren deze metingen 12 maanden. Solliciteer je, dan geven we aan het sollicitatieformulier door via welke pagina, versie en link je kwam. Op deze pagina's vul je geen gegevens in: dat doe je pas op het sollicitatieformulier van ${company.short || company.name}. App of bel je ons, dan zien we je telefoonnummer. Vragen over deze meting? Mail of app ons.`;
 
 function footer(settings) {
   const c = settings.company;
@@ -226,6 +226,7 @@ function footer(settings) {
 <div><strong>Meer weten</strong><p><a href="/werk">Alle vacatures</a><br><a href="${esc(websiteOf(settings))}">Website van ${esc(c.short || c.name)}</a><br><a href="${esc(websiteOf(settings))}/privacy">Privacyverklaring</a></p></div>
 </div>
 <p class="fine">${body(measureNotice(c))}</p>
+<p class="fine"><a href="/werk/niet-meten" rel="nofollow">Zet de meting uit</a></p>
 <p class="fine">© ${new Date().getFullYear()} ${esc(c.name)}</p>
 </div></footer>`;
 }
@@ -406,20 +407,40 @@ ${scripts({ l: null, r: null, v: null, preview: false, track: Boolean(track) }, 
 </body></html>`;
 }
 
-export function renderMessage({ site, origin, title, text, status }) {
+/** A page with one message. `eyebrow` is the short line above the title, `second` the button next to "all vacancies". */
+export function renderMessage({ site, origin, title, text, status, eyebrow = String(status), second }) {
   const settings = settingsOf(site ?? {});
   return `${head({ title: `${title} | True Culture`, description: text, canonical: `${origin}/werk`, origin, noindex: true })}
 <body>
 ${topBar(settings, '')}
 <main id="inhoud"><section class="hero"><div class="wrap">
-<p class="eyebrow">${esc(String(status))}</p>
+<p class="eyebrow">${esc(eyebrow)}</p>
 <h1>${esc(title)}</h1>
 <p class="lead">${esc(text)}</p>
-<div class="actions"><a class="btn btn-primary" href="/werk">Bekijk alle vacatures ${ICON.arrow}</a><a class="btn btn-ghost" href="${esc(websiteOf(settings))}">Naar de website</a></div>
+<div class="actions"><a class="btn btn-primary" href="/werk">Bekijk alle vacatures ${ICON.arrow}</a><a class="btn btn-ghost" href="${esc(second?.href ?? websiteOf(settings))}">${esc(second?.label ?? 'Naar de website')}</a></div>
 </div></section></main>
 ${footer(settings)}
 </body></html>`;
 }
+
+/** What a visitor sees after switching measuring off (or on again) with the link in the footer. */
+export const renderMeasureSwitch = ({ site, origin, on }) =>
+  renderMessage({
+    site,
+    origin,
+    eyebrow: 'Meting',
+    ...(on
+      ? {
+          title: 'De meting staat weer aan',
+          text: "Dank je wel. Zo zien we hoe onze vacaturepagina's worden gebruikt en wat er beter kan. Uitzetten kan altijd weer, onderaan elke pagina.",
+          second: { href: '/werk/niet-meten', label: 'Zet de meting uit' },
+        }
+      : {
+          title: 'De meting staat uit',
+          text: 'In deze browser meten we je bezoek niet meer. De cookies van de meting zijn verwijderd; één cookie onthoudt een jaar lang alleen deze keuze.',
+          second: { href: '/werk/niet-meten?weer=aan', label: 'Zet de meting weer aan' },
+        }),
+  });
 
 /**
  * Renders every live vacancy page in every live variant and reports what is wrong with it. This is the

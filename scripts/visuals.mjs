@@ -41,7 +41,7 @@ h1 em{display:block;font-style:normal;color:#fece00}
 p{margin-top:44px;font-size:44px;line-height:1.3;font-weight:500;color:#e6e6e2;max-width:960px;text-wrap:pretty}
 footer{display:flex;align-items:center;justify-content:space-between;gap:32px}
 .how{font-size:36px;font-weight:700;color:#fece00}
-.where{font-size:30px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#bdbdb7;text-align:right}
+.where{font-size:36px;font-weight:700;color:#fff;text-align:right;white-space:nowrap}
 </style></head><body>
 <img src="${asset('wordmark.png', 'image/png')}" alt="">
 <main><h1><span>${lines(visual.headline)}</span><em>${lines(visual.accent)}</em></h1><p>${esc(visual.sub)}</p></main>

@@ -1,0 +1,683 @@
+diff --git a/site/api/app.js b/site/api/app.js
+index 65942a4..cb659ff 100644
+--- a/site/api/app.js
++++ b/site/api/app.js
+@@ -2,16 +2,20 @@
+ import { randomBytes } from 'node:crypto';
+ import { getPreview, getSite, track, trackerReachable } from '../lib/data.js';
+ import { indeedFeed, liveJobs, robots, sitemap } from '../lib/feed.js';
+-import { renderIndex, renderLanding, renderMessage, selfCheck } from '../lib/render.js';
+-import { cleanTag, deviceOf, isBot, isUuid, isVisitorId, newVisitorId, parseCookies, pickVariant, sourceFromReferrer } from '../lib/util.js';
++import { renderIndex, renderLanding, renderMeasureSwitch, renderMessage, selfCheck } from '../lib/render.js';
++import { cleanTag, deviceOf, isBot, isUuid, isVisitorId, newVisitorId, parseCookies, pickVariant, shortLink, sourceFromReferrer } from '../lib/util.js';
+ 
+ const VISITOR_COOKIE = 'tcw';
+ const SOURCE_COOKIE = 'tcw_src';
++/** Remembers that this visitor switched measuring off (/werk/niet-meten); it holds nothing else. */
++const OFF_COOKIE = 'tcw_uit';
+ const NINETY_DAYS = 60 * 60 * 24 * 90;
++const ONE_YEAR = 60 * 60 * 24 * 365;
+ const EVENTS = new Set(['view', 'scroll50', 'cta_click', 'wa_click', 'faq_open', 'nav_click']);
+ const SEARCH_ENGINES = new Set(['google', 'bing', 'duckduckgo']);
+ const AD_CLICKS = { gclid: 'google', fbclid: 'meta', ttclid: 'tiktok', li_fat_id: 'linkedin' };
+ 
++/** The address this request came in on. */
+ function originOf(req) {
+   if (process.env.SITE_ORIGIN) return process.env.SITE_ORIGIN.replace(/\/$/, '');
+   const host = String(req.headers['x-forwarded-host'] ?? req.headers.host ?? 'localhost').split(',')[0].trim();
+@@ -19,6 +23,16 @@ function originOf(req) {
+   return `${proto}://${host}`;
+ }
+ 
++/**
++ * The address search engines and feeds get. The site answers on more than one (its own address and the one of
++ * the hosting company), so the public one is a setting: change it there and every page follows within a minute.
++ */
++function publicOrigin(site, origin) {
++  if (process.env.SITE_ORIGIN) return origin;
++  const address = String(site?.settings?.['site.address']?.url ?? '').replace(/\/$/, '');
++  return /^https:\/\/[a-z0-9.-]+$/.test(address) ? address : origin;
++}
++
+ function send(res, status, body, headers = {}) {
+   res.statusCode = status;
+   res.setHeader('X-Content-Type-Options', 'nosniff');
+@@ -40,6 +54,9 @@ function cookie(name, value, secure, maxAge) {
+   return `${name}=${encodeURIComponent(value)}; Path=/; SameSite=Lax${secure ? '; Secure' : ''}${maxAge ? `; Max-Age=${maxAge}` : ''}`;
+ }
+ 
++/** Tells the browser to forget a cookie. */
++const forget = (name, secure) => `${name}=; Path=/; SameSite=Lax${secure ? '; Secure' : ''}; Max-Age=0`;
++
+ /** Where this visitor came from: campaign tags win, then what we remembered this visit, then the referring site. */
+ function attributionOf(url, cookies, req, ownHost) {
+   const q = url.searchParams;
+@@ -87,16 +104,16 @@ async function readBody(req, limit = 2048) {
+ }
+ 
+ /**
+- * Not counted and no cookies: crawlers, and visitors whose browser asks not to be followed (Global Privacy
+- * Control or Do Not Track). Both get the control variant.
++ * Not counted and no cookies: crawlers, visitors whose browser asks not to be followed (Global Privacy Control
++ * or Do Not Track), and visitors who switched measuring off. They get the control variant.
+  */
+-const untracked = (req) => isBot(req.headers['user-agent']) || req.headers['sec-gpc'] === '1' || req.headers.dnt === '1';
++const untracked = (req, cookies) => isBot(req.headers['user-agent']) || req.headers['sec-gpc'] === '1' || req.headers.dnt === '1' || cookies[OFF_COOKIE] === '1';
+ 
+ async function handleTrack(req, res, cookies) {
+   const userAgent = req.headers['user-agent'];
+   if (req.method !== 'POST') return send(res, 405, '', { Allow: 'POST' });
+   // Only count real browsers that we gave a visitor id on a page view.
+-  if (untracked(req) || !isVisitorId(cookies[VISITOR_COOKIE])) return send(res, 204, '');
++  if (untracked(req, cookies) || !isVisitorId(cookies[VISITOR_COOKIE])) return send(res, 204, '');
+   let data;
+   try {
+     data = JSON.parse(await readBody(req));
+@@ -116,13 +133,13 @@ async function handleTrack(req, res, cookies) {
+     campaign: campaign || '',
+     content: content || '',
+     device: deviceOf(userAgent),
+-    m: data.m && typeof data.m === 'object' ? { pos: cleanTag(data.m.pos, 12) || undefined, q: Number(data.m.q) || undefined } : null,
++    m: data.m && typeof data.m === 'object' ? { pos: cleanTag(data.m.pos, 20) || undefined, q: Number(data.m.q) || undefined } : null,
+   });
+   return send(res, 204, '');
+ }
+ 
+ export default async function handler(req, res) {
+-  const origin = originOf(req);
++  let origin = originOf(req);
+   const url = new URL(req.url, origin);
+   const path = url.pathname.replace(/\/+$/, '') || '/';
+   const cookies = parseCookies(req.headers.cookie);
+@@ -132,11 +149,27 @@ export default async function handler(req, res) {
+   try {
+     if (path === '/werk/t') return await handleTrack(req, res, cookies);
+     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, '', { Allow: 'GET, HEAD' });
+-    if (path === '/') return send(res, 302, '', { Location: '/werk' });
+-    if (path === '/robots.txt') return send(res, 200, robots(origin), { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
++    if (path === '/') return send(res, 302, '', { Location: `/werk${url.search}` });
++    if (path === '/robots.txt') {
++      // Search engines must always get an answer here, also when the database cannot be reached.
++      const known = await getSite().catch(() => null);
++      return send(res, 200, robots(publicOrigin(known, origin)), { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
++    }
++
++    // The switch under the notice about measuring. The team uses it too: then its own visits do not count.
++    if (path === '/werk/niet-meten') {
++      const on = url.searchParams.get('weer') === 'aan';
++      const cookiesNow = on ? [forget(OFF_COOKIE, secure)] : [cookie(OFF_COOKIE, '1', secure, ONE_YEAR), forget(VISITOR_COOKIE, secure), forget(SOURCE_COOKIE, secure)];
++      return html(res, 200, renderMeasureSwitch({ site: await getSite().catch(() => null), origin, on }), nonce, { 'Set-Cookie': cookiesNow });
++    }
+ 
+     const previewId = isUuid(url.searchParams.get('v')) ? url.searchParams.get('v') : null;
+     const site = previewId ? await getPreview(previewId) : await getSite();
++    origin = publicOrigin(site, origin);
++
++    // A short address in a message or on the poster. Never cached: a changed link must work at once.
++    const short = shortLink(site, path);
++    if (short) return send(res, 302, '', { Location: short, 'Cache-Control': 'no-store' });
+ 
+     if (path === '/sitemap.xml' || path === '/werk/sitemap.xml') {
+       return send(res, 200, sitemap(site, origin), { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=600' });
+@@ -158,7 +191,7 @@ export default async function handler(req, res) {
+       return send(res, 200, JSON.stringify(health), { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+     }
+ 
+-    const bot = untracked(req);
++    const bot = untracked(req, cookies);
+     const robot = isBot(req.headers['user-agent']);
+     const setCookies = [];
+     let visitor = cookies[VISITOR_COOKIE];
+@@ -178,6 +211,11 @@ export default async function handler(req, res) {
+ 
+     const match = /^\/werk\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(path);
+     const landing = match ? site.landings.find((l) => l.slug === match[1]) : null;
++    // A page that moved (setting 'site.redirects', old slug -> new slug): links in messages and search results keep working.
++    const moved = match && !landing ? site.settings?.['site.redirects']?.[match[1]] : null;
++    if (moved && site.landings.some((l) => l.slug === moved && l.status === 'live')) {
++      return send(res, 301, '', { Location: `/werk/${moved}${url.search}`, 'Cache-Control': 'public, max-age=3600' });
++    }
+     const role = landing ? site.roles.find((r) => r.slug === landing.role_slug) : null;
+     if (!landing || !role) {
+       return html(res, 404, renderMessage({ site, origin, status: 404, title: 'Deze pagina bestaat niet', text: 'De vacature die je zoekt is er niet (meer). Bekijk de vacatures die nu openstaan.' }), nonce);
+diff --git a/site/assets/client.js b/site/assets/client.js
+index a8eb464..d6d27e8 100644
+--- a/site/assets/client.js
++++ b/site/assets/client.js
+@@ -41,9 +41,9 @@
+     });
+   }
+ 
+-  // The apply bar is there whenever no other apply button is in view, so there is always exactly one.
++  // The bar with the contact buttons is there whenever no other contact button is in view.
+   var bar = document.querySelector('.sticky');
+-  var buttons = document.querySelectorAll('[data-t="cta_click"]');
++  var buttons = document.querySelectorAll('.btn[data-t]');
+   if (bar && buttons.length && 'IntersectionObserver' in window) {
+     var inView = 0;
+     var watcher = new IntersectionObserver(function (entries) {
+diff --git a/site/assets/styles.css b/site/assets/styles.css
+index 6c15784..dd08e7c 100644
+--- a/site/assets/styles.css
++++ b/site/assets/styles.css
+@@ -3,9 +3,11 @@
+ :root{--ink:#050505;--ink2:#0e0e0e;--ink3:#161616;--line:#2a2a2a;--paper:#fff;--mist:#f3f3f1;--accent:#fece00;--accent-h:#ffda3d;--muted:#bdbdb7;--muted-dark:#55554f;--wa:#1da851;--wa-h:#178f45;--w:68rem;--pad:1.25rem}
+ *,*::before,*::after{box-sizing:border-box}
+ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
++/* On a phone the contact bar covers the bottom of the screen: what gets the focus stays above it. */
++@media (max-width:47.99rem){html{scroll-padding-bottom:6rem}}
+ @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+ body{margin:0;background:var(--ink);color:var(--paper);font:400 1rem/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+-h1,h2,h3{margin:0;font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.005em;text-wrap:balance}
++h1,h2,h3{margin:0;font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.005em;word-spacing:.08em;text-wrap:balance}
+ h1{font-size:clamp(2.6rem,12vw,5rem)}
+ h2{font-size:clamp(2rem,8vw,3.25rem)}
+ h3{font-size:1.6rem;line-height:1}
+@@ -42,7 +44,7 @@ em{font-style:normal;color:var(--accent)}
+ .crumbs a{text-decoration:none}
+ .crumbs a:hover{text-decoration:underline}
+ .eyebrow{display:inline-flex;align-items:center;gap:.5rem;margin-bottom:1rem;padding:.35rem .8rem;border:1px solid var(--line);border-radius:999px;background:var(--ink2);font-size:.8125rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+-h1 .eyebrow{display:block;width:fit-content;font:600 .8125rem/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-stretch:normal;font-variation-settings:normal;letter-spacing:.04em}
++h1 .eyebrow{display:block;width:fit-content;font:600 .8125rem/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-stretch:normal;font-variation-settings:normal;letter-spacing:.04em;word-spacing:normal}
+ .lead{margin-top:.9rem;max-width:40rem;font-size:1.0625rem;line-height:1.5;color:#e6e6e2}
+ .facts{margin:2rem 0 0;padding:0;border:1px solid var(--line);border-radius:1.25rem;background:var(--ink2);overflow:hidden}
+ .facts div{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.85rem 1.1rem}
+@@ -53,6 +55,17 @@ h1 .eyebrow{display:block;width:fit-content;font:600 .8125rem/1.6 Inter,system-u
+ .actions .btn{width:100%}
+ .note{margin-top:.85rem;font-size:.9375rem;color:var(--muted);text-wrap:balance}
+ .actions .note{margin:0}
++/* Message or call: two equal buttons under the apply button. The number is only written out on wide screens. */
++.talk{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;width:100%}
++.talk .btn{padding-left:.75rem;padding-right:.75rem}
++.num{display:none}
++.top-talk{display:flex;gap:.5rem}
++.top-talk .btn{width:2.75rem;padding:0}
++.lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
++.btn-wa{background:var(--wa);color:#fff}
++.btn-wa:hover{background:var(--wa-h)}
++.btn-call{border-color:rgba(255,255,255,.28);color:var(--paper)}
++.btn-call:hover{border-color:var(--paper)}
+ .nb{white-space:nowrap}
+ .jump{margin-top:.25rem}
+ .jump a{display:inline-block;padding:.75rem 0;color:var(--accent);font-weight:600}
+@@ -77,8 +90,8 @@ section{padding:3.5rem 0}
+ .card ul{margin:1rem 0 0;padding:0;list-style:none}
+ .card li{position:relative;padding:.45rem 0 .45rem 1.9rem}
+ .card li svg{position:absolute;left:0;top:.6rem;color:#0c7a3a}
+-.mid-cta{margin-top:2rem;display:flex;flex-direction:column;gap:.75rem;align-items:flex-start}
+-.mid-cta .sub{text-wrap:balance}
++.actions.mid{max-width:26rem;margin-top:2rem}
++.light .note{color:var(--muted-dark)}
+ .steps{display:grid;gap:1rem;margin:2rem 0 0;padding:0;list-style:none;counter-reset:step}
+ .steps li{position:relative;padding:1.25rem 1.25rem 1.25rem 4.5rem;border:1px solid var(--line);border-radius:1.5rem;background:var(--ink3);counter-increment:step}
+ .steps li::before{content:counter(step,decimal-leading-zero);position:absolute;left:1.25rem;top:1.15rem;font:900 2rem/1 Archivo,"Arial Narrow",sans-serif;font-stretch:62%;color:var(--accent)}
+@@ -94,8 +107,8 @@ section{padding:3.5rem 0}
+ .cta-band{background:var(--accent);color:var(--ink);text-align:left}
+ .cta-band p{margin-top:1rem;max-width:36rem;font-size:1.125rem;font-weight:500}
+ .cta-band .actions{max-width:26rem}
+-.cta-band .btn-ghost{border-color:rgba(5,5,5,.35);color:var(--ink)}
+-.cta-band .btn-ghost:hover{border-color:var(--ink)}
++.light .btn-ghost,.cta-band .btn-ghost{border-color:rgba(5,5,5,.35);color:var(--ink)}
++.light .btn-ghost:hover,.cta-band .btn-ghost:hover{border-color:var(--ink)}
+ 
+ /* A short block that must not be missed (what you earn) */
+ .boxed{padding-top:0}
+@@ -112,6 +125,14 @@ section{padding:3.5rem 0}
+ .role p{margin-top:.75rem;color:var(--muted)}
+ .cities{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.25rem 0 0;padding:0;list-style:none}
+ 
++/* Overview with one role: a tile per region, the whole tile is the link. */
++.regions{display:grid;gap:.75rem;margin-top:1.25rem}
++.region{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:1.25rem;background:var(--ink2);text-decoration:none;transition:border-color .15s}
++.region:hover{border-color:var(--accent)}
++.region strong{display:block;word-spacing:.08em;font:900 1.75rem/1 Archivo,"Arial Narrow",sans-serif;font-stretch:62%;font-variation-settings:"wdth" 62;text-transform:uppercase}
++.region-text{display:block;margin-top:.4rem;font-size:.9375rem;line-height:1.45;color:var(--muted)}
++.region .go{flex:none;display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:999px;background:var(--accent);color:var(--ink)}
++
+ /* Footer */
+ footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line);font-size:.9375rem;color:var(--muted)}
+ footer a{text-decoration:underline;text-underline-offset:2px}
+@@ -122,11 +143,12 @@ footer strong{color:var(--paper)}
+ .has-sticky footer{padding-bottom:7rem}
+ 
+ /* Sticky apply bar on phones */
+-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;visibility:hidden;display:flex;gap:.6rem;padding:.75rem var(--pad) calc(.75rem + env(safe-area-inset-bottom));background:rgba(5,5,5,.96);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .2s}
++.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;visibility:hidden;display:flex;gap:.6rem;padding:.75rem var(--pad) calc(.75rem + env(safe-area-inset-bottom));background:var(--ink);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .2s}
+ .sticky.show{transform:none;visibility:visible}
+ .sticky .btn-primary{flex:1;padding-left:1rem;padding-right:1rem;white-space:nowrap}
+-.sticky .btn-wa{flex:none;width:3.5rem;padding:0;background:var(--wa);color:#fff}
+-.sticky .btn-wa:hover{background:var(--wa-h)}
++.sticky .btn-wa,.sticky .btn-call{flex:none;width:3.5rem;padding:0}
++/* Messaging as the large button: the form stands next to it, written out. */
++.sticky.app-first .btn-primary,.sticky .btn-ghost{flex:1 1 auto;padding-left:.75rem;padding-right:.75rem;font-size:1rem;white-space:nowrap}
+ .preview{background:#7a1f1f;color:#fff;text-align:center;padding:.5rem 1rem;font-size:.875rem;font-weight:600}
+ .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ 
+@@ -138,19 +160,30 @@ footer strong{color:var(--paper)}
+   .lead{margin-top:.7rem;font-size:1rem;line-height:1.45}
+   .actions{margin-top:1rem}
+   .actions .btn{padding-left:1rem;padding-right:1rem}
++  .actions .talk .btn{padding-left:.25rem;padding-right:.25rem}
+   .actions .note{font-size:.8125rem}
+-  .sticky .btn-primary{font-size:.9375rem;padding-left:.75rem;padding-right:.75rem}
++  .sticky .btn-primary,.sticky .btn-ghost{font-size:.9375rem;padding-left:.75rem;padding-right:.75rem}
++  .sticky.app-first .btn-primary svg{display:none}
+   .undecided .btn{font-size:.9375rem;padding-left:.75rem;padding-right:.75rem}
+   .undecided .btn-primary svg{display:none}
+ }
+-/* Narrow phones: the apply bar and the buttons under "Twijfel je nog?" keep their text on one line. */
+-@media (max-width:23.5rem){
+-  .sticky .btn-primary svg{display:none}
+-  .undecided .btn-ghost svg{display:none}
+-}
+-/* Narrower than any phone (a zoomed-in page): the apply bar wraps again, so the WhatsApp button stays on screen. */
++/* Narrower than any phone (a zoomed-in page): everything keeps fitting next to each other. */
+ @media (max-width:17.5rem){
+-  .sticky .btn-primary{white-space:normal}
++  body{overflow-wrap:anywhere}
++  h1{font-size:14vw}
++  .top .wrap{gap:.4rem}
++  .top-talk{gap:.25rem}
++  .top-talk .btn{width:2.25rem}
++  .top .btn-primary{padding-left:.75rem;padding-right:.75rem;white-space:nowrap}
++  .top .btn-primary svg{display:none}
++  .facts div{flex-direction:column;gap:.1rem}
++  .facts dd{text-align:left}
++  .steps li{padding:1rem 1rem 1rem 3.75rem}
++  .steps li::before{left:1rem;top:.9rem}
++  .region{padding:1rem}
++  .region .go{display:none}
++  .sticky .btn-primary,.sticky.app-first .btn-primary,.sticky .btn-ghost{font-size:.8125rem;padding-left:.25rem;padding-right:.25rem}
++  .sticky .btn-primary svg,.talk svg{display:none}
+ }
+ /* Phones: the overview shows the first regions without scrolling. */
+ @media (max-width:47.99rem){
+@@ -160,7 +193,7 @@ footer strong{color:var(--paper)}
+   .cities{margin-top:1rem}
+   .undecided{padding:1.25rem}
+ }
+-/* A tablet held upright: three narrow cards, and "deur-aan-deur" still fits on one line. */
++/* A tablet held upright: three narrow cards, and a long word still fits on one line. */
+ @media (min-width:48rem) and (max-width:61.99rem){
+   .role{padding:1.25rem}
+   .role h2{font-size:1.75rem!important}
+@@ -173,13 +206,21 @@ footer strong{color:var(--paper)}
+   .crumbs{display:block}
+   .lead{font-size:1.125rem;line-height:1.6}
+   section{padding:5.5rem 0}
+-  .actions{flex-direction:row;flex-wrap:wrap}
+-.actions .note{order:3;flex-basis:100%}
++  .actions{flex-direction:row;flex-wrap:wrap;align-items:center}
+   .actions .btn{width:auto}
++  .actions .note{flex:1 1 12rem}
++  .cta-band .actions,.actions.mid{max-width:none}
++  .talk{display:flex;flex-wrap:wrap}
++  .talk .btn{padding-left:1.5rem;padding-right:1.5rem}
++  .num{display:inline;font-weight:500}
++  .lbl{position:static;width:auto;height:auto;clip:auto}
++  .top-talk .btn{width:auto;padding:.55rem 1.1rem}
++  .top-talk .btn-wa{color:var(--ink)}
+   .cards{grid-template-columns:repeat(3,1fr)}
+   .steps{grid-template-columns:repeat(2,1fr)}
+-  .roles{grid-template-columns:repeat(3,1fr)}
+-  .mid-cta{flex-direction:row;align-items:center}
++  .roles,.regions{grid-template-columns:repeat(3,1fr)}
++  .regions{gap:1rem;margin-top:2rem}
++  .region{align-items:flex-end;padding:1.5rem}
+   .has-sticky footer{padding-bottom:3rem}
+   footer .cols{grid-template-columns:2fr 1fr 1fr}
+   .sticky{display:none}
+diff --git a/site/lib/feed.js b/site/lib/feed.js
+index 802755d..61f24d3 100644
+--- a/site/lib/feed.js
++++ b/site/lib/feed.js
+@@ -43,7 +43,7 @@ export function indeedFeed(site, origin) {
+ <email>${cdata(settings.company.email)}</email>
+ <description>${cdata(jobDescriptionHtml(content))}</description>
+ ${types ? `<jobtype>${cdata(types)}</jobtype>` : ''}
+-<category>${cdata('Sales, Marketing')}</category>
++<category>${cdata('Marketing')}</category>
+ </job>`;
+     });
+   return `<?xml version="1.0" encoding="utf-8"?>
+diff --git a/site/lib/render.js b/site/lib/render.js
+index 4437ccb..a2fee70 100644
+--- a/site/lib/render.js
++++ b/site/lib/render.js
+@@ -1,7 +1,7 @@
+ // Turns the vacancy content from the database into HTML pages.
+ import { readFileSync } from 'node:fs';
+ import { join } from 'node:path';
+-import { esc, fill, jsonForScript } from './util.js';
++import { esc, fill, jsonForScript, shortLink } from './util.js';
+ 
+ function asset(name) {
+   for (const base of [join(process.cwd(), 'assets'), new URL('../assets/', import.meta.url).pathname]) {
+@@ -21,6 +21,8 @@ const ICON = {
+   check: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+   arrow: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+   whatsapp: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.5 9c.2 2.8 2.7 5.3 5.5 5.5"/></svg>',
++  pencil: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.4 18.6l-4 1 1-4Z"/></svg>',
++  phone: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.4v2.8a1.9 1.9 0 0 1-2.1 1.9A18.8 18.8 0 0 1 2.9 5.1 1.9 1.9 0 0 1 4.8 3h2.8a1.9 1.9 0 0 1 1.9 1.6c.1.9.4 1.8.7 2.6a1.9 1.9 0 0 1-.4 2L8.6 10.4a15 15 0 0 0 5 5l1.2-1.2a1.9 1.9 0 0 1 2-.4c.8.3 1.7.6 2.6.7a1.9 1.9 0 0 1 1.6 1.9Z"/></svg>',
+ };
+ 
+ /** Escaped text in which *stars* mark the words to highlight. */
+@@ -38,29 +40,28 @@ export const DEFAULTS = {
+     phone: '+31642787443',
+     phone_display: '+31 6 42787443',
+     whatsapp: '31642787443',
+-    privacy_url: 'https://trueculture.nl/privacy',
+-    tagline: 'We werven klanten voor verschillende opdrachtgevers in Groningen, Friesland en Drenthe.',
++    tagline: 'Marketingbureau uit Groningen. Met ons team van promotors gaan we op pad in heel Noord-Nederland.',
+   },
+   apply: {
+     url: 'https://trueculture.nl/solliciteren',
+-    whatsapp_text: 'Hoi! Ik zag de vacature {functie} in {stad} en heb een vraag.',
++    whatsapp_text: 'Hoi! Ik zag de vacature {functie} in {stad} en wil graag meer weten.',
+   },
+   index: {
+     seo: {
+-      title: 'Vacatures promotor in Groningen, Friesland en Drenthe | True Culture',
+-      description: 'Bijbaan of fulltime als promotor in Noord-Nederland. Kies je regio, bekijk de vacature en solliciteer in 2 minuten. Geen cv nodig.',
++      title: 'Vacatures promotor in Groningen, Friesland en Drenthe',
++      description: 'Bijbaan of fulltime als promotor in Noord-Nederland, met een vast uurloon plus provisie. Kies je regio en solliciteer in 2 minuten, zonder cv.',
+     },
+     eyebrow: 'Vacatures in Noord-Nederland',
+-    h1: 'Kies je werk en *je regio*',
+-    intro: 'Je gaat met je team op pad, voert gesprekken aan de deur, op straat of op evenementen en helpt mensen om klant te worden. Geen ervaring nodig: je krijgt een training. Je verdient per resultaat.',
+-    jump: 'Weet je het nog niet? Solliciteer direct',
+-    apply_heading: 'Twijfel je nog over de functie?',
+-    apply_text: 'Solliciteer in 2 minuten en geef aan hoeveel dagen per week je beschikbaar bent. In het eerste gesprek kijken we samen wat past.',
++    h1: '€300+ per dag *als promotor*',
++    intro: '*Je krijgt een vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.* Met je team ga je op pad naar verschillende locaties in Noord-Nederland. Je voert gesprekken en helpt mensen om klant te worden.',
++    jump: 'Maakt de regio je niet uit? Solliciteer direct',
++    apply_heading: 'Solliciteer direct',
++    apply_text: 'Dat duurt 2 minuten. Geef aan waar je woont en hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past. Liever eerst een vraag stellen? App of bel ons.',
+     cta: 'Solliciteer in 2 minuten',
+     cta_note: 'Geen cv nodig. We bellen je binnen 24 uur.',
+-    whatsapp: 'Eerst een vraag? App ons',
+-    whatsapp_short: 'App ons',
+-    whatsapp_text: 'Hoi! Ik zag jullie vacatures en heb een vraag.',
++    whatsapp: 'App ons',
++    call: 'Bel ons',
++    whatsapp_text: 'Hoi! Ik zag jullie vacatures en wil graag meer weten.',
+   },
+ };
+ 
+@@ -73,6 +74,9 @@ export function settingsOf(site) {
+   };
+ }
+ 
++/** The company website is where the application form is: one setting to change when that address changes. */
++const websiteOf = (settings) => new URL(settings.apply.url).origin;
++
+ /** The link to the application form on the main site, carrying where the visitor came from. */
+ export function applyUrl(settings, role, landing, variant, attribution) {
+   const url = new URL(settings.apply.url);
+@@ -98,6 +102,23 @@ export function whatsappUrl(settings, vars) {
+   return `https://wa.me/${settings.company.whatsapp}?text=${encodeURIComponent(fill(settings.apply.whatsapp_text, vars))}`;
+ }
+ 
++/**
++ * The ways to talk to a person instead of filling in the form. They are as good as an application, so they always
++ * stand next to it. Both count as 'wa_click' (contact without the form); a position that starts with "bel-" is the
++ * phone. `round` shows only the picture: in the bar at the bottom of a phone and in the overview's top bar.
++ */
++function appButton({ whatsapp, pos, label, cls = 'btn-ghost', round = false, size = '', extra = '' }) {
++  const text = label || 'App ons';
++  return `<a class="btn ${round ? 'btn-wa' : cls}${size}" href="${esc(whatsapp)}" target="_blank" rel="noopener" data-t="wa_click" data-pos="${pos}"${extra} aria-label="${esc(text)} via WhatsApp">${ICON.whatsapp}${round ? `<span class="lbl">${esc(text)}</span>` : esc(text)}</a>`;
++}
++
++/** On a wide screen the number is written out: there you dial it on your phone. */
++function callButton({ settings, pos, label, round = false, size = '' }) {
++  const { phone, phone_display: number } = settings.company;
++  const text = label || 'Bel ons';
++  return `<a class="btn ${round ? 'btn-call' : 'btn-ghost'}${size}" href="tel:${esc(phone)}" data-t="wa_click" data-pos="bel-${pos}" aria-label="${esc(text)}: ${esc(number)}">${ICON.phone}${round ? `<span class="lbl">${esc(text)}</span>` : `${esc(text)}<span class="num">${esc(number)}</span>`}</a>`;
++}
++
+ /** The vacancy text as plain HTML, used for search engines and the Indeed feed. */
+ export function jobDescriptionHtml(content) {
+   const parts = [];
+@@ -184,7 +205,7 @@ ${cta ?? ''}
+ /**
+  * What we tell visitors about measuring. It must match what the site really does: two cookies (see
+  * VISITOR_COOKIE and SOURCE_COOKIE in api/app.js), nothing stored that names a person, and no measuring at
+- * all for browsers that ask not to be followed.
++ * all for browsers that ask not to be followed and for visitors who switch it off (OFF_COOKIE).
+  */
+ /** The line above the headline: a word with a hyphen ("in-store") and the place never break in two, and the dot never starts a line. */
+ const eyebrowHtml = (text) => {
+@@ -194,17 +215,18 @@ const eyebrowHtml = (text) => {
+ };
+ 
+ export const measureNotice = (company) =>
+-  `We meten hoe deze pagina's worden gebruikt, zodat we ze kunnen verbeteren: welke pagina je bekijkt, hoe ver je leest, op welke knoppen en vragen je klikt, of je een telefoon of computer gebruikt en via welke link je kwam. Je ziet één van de versies van een pagina die we met elkaar vergelijken. Daarvoor plaatsen we twee cookies: één met een willekeurig nummer (90 dagen) en één die onthoudt via welke link je kwam (tot je de browser sluit). In die meting staat geen naam, e-mailadres of IP-adres, en er zijn geen advertentie- of volgcookies van andere partijen. Vraagt je browser om niet gevolgd te worden, dan meten we niets en plaatsen we geen cookies. We bewaren deze metingen 12 maanden. Solliciteer je, dan geven we aan het sollicitatieformulier door via welke pagina, versie en link je kwam. Je gegevens vul je pas in op het sollicitatieformulier van ${company.short || company.name}. Vragen over deze meting? Mail of app ons.`;
++  `We meten hoe deze pagina's worden gebruikt, zodat we ze kunnen verbeteren: welke pagina je bekijkt, hoe ver je leest, op welke knoppen en vragen je klikt, of je een telefoon of computer gebruikt en via welke link je kwam. Je ziet één van de versies van een pagina die we met elkaar vergelijken. Daarvoor plaatsen we twee cookies: één met een willekeurig nummer (90 dagen) en één die onthoudt via welke link je kwam (tot je de browser sluit). In die meting staat geen naam, e-mailadres of IP-adres, en er zijn geen advertentie- of volgcookies van andere partijen. Vraagt je browser om niet gevolgd te worden, dan meten we niets en plaatsen we geen cookies. Je kunt de meting ook zelf uitzetten met de link hieronder: dan onthouden we alleen die keuze, in één cookie (1 jaar). We bewaren deze metingen 12 maanden. Solliciteer je, dan geven we aan het sollicitatieformulier door via welke pagina, versie en link je kwam. Op deze pagina's vul je geen gegevens in: dat doe je pas op het sollicitatieformulier van ${company.short || company.name}. App of bel je ons, dan zien we je telefoonnummer. Vragen over deze meting? Mail of app ons.`;
+ 
+ function footer(settings) {
+   const c = settings.company;
+   return `<footer><div class="wrap">
+ <div class="cols">
+ <div><strong>${esc(c.name)}</strong><p>${esc(c.tagline)}</p></div>
+-<div><strong>Contact</strong><p><a href="mailto:${esc(c.email)}">${esc(c.email)}</a><br><a href="tel:${esc(c.phone)}">${esc(c.phone_display)}</a></p></div>
+-<div><strong>Meer weten</strong><p><a href="/werk">Alle vacatures</a><br><a href="${esc(c.url)}">${esc(c.url.replace(/^https?:\/\//, ''))}</a><br><a href="${esc(c.privacy_url)}">Privacyverklaring van trueculture.nl</a></p></div>
++<div><strong>Contact</strong><p><a href="mailto:${esc(c.email)}">${esc(c.email)}</a><br><a href="tel:${esc(c.phone)}" data-t="wa_click" data-pos="bel-footer">${esc(c.phone_display)}</a></p></div>
++<div><strong>Meer weten</strong><p><a href="/werk">Alle vacatures</a><br><a href="${esc(websiteOf(settings))}">Website van ${esc(c.short || c.name)}</a><br><a href="${esc(websiteOf(settings))}/privacy">Privacyverklaring</a></p></div>
+ </div>
+ <p class="fine">${body(measureNotice(c))}</p>
++<p class="fine"><a href="/werk/niet-meten" rel="nofollow">Zet de meting uit</a></p>
+ <p class="fine">© ${new Date().getFullYear()} ${esc(c.name)}</p>
+ </div></footer>`;
+ }
+@@ -235,10 +257,20 @@ export function renderLanding({ site, landing, role, variant, attribution, origi
+   const hero = content.hero ?? {};
+   const cta = hero.cta || 'Solliciteer in 2 minuten';
+ 
+-  const applyButton = (pos, cls = 'btn btn-primary', extra = '') =>
+-    `<a class="${cls}" href="${esc(apply)}" data-t="cta_click" data-pos="${pos}"${extra}>${esc(cta)} ${ICON.arrow}</a>`;
+-  const whatsappButton = (pos, cls = 'btn btn-ghost') =>
+-    `<a class="${cls}" href="${esc(whatsapp)}" target="_blank" rel="noopener" data-t="wa_click" data-pos="${pos}">${ICON.whatsapp} ${esc(hero.whatsapp || 'Eerst een vraag? App ons')}</a>`;
++  const applyButton = (pos, cls = 'btn btn-primary', extra = '', label = cta) =>
++    `<a class="${cls}" href="${esc(apply)}" data-t="cta_click" data-pos="${pos}"${extra}>${esc(label)} ${ICON.arrow}</a>`;
++  // The form, a message and a call count the same. `lead_contact` says which one is the large button (form or app)
++  // and the yellow button in the top bar; the other two stand directly under the large one, equally large.
++  const appFirst = content.lead_contact === 'app';
++  const applySmall = (pos) => `<a class="btn btn-ghost" href="${esc(apply)}" data-t="cta_click" data-pos="${pos}">${ICON.pencil}Solliciteer</a>`;
++  const lead = (pos, cls = 'btn-primary', extra = '') => (appFirst ? appButton({ whatsapp, pos, label: hero.whatsapp, cls, extra }) : applyButton(pos, `btn ${cls}`, extra));
++  const others = (pos) => `<div class="talk">${appFirst ? applySmall(pos) : appButton({ whatsapp, pos, label: hero.whatsapp })}${callButton({ settings, pos, label: hero.call })}</div>`;
++  /** The three ways to get in touch, the same at the top, halfway and (without the note) at the bottom of the page. */
++  const contact = (pos, cls, place = '', extra = '') =>
++    `<div class="actions${place ? ` ${place}` : ''}">${lead(pos, cls, extra)}${hero.cta_note ? `<p class="note">${esc(hero.cta_note)}</p>` : ''}${others(pos)}</div>`;
++  const bar = appFirst
++    ? `${appButton({ whatsapp, pos: 'sticky', label: 'App ons', cls: 'btn-primary' })}<a class="btn btn-ghost" href="${esc(apply)}" data-t="cta_click" data-pos="sticky">Solliciteer</a>`
++    : `${applyButton('sticky', 'btn btn-primary', '', 'Solliciteer')}${appButton({ whatsapp, pos: 'sticky', label: hero.whatsapp, round: true })}`;
+ 
+   // Lists that follow each other (what you do / what we ask / what you get) are shown side by side.
+   const blocks = [];
+@@ -254,7 +286,7 @@ export function renderLanding({ site, landing, role, variant, attribution, origi
+ <p class="kicker">${esc(content.lists_kicker || 'De vacature')}</p>
+ <h2>${esc(content.lists_heading || 'Dit kun je verwachten')}</h2>
+ ${listCards(group)}
+-<div class="mid-cta">${applyButton('mid', 'btn btn-dark')}<span class="sub" style="margin:0">${esc(hero.cta_note || '')}</span></div>
++${contact('mid', 'btn-dark', 'mid')}
+ </div></section>`);
+       afterLists = true;
+     } else if (section.type === 'text') {
+@@ -290,19 +322,20 @@ ${section.note ? `<p class="faq-note">${esc(section.note)}</p>` : ''}
+     canonical: pageUrl,
+     origin,
+     noindex: preview || landing.indexable === false,
+-    jsonLd: preview ? [] : [jobPostingJsonLd({ settings, role, landing, content, pageUrl, origin })],
++    // A page that is not for search engines repeats a vacancy that has its own page: no second set of vacancy data.
++    jsonLd: preview || landing.indexable === false ? [] : [jobPostingJsonLd({ settings, role, landing, content, pageUrl, origin })],
+   })}
+ <body class="has-sticky">
+ <a class="skip" href="#inhoud">Naar inhoud</a>
+ ${preview ? '<div class="preview">Voorbeeld: deze versie staat nog niet live en wordt niet meegeteld.</div>' : ''}
+-${topBar(settings, `<a class="btn btn-primary btn-sm" href="${esc(apply)}" data-t="cta_click" data-pos="top">Solliciteer</a>`)}
++${topBar(settings, appFirst ? appButton({ whatsapp, pos: 'top', label: 'App ons', cls: 'btn-primary', size: ' btn-sm' }) : `<a class="btn btn-primary btn-sm" href="${esc(apply)}" data-t="cta_click" data-pos="top">Solliciteer</a>`)}
+ <main id="inhoud">
+ <section class="hero"><div class="wrap hero-grid">
+ <div>
+ <nav class="crumbs" aria-label="Kruimelpad"><a href="/werk">Vacatures</a> / ${esc(role.name)} / ${esc(landing.city)}</nav>
+ <h1><span class="eyebrow">${eyebrowHtml(hero.eyebrow || `${role.job_title} · ${landing.city}`)}</span> ${rich(hero.h1 || role.job_title)}</h1>
+ <p class="lead">${rich(hero.intro || '')}</p>
+-<div class="actions">${applyButton('hero', 'btn btn-primary', ' data-first-cta')}${hero.cta_note ? `<p class="note">${esc(hero.cta_note)}</p>` : ''}${whatsappButton('hero')}</div>
++${contact('hero', 'btn-primary', '', ' data-first-cta')}
+ <ul class="trust">${(content.trust ?? []).map((t) => `<li>${ICON.check}${esc(t)}</li>`).join('')}</ul>
+ </div>
+ <dl class="facts" aria-label="De vacature in het kort">${(content.facts ?? []).map((f) => `<div><dt>${esc(f.label)}</dt><dd>${body(f.value)}</dd></div>`).join('')}</dl>
+@@ -311,26 +344,37 @@ ${blocks.join('\n')}
+ <section class="cta-band"><div class="wrap">
+ <h2>${esc(closing.heading || 'Zin om te beginnen?')}</h2>
+ <p>${esc(closing.text || '')}</p>
+-<div class="actions">${applyButton('bottom', 'btn btn-dark')}${whatsappButton('bottom')}</div>
++<div class="actions">${lead('bottom', 'btn-dark')}${others('bottom')}</div>
+ </div></section>
+ </main>
+ ${footer(settings)}
+-<div class="sticky">${applyButton('sticky')}<a class="btn btn-wa" href="${esc(whatsapp)}" target="_blank" rel="noopener" data-t="wa_click" data-pos="sticky">${ICON.whatsapp}<span class="sr">Stel je vraag via WhatsApp</span></a></div>
++<div class="sticky${appFirst ? ' app-first' : ''}">${bar}${callButton({ settings, pos: 'sticky', label: hero.call, round: true })}</div>
+ ${scripts({ l: landing.slug, r: role.slug, v: variant.id, preview: Boolean(preview), track: Boolean(track) }, nonce)}
+ </body></html>`;
+   return html;
+ }
+ 
+-/** The overview: every role with the cities it is open in. */
++/**
++ * The overview. With one role every region gets a tile of its own, so the choice is one tap; with more roles
++ * there is a card per role with its regions. Pages that are only meant for links in posts are not listed.
++ */
+ export function renderIndex({ site, origin, controlByRole, attribution, track, nonce }) {
+   const settings = settingsOf(site);
+   const index = settings.index;
+   const apply = generalApplyUrl(settings, attribution);
+   const whatsapp = `https://wa.me/${settings.company.whatsapp}?text=${encodeURIComponent(index.whatsapp_text || 'Hoi! Ik zag jullie vacatures en heb een vraag.')}`;
++  const talk = (options) => appButton({ whatsapp, label: index.whatsapp, ...options }) + callButton({ settings, label: index.call, ...options });
+   const roles = site.roles
+-    .map((role) => ({ role, landings: site.landings.filter((l) => l.role_slug === role.slug).sort((a, b) => a.sort_order - b.sort_order) }))
++    .map((role) => ({ role, landings: site.landings.filter((l) => l.role_slug === role.slug && l.indexable !== false).sort((a, b) => a.sort_order - b.sort_order) }))
+     .filter((entry) => entry.landings.length && controlByRole[entry.role.slug]);
+ 
++  const tiles = ({ role, landings }) =>
++    landings
++      .map((l) => {
++        const text = fill(controlByRole[role.slug].content.card?.text ?? '', { stad: l.city, provincie: l.region, functie: role.job_title });
++        return `<a class="region" href="/werk/${esc(l.slug)}" data-t="nav_click" data-pos="index" aria-label="${esc(role.name)} in ${esc(l.city)}: bekijk de vacature"><span><strong>${esc(l.city)}</strong><span class="region-text">${esc(text)}</span></span><span class="go">${ICON.arrow}</span></a>`;
++      })
++      .join('');
+   const cards = roles
+     .map(({ role, landings }) => {
+       const card = controlByRole[role.slug].content.card ?? {};
+@@ -345,17 +389,17 @@ export function renderIndex({ site, origin, controlByRole, attribution, track, n
+   return `${head({ title: index.seo.title, description: index.seo.description, canonical: `${origin}/werk`, origin })}
+ <body>
+ <a class="skip" href="#inhoud">Naar inhoud</a>
+-${topBar(settings, `<a class="btn btn-ghost btn-sm" href="${esc(whatsapp)}" target="_blank" rel="noopener" data-t="wa_click" data-pos="index-top" aria-label="App ons: stel je vraag via WhatsApp">${ICON.whatsapp} ${esc(index.whatsapp_short || 'App ons')}</a>`)}
++${topBar(settings, `<div class="top-talk">${talk({ pos: 'index-top', round: true, size: ' btn-sm' })}</div>`)}
+ <main id="inhoud">
+ <section class="hero"><div class="wrap">
+ <p class="eyebrow">${esc(index.eyebrow)}</p>
+ <h1>${rich(index.h1)}</h1>
+ <p class="lead">${rich(index.intro)}</p>
+ ${cards && index.jump ? `<p class="jump"><a href="#solliciteer">${esc(index.jump)}</a></p>` : ''}
+-${cards ? `<div class="roles">${cards}</div>` : '<p class="lead">Er staan op dit moment geen vacatures open. Kijk binnenkort nog eens.</p>'}
+-${cards ? `<div class="undecided" id="solliciteer"><h2>${esc(index.apply_heading || 'Twijfel je nog over de functie?')}</h2>
++${cards ? (roles.length === 1 ? `<div class="regions">${tiles(roles[0])}</div>` : `<div class="roles">${cards}</div>`) : '<p class="lead">Er staan op dit moment geen vacatures open. Kijk binnenkort nog eens.</p>'}
++${cards ? `<div class="undecided" id="solliciteer"><h2>${esc(index.apply_heading || 'Liever meteen solliciteren?')}</h2>
+ <p class="sub">${esc(index.apply_text || 'Solliciteer in 2 minuten. In het eerste gesprek kijken we samen wat bij je past.')}</p>
+-<div class="actions"><a class="btn btn-primary" href="${esc(apply)}" data-t="cta_click" data-pos="index">${esc(index.cta || 'Solliciteer in 2 minuten')} ${ICON.arrow}</a><p class="note">${esc(index.cta_note || 'Geen cv nodig. We bellen je binnen 24 uur.')}</p><a class="btn btn-ghost" href="${esc(whatsapp)}" target="_blank" rel="noopener" data-t="wa_click" data-pos="index">${ICON.whatsapp} ${esc(index.whatsapp || 'Eerst een vraag? App ons')}</a></div></div>` : ''}
++<div class="actions"><a class="btn btn-primary" href="${esc(apply)}" data-t="cta_click" data-pos="index">${esc(index.cta || 'Solliciteer in 2 minuten')} ${ICON.arrow}</a><p class="note">${esc(index.cta_note || 'Geen cv nodig. We bellen je binnen 24 uur.')}</p><div class="talk">${talk({ pos: 'index' })}</div></div></div>` : ''}
+ </div></section>
+ </main>
+ ${footer(settings)}
+@@ -363,21 +407,41 @@ ${scripts({ l: null, r: null, v: null, preview: false, track: Boolean(track) },
+ </body></html>`;
+ }
+ 
+-export function renderMessage({ site, origin, title, text, status }) {
++/** A page with one message. `eyebrow` is the short line above the title, `second` the button next to "all vacancies". */
++export function renderMessage({ site, origin, title, text, status, eyebrow = String(status), second }) {
+   const settings = settingsOf(site ?? {});
+   return `${head({ title: `${title} | True Culture`, description: text, canonical: `${origin}/werk`, origin, noindex: true })}
+ <body>
+ ${topBar(settings, '')}
+ <main id="inhoud"><section class="hero"><div class="wrap">
+-<p class="eyebrow">${esc(String(status))}</p>
++<p class="eyebrow">${esc(eyebrow)}</p>
+ <h1>${esc(title)}</h1>
+ <p class="lead">${esc(text)}</p>
+-<div class="actions"><a class="btn btn-primary" href="/werk">Bekijk alle vacatures ${ICON.arrow}</a><a class="btn btn-ghost" href="${esc(settings.company.url)}">Naar de website</a></div>
++<div class="actions"><a class="btn btn-primary" href="/werk">Bekijk alle vacatures ${ICON.arrow}</a><a class="btn btn-ghost" href="${esc(second?.href ?? websiteOf(settings))}">${esc(second?.label ?? 'Naar de website')}</a></div>
+ </div></section></main>
+ ${footer(settings)}
+ </body></html>`;
+ }
+ 
++/** What a visitor sees after switching measuring off (or on again) with the link in the footer. */
++export const renderMeasureSwitch = ({ site, origin, on }) =>
++  renderMessage({
++    site,
++    origin,
++    eyebrow: 'Meting',
++    ...(on
++      ? {
++          title: 'De meting staat weer aan',
++          text: "Dank je wel. Zo zien we hoe onze vacaturepagina's worden gebruikt en wat er beter kan. Uitzetten kan altijd weer, onderaan elke pagina.",
++          second: { href: '/werk/niet-meten', label: 'Zet de meting uit' },
++        }
++      : {
++          title: 'De meting staat uit',
++          text: 'In deze browser meten we je bezoek niet meer. De cookies van de meting zijn verwijderd; één cookie onthoudt een jaar lang alleen deze keuze.',
++          second: { href: '/werk/niet-meten?weer=aan', label: 'Zet de meting weer aan' },
++        }),
++  });
++
+ /**
+  * Renders every live vacancy page in every live variant and reports what is wrong with it. This is the
+  * site checking itself: the daily run reads the short result instead of downloading every page.
+@@ -414,6 +478,9 @@ export function selfCheck({ site, origin }) {
+       } catch {
+         fail(variant.key, 'de sollicitatieknop ontbreekt');
+       }
++      if (!/href="https:\/\/wa\.me\/\d+[^"]*"[^>]* data-pos="hero"/.test(text)) fail(variant.key, 'de knop om te appen ontbreekt');
++      if (!/href="tel:\+\d+"[^>]* data-pos="bel-hero"/.test(text)) fail(variant.key, 'de knop om te bellen ontbreekt');
++      if (landing.indexable === false) continue;
+       try {
+         const job = JSON.parse(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/.exec(html)[1]);
+         for (const field of ['title', 'description', 'datePosted', 'hiringOrganization', 'jobLocation']) if (!job[field]) fail(variant.key, `vacaturegegevens voor zoekmachines missen ${field}`);
+@@ -424,5 +491,12 @@ export function selfCheck({ site, origin }) {
+     }
+     pages.push({ slug: landing.slug, variants: variants.map((v) => v.key).sort().join('') });
+   }
++  // A short address in a message or on paper must keep opening a page that is live.
++  const live = new Set(pages.map((page) => page.slug));
++  for (const code of Object.keys(site.settings?.['site.links'] ?? {})) {
++    const target = shortLink(site, `/${code}`);
++    const slug = target?.split('?')[0].split('/')[2];
++    if (!target || (slug && !live.has(slug) && !live.has(site.settings['site.redirects']?.[slug]))) problems.push(`korte link ${code}: opent geen pagina die live staat`);
++  }
+   return { pages, problems };
+ }
+diff --git a/site/lib/util.js b/site/lib/util.js
+index 35ddb9f..0a6470b 100644
+--- a/site/lib/util.js
++++ b/site/lib/util.js
+@@ -25,6 +25,17 @@ export function fill(value, vars) {
+   return value;
+ }
+ 
++/**
++ * The page behind a short address: /<code> for a post or message, /<region> for a page (setting 'site.links',
++ * code -> path with campaign codes). Only paths on this site count, so the setting can never send anyone away.
++ */
++export function shortLink(site, path) {
++  const code = /^\/([a-z0-9]+(?:-[a-z0-9]+)*)$/i.exec(path)?.[1].toLowerCase();
++  const links = site?.settings?.['site.links'] ?? {};
++  const target = code && Object.hasOwn(links, code) ? String(links[code]) : '';
++  return /^\/werk(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?(?:\?[\w=&.-]+)?$/.test(target) ? target : null;
++}
++
+ export function parseCookies(header) {
+   const cookies = {};
+   for (const part of String(header ?? '').split(';')) {

@@ -68,6 +68,9 @@ zijn even waardevol: zet het formulier, appen en bellen alle drie duidelijk in b
     doorgroeien."
   - Plezier: "Hard werken mag leuk zijn. Een goede sfeer in het team is de basis van alles wat we doen."
 - Contact: info@trueculture.nl, telefoon en WhatsApp +31 6 42787443.
+- Gegevens van sollicitanten (privacyverklaring op trueculture.nl, gelezen op 27 december 2026): "We bewaren je
+  sollicitatie tot uiterlijk vier weken na afloop van de sollicitatieprocedure." Langer alleen met toestemming, hooguit
+  een jaar. Dat geldt ook voor appjes, mails en aantekeningen van het team.
 
 ## De functie: promotor
 
@@ -166,12 +169,15 @@ Alleen dat een cv en een motivatiebrief niet nodig zijn.
 
 ## Regels van Indeed (opgezocht op 27 december 2026)
 
-Bij werk met provisie of directe verkoop schrijft Indeed voor dat in de vacature staat waar iemand gaat werken en welk
-product of welke dienst hij promoot. Een vage vacature voor "marketing" kan worden verborgen of verwijderd. Bronnen:
+Bij werk met provisie of directe verkoop schrijft Indeed voor dat in de vacature staat waar iemand gaat werken (ook in wat
+voor omgeving: langs de deuren, in een winkel of op afstand), welk product of welke dienst hij promoot en hoe hij betaald
+wordt. Een vage vacature voor "marketing" kan worden verborgen of verwijderd. Bronnen:
 [Indeed over misleidende inhoud](https://nl.indeed.com/help/employers/articles/misleading-content-and-activities) en
 [de richtlijnen voor werkgevers](https://nl.indeed.com/personeel/hulpmiddelen-voor-werving/howtohub/regels-en-richtlijnen-voor-het-plaatsen-van-vacatures-op-indeed-voor-werkgevers).
-Het bedrijf noemt het product liever niet. In de tekst voor Indeed staat daarom de invulplek [soort product of dienst]:
-het bedrijf vult daar zelf één soortnaam in, of plaatst de vacature niet op Indeed.
+Het bedrijf noemt het product en de soorten plekken liever niet. In de tekst voor Indeed staan daarom twee invulplekken,
+[soort product of dienst] en [op wat voor plekken]: het bedrijf vult ze zelf in, in gewone woorden en zonder merknaam, of
+plaatst de vacature niet op Indeed. Zijn het meer producten of plekken, dan noemt het ze allemaal. Bij een goed doel klopt de
+tekst niet: daar worden mensen donateur en geen klant.
 
 ## Bewust niet gebruikt, ook al staat het op de website
 
@@ -195,7 +201,8 @@ een belofte, en de feiten hierboven dragen die belofte niet.
 
 - Hoe hoog het uurloon en de provisie zijn, hoe hoog de bonus is en welk doel erbij hoort, en wat je gemiddeld
   verdient. Noem geen ander bedrag dan "€300+ per dag" en het voorbeeld van €320.
-- Of het vaste uurloon in de €320 zit. Zeg dus niet dat het er nog bovenop komt, en ook niet dat het erin zit.
+- Of het vaste uurloon in de €320 zit. Zeg dus niet dat het er nog bovenop komt, en ook niet dat het erin zit. "Samen is het
+  €320" zegt dat het erin zit: gebruik de zin van het bedrijf ("bij 4 nieuwe klanten op een dag is dat €320").
 - Wanneer je wordt uitbetaald, reiskosten, vervoer, werktijden, minimumleeftijd, soort contract en aantal uren.
 - Namen van opdrachtgevers. Het gaat om verschillende producten en diensten van verschillende opdrachtgevers; het
   bedrijf wil dat liever niet specificeren (27 december 2026). Vraagt een platform er verplicht naar, leg het

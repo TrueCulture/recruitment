@@ -35,15 +35,17 @@ Wat je kunt meten:
   uitslag van een test bespreekt.
 - Appjes en telefoontjes: alleen wat het team zelf meldt. Een collega mailt eens per week naar het eigen adres, met
   onderwerp "Vragen van kandidaten": hoeveel mensen appten, belden en kwamen kennismaken, en welke vragen nog niet op de
-  pagina staan, met het antwoord erbij. Lees die mail in de wekelijkse run, zet de aantallen in `metrics` van je run en
-  een nieuw antwoord eerst in `content/feiten.md`. Staat er toch een naam of nummer in, neem die niet over.
+  pagina staan, met het antwoord erbij. Lees die mail in de wekelijkse run (`subject:"Vragen van kandidaten"`), zet de
+  aantallen in `metrics` van je run en een nieuw antwoord eerst in `content/feiten.md`. Staat er toch een naam of nummer
+  in, neem die niet over. Maak het makkelijk: de weekmail (zie "Wekelijkse run", stap 8) eindigt met een invulblok, zodat
+  een collega alleen hoeft te antwoorden.
 
 ## Harde regels
 
 1. **Alleen feiten van het bedrijf zelf.** De bron is `content/feiten.md`: wat op trueculture.nl staat en wat het
    bedrijf heeft geantwoord. Verzin geen bedragen, werktijden, opdrachtgevers, aantallen of ervaringen. Alle
    functies zijn in loondienst, met een vast uurloon en provisie erbovenop. Er zijn twee bedragen: "€300+ per dag" en
-   het voorbeeld "bij 4 nieuwe klanten op een dag is het €320". Het eerste mag de kop zijn, maar direct eronder staat
+   het voorbeeld "bij 4 nieuwe klanten op een dag is dat €320". Het eerste mag de kop zijn, maar direct eronder staat
    altijd dat je een vast uurloon met provisie krijgt en dat wat je verdient van je resultaat afhangt. Noem nooit een bedrag per uur: dat hangt af van de leeftijd ("bel of app ons,
    dan vertellen we wat het voor jou is"). Zinnen die meer beloven dan de feiten dragen, gebruik je niet, ook niet
    als ze op trueculture.nl staan (de lijst "Bewust niet gebruikt"; `npm test` weigert ze). Ontbreekt een feit dat
@@ -65,7 +67,9 @@ Wat je kunt meten:
 5. **Privacy.** Deze repository is openbaar: geen sleutels, geen persoonsgegevens. In de database staan geen
    gegevens van kandidaten. De voettekst van de site zegt wat er gemeten wordt en welke cookies er zijn; wijzig
    je de meting in `site/`, pas dan `measureNotice` in `site/lib/render.js` in dezelfde wijziging aan. Browsers
-   die vragen om niet gevolgd te worden, meet de site niet. Berichten aan personen verstuur je alleen via een account waar het bedrijf je
+   die vragen om niet gevolgd te worden, meet de site niet, en bezoekers die de meting onderaan de pagina uitzetten
+   (`/werk/niet-meten`) ook niet. Het team opent dat adres één keer op elk eigen apparaat, zodat eigen bezoeken niet
+   meetellen; het staat bovenaan de uitdraai. Berichten aan personen verstuur je alleen via een account waar het bedrijf je
    toegang toe heeft gegeven, persoonlijk en in kleine aantallen; nooit geautomatiseerd verzamelen of
    massaal versturen.
 6. **Eén experiment tegelijk, en beslis volgens de regels** (zie "Experimenten").
@@ -226,6 +230,12 @@ Doel: elke week iets aantoonbaar beter maken. Werk in deze volgorde.
      het team de teksten en de links);
    - het plan voor volgende week;
    - open verzoeken om toegang, elk in één regel.
+
+   Stuur daarna via Gmail één weekmail, alleen naar het eigen adres van het bedrijf, met onderwerp "Vragen van kandidaten
+   (week <nummer>)": bovenaan wat het team deze week plaatst of verstuurt (volledige tekst, korte link, datum), daaronder
+   dit invulblok, dat een collega in een antwoord op de mail invult: "Appjes: / Telefoontjes: / Kennismakingen: / Geplaatst
+   of opgehangen, en waar: / Vragen die nog niet op de pagina staan, met jullie antwoord: / Zet er geen namen of nummers
+   in." Kwam er twee weken geen antwoord, meld dat dan één keer in het weekrapport en blijf het blok gewoon meesturen.
 
 ## Experimenten
 

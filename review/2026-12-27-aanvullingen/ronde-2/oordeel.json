@@ -1,0 +1,83 @@
+{
+  "round": 2,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:wa-status-1",
+      "content_hash": "6f7ba9e3df4c5a3ed395d7650e0db2f3",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Beeld en tekst zijn eerlijk en duidelijk, maar wie vraagt wat hij verdient, krijgt een antwoord dat een bedrag en een telefoontje belooft die de collega niet kan geven.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "posting_notes, na een reactie",
+          "problem": "Het antwoord waar de aanwijzing naar verwijst, belooft dingen die deze collega niet kan waarmaken. Bij \"€300+ per dag\" ligt de vraag \"Wat verdien ik?\" het meest voor de hand. Het vaste antwoord in wa-antwoord-2 is geschreven voor het team dat vanaf het bedrijfsnummer terugbelt. Het eindigt met \"rekenen we samen uit als ik je bel\" en \"hoe oud ben je? Dan zeg ik je meteen wat het is.\" Ook \"Voor wie werk ik?\" belooft een telefoontje. Wie zijn status deelt, belt niet en kent de uurlonen niet: de ander geeft zijn leeftijd en wacht op een telefoontje dat niet komt. Bij wa-doorsturen-1 staat nog dat het uurloon voor het team is, hier niet. Verder ontbreekt wa-antwoord-2 in de uitdraai van deze vijf teksten, dus daar loopt de verwijzing dood.",
+          "fix": "Zet twee eigen antwoorden bij wa-doorsturen-1 (zie de bevinding daar) en maak de aanwijzing: \"Bekijk de status na het plaatsen zelf even: opent de link? Krijg je een reactie, antwoord dan eerlijk. Vraagt iemand wat hij verdient of voor wie je werkt, stuur dan het antwoord dat bij wa-doorsturen-1 staat. Voor andere vragen gebruik je de vaste antwoorden uit wa-antwoord-2. Vraag niet naar iemands leeftijd en beloof geen telefoontje. Wil iemand verder, stuur dan de link of laat diegene zelf appen of bellen naar 06 42787443. Geef een naam of nummer alleen door aan het team als diegene dat goedvindt. Deel het beeld hooguit eens in de twee weken opnieuw.\" Maak de uitdraai altijd samen met wa-antwoord-2, en geef de status pas uit als dat onderdeel ook is goedgekeurd. Uitgeprobeerd: komt door check-content.mjs en de inhoudstests."
+        }
+      ]
+    },
+    {
+      "item": "post:wa-doorsturen-1",
+      "content_hash": "ff7c3d0f4226afeb2e6e8dc0bf39f452",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "De tekst zelf is nu eerlijk, persoonlijk en duidelijk, maar de aanwijzing over loon spreekt zichzelf nog tegen en het nummer van het team ontbreekt.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "posting_notes, vraag over loon",
+          "problem": "De tegenspraak over loon uit ronde 1 is er nog. Bij de vraag \"wat hij verdient\" stuurt de aanwijzing naar het antwoord in wa-antwoord-2, en daarna staat er: \"Het bedrag van het uurloon laat je aan het team over\". Maar dat antwoord eindigt met \"hoe oud ben je? Dan zeg ik je meteen wat het is.\" De uitdraai vraagt om een blok in zijn geheel te kopiëren. Wie dat doet, vraagt een vriend naar zijn leeftijd en belooft een bedrag en een telefoontje die hij niet kan geven. De nieuwe aanwijzing kwam letterlijk uit ronde 1; die zag dit over het hoofd.",
+          "fix": "Voeg aan de inhoud het veld answers toe, dan zet de uitdraai elk antwoord vanzelf in een eigen blok. \"Wat verdien ik?\": \"Je krijgt een vast uurloon in loondienst, ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie, en een bonus als je je doel haalt. Samen kan dat op een dag €300+ zijn. Hoeveel het wordt, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is het €320. Je uurloon hangt af van je leeftijd. App of bel het team op 06 42787443, dan hoor je wat het voor jou is.\" \"Voor wie werk ik?\": \"We werken voor verschillende opdrachtgevers, met verschillende producten en diensten. Welke projecten er nu lopen, hoor je van het team: app of bel 06 42787443.\" En maak posting_notes: \"Vraagt iemand wat hij verdient of voor wie je werkt, stuur dan het antwoord dat hierboven staat. Voor andere vragen gebruik je de vaste antwoorden uit wa-antwoord-2. Vraag niet naar iemands leeftijd en beloof geen telefoontje. Beloof ook niet dat iemand wordt aangenomen. Wil iemand verder, laat diegene dan solliciteren via de link of zelf appen of bellen naar 06 42787443. Geef een nummer alleen door als diegene dat goedvindt. Komt er geen antwoord, laat het dan daarbij.\" Uitgeprobeerd: komt door check-content.mjs en de inhoudstests, en staat goed in de uitdraai."
+        },
+        {
+          "severity": "minor",
+          "where": "text, laatste regel",
+          "problem": "Het nummer van het team ontbreekt: \"Vragen? App me gerust.\" Het bedrijf wil appen en bellen naast het formulier in beeld (feiten.md, \"Contact\"), en niet iedereen vraagt een vriend graag naar geld.",
+          "fix": "Vragen? App me gerust. Het team appen of bellen kan ook: 06 42787443."
+        }
+      ]
+    },
+    {
+      "item": "post:poster-1",
+      "content_hash": "c959d75f9c2dd8760eb6fef6803b7d59",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: werk, loon en nee horen staan er eerlijk op, de tekst is op een meter leesbaar en de QR-code in de pdf opent de juiste pagina.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "posting_notes, bellers en appers",
+          "problem": "\"vraag bellers en appers daarom waar ze ons zagen\" staat alleen bij de poster. Wie de telefoon opneemt, leest dat niet, en in het belleidraad staat de vraag niet. Dan weet na vier weken niemand of de poster werkt. \"Geef door waar en wanneer\" zegt ook niet aan wie.",
+          "fix": "Zet de vraag in het belleidraad (zie het oordeel daarover) en maak de aanwijzing: \"De QR-code opent de vacature voor heel Noord-Nederland. Scan hem na het printen één keer met je telefoon om te zien of hij werkt. Mail naar info@trueculture.nl waar en wanneer je de poster ophangt, en haal hem weg als de vacature sluit of als de afgesproken tijd om is. Alleen wie scant, telt mee als bron \"poster\". Wie de telefoon of WhatsApp beantwoordt, vraagt daarom waar iemand de vacature zag.\""
+        }
+      ]
+    },
+    {
+      "item": "post:wa-afspraak-1",
+      "content_hash": "142f3055f32700347d9bede1b8dd6d38",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: dag, tijd, adres en duur staan bij elkaar, de onbevestigde zin over voorbereiden is weg en de rest staat in de feiten.",
+      "findings": []
+    },
+    {
+      "item": "post:wa-herinnering-1",
+      "content_hash": "31ce1a907b6d569a11a6eeda97ff4327",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: de afzender staat voorop, er is één vraag zonder druk, en duidelijk is wanneer je hem niet stuurt.",
+      "findings": []
+    }
+  ],
+  "overall": "Wat ronde 1 aan de vijf teksten en beelden zelf wilde veranderen, is echt opgelost, en geen enkele bewering valt buiten feiten.md. Het grootste risico zit nu in wat iemand hoort nadat hij reageert: het antwoord over loon belooft een bedrag en een telefoontje die een collega niet kan geven. De grootste kans is het netwerk van collega's, zodra dat antwoord klopt.",
+  "questions_for_company": [
+    "Zit het vaste uurloon in de €320 bij 4 nieuwe klanten, en wat levert zo'n dag op per leeftijd? Komt iemand met een lager uurloon daarmee onder de €300 uit, dan klopt het voorbeeld voor diegene niet.",
+    "Hoe vaak haalt iemand €300 of meer op een dag, en hoeveel nieuwe klanten haalt iemand in de eerste weken gemiddeld? De collega heeft dat nodig om aan de telefoon te rekenen, en het bedrijf als iemand de kop aanvecht.",
+    "Vanaf welke leeftijd kan iemand beginnen, en wat geldt er onder de 18? Nodig voor de poster en het belleidraad.",
+    "Hangt het uurloon ook boven de 21 jaar van de leeftijd af? Voor zover ik weet mag dat alleen met een goede reden (Wet gelijke behandeling op grond van leeftijd bij de arbeid).",
+    "Krijgt een collega iets als hij iemand aanbrengt? Zo ja, dan hoort dat in de status en het doorstuurbericht te staan.",
+    "Wie ruimt na vier weken de appgesprekken en mails op van mensen met wie het niets wordt? De privacyverklaring belooft dat.",
+    "Hoe gaat de kennismaking: waar, hoe lang en met wie?"
+  ]
+}

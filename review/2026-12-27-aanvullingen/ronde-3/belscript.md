@@ -1,0 +1,143 @@
+# Het eerste belletje
+
+Een leidraad voor de collega die een sollicitant belt. Geen tekst om voor te lezen: gebruik je eigen woorden. De
+berichten die hier worden genoemd, zoals `wa-geen-gehoor-2`, staan onder die naam in `klaar-om-te-plaatsen.md`.
+
+**Bel binnen 24 uur** nadat iemand zijn nummer heeft achtergelaten. Dat beloven we op elke pagina. Neemt iemand niet
+op, stuur dan meteen `wa-geen-gehoor-2`.
+
+**Dit zeg je altijd, ook als iemand er niet naar vraagt:**
+
+- op wat voor plekken we werken en hoe dat gaat;
+- dat je ook vaak nee hoort;
+- wat het vaste uurloon voor diegene is;
+- dat iemand nog nergens aan vastzit.
+
+**Leg klaar voor je belt.** Weet je iets niet, vraag het dan eerst na in het team:
+
+- het uurloon per leeftijd, de provisie per nieuwe klant, en de bonus met het doel dat erbij hoort;
+- of het uurloon in het voorbeeld van €320 zit, en wat een dag met 4 nieuwe klanten per leeftijd oplevert;
+- hoeveel uur een werkdag duurt, en hoeveel nieuwe klanten iemand in de eerste weken gemiddeld op een dag haalt;
+- werktijden, vervoer, reiskosten, wanneer het loon komt en wat voor contract iemand krijgt;
+- hoe lang de training duurt en of het uurloon dan doorloopt;
+- of je de gesprekken alleen voert of met z'n tweeën;
+- welke projecten er nu lopen en waar het team in deze regio verzamelt.
+
+## 1. Openen
+
+> Hoi [voornaam], met [naam] van True Culture. Je hebt bij ons gesolliciteerd als promotor. Ik vertel je graag hoe het
+> werk eruitziet en wat je verdient. Dat duurt ongeveer [duur]. Komt het nu uit?
+
+Appte of belde iemand zelf, zeg dan: "Je vroeg ons naar het werk als promotor." Komt het niet uit, spreek dan meteen een
+moment af. Houd bij de eerste gesprekken bij hoe lang het echt duurt.
+
+**Belt iemand ons zelf?** Beantwoord dan eerst de vraag, noteer naam en nummer, en ga verder bij stap 2. Leg het lijstje
+hierboven dus bij de telefoon. Een gemiste oproep bel je dezelfde dag terug.
+
+## 2. Eerst luisteren
+
+- Waar zag je de vacature, en wat sprak je aan?
+- Wat doe je nu: studie, werk, iets anders?
+- Je gaf aan dat je [1 à 2 dagen] per week wilt werken. Klopt dat nog? En vanaf wanneer kun je?
+- Vulde iemand het formulier niet in: waar woon je, en hoeveel dagen per week wil je werken?
+
+## 3. Vertellen wat het werk echt is
+
+Op de vacaturepagina staat dat iemand in het eerste gesprek hoort op wat voor plekken we werken. Dit is dat gesprek.
+
+> Je gaat met je team op pad, steeds naar andere plekken. In woonwijken bellen we bij mensen thuis aan, zonder afspraak.
+> En we staan in winkelstraten en op evenementen: daar spreek je mensen aan die langskomen. Je maakt een praatje, vertelt
+> over het aanbod van een opdrachtgever en helpt wie interesse heeft om klant te worden. Niet iedereen zegt ja. Je hoort
+> dus ook vaak nee, en dat is normaal. Hoe klinkt dat voor jou?
+
+Laat daarna een stilte vallen. Iemand die twijfelt, kan dat beter nu zeggen dan na een week.
+
+- Vraagt iemand of dat deur-aan-deur is, of verkoop? Zeg dan gewoon ja, dat hoort erbij.
+- Twijfelt iemand, praat hem dan niet om. Zeg: "Denk er rustig over na. Zal ik je [dag] terugbellen?" Bel dan nog één
+  keer, en daarna niet meer.
+
+Vertel ook welke projecten er nu lopen, waar het team verzamelt en hoe een dag eruitziet.
+
+## 4. Vertellen wat iemand verdient
+
+> Je bent bij ons in loondienst, met een vast uurloon. Hoe hoog dat is, hangt af van je leeftijd. Mag ik vragen hoe oud
+> je bent? Dan vertel ik wat het voor jou is.
+
+Zegt iemand dat liever niet, vraag dan alleen of diegene 18 of ouder is, en noem de bedragen per leeftijd.
+
+**Is iemand jonger dan 18?** Dan gelden er wettelijke regels voor het soort werk en de werktijden. Reken nog niets uit en
+maak nog geen afspraak. Zeg: "Ik zoek uit wat er voor jou kan en bel je vandaag terug", en vraag het na in het team.
+
+> Dan is je uurloon [bedrag]. Dat krijg je ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie, en een
+> bonus als je je doel haalt. Hoeveel dat is, hangt af van je resultaat.
+
+Reken daarna samen uit wat realistisch is. Neem een gewone dag, geen topdag:
+
+- een dag zonder nieuwe klanten: [uren] x [uurloon];
+- een gewone dag in de eerste weken: dat bedrag, plus [nieuwe klanten] x [provisie per klant];
+- een dag met 4 nieuwe klanten, het voorbeeld uit de vacature: [uren] x [uurloon], plus 4 x [provisie per klant].
+
+Zeg daarna pas:
+
+> In de vacature staat €300+ per dag. Het voorbeeld daarbij is een dag met 4 nieuwe klanten. Voor jou is zo'n dag
+> [bedrag]. Hoe vaak dat lukt, hangt af van je resultaat.
+
+Is dat minder dan €300, zeg dat dan ook. Komt er iets anders uit dan €320, meld het dan in het team: het voorbeeld in de
+vacature klopt dan niet voor iedereen.
+
+Heb je de cijfers niet bij de hand, reken dan niets uit en kom er dezelfde dag op terug. Reken niets door naar een week
+of een maand.
+
+## 5. Vragen beantwoorden
+
+Vragen die je kunt verwachten: werktijden, vervoer, reiskosten, het contract, de training en wanneer het loon komt. Weet
+je iets niet zeker, zeg dat dan en kom er dezelfde dag op terug.
+
+"Gratis training" betekent dat iemand er niets voor betaalt. Zeg niet dat de training betaald is als je dat niet zeker
+weet.
+
+## 6. Afspreken
+
+Nodig iedereen uit die na je uitleg nog wil, en die:
+
+- mensen durft aan te spreken;
+- wil leren en een nee niet persoonlijk opvat;
+- goed genoeg Nederlands spreekt om een gesprek te voeren.
+
+Let bij iedereen op dezelfde drie punten. Twijfel je, nodig iemand dan uit. Een accent, een naam of de situatie thuis is
+nooit een reden om nee te zeggen.
+
+> Zullen we kennismaken? Dan kijken we samen of het werk bij je past, en je zit nergens aan vast. Kan [dag] om [tijd]?
+> Mag ik je de afspraak even appen?
+
+Spreek liefst binnen een paar dagen af. Stuur meteen `wa-afspraak-1`, en de middag ervoor `wa-herinnering-1`. Is de
+kennismaking morgen of overmorgen, dan is de eerste genoeg.
+
+Past het werk niet bij iemand:
+
+> Ik denk dat dit werk niet bij je past, omdat [reden die met het werk te maken heeft]. Bedankt dat je de tijd nam.
+
+## Wat je niet vraagt
+
+- Niets over afkomst of nationaliteit, geloof, gezondheid, zwangerschap of kinderwens, relatie, geaardheid of politieke
+  voorkeur. Ook niet tussendoor, zoals "Waar kom je oorspronkelijk vandaan?" of "Heb je kinderen?".
+- Niet wat iemand nu of eerder verdiende.
+- Geen identiteitsbewijs, burgerservicenummer of rekeningnummer: dat hoort pas bij het contract.
+
+Vraagt iemand of er iets aangepast kan worden, bijvoorbeeld door een beperking? Zeg dan dat je het navraagt en kom er
+dezelfde dag op terug. Het is geen reden om nee te zeggen.
+
+Vertelt iemand zelf iets over zijn gezondheid of thuis, vraag dan niet door en schrijf het niet op. Leeftijd vraag je om
+het uurloon te kunnen noemen en omdat er onder de 18 wettelijke regels gelden. Voor iedereen van 18 of ouder telt
+leeftijd verder nooit mee.
+
+## Na het gesprek
+
+- Schrijf over iemand alleen op wat je nodig hebt: dagen, afspraak en open vragen. Geen oordeel over hoe iemand klinkt.
+- Wordt het niets, gooi dan alles weg wat je van diegene hebt, uiterlijk vier weken later: je aantekeningen, het
+  appgesprek, de mail met de sollicitatie en het nummer in je telefoon. Dat beloven we in onze privacyverklaring.
+- Mail eens per week naar info@trueculture.nl, met als onderwerp "Vragen van kandidaten", of beantwoord de mail met dat
+  onderwerp. Zet erin hoeveel mensen er appten, belden en kwamen kennismaken, waar ze de vacature zagen (poster, status,
+  via een collega, online), en welke vragen niet op de vacaturepagina staan, met het antwoord erbij. Geen naam of
+  nummer. De recruitment agent leest die mail: de antwoorden komen op de pagina, en de aantallen laten zien wat
+  de vacature echt oplevert.

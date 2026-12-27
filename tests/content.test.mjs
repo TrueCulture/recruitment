@@ -66,8 +66,11 @@ test('the content rules catch what must never go out', () => {
   assert.match(problems, /code van de post ontbreekt in utm_content/);
   const job = (content) => checkPost({ code: 'x', channel: 'indeed', kind: 'job_listing', content: { title: 'Promotor', location: 'Groningen', description: 'x'.repeat(1000), ...content } }).join('\n');
   assert.match(job({ title: 'Verdien €300+ per dag!' }), /alleen de functienaam/);
-  // Indeed wants to know what is promoted. The company fills that in, so the place for it may not get lost.
+  // Indeed wants to know what is promoted and where. The company fills that in, so the places for it may not get lost,
+  // and whoever places the listing reads first that the company decides.
   assert.match(job({}), /de invulplek \[soort product of dienst\] ontbreekt/);
+  assert.match(job({}), /de invulplek \[op wat voor plekken\] ontbreekt/);
+  assert.match(job({}), /when_to_use: hier hoort te staan wat het bedrijf eerst invult of beslist/);
   assert.match(job({ description: `${'x'.repeat(1000)} [soort product of dienst] [plaats]` }), /onbekende invulplek \[plaats\]/);
 });
 
@@ -104,6 +107,9 @@ test('pay is told in full: the fixed wage always, commission never on its own, a
     ['€300+ per dag is mogelijk.', /afhangt/], ['Wat je verdient, hangt af van je resultaat: soms €320.', /4 nieuwe klanten/], ['Bij 4 nieuwe klanten op een dag is het €320.', /afhangt/],
     // The amount and what it is built from belong together, not a list or a paragraph apart.
     ['Je kunt €300+ per dag verdienen. Hoeveel het wordt, hangt af van je resultaat.', /in dezelfde alinea het vaste uurloon/],
+    // Whether the wage is part of the €320 is not known, so no text adds the two up.
+    ['Met je vaste uurloon en provisie samen kun je op een dag €300+ verdienen. Hoeveel het wordt, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is het €320.', /zegt dat het uurloon erin zit/],
+    ['Je krijgt een vast uurloon, en provisie. Samen is dat €320: het hangt af van je resultaat, bij 4 nieuwe klanten op een dag.', /zegt dat het uurloon erin zit/],
     ['Je krijgt een vast uurloon, met provisie erbovenop.\n\nEen gezellig team.\n\nZo verdien je €300+ op een dag. Het hangt af van je resultaat.', /in dezelfde alinea de provisie/],
     ['Wat je verdient, hangt af van je resultaat: €1.600 per week.', /bedrag €1\.600/], ['Je leeftijd bepaalt of je kunt solliciteren.', /leeftijd/], ['Een gegarandeerd inkomen', /gegarandeerd/],
   ];
@@ -249,6 +255,14 @@ test('what the team copies from the handout can be sent as it is', () => {
   const answers = text.slice(text.indexOf('### Vaste antwoorden'), text.indexOf('### Links, klaar om te kopiëren'));
   for (const [, b] of answers.matchAll(/```text\n([\s\S]*?)\n```/g)) assert.doesNotMatch(b, /[\[\]]/, `an answer with square brackets in it: ${b.slice(0, 80)}`);
   assert.match(answers, /Zelf aanvullen: Staat de leeftijd al in het bericht, noem dan direct het uurloon\./);
+  // The first answer is cut where the fixed answer goes, so nobody has to edit a message on a telephone.
+  const reply = handout(['wa-antwoord-2']);
+  assert.match(reply, /Begin van je bericht\n```text\nHoi! \[naam\] van True Culture hier\. Leuk dat je appt!\n```/);
+  assert.match(reply, /Plak hieronder het vaste antwoord[^\n]+\n\nSlot van je bericht\n```text\nZal ik je even bellen\?/);
+  assert.doesNotMatch(reply, /zie de vaste antwoorden\]/);
+  // What the company decides first stands above the text of a listing, not under it.
+  const listing = handout(['indeed-promotor-friesland']);
+  assert.ok(listing.indexOf('Eerst regelen, voordat je iets plaatst') > 0 && listing.indexOf('Eerst regelen, voordat je iets plaatst') < listing.indexOf('\nTitel\n'));
   assert.match(answers, /\*\*Een andere vraag\*\*: Bijvoorbeeld/);
   // The headline of an image runs over two lines, but is read out as one sentence.
   assert.match(text, /```text\nWat als mensen nee zeggen\? Dat hoort erbij\./);

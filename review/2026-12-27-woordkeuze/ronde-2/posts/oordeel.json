@@ -1,0 +1,157 @@
+{
+  "round": 2,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:li-profiel-2",
+      "content_hash": "0f37acfe5123f32487e98685baaa39fb",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd zoals het er staat: alle negen punten uit ronde 1 zijn opgelost, elke bewering staat in feiten.md, en een lezer weet nu dat hij zelf mensen aanspreekt, hoe hij betaald wordt en dat hij over de plekken nog uitleg krijgt.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "about (Werken als promotor, punt 3, en de slotzin)",
+          "problem": "\"vertellen we je in het eerste gesprek\" zegt niet dat dit een telefoontje is, en na \"Dat duurt 2 minuten\" staat niet wat er daarna gebeurt. De uitleg staat bij post 5; hier weegt het lichter, omdat er geen bedrag op dat gesprek leunt en het nummer er direct bij staat. De slotzin noemt de knop ook bij zijn naam: heet hij in LinkedIn anders, dan moet de hele tekst volgens posting_notes eerst opnieuw worden beoordeeld.",
+          "fix": "Punt 3: \"- Op wat voor plekken je werkt en welke projecten er nu lopen, vertellen we je in het eerste gesprek. Dat is een telefoontje, en je zit dan nog nergens aan vast.\" Slot: \"Solliciteren kan ook via de knop bovenaan deze pagina. Dat duurt 2 minuten. Is je sollicitatie bij ons binnen, dan bellen we je binnen 24 uur.\" De zin \"Heet de knop in LinkedIn anders, ...\" kan dan uit posting_notes."
+        },
+        {
+          "severity": "minor",
+          "where": "about (Werken als promotor, punt 2 en 4)",
+          "problem": "Taal. \"Een vast uurloon in loondienst\": niet het uurloon is in loondienst, maar jij. En punt 2 en 4 bestaan uit meerdere zinnen, maar eindigen zonder punt (\"Niet iedereen zegt ja, en dat is normaal\"). Deze tekst lezen ook opdrachtgevers.",
+          "fix": "Punt 4: \"- Je bent in loondienst, met een vast uurloon en provisie erbovenop. Hoeveel provisie je krijgt, hangt af van je resultaat. Haal je je doel, dan krijg je een bonus.\" Zet achter elk punt in het rijtje een punt. Getest met de voorstellen hierboven: ruim 1800 tekens (maximum 2000), alle inhoudsregels slagen."
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-05-start",
+      "content_hash": "d6a63b4d1e1c8042134bbfd14303027f",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Alle punten uit ronde 1 zijn verwerkt, en het voorbeeld van €320 maakt de kop geloofwaardiger. Maar wat realistisch is en waar je werkt, hoor je \"in het eerste gesprek\", en nergens staat dat dit gewoon een telefoontje is.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "text (alinea 1, alinea 3 en de slotzin)",
+          "problem": "De post verwijst twee keer naar \"het eerste gesprek\": voor wat realistisch is en voor de plekken waar je werkt. Nergens staat dat dit een telefoontje is, dat jullie bellen of hoe snel. Een lezer denkt aan een sollicitatiegesprek waar hij naartoe moet voordat hij weet waar hij aan begint. Dat weegt zwaar in de post die met €300+ opent, want de uitleg bij dat bedrag leunt op dat gesprek. De onvoorwaardelijke belofte \"binnen 24 uur\" weghalen was terecht, maar nu is de hele volgende stap weg. feiten.md heeft wat in allebei de gevallen klopt: \"Het eerste gesprek is het belletje\", en de 24 uur telt vanaf het moment dat de gegevens binnen zijn. De vacaturepagina (stap 2) en de LinkedIn-vacature zeggen het al zo.",
+          "fix": "Alinea 3: \"Op wat voor plekken je werkt en welke projecten er nu lopen, hoor je in het eerste gesprek. Dat is een telefoontje, en je zit dan nog nergens aan vast.\" Slot: \"Liever meteen solliciteren? Dat duurt 2 minuten. Is je sollicitatie bij ons binnen, dan bellen we je binnen 24 uur. De link staat in de eerste reactie.\""
+        },
+        {
+          "severity": "minor",
+          "where": "text (alle vier de posts)",
+          "problem": "Geen van de vier posts zegt wie \"we\" zijn; dat staat alleen boven de post en in het logo. Het bedrijf vroeg om erbij te zeggen dat het in Groningen zit. En wie €300+, \"Geen ervaring of cv nodig\" en een WhatsApp-link ziet op een pagina zonder volgers, vraagt zich als eerste af of dit echt is.",
+          "fix": "In deze post vooraan alinea 3: \"We zijn een marketingbureau uit Groningen.\" In post 6: \"We zijn een marketingbureau uit Groningen en zoeken promotors voor verschillende locaties in Groningen, Friesland en Drenthe.\" (de woorden \"verschillende locaties\" ontbreken daar nu). In post 7 en 8: \"We zijn een marketingbureau uit Groningen en zoeken promotors in Groningen, Friesland en Drenthe\", en verder zoals het er staat."
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes (alle vier de posts)",
+          "problem": "\"openen de vacature en het formulier?\" zegt niet wat je doet als dat niet zo is. Dat kan echt gebeuren: trueculture.nl had op 27 december geen DNS-regel (content/vacatures.mjs). Bij li-bericht-2 staat het er wel bij. Ook worden de twee links alleen vóór het plaatsen getest, terwijl LinkedIn ze voor zover ik weet bij het plaatsen omzet in een korte link.",
+          "fix": "\"... openen de vacature en het formulier? Zo niet, plaats de post dan nog niet en meld het. Zet de eerste reactie direct na het plaatsen onder de post en tik daarna zelf op allebei de links.\" De rest kan blijven."
+        },
+        {
+          "severity": "minor",
+          "where": "beeld (alle vier de posts), scripts/visuals.mjs",
+          "problem": "\"App of bel +31 6 42787443\" is het kleinste en grijste wat op het beeld staat: op een telefoon van 390 px breed zijn de letters nog geen 10 px, tegen bijna 12 px voor \"Link in de eerste reactie\". Wie niet op \"meer\" tikt, ziet het nummer alleen daar. Het bedrijf wil appen en bellen even duidelijk in beeld als het formulier.",
+          "fix": "Regel .where in het vierkante beeld: .where{font-size:36px;font-weight:700;color:#fff;text-align:right;white-space:nowrap}. Uitgeprobeerd in een kopie op alle vier de beelden: het past en de koppen blijven even groot. Dit zit niet in de hash."
+        },
+        {
+          "severity": "minor",
+          "where": "text (Wat je krijgt, punt 1)",
+          "problem": "\"Een baan in loondienst, als bijbaan of fulltime\" zegt letterlijk: een baan als bijbaan.",
+          "fix": "\"→ Werk in loondienst, als bijbaan of fulltime\". Met alle voorstellen samen is deze post 1301 tekens en slagen alle inhoudsregels."
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-06-werkdag",
+      "content_hash": "056496576e66694cb91c46f1e7482f3c",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd zoals het er staat: alle vijf de punten uit ronde 1 zijn opgelost, en wie dit leest, weet wat hij op een dag doet, dat niet iedereen ja zegt en hoe hij betaald wordt.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text (3. Samen afsluiten, en de alinea over verdienen)",
+          "problem": "Het bedrijf wil bonus, gezellig team, bedrijfsuitjes en borrels naar voren hebben. Hier staat alleen de gratis training, terwijl \"Samen afsluiten\" er een logische plek voor is.",
+          "fix": "Achter \"wat heb je verdiend?\": \"Je werkt in een gezellig team, met bedrijfsuitjes en borrels.\" Achter \"hangt af van je resultaat.\": \"Haal je je doel, dan krijg je een bonus.\""
+        },
+        {
+          "severity": "minor",
+          "where": "text (1. Samen van start)",
+          "problem": "\"vertellen we je al in het eerste gesprek\" zegt niet dat dit een telefoontje is (zie post 5). Hier weegt het lichter, omdat er geen bedrag op dat gesprek leunt.",
+          "fix": "\"Op wat voor plekken we werken, vertellen we je al in het eerste gesprek, aan de telefoon.\""
+        },
+        {
+          "severity": "minor",
+          "where": "text (slotzin; ook in post 7)",
+          "problem": "\"Meteen solliciteren duurt 2 minuten, zonder cv: de link staat in de eerste reactie.\" De dubbele punt koppelt twee dingen die niets met elkaar te maken hebben, precies op de plek waar de lezer iets moet doen.",
+          "fix": "\"Liever meteen solliciteren? Dat duurt 2 minuten en kan zonder cv. De link staat in de eerste reactie.\" In post 7 zonder \"en kan zonder cv\", want dat staat daar al. Met alle voorstellen samen is post 6 1308 tekens en slagen alle inhoudsregels."
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-07-nee",
+      "content_hash": "3dd5b46f087393a3fd82adf1595d2bb4",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd zoals het er staat, en de sterkste van de vier: de fout over provisie is hersteld, alle zes de punten uit ronde 1 zijn verwerkt, en de post begint bij de twijfel van de lezer.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text (alinea 2)",
+          "problem": "\"Ons eerlijke antwoord: dat gebeurt\" is zachter dan wat het team zelf aan de telefoon zegt. In het belscript staat: \"Je hoort dus ook vaak nee, en dat is normaal.\" In de post die een eerlijk antwoord belooft, hoort dat woord te staan. Het staat alleen nog niet in feiten.md.",
+          "fix": "\"Ons eerlijke antwoord: dat gebeurt vaak, en het hoort bij het werk.\" Vraag het bedrijf om een ja en zet het eerst in feiten.md. Is dat antwoord er niet op tijd, laat de zin dan zoals hij is."
+        },
+        {
+          "severity": "minor",
+          "where": "text (Past dat bij je?)",
+          "problem": "\"In het eerste gesprek vertellen we je hoe het gaat en op wat voor plekken je werkt\" zegt niet dat dit een telefoontje is en dat je dan nog nergens aan vastzit (zie post 5).",
+          "fix": "Direct erachter: \"Dat is een telefoontje, en je zit dan nog nergens aan vast.\""
+        },
+        {
+          "severity": "minor",
+          "where": "text (rijtje, punt 2)",
+          "problem": "Het gezellige team, de bedrijfsuitjes en de borrels ontbreken, terwijl het bedrijf ze naar voren wil en dit rijtje gaat over waarom je er niet alleen voor staat.",
+          "fix": "\"→ Je gaat altijd met je team op pad: een gezellig team, met bedrijfsuitjes en borrels\". Met alle voorstellen samen is deze post 1317 tekens en slagen alle inhoudsregels."
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-08-bijbaan",
+      "content_hash": "99c64a5aadf552eb40589f9c79de6dd5",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Het bedrag staat nu goed bij zijn uitleg en de vragen werken, maar bij het omzetten zijn het gezellige team, de uitjes en de borrels weggevallen; bonus en doorgroeien staan er ook niet in.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "text (Heb je ervaring nodig?, en wat er ontbreekt)",
+          "problem": "Van wat het bedrijf naar voren wil (bonus, bedrijfsuitjes en borrels, gezellig team, doorgroeien, gratis training) staat hier alleen de training. In ronde 1 stond er nog \"Een gezellig team waarmee je altijd samen op pad gaat, met bedrijfsuitjes en borrels\"; dat is weggevallen bij de opzet in vragen die ronde 1 voorstelde. Voor iemand die een bijbaan zoekt, zijn dit redenen om juist voor jullie te kiezen. Nu leest hij alleen wat hij moet doen en wat het kan opleveren, en over dat laatste mist hij de bonus.",
+          "fix": "Vervang \"Heb je ervaring nodig?\" en het antwoord door:\nWat krijg je nog meer?\n→ Een bonus als je je doel haalt\n→ Gratis training vanaf je eerste dag: ervaring heb je niet nodig\n→ Een gezellig team, met bedrijfsuitjes en borrels\n→ De kans om door te groeien naar teamleider"
+        },
+        {
+          "severity": "major",
+          "where": "text (Wat doe je?, Wat verdien je? en de slotzin)",
+          "problem": "Hetzelfde als bij post 5: de plekken en wat realistisch is, hoor je allebei \"in het eerste gesprek\", en nergens staat dat dit een telefoontje is, dat jullie bellen of hoe snel. Dat je dan nog nergens aan vastzit, staat hier ook niet, en bij post 5 wel. De slotzin \"Meteen solliciteren duurt 2 minuten, zonder cv: de link staat in de eerste reactie\" loopt bovendien niet.",
+          "fix": "Achter \"vertellen we je in het eerste gesprek.\": \"Dat is een telefoontje, en je zit dan nog nergens aan vast.\" Slot: \"Liever meteen solliciteren? Dat duurt 2 minuten, zonder cv. Is je sollicitatie bij ons binnen, dan bellen we je binnen 24 uur. De link staat in de eerste reactie.\""
+        },
+        {
+          "severity": "minor",
+          "where": "text (Hoeveel dagen werk je?)",
+          "problem": "\"Weet je het nog niet? Dat kun je ook invullen.\" Waar? Over een formulier is nog niets gezegd.",
+          "fix": "\"Weet je het nog niet? Zeg dat gerust. We kijken samen wat past.\" Met alle voorstellen samen, ook de zin over het marketingbureau bij post 5, is deze post 1494 tekens (maximum 1500) en slagen alle inhoudsregels."
+        }
+      ]
+    }
+  ],
+  "overall": "Alle bevindingen uit ronde 1 zijn opgelost, geen bewering gaat verder dan feiten.md, en met beide afwijkingen ben ik het eens: het profiel en de posts hoeven niet op het mailen te wachten nu bellen en appen voorop staan, en het voorbeeld van €320 maakt de kop beter te controleren. Het grootste risico is vertrouwen: €300+, geen ervaring nodig en een WhatsApp-link op een nieuwe pagina zonder volgers doen naar mijn inschatting denken aan een nepvacature. Zeg dus wie jullie zijn en dat het eerste gesprek een telefoontje is, en open de pagina met post 7 of 6 in plaats van post 5. De grootste kans is post 7: laat collega's die als eerste opnieuw posten. (LinkedIn, WhatsApp, de wetteksten en de echte site kon ik hier niet openen.)",
+  "questions_for_company": [
+    "Zit het vaste uurloon in de €320? Post 5 en 8 zeggen dat je uurloon van je leeftijd afhangt en dat je bij 4 nieuwe klanten op een dag €320 verdient. Zit het uurloon erin, dan kan dat bedrag niet voor iedereen gelijk zijn. Komt het er nog bij, dan verdien je meer dan er staat en mag dat erbij.",
+    "Hoe vaak haalt een promotor 4 nieuwe klanten op een dag, en hoeveel haalt een beginner in de eerste weken? Voor zover ik weet valt een personeelsadvertentie onder de Nederlandse Reclame Code en moeten jullie de €300+ dan aannemelijk kunnen maken. (Open sinds 26 december.)",
+    "Mag in de posts staan dat je vaak nee hoort? Het belscript zegt het al, feiten.md nog niet.",
+    "Bellen jullie ook in het weekend binnen 24 uur? Een post gaat dagen rond: wie op vrijdagavond solliciteert, verwacht zaterdag een telefoontje.",
+    "Op welke dagen en tijden werk je, en krijg je tijdens de training je uurloon? Post 6 nodigt mensen uit om over de werktijden te bellen of te appen; wie opneemt, moet het antwoord hebben. (Open sinds ronde 1.)",
+    "Gaan de Nederlandse regels voor loontransparantie op 1 januari 2027 in? De posts gaan daarna de deur uit. Dat iemand zijn uurloon al in het eerste telefoontje hoort, helpt daar voor zover ik weet bij; de stand van de wet kon ik niet nalezen.",
+    "Is er een teamfoto, met toestemming van wie erop staat? De vier beelden zijn nu alle vier tekst op zwart en staan op een nieuwe pagina onder elkaar."
+  ]
+}

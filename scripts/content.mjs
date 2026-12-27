@@ -135,9 +135,11 @@ const altText = (visual) => [`${visual.headline} ${visual.accent}`, visual.sub, 
 const EXTRA_MESSAGES = {
   text_na_reactie: 'Bericht na een reactie op een post',
   opening_als_iemand_zelf_vroeg: 'Andere openingszin, als iemand zelf om informatie vroeg',
-  opening_na_een_belafspraak: 'Andere openingszin, na een belafspraak met iemand die nog niet had gesolliciteerd',
-  bericht_na_doorgestuurde_sollicitatie: 'Ander bericht, voor wie zijn sollicitatie via WhatsApp doorstuurt',
+  opening_na_een_belafspraak: 'Andere eerste alinea, na een belafspraak met iemand die nog niet had gesolliciteerd',
+  bericht_na_doorgestuurde_sollicitatie: 'Ander bericht, voor wie via WhatsApp solliciteert',
 };
+/** Where one of the fixed answers goes. The message is cut there: a colleague pastes three blocks, and never edits one. */
+const ANSWER_SPOT = '[antwoord op de vraag: zie de vaste antwoorden]';
 const dutchDate = (date) => new Date(`${date}T12:00:00Z`).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const CHANNELS = { linkedin_page: 'LinkedIn-bedrijfspagina', linkedin_personal: 'LinkedIn, vanaf je eigen profiel', linkedin_job: 'LinkedIn-vacature', indeed: 'Indeed', whatsapp: 'WhatsApp', facebook: 'Facebook, vanaf je eigen profiel', other: 'Op papier' };
 
@@ -160,6 +162,10 @@ export function handout(selection = []) {
     '',
     'Staat er iets tussen [vierkante haken], dan vul je dat zelf in. Staan er nog haken in je bericht, dan is het niet af.',
     '',
+    'Open dit adres één keer op je telefoon en op je computer. Dan tellen je eigen bezoeken aan de vacaturepagina\'s, bijvoorbeeld',
+    'om een link te testen, niet mee in de cijfers:',
+    ...block(`${settings['site.address'].url}/werk/niet-meten`),
+    '',
   ];
   for (const [post, date] of chosen) {
     const c = post.content;
@@ -181,7 +187,9 @@ export function handout(selection = []) {
       out.push('Antwoord je onder de post op een vraag, zet er dan geen link bij: de link staat al in de eerste reactie.', '');
     } else if (post.kind === 'message_template') {
       const text = (value) => block(c.link_path && !c.links ? value.replace('[link]', publicLink(c.link_path)) : value);
-      out.push('Bericht', ...text(c.text), '');
+      const [begin, end] = c.text.split(ANSWER_SPOT).map((part) => part.trim());
+      if (end) out.push('Begin van je bericht', ...text(begin), '', 'Plak hieronder het vaste antwoord op de vraag. De antwoorden staan verderop.', '', 'Slot van je bericht', ...text(end), '');
+      else out.push('Bericht', ...text(c.text), '');
       if (c.when_to_use) out.push(`Wanneer: ${c.when_to_use}`, '');
       for (const [field, label] of Object.entries(EXTRA_MESSAGES)) {
         if (c[field]) out.push(label, ...text(c[field]), '');
@@ -202,6 +210,7 @@ export function handout(selection = []) {
         for (const [name, path] of Object.entries(c.links)) out.push(name, ...block(publicLink(path)), '');
       }
     } else if (post.kind === 'job_listing') {
+      if (c.when_to_use) out.push(`**Eerst regelen, voordat je iets plaatst:** ${c.when_to_use}`, '');
       out.push('Titel', ...block(c.title), '', `Plaats: ${c.location}`, '', `Dienstverband: ${c.job_type}`, '');
       if (c.workplace) out.push(`Werkplek: ${c.workplace}`, '');
       out.push(`Loon: ${c.pay_field}`, '', 'Tekst van de vacature', ...block(c.description), '', `Zo solliciteren mensen: ${c.apply_method}`, '');

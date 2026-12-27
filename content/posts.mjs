@@ -15,10 +15,10 @@ const { phone_display: phone, whatsapp } = settings['site.company'];
 
 // What whoever places a LinkedIn post needs to know. Part of the post, so the critic reads it too.
 const postNotes =
-  `Open vlak voor het plaatsen de link uit de eerste reactie op een telefoon, zonder wifi: openen de vacature en het formulier? Zet de eerste reactie direct na het plaatsen onder de post. Vul als alt-tekst van het beeld de tekst in die erop staat. Beantwoord appjes en gemiste oproepen dezelfde dag. Onder de post leest iedereen mee: antwoord kort en eerlijk, noem nooit een uurloon en vraag niemand naar zijn leeftijd. Schrijf bij een vraag over het uurloon: "Dat hangt af van je leeftijd. App of bel ons op ${phone}, dan vertellen we wat het voor jou is." Vraagt iemand of het deur-aan-deur of verkoop is, zeg dan ja, met het vaste antwoord uit wa-antwoord-2. Laat kritische reacties staan.`;
+  `Open vlak voor het plaatsen de link uit de eerste reactie op een telefoon, zonder wifi: openen de vacature en het formulier? Zo niet, plaats de post dan nog niet en meld het. Zet de eerste reactie direct na het plaatsen onder de post en tik daarna zelf op allebei de links. Vul als alt-tekst van het beeld de tekst in die erop staat. Beantwoord appjes en gemiste oproepen dezelfde dag. Onder de post leest iedereen mee: antwoord kort en eerlijk, noem nooit een uurloon en vraag niemand naar zijn leeftijd. Schrijf bij een vraag over het uurloon: "Dat hangt af van je leeftijd. App of bel ons op ${phone}, dan vertellen we wat het voor jou is." Vraagt iemand of het deur-aan-deur of verkoop is, zeg dan ja, met het vaste antwoord uit wa-antwoord-2. Laat kritische reacties staan.`;
 
 // The fixed lines on the image of a LinkedIn post. They are part of the post, so the critic reads them too.
-const visualFooter = { footer: 'Link in de eerste reactie', tag: `App of bel ${phone}` };
+const visualFooter = { footer: 'Link in de eerste reactie', tag: 'App of bel 06 42787443' };
 
 /** Every post and message leads straight to a vacancy page: a reader who clicks wants to see the job, not choose one. */
 const linkTo = (source, medium, code, page = campaignPage) => `/werk/${page}?utm_source=${source}&utm_medium=${medium}&utm_content=${code}`;
@@ -36,6 +36,9 @@ const pay = `${payText[0]} ${payText[1]}`;
  */
 const askWage = `Wil je eerst weten wat je uurloon is? Dat hangt af van je leeftijd. Bel of app ons: ${phone}.`;
 
+/** What you earn, in a message to one person. The last sentence differs: who asks gets an answer from who can give it. */
+const wagesAnswer = 'Je krijgt een vast uurloon in loondienst, ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie: extra geld dat afhangt van hoeveel mensen er via jou klant worden. Op een dag kun je €300+ verdienen. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat €320. Haal je je doel, dan krijg je ook een bonus.';
+
 /** The first comment under a post: the vacancy, and a message that says where the reader came from. */
 const firstComment = `Bekijk de vacature en solliciteer in 2 minuten: [link]
 
@@ -45,23 +48,23 @@ const company =
   'True Culture Marketing is een marketingbureau uit Groningen. Met ons team van promotors gaan we in heel Noord-Nederland op pad voor verschillende opdrachtgevers.';
 
 /** The vacancy as plain text, for job boards. It must stand on its own: applicants there may never see our page. */
-function listing(region, howToApply, about = 'een product, dienst of organisatie') {
+function listing(region, howToApply, { about = 'een product, dienst of organisatie', where = 'Op wat voor plekken je werkt, waar je team verzamelt' } = {}) {
   return `Als promotor (m/v/x) ga je met je team op pad naar verschillende locaties in de provincie ${region}. Daar spreek je mensen aan en help je ze om klant te worden bij een van onze opdrachtgevers. Je krijgt een vast uurloon, met provisie erbovenop. Bijbaan of fulltime, ook naast je studie of een andere baan. Geen ervaring of cv nodig: je krijgt gratis training.
 
 Over de functie
-Je maakt een praatje, vertelt over ${about} van een van onze opdrachtgevers en beantwoordt vragen. Heeft iemand interesse, dan help je diegene om klant te worden. Niet iedereen zegt ja, en dat is normaal. Je werkt nooit alleen: je gaat met je team op pad en krijgt coaching. Op wat voor plekken je werkt, waar je team verzamelt en welke projecten er nu lopen, vertellen we je in het eerste gesprek. Je zit dan nog nergens aan vast.
+Je maakt een praatje, vertelt over ${about} van een van onze opdrachtgevers en beantwoordt vragen. Heeft iemand interesse, dan help je diegene om klant te worden. Niet iedereen zegt ja, en dat is normaal. Je werkt nooit alleen: je gaat met je team op pad en krijgt coaching. ${where} en welke projecten er nu lopen, vertellen we je in het eerste gesprek. Je zit dan nog nergens aan vast.
 
 Wat je verdient
 ${pay} Dan hoor je ook wat je uurloon is: dat hangt af van je leeftijd.
+
+Wat je krijgt
+${bullets(offer)}
 
 Wat je doet
 ${bullets(promotor.tasks)}
 
 Wat we vragen
 ${bullets(promotor.requirements)}
-
-Wat je krijgt
-${bullets(offer)}
 
 Zo ziet je werkdag eruit
 Je begint de dag met je team en hoort waar jullie naartoe gaan. Op locatie spreek je mensen aan. Een nee hoort erbij. Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?
@@ -74,18 +77,19 @@ ${company}`;
 }
 
 // The first conversation is the call: what the work and the wage are is told before anyone has to travel.
-const firstCall = 'In dat eerste gesprek vertellen we hoe het werk eruitziet en wat je uurloon is, en beantwoorden we al je vragen. Daarna maken we kennis en kijken we samen of het werk bij je past.';
+const firstCall = 'In dat eerste gesprek vertellen we hoe het werk eruitziet en wat je uurloon is. Je kunt al je vragen stellen, bijvoorbeeld over werktijden, vervoer en je contract. Daarna maken we kennis en kijken we samen of het werk bij je past.';
 
 const viaBoard = (board) =>
   `Solliciteer direct via ${board}. Een cv of motivatiebrief is niet nodig. Geef aan hoeveel dagen per week je beschikbaar bent: 1 à 2 dagen, 3 à 4 dagen of fulltime. Dan kijken we samen wat past. Zet je telefoonnummer erbij: we bellen je binnen 24 uur. ${firstCall}`;
 
 const viaSite =
-  `Solliciteren duurt 2 minuten: je vult je naam, telefoonnummer, e-mailadres en woonplaats in en geeft aan hoeveel dagen per week je beschikbaar bent: 1 à 2 dagen, 3 à 4 dagen of fulltime. Een cv of motivatiebrief is niet nodig. Zodra je gegevens bij ons binnen zijn, bellen we je binnen 24 uur. ${firstCall}`;
+  `Solliciteren duurt 2 minuten. Je vult je naam, telefoonnummer, e-mailadres en woonplaats in en geeft aan hoeveel dagen per week je beschikbaar bent: 1 à 2 dagen, 3 à 4 dagen of fulltime. Een cv of motivatiebrief is niet nodig. Doe ook de laatste stap op het scherm. Dan zijn je gegevens bij ons binnen en bellen we je binnen 24 uur. ${firstCall}`;
 
-// Indeed prescribes that the text says which product or service is promoted (content/feiten.md, "Regels van Indeed").
-// The company decides whether that word goes in, so it fills it in itself.
-const productNote =
-  "Vul op de plek [soort product of dienst] één soortnaam in, bijvoorbeeld 'energie' of 'een goed doel': Indeed schrijft voor dat in de tekst staat welk product of welke dienst je promoot. Wil het bedrijf dat niet noemen, plaats de vacature dan niet op Indeed.";
+// Indeed prescribes that the text says where you work and which product or service you promote (content/feiten.md,
+// "Regels van Indeed"). The company would rather not name either, so it decides: it fills both in itself, or does not
+// place the listing there. This stands above the text in the handout: whoever starts at the top reads it in time.
+const fillInNote =
+  "Vul op de plek [soort product of dienst] in wat het team in deze regio nu promoot, in gewone woorden en zonder merknaam, bijvoorbeeld 'krantenabonnementen'. Zijn het er meer, noem ze allemaal. Vul op de plek [op wat voor plekken] in waar je in deze regio mensen aanspreekt, bijvoorbeeld 'bij hen thuis, op straat en op evenementen'. Indeed schrijft allebei voor. Wil het bedrijf een van de twee niet noemen, plaats de vacature dan niet op Indeed. Is het een goed doel, plaats dan ook niet en meld het aan de agent: mensen worden dan donateur en geen klant, dus de tekst klopt niet.";
 
 function indeed(slug, city, location, placeNote) {
   return {
@@ -99,14 +103,15 @@ function indeed(slug, city, location, placeNote) {
       location,
       job_type: 'Parttime en fulltime, en ook bijbaan als dat in de lijst staat',
       pay_field: 'Vul geen bedrag in: het uurloon hangt af van de leeftijd. Kies bij aanvullende beloning "provisie" en "bonus" als Indeed daarnaar vraagt.',
-      description: listing(city, viaBoard('Indeed'), '[soort product of dienst]'),
-      apply_method: 'Solliciteren via Indeed, met meldingen naar het postvak van True Culture. Zet "cv verplicht" uit, zet "telefoonnummer" als vraag aan en voeg de vraag toe: "Hoeveel dagen per week ben je beschikbaar?"',
-      posting_notes: `${placeNote} ${productNote} Vraagt Indeed naar de soort beloning, kies dan: in loondienst, vast uurloon plus provisie en bonus. Vraagt Indeed naar uren per week, werktijden, aantal plekken, een startdatum of het soort plek waar je werkt, vul dan in wat klopt en niets op gevoel. Maak de kopjes vet en de opsommingen tot lijstjes. Kijk na het plaatsen, en een dag later nog eens, of Indeed zelf een bedrag bij de titel toont: laat dat weghalen of haal de vacature offline, want daar staat geen uitleg bij. Plaats deze functie één keer per plaats en niet ook via de feed: dubbele of telkens ververste vacatures verbergt Indeed. Verbergt of verwijdert Indeed de vacature, herschrijf hem dan niet om de controle heen, maar meld het aan de agent. Laat hem na 30 dagen verlopen: daarna komt er voor deze regio een nieuwe tekst. Elke sollicitatie komt als melding in het postvak; daaruit telt de agent ze, met deze code.`,
+      description: listing(city, viaBoard('Indeed'), { about: '[soort product of dienst]', where: 'Je spreekt mensen aan [op wat voor plekken]. Waar je team verzamelt' }),
+      apply_method: 'Solliciteren via Indeed, met meldingen naar het postvak van True Culture. Zet "cv verplicht" uit, maak "telefoonnummer" een verplichte vraag en voeg de vraag toe: "Hoeveel dagen per week ben je beschikbaar?"',
+      when_to_use: `${placeNote} ${fillInNote}`,
+      posting_notes: `Vraagt Indeed naar de soort beloning, kies dan: in loondienst, vast uurloon plus provisie en bonus. Vraagt Indeed naar uren per week, werktijden, aantal plekken, een startdatum of het soort plek waar je werkt, vul dan in wat klopt en niets op gevoel. Vraagt Indeed naar arbeidsvoorwaarden, vink dan alleen aan wat in de tekst staat: training, doorgroeien, uitjes en borrels. Geen reiskosten, pensioen of flexibele uren: daarover is niets bekend. Maak de kopjes vet en de opsommingen tot lijstjes. Kijk na het plaatsen, en een dag later nog eens, of Indeed zelf een bedrag bij de titel toont: laat dat weghalen of haal de vacature offline, want daar staat geen uitleg bij. Plaats deze functie één keer per plaats en niet ook via de feed: dubbele of telkens ververste vacatures verbergt Indeed. Verbergt of verwijdert Indeed de vacature, herschrijf hem dan niet om de controle heen, maar meld het aan de agent. Laat hem na 30 dagen verlopen: daarna komt er voor deze regio een nieuwe tekst. Elke sollicitatie komt als melding in het postvak; daaruit telt de agent ze, met deze code.`,
     },
   };
 }
 const placeUnknown = (region) =>
-  `Pas plaatsen als het bedrijf heeft gezegd in welke plaats in ${region} het team werkt en of de functie daar openstaat: vul die plaats in en geef hem door aan de agent, dan komt hij in de feiten. Kies hem nooit op gevoel.`;
+  `Pas plaatsen als het bedrijf heeft gezegd in welke plaats in ${region} het team werkt, en dat de functie daar nu openstaat. Vul die plaats in en geef hem door aan de agent, dan komt hij in de feiten. Kies hem nooit op gevoel.`;
 
 export const posts = [
   // Indeed: three free listings a month, one per province.
@@ -131,7 +136,7 @@ export const posts = [
       apply_method: 'Solliciteren op de website van het bedrijf (externe link). Kan dat bij een gratis vacature niet, vervang dan de alinea onder "Solliciteren" door de andere alinea hieronder.',
       solliciteren_via_linkedin: viaBoard('LinkedIn'),
       link_path: linkTo('linkedin', 'job', 'li-job-promotor-groningen', 'promotor-groningen'),
-      posting_notes: 'Open vlak voor het plaatsen de link op een telefoon, zonder wifi: openen de vacature en het formulier? Vraagt LinkedIn naar de soort beloning, kies dan: in loondienst, vast uurloon plus provisie. Vraagt LinkedIn om welk product of welke dienst het gaat, leg dat dan eerst aan het bedrijf voor: het bedrijf noemt dat liever niet. Kan iemand via LinkedIn zelf solliciteren, maak het telefoonnummer dan verplicht; de agent telt die sollicitaties uit de meldingen, met deze code. Plaats de tekst met de hand: een tekst die een koppeling zelf maakt, gaat eerst langs de criticus. Er kan één gratis vacature tegelijk openstaan. Een andere regio kan pas als daar een eigen, goedgekeurde tekst voor is.',
+      posting_notes: 'Open vlak voor het plaatsen de link op een telefoon, zonder wifi: openen de vacature en het formulier? Vraagt LinkedIn naar de soort beloning, kies dan: in loondienst, vast uurloon plus provisie en bonus. Maak de kopjes vet en de opsommingen tot lijstjes. Stelt LinkedIn vaardigheden voor, kies dan alleen wat in de tekst staat, zoals communicatie en samenwerken, en haal "sales" en "verkoop" weg. Kijk na het plaatsen, en een dag later nog eens, of LinkedIn zelf een bedrag toont: laat dat weghalen of haal de vacature offline. Vraagt LinkedIn om welk product of welke dienst het gaat, leg dat dan eerst aan het bedrijf voor: het bedrijf noemt dat liever niet. Kan iemand via LinkedIn zelf solliciteren, maak het telefoonnummer dan verplicht; de agent telt die sollicitaties uit de meldingen, met deze code. Plaats de tekst met de hand: een tekst die een koppeling zelf maakt, gaat eerst langs de criticus. Er kan één gratis vacature tegelijk openstaan. Een andere regio kan pas als daar een eigen, goedgekeurde tekst voor is.',
     },
   },
 
@@ -147,14 +152,14 @@ export const posts = [
 Bij ons staat cultuur voorop. Een goed gesprek voer je alleen als je energie hebt, weet waar je over praat en je gesteund voelt door je team. Daarom investeren we in training en coaching.
 
 Werken als promotor (m/v/x)
-- Je gaat altijd met je team op pad, naar verschillende locaties in Groningen, Friesland en Drenthe
-- Je spreekt mensen aan en vertelt over het aanbod van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden. Niet iedereen zegt ja, en dat is normaal
-- Op wat voor plekken je werkt en welke projecten er nu lopen, vertellen we je in het eerste gesprek
-- Een vast uurloon in loondienst, met provisie erbovenop. Hoeveel provisie je krijgt, hangt af van je resultaat. Haal je je doel, dan krijg je een bonus
-- Fulltime of als bijbaan, ook naast je studie of een andere baan
-- Geen ervaring of cv nodig: je krijgt veel gratis training, vanaf je eerste dag
-- Een gezellig team, met bedrijfsuitjes en borrels
-- Werk je hier al een tijd en haal je goede resultaten, dan kun je doorgroeien naar teamleider
+- Je gaat altijd met je team op pad, naar verschillende locaties in Groningen, Friesland en Drenthe.
+- Je spreekt mensen aan en vertelt over het aanbod van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden. Niet iedereen zegt ja, en dat is normaal.
+- Op wat voor plekken je werkt en welke projecten er nu lopen, vertellen we je in het eerste gesprek. Dat is een telefoontje, en je zit dan nog nergens aan vast.
+- Je bent in loondienst, met een vast uurloon en provisie erbovenop. Hoeveel provisie je krijgt, hangt af van je resultaat. Haal je je doel, dan krijg je een bonus.
+- Je werkt fulltime of als bijbaan, ook naast je studie of een andere baan.
+- Je hebt geen ervaring of cv nodig: je krijgt veel gratis training, vanaf je eerste dag.
+- Je komt in een gezellig team, met bedrijfsuitjes en borrels.
+- Werk je hier al een tijd en haal je goede resultaten, dan kun je doorgroeien naar teamleider.
 
 Waar we voor staan
 Eerlijk: geen mooie praatjes, wel duidelijke afspraken.
@@ -162,13 +167,13 @@ Samen: je staat er nooit alleen voor.
 Groei: iedereen begint ergens, en je krijgt training en coaching.
 Plezier: hard werken mag leuk zijn.
 
-${askWage} Solliciteren kan ook via de knop 'Website bezoeken'. Dat duurt 2 minuten.`,
+${askWage} Solliciteren kan ook via de knop bovenaan deze pagina. Dat duurt 2 minuten. Is je sollicitatie bij ons binnen, dan bellen we je binnen 24 uur.`,
       industry: 'Marketingdiensten',
       specialties: ['Promotie op locatie', 'Promotieteams', 'Persoonlijk contact'],
       button: 'Website bezoeken',
       link_path: linkTo('linkedin', 'social', 'li-profiel-2'),
       posting_notes:
-        "Adres van de pagina: true-culture-marketing (is dat bezet: trueculturemarketing). Websiteveld: https://trueculture.nl. Telefoonnummer van de pagina: +31 6 42787443. Vestigingsplaats: Groningen. Aangepaste knop 'Website bezoeken': het volledige adres dat bij dit profiel staat, met de code erachter. Heet de knop in LinkedIn anders, pas dan de slotzin van de tekst aan en laat hem opnieuw beoordelen. Bedrijfsgrootte: 2-10 medewerkers. Het bedrijfstype kiest het bedrijf zelf. Logo: het beeldmerk op zwart. Omslag: een teamfoto zodra die er is, anders de gele woordmerkbanner. Vraag collega's om de pagina te volgen en de eerste posts te delen: een nieuwe pagina heeft nog geen bereik. Delen doe je met 'Opnieuw posten' zonder eigen tekst: dan blijft het de oorspronkelijke post, met de link in de eerste reactie. Schrijf je er zelf iets bij, zet de link dan ook in je eigen eerste reactie.",
+        "Adres van de pagina: true-culture-marketing (is dat bezet: trueculturemarketing). Websiteveld: https://trueculture.nl. Telefoonnummer van de pagina: +31 6 42787443. Vestigingsplaats: Groningen. Aangepaste knop 'Website bezoeken': het volledige adres dat bij dit profiel staat, met de code erachter. Bedrijfsgrootte: 2-10 medewerkers. Het bedrijfstype kiest het bedrijf zelf. Logo: het beeldmerk op zwart. Omslag: een teamfoto zodra die er is, anders de gele woordmerkbanner. Vraag collega's om de pagina te volgen en de eerste posts te delen: een nieuwe pagina heeft nog geen bereik. Delen doe je met 'Opnieuw posten' zonder eigen tekst: dan blijft het de oorspronkelijke post, met de link in de eerste reactie. Schrijf je er zelf iets bij, zet de link dan ook in je eigen eerste reactie.",
     },
   },
 
@@ -182,14 +187,14 @@ ${askWage} Solliciteren kan ook via de knop 'Website bezoeken'. Dat duurt 2 minu
       // The first line and the one under it follow the headline the company chose for the pages. There is no empty
       // line between them: on a phone everything after the third line sits behind "meer".
       text: `€300+ per dag als promotor (m/v/x).
-Je krijgt een vast uurloon, met provisie erbovenop. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is het €320. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.
+Je krijgt een vast uurloon, met provisie erbovenop. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat €320. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.
 
 Wat je doet: je gaat met je team op pad naar verschillende locaties in Groningen, Friesland en Drenthe. Je spreekt mensen aan, vertelt over het aanbod van een van onze opdrachtgevers en helpt ze om klant te worden. Niet iedereen zegt ja. Dat hoort erbij, en je leert om een nee niet persoonlijk op te vatten.
 
-Op wat voor plekken je werkt en welke projecten er nu lopen, hoor je in het eerste gesprek. Je zit dan nog nergens aan vast.
+We zijn een marketingbureau uit Groningen. Op wat voor plekken je werkt en welke projecten er nu lopen, hoor je in het eerste gesprek. Dat is een telefoontje, en je zit dan nog nergens aan vast.
 
 Wat je krijgt:
-→ Een baan in loondienst, als bijbaan of fulltime
+→ Werk in loondienst, als bijbaan of fulltime
 → Een bonus als je je doel haalt
 → Veel gratis training, vanaf je eerste dag
 → Een gezellig team, met bedrijfsuitjes en borrels
@@ -197,7 +202,7 @@ Wat je krijgt:
 
 Geen ervaring of cv nodig. ${askWage}
 
-Meteen solliciteren duurt 2 minuten: de link staat in de eerste reactie.
+Liever meteen solliciteren? Dat duurt 2 minuten. Is je sollicitatie bij ons binnen, dan bellen we je binnen 24 uur. De link staat in de eerste reactie.
 
 #vacature #bijbaan #Groningen`,
       first_comment: firstComment,
@@ -214,21 +219,21 @@ Meteen solliciteren duurt 2 minuten: de link staat in de eerste reactie.
       text: `Bijbaan of fulltime als promotor (m/v/x): zo ziet je werkdag eruit.
 
 1. Samen van start
-Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan is. Op wat voor plekken we werken, vertellen we je al in het eerste gesprek.
+Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan is. Op wat voor plekken we werken, vertellen we je al in het eerste gesprek, aan de telefoon.
 
 2. In gesprek
 Op locatie spreek je mensen aan en maak je een praatje. Je geeft uitleg over het aanbod van een van onze opdrachtgevers en beantwoordt vragen. Wil iemand klant worden, dan help je daarbij. Niet iedereen zegt ja, en dat is normaal.
 
 3. Samen afsluiten
-Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend?
+Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend? Je werkt in een gezellig team, met bedrijfsuitjes en borrels.
 
-Je krijgt een vast uurloon, ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie. Hoeveel dat is, hangt af van je resultaat.
+Je krijgt een vast uurloon, ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie. Hoeveel dat is, hangt af van je resultaat. Haal je je doel, dan krijg je een bonus.
 
 Ervaring heb je niet nodig: je krijgt gratis training en onderweg tips van ervaren collega's.
 
-We zoeken promotors in Groningen, Friesland en Drenthe. Wil je weten op welke tijden je werkt? Bel of app ons: ${phone}.
+We zijn een marketingbureau uit Groningen en zoeken promotors voor verschillende locaties in Groningen, Friesland en Drenthe. Wil je weten op welke tijden je werkt? Bel of app ons: ${phone}.
 
-Meteen solliciteren duurt 2 minuten, zonder cv: de link staat in de eerste reactie.
+Liever meteen solliciteren? Dat duurt 2 minuten en kan zonder cv. De link staat in de eerste reactie.
 
 #vacature #bijbaan #NoordNederland`,
       first_comment: firstComment,
@@ -250,13 +255,13 @@ Je vaste uurloon krijg je gewoon, ook op een dag waarop niemand ja zegt. Daarbov
 
 En je staat er niet alleen voor:
 → Je krijgt gratis training over gesprekken voeren en over het project waar je aan werkt
-→ Je gaat altijd met je team op pad
+→ Je gaat altijd met je team op pad: een gezellig team, met bedrijfsuitjes en borrels
 → Je krijgt onderweg tips van ervaren collega's
 → Je leert om een nee niet persoonlijk op te vatten
 
-Past dat bij je? In het eerste gesprek vertellen we je hoe het gaat en op wat voor plekken je werkt. We zoeken promotors in Groningen, Friesland en Drenthe, als bijbaan of fulltime. Geen ervaring of cv nodig.
+Past dat bij je? In het eerste gesprek vertellen we je hoe het gaat en op wat voor plekken je werkt. Dat is een telefoontje, en je zit dan nog nergens aan vast. We zijn een marketingbureau uit Groningen en zoeken promotors in Groningen, Friesland en Drenthe, als bijbaan of fulltime. Geen ervaring of cv nodig.
 
-Stel je vraag gerust: bel of app ons op ${phone}. Meteen solliciteren duurt 2 minuten: de link staat in de eerste reactie.
+Stel je vraag gerust: bel of app ons op ${phone}. Liever meteen solliciteren? Dat duurt 2 minuten. De link staat in de eerste reactie.
 
 #vacature #bijbaan #Friesland`,
       first_comment: firstComment,
@@ -273,20 +278,23 @@ Stel je vraag gerust: bel of app ons op ${phone}. Meteen solliciteren duurt 2 mi
       text: `Een bijbaan naast je studie of je andere baan? Als promotor (m/v/x) kan dat.
 
 Hoeveel dagen werk je?
-1 à 2 dagen per week, 3 à 4 dagen of fulltime. Weet je het nog niet? Dat kun je ook invullen. Daarna kijken we samen wat past.
+1 à 2 dagen per week, 3 à 4 dagen of fulltime. Weet je het nog niet? Zeg dat gerust. We kijken samen wat past.
 
 Wat doe je?
-Je gaat met je team naar verschillende locaties in Noord-Nederland. Daar spreek je mensen aan over het aanbod van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden. Niet iedereen zegt ja, en dat is normaal. Op wat voor plekken je werkt, vertellen we je in het eerste gesprek.
+Je gaat met je team naar verschillende locaties in Noord-Nederland. Daar spreek je mensen aan over het aanbod van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden. Niet iedereen zegt ja, en dat is normaal. Op wat voor plekken je werkt, vertellen we je in het eerste gesprek. Dat is een telefoontje, en je zit dan nog nergens aan vast.
 
 Wat verdien je?
-Je bent in loondienst. Met een vast uurloon en provisie erbovenop kun je op een dag €300+ verdienen. Hoeveel het wordt, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is het €320. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.
+Je krijgt een vast uurloon, met provisie erbovenop. Zo kun je op een dag €300+ verdienen. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat €320. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.
 
-Heb je ervaring nodig?
-Nee. Je krijgt gratis training vanaf je eerste dag en tips van ervaren collega's.
+Wat krijg je nog meer?
+→ Een bonus als je je doel haalt
+→ Gratis training vanaf je eerste dag: ervaring heb je niet nodig
+→ Een gezellig team, met bedrijfsuitjes en borrels
+→ De kans om door te groeien naar teamleider
 
-We zoeken promotors in Groningen, Friesland en Drenthe. ${askWage}
+We zijn een marketingbureau uit Groningen en zoeken promotors in Groningen, Friesland en Drenthe. ${askWage}
 
-Meteen solliciteren duurt 2 minuten, zonder cv: de link staat in de eerste reactie.
+Liever meteen solliciteren? Dat duurt 2 minuten, zonder cv. Is je sollicitatie bij ons binnen, dan bellen we je binnen 24 uur. De link staat in de eerste reactie.
 
 #bijbaan #vacature #Drenthe`,
       first_comment: firstComment,
@@ -319,17 +327,17 @@ Meteen solliciteren duurt 2 minuten, zonder cv: de link staat in de eerste react
       type: 'message',
       text: `Hoi [voornaam], dank voor het accepteren!
 
-Kort wat het werk bij True Culture inhoudt: je gaat met je team op pad naar verschillende locaties in Noord-Nederland. Daar spreek je mensen aan en vertel je over het aanbod van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden. Niet iedereen zegt ja, en dat hoort erbij.
+True Culture is een marketingbureau uit Groningen. Als promotor ga je met je team op pad naar verschillende locaties in Noord-Nederland. Daar spreek je mensen aan en vertel je over het aanbod van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden. Niet iedereen zegt ja, en dat hoort erbij.
 
 Je bent in loondienst: een vast uurloon, met provisie erbovenop. Hoeveel provisie je krijgt, hangt af van je resultaat. Het kan als bijbaan of fulltime, en ervaring heb je niet nodig: je krijgt gratis training.
 
-Hier staat de vacature, solliciteren kan zonder cv: [link]
+Solliciteren kan zonder cv. Hier staat de vacature: [link]
 
 Wil je eerst iets weten, bijvoorbeeld op wat voor plekken je werkt of wat je uurloon is? Vraag het gerust hier, of app of bel: ${phone}`,
       opening_als_iemand_zelf_vroeg: 'Hoi [voornaam], leuk dat je meer wilt weten!',
       link_path: linkTo('linkedin', 'bericht', 'li-bericht-2'),
       when_to_use: 'Een collega verstuurt dit zelf, vanaf het eigen profiel. Nadat iemand de uitnodiging heeft geaccepteerd. Vroeg iemand zelf om informatie, gebruik dan de andere openingszin. Daarna alleen nog antwoorden op vragen, niet blijven aandringen.',
-      posting_notes: 'Open de link vlak voor het versturen op je telefoon, zonder wifi: openen de vacature en het formulier? Zo niet, verstuur dan niets en meld het. Vraagt iemand op wat voor plekken je werkt of wat het uurloon is, antwoord dan eerlijk en meteen; de vaste antwoorden staan in wa-antwoord-2.',
+      posting_notes: 'Open vlak voor het versturen https://werk.trueculture.nl/werk op je telefoon, zonder wifi, en tik door tot het formulier. Opent er iets niet, verstuur dan niets en meld het. Open niet de link uit het bericht: dan tel je zelf mee in de cijfers van dit bericht. Vraagt iemand op wat voor plekken je werkt of wat het uurloon is, antwoord dan eerlijk en meteen; de vaste antwoorden staan in wa-antwoord-2.',
     },
   },
   {
@@ -347,23 +355,25 @@ Zal ik je even bellen? Dan vertel ik je alles over het werk. Wanneer komt het ui
 Liever meteen solliciteren? App me dan je naam, je woonplaats en hoeveel dagen per week je beschikbaar bent. Een cv is niet nodig.`,
       answers: {
         // The button on the page prepares a message without a question ("... en wil graag meer weten").
-        'Ik wil graag meer weten': 'Kort wat het werk is: je gaat met je team op pad naar verschillende locaties. Je spreekt mensen aan en vertelt over het aanbod van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden. Je bent in loondienst, met een vast uurloon en provisie erbovenop. Ervaring heb je niet nodig: je krijgt gratis training.',
-        'Wat verdien ik?': 'Je krijgt een vast uurloon in loondienst, ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie, en een bonus als je je doel haalt. Samen kan dat op een dag €300+ zijn. Hoeveel het wordt, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is het €320. Wat realistisch is voor jou, rekenen we samen uit als ik je bel. Je uurloon hangt af van je leeftijd: hoe oud ben je? Dan zeg ik je meteen wat het is. [Staat de leeftijd al in het bericht, noem dan direct het uurloon. Gebruik de leeftijd alleen hiervoor.]',
-        'Wat doe ik precies?': 'Je gaat met je team op pad en spreekt mensen aan. Je maakt een praatje, vertelt over het aanbod van een van onze opdrachtgevers en beantwoordt vragen. Heeft iemand interesse, dan help je diegene om klant te worden. Niet iedereen zegt ja, en dat is normaal.',
+        'Ik wil graag meer weten': 'Kort wat het werk is: je gaat met je team op pad naar verschillende locaties. Je spreekt mensen aan en vertelt over het aanbod van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden. Niet iedereen zegt ja, en dat is normaal. Je bent in loondienst, met een vast uurloon. Daarbovenop krijg je provisie, en die hangt af van je resultaat. Ervaring heb je niet nodig: je krijgt gratis training. Op wat voor plekken je werkt en wat je uurloon is, vertel ik je graag: hier of aan de telefoon.',
+        'Wat verdien ik?': `${wagesAnswer} Wat realistisch is voor jou, rekenen we samen uit als ik je bel.
+
+Je uurloon hangt af van je leeftijd: hoe oud ben je? Dan zeg ik je meteen wat het is. [Staat de leeftijd al in het bericht, noem dan direct het uurloon. Haal de vraag naar de leeftijd dan weg. Zegt iemand zijn leeftijd liever niet, noem dan de bedragen per leeftijd. Is iemand jonger dan 18, maak dan nog geen afspraak: app 'Ik zoek uit wat er voor jou kan en laat het je vandaag weten' en vraag het na in het team. Voor wie 18 of ouder is, telt de leeftijd verder nooit mee.]`,
+        'Wat doe ik precies?': 'Je gaat met je team op pad en spreekt mensen aan. Je maakt een praatje, vertelt over het aanbod van een van onze opdrachtgevers en beantwoordt vragen. Heeft iemand interesse, dan help je diegene om klant te worden. Niet iedereen zegt ja, en dat is normaal. Op wat voor plekken dat is, vertel ik je graag: hier of aan de telefoon.',
         'Waar werk ik?': 'Op verschillende locaties in Groningen, Friesland en Drenthe: in woonwijken, in winkelstraten en op evenementen. Je gaat altijd met je team. We zitten zelf in Groningen. [Zeg ook waar het team in die regio verzamelt.]',
         'Is dit deur-aan-deur?': 'Ja, dat hoort erbij. We gaan in woonwijken langs de deuren, en we staan ook in winkelstraten en op evenementen. Je gaat altijd met je team op pad, krijgt eerst een training en hebt een vast uurloon.',
         'Is dit verkoop?': 'Ja, dat hoort erbij. Je vertelt over het aanbod van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden. Je vaste uurloon krijg je ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie: extra geld dat afhangt van je resultaat.',
         'Heb ik ervaring nodig?': 'Nee. Je krijgt gratis training over gesprekken voeren en over het project waar je aan werkt, en je gaat altijd met je team op pad.',
-        'Kan het als bijbaan?': 'Ja, ook naast je studie of een andere baan. Hoeveel dagen per week ben je beschikbaar? Dan kijken we samen wat past.',
+        'Kan het als bijbaan?': 'Ja, ook naast je studie of een andere baan. Je kunt 1 à 2 dagen per week werken, 3 à 4 dagen of fulltime. We kijken samen wat past.',
         'Voor wie werk ik?': 'We werken voor verschillende opdrachtgevers, met verschillende producten en diensten. Welke projecten er nu lopen, vertel ik je graag als ik je bel.',
-        'Een andere vraag': '[Bijvoorbeeld over werktijden, vervoer, leeftijd of wanneer je loon komt: beantwoord hem zelf, kort en eerlijk. Weet je het niet zeker, zeg dat dan en stel voor om te bellen.]',
+        'Een andere vraag': '[Bijvoorbeeld over werktijden, reiskosten, het contract, of je tijdens de training betaald krijgt of wanneer het loon komt: beantwoord hem zelf, kort en eerlijk. Weet je het niet zeker, zeg dat dan, vraag het na in het team en kom er dezelfde dag op terug. Vraagt iemand vanaf welke leeftijd het kan, noem dan geen grens: vraag het eerst na.]',
       },
       bericht_na_doorgestuurde_sollicitatie: 'Hoi [voornaam], [naam] van True Culture hier. Je sollicitatie is binnen, leuk! Ik bel je binnen 24 uur. Wanneer komt het uit?',
-      when_to_use_bericht_na_doorgestuurde_sollicitatie: "Als iemand via WhatsApp zijn sollicitatie doorstuurt. Zo'n appje begint met 'Hoi! Ik wil graag solliciteren.' en noemt naam, telefoonnummer en woonplaats. Bel ook echt binnen 24 uur.",
+      when_to_use_bericht_na_doorgestuurde_sollicitatie: "Als iemand via WhatsApp solliciteert. Dat kan op twee manieren. Iemand stuurt zijn sollicitatie door: zo'n appje begint met 'Hoi! Ik wil graag solliciteren.' en noemt naam, telefoonnummer en woonplaats. Of iemand appt na je eerste antwoord naam, woonplaats en dagen: laat dan '[naam] van True Culture hier.' weg. Bel ook echt binnen 24 uur.",
       link_path: linkTo('whatsapp', 'bericht', 'wa-antwoord-2'),
       links: waLinks('wa-antwoord-2'),
-      when_to_use: "Als iemand appt, met of zonder vraag. Staat er geen vraag in, gebruik dan 'Ik wil graag meer weten'. Antwoord vanaf het WhatsApp-nummer van het bedrijf, binnen een paar uur. Reageert iemand niet meer, stuur dan geen herinnering.",
-      posting_notes: "Het hele bericht is voor je eerste antwoord. Op een volgende vraag stuur je alleen het vaste antwoord. Wil iemand de vacature nalezen, stuur dan de link van de regio; weet je die niet, gebruik dan Heel Noord-Nederland. Typ een adres nooit zelf over: één tikfout geeft een foutpagina. Staan er nog vierkante haken in je bericht, dan is het niet af: vul ze in of haal ze weg. Gebruik het nummer en de gegevens van wie appt alleen voor dit gesprek en de sollicitatie: niet in een lijst zetten, niet later opnieuw benaderen. Onder een LinkedIn-post leest iedereen mee: noem daar geen uurloon, vraag niet naar een leeftijd en bied aan om te appen of te bellen. Wie via een van deze links solliciteert, telt als bron 'whatsapp'. Appjes en telefoontjes ziet de agent niet. Mail daarom eens per week naar het eigen adres van het bedrijf, met als onderwerp 'Vragen van kandidaten': hoeveel mensen er appten en belden, en welke vragen niet in de lijst staan, met het antwoord erbij. Nooit een naam of nummer. De agent zet die antwoorden op de vacaturepagina.",
+      when_to_use: "Als iemand appt, met of zonder vraag. Staat er geen vraag in, gebruik dan 'Ik wil graag meer weten'. Antwoord vanaf het WhatsApp-nummer van het bedrijf, binnen een paar uur. Op een volgende vraag stuur je alleen het vaste antwoord. Reageert iemand niet meer, stuur dan geen herinnering.",
+      posting_notes: "Het hele bericht is voor je eerste antwoord. Wil iemand de vacature nalezen, stuur dan de link van de regio; weet je die niet, gebruik dan Heel Noord-Nederland. Typ een adres nooit zelf over: één tikfout geeft een foutpagina. Staan er nog vierkante haken in je bericht, dan is het niet af: vul ze in of haal ze weg. Gebruik het nummer en de gegevens van wie appt alleen voor dit gesprek en de sollicitatie: niet in een lijst zetten, niet later opnieuw benaderen. Wordt het niets, verwijder het gesprek dan uiterlijk vier weken later. Onder een LinkedIn-post leest iedereen mee: noem daar geen uurloon, vraag niet naar een leeftijd en bied aan om te appen of te bellen. Wie via een van deze links solliciteert, telt als bron 'whatsapp'. Appjes en telefoontjes ziet de agent niet. Mail daarom eens per week naar het eigen adres van het bedrijf, met als onderwerp 'Vragen van kandidaten': hoeveel mensen er appten en belden, en welke vragen niet in de lijst staan, met het antwoord erbij. Nooit een naam of nummer. De agent zet die antwoorden op de vacaturepagina.",
     },
   },
   {
@@ -406,7 +416,7 @@ Je gaat met een team op pad naar verschillende locaties, spreekt mensen aan en h
       link_path: linkTo('whatsapp', 'status', 'wa-status-1'),
       links: { 'WhatsApp-status': linkTo('whatsapp', 'status', 'wa-status-1'), 'Instagram-story, voor de linksticker': linkTo('instagram', 'story', 'wa-status-1') },
       when_to_use: "Voor collega's die de vacature in hun eigen WhatsApp-status of Instagram-story willen delen. Delen is vrijwillig. WhatsApp: het beeld met de tekst als bijschrift. Instagram: alleen het beeld, met de Instagram-link in een linksticker op de plek van het adres onderaan.",
-      posting_notes: "Bekijk de status na het plaatsen zelf even: opent de link? Krijg je een reactie, antwoord dan eerlijk, met de vaste antwoorden uit wa-antwoord-2. Wil iemand verder, stuur dan de link of laat diegene zelf appen of bellen naar 06 42787443. Geef een naam of nummer alleen door aan het team als diegene dat goedvindt. Deel het beeld hooguit eens in de twee weken opnieuw.",
+      posting_notes: "Bekijk de status na het plaatsen zelf even: opent de link? Krijg je een reactie, antwoord dan eerlijk. Vraagt iemand wat hij verdient of voor wie je werkt, stuur dan het antwoord dat bij wa-doorsturen-1 staat. Voor andere vragen gebruik je de vaste antwoorden uit wa-antwoord-2. Vraag niet naar iemands leeftijd en beloof geen telefoontje. Wil iemand verder, stuur dan de link of laat diegene zelf appen of bellen naar 06 42787443. Geef een naam of nummer alleen door aan het team als diegene dat goedvindt. Deel het beeld hooguit eens in de twee weken opnieuw.",
     },
   },
   {
@@ -422,10 +432,17 @@ Je gaat met een team op pad naar verschillende locaties in Noord-Nederland, spre
 
 Is dat iets voor jou, of ken je iemand? Hier staat de vacature: [link]
 
-Vragen? App me gerust.`,
+Vragen? App me gerust. Het team appen of bellen kan ook: 06 42787443.`,
       link_path: linkTo('whatsapp', 'vrienden', 'wa-doorsturen-1'),
+      // A colleague does not know the wages and does not call back, so these two answers differ from wa-antwoord-2.
+      answers: {
+        'Wat verdien ik?': `${wagesAnswer}
+
+Je uurloon hangt af van je leeftijd. App of bel het team op 06 42787443, dan hoor je wat het voor jou is.`,
+        'Voor wie werk ik?': 'We werken voor verschillende opdrachtgevers, met verschillende producten en diensten. Welke projecten er nu lopen, hoor je van het team: app of bel 06 42787443.',
+      },
       when_to_use: "Voor collega's die een vriend, familielid of kennis op de vacature willen wijzen. Alleen naar mensen die je persoonlijk kent, één voor één en één keer, niet naar groepen of lijsten. Vul bij de tweede haken in je eigen woorden in waarom je aan diegene denkt, zonder iets te beloven.",
-      posting_notes: "Vraagt iemand wat het werk precies is of wat hij verdient, gebruik dan de vaste antwoorden uit wa-antwoord-2. Het bedrag van het uurloon laat je aan het team over: dat hoort iemand in het eerste gesprek. Beloof niet dat iemand wordt aangenomen. Wil iemand verder, laat diegene dan solliciteren via de link of zelf appen of bellen naar 06 42787443. Geef een nummer alleen door als diegene dat goedvindt. Komt er geen antwoord, laat het dan daarbij.",
+      posting_notes: "Vraagt iemand wat hij verdient of voor wie je werkt, stuur dan het antwoord dat hierboven staat. Voor andere vragen gebruik je de vaste antwoorden uit wa-antwoord-2. Vraag niet naar iemands leeftijd en beloof geen telefoontje. Beloof ook niet dat iemand wordt aangenomen. Wil iemand verder, laat diegene dan solliciteren via de link of zelf appen of bellen naar 06 42787443. Geef een nummer alleen door als diegene dat goedvindt. Komt er geen antwoord, laat het dan daarbij.",
     },
   },
   {
@@ -436,27 +453,28 @@ Vragen? App me gerust.`,
     content: {
       type: 'group',
       // In a group about jobs people look out for scams: who is asking comes first, and the pay with its explanation.
-      text: `Zoek je een bijbaan of fulltime werk in Groningen, Friesland of Drenthe? Ons team zoekt promotors (m/v/x).
+      text: `Zoek je een bijbaan of fulltime werk in Groningen, Friesland of Drenthe? Ons team zoekt promotors (m/v/x): je spreekt mensen aan en helpt ze om klant te worden.
 
-Ik werk bij True Culture, een marketingbureau uit Groningen. We gaan met een team op pad naar verschillende locaties. Daar spreek je mensen aan en vertel je over het aanbod van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden. Niet iedereen zegt ja, en dat is normaal.
+Ik werk bij True Culture, een marketingbureau uit Groningen. We gaan met een team op pad naar verschillende locaties. Daar maak je een praatje, vertel je over het aanbod van een van onze opdrachtgevers en beantwoord je vragen. Niet iedereen zegt ja, en dat is normaal.
 
-Je bent in loondienst en krijgt een vast uurloon, ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie. Samen kan dat op een dag €300+ zijn. Hoeveel het wordt, hangt af van je resultaat.
+Je bent in loondienst en krijgt een vast uurloon, ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie. Zo kun je op een dag €300+ verdienen. Wat je verdient, hangt af van je resultaat. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.
 
-Ervaring of een cv heb je niet nodig: je krijgt gratis training. Het team is gezellig, met bedrijfsuitjes en borrels.
+Het kan vanaf 1 à 2 dagen per week, ook naast je studie of een andere baan. Ervaring of een cv heb je niet nodig: je krijgt gratis training. Het team is gezellig, met bedrijfsuitjes en borrels.
 
-Wil je eerst weten op wat voor plekken we werken of wat je uurloon is? App of bel ons: ${phone}.
+Op wat voor plekken we werken en wat je uurloon is, vertellen we je ook in het eerste gesprek. Je zit dan nog nergens aan vast. Wil je het nu al weten? App of bel ons: 06 42787443.
 
-De vacature staat hier, solliciteren duurt 2 minuten: [link]`,
+Bekijk de vacature en solliciteer in 2 minuten: [link]`,
       visual: {
         headline: 'Bijbaan of',
         accent: 'fulltime werk?',
-        sub: 'Word promotor (m/v/x) in Groningen, Friesland of Drenthe. Je krijgt een vast uurloon, met provisie erbovenop.',
-        footer: 'Geen ervaring of cv nodig',
-        tag: visualFooter.tag,
+        sub: 'Als promotor (m/v/x) spreek je mensen aan in Groningen, Friesland en Drenthe. Vast uurloon, met provisie erbovenop.',
+        // In a group the number is the thing to do: it gets the yellow place, and is written the way people here write it.
+        footer: 'App of bel 06 42787443',
+        tag: 'Geen ervaring of cv nodig',
       },
       link_path: linkTo('facebook', 'groep', 'fb-groep-1'),
-      when_to_use: "Voor collega's die in een Facebook-groep zitten over werk of over hun eigen plaats. Lees eerst de regels van de groep: mag een vacature, en op welke dag? Twijfel je, vraag het de beheerder. Eén keer per groep, vanaf je eigen profiel, en hooguit een paar groepen per dag.",
-      posting_notes: `Plaats het beeld en de tekst samen, en bekijk de post daarna zelf: opent de link? Onder de post leest iedereen mee: antwoord kort en eerlijk, noem nooit een uurloon en vraag niemand naar zijn leeftijd. Schrijf bij een vraag over het uurloon: "Dat hangt af van je leeftijd. App of bel ons op ${phone}, dan vertellen we wat het voor jou is." Vraagt iemand of het deur-aan-deur of verkoop is, zeg dan ja, met het vaste antwoord uit wa-antwoord-2. Stuur mensen die reageren geen bericht uit jezelf: vraag of ze willen appen of bellen. Haalt een beheerder de post weg, plaats hem dan niet opnieuw. Geef door in welke groep hij staat: alle groepen delen één code.`,
+      when_to_use: "Voor collega's die al in een Facebook-groep over werk of hun eigen plaats zitten. Plaatsen is vrijwillig. Lees eerst de groepsregels: mag een vacature met provisie, en op welke dag? Twijfel je, vraag de beheerder. Eén keer per groep, ook als er meer collega's in zitten, en hooguit een paar per dag.",
+      posting_notes: `Open de link eerst zelf op je telefoon, zonder wifi: openen de vacature en het formulier? Plaats dan het beeld en de tekst samen, onder je eigen naam. Is True Culture jouw bedrijf, schrijf dan "True Culture is mijn bedrijf" in plaats van "Ik werk bij True Culture". Onder de post leest iedereen mee: antwoord kort en eerlijk, noem nooit een uurloon of wat je zelf verdient, en vraag niemand naar zijn leeftijd. Schrijf bij een vraag over het uurloon: "Dat hangt af van je leeftijd. App of bel ons op 06 42787443, dan vertellen we wat het voor jou is." Vraagt iemand wat jij verdient of hoe vaak zo'n dag voorkomt, schrijf dan: "Dat hangt af van je resultaat. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou." Vraagt iemand op wat voor plekken we werken, of het deur-aan-deur is of verkoop, antwoord dan meteen en eerlijk met het vaste antwoord uit wa-antwoord-2: ja, dat hoort erbij. Laat kritische reacties staan: antwoord één keer en ga niet in discussie. Stuur mensen die reageren geen bericht uit jezelf: vraag of ze willen appen of bellen. Stuurt iemand jou een privébericht, antwoord dan met de vaste antwoorden en laat diegene zelf appen, bellen of solliciteren. Geef een naam of nummer alleen door als diegene dat goedvindt. Haalt een beheerder de post weg, plaats hem dan niet opnieuw. Vraag wie appt of belt waar hij ons zag. Zet in de wekelijkse mail "Vragen van kandidaten" in welke groepen de post staat en sinds welke dag: alle groepen delen één code.`,
     },
   },
   {
@@ -478,7 +496,7 @@ De vacature staat hier, solliciteren duurt 2 minuten: [link]`,
       },
       link_path: linkTo('poster', 'print', 'poster-1'),
       when_to_use: 'Printen op A4 (100%, in kleur) en ophangen waar het mag. Vraag altijd eerst toestemming, bijvoorbeeld bij een sportclub, supermarkt, bibliotheek of buurthuis. Hang hem niet op een middelbare school zolang het bedrijf niet heeft gezegd vanaf welke leeftijd iemand kan beginnen.',
-      posting_notes: 'De QR-code opent de vacature voor heel Noord-Nederland. Scan hem na het printen één keer met je telefoon om te zien of hij werkt. Alleen wie scant, telt mee als bron "poster": vraag bellers en appers daarom waar ze ons zagen. Geef door waar en wanneer je de poster ophangt, en haal hem weg als de vacature sluit of als de afgesproken tijd om is.',
+      posting_notes: 'De QR-code opent de vacature voor heel Noord-Nederland. Scan hem na het printen één keer met je telefoon om te zien of hij werkt. Mail naar info@trueculture.nl waar en wanneer je de poster ophangt, en haal hem weg als de vacature sluit of als de afgesproken tijd om is. Alleen wie scant, telt mee als bron "poster". Wie de telefoon of WhatsApp beantwoordt, vraagt daarom waar iemand de vacature zag.',
     },
   },
   {

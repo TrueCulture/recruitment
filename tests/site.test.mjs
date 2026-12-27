@@ -188,6 +188,34 @@ test('a browser that asks not to be followed gets no cookies and is not measured
   assert.equal(fixtureEvents.length, stored + 1, 'the same request without the signal is counted');
 });
 
+test('a visitor can switch measuring off in the footer, and on again', async () => {
+  const page = await (await get(PAGE)).text();
+  assert.match(page, /<a href="\/werk\/niet-meten" rel="nofollow">Zet de meting uit<\/a>/, 'every page has the link');
+  const visitor = visitorOf(await get(PAGE));
+  const off = await get('/werk/niet-meten', { cookie: `tcw=${visitor}; tcw_src=indeed|job|x|y` });
+  assert.equal(off.status, 200);
+  const cookies = off.headers.getSetCookie();
+  assert.deepEqual(cookies.sort(), ['tcw=; Path=/; SameSite=Lax; Max-Age=0', 'tcw_src=; Path=/; SameSite=Lax; Max-Age=0', 'tcw_uit=1; Path=/; SameSite=Lax; Max-Age=31536000'], 'the choice is kept, the rest is gone');
+  const message = await off.text();
+  assert.match(message, /<h1>De meting staat uit<\/h1>/);
+  assert.match(message, /<meta name="robots" content="noindex/);
+  assert.match(message, /href="\/werk\/niet-meten\?weer=aan"/);
+  // From now on nothing is set or stored, also when the old number would still be there.
+  const after = await get(`${PAGE}?utm_source=indeed`, { cookie: `tcw_uit=1; tcw=${visitor}` });
+  assert.equal(after.headers.getSetCookie().length, 0);
+  const html = await after.text();
+  assert.match(html, /"track":false/);
+  assert.ok(html.includes(headline('A')), 'the control variant');
+  const stored = fixtureEvents.length;
+  await fetch(`${base}/werk/t`, { method: 'POST', headers: { 'user-agent': BROWSER, cookie: `tcw=${visitor}; tcw_uit=1` }, body: JSON.stringify({ e: 'view', l: 'promotor-deur-aan-deur-groningen' }) });
+  assert.equal(fixtureEvents.length, stored, 'nothing is stored');
+  // And back.
+  const on = await get('/werk/niet-meten?weer=aan', { cookie: 'tcw_uit=1' });
+  assert.deepEqual(on.headers.getSetCookie(), ['tcw_uit=; Path=/; SameSite=Lax; Max-Age=0']);
+  assert.match(await on.text(), /<h1>De meting staat weer aan<\/h1>/);
+  assert.ok(visitorOf(await get(PAGE)), 'measured again');
+});
+
 test('the footer says what is measured, and matches the cookies the site sets', async () => {
   const response = await get(`${PAGE}?utm_source=indeed`);
   const cookies = response.headers.getSetCookie();
@@ -197,6 +225,7 @@ test('the footer says what is measured, and matches the cookies the site sets', 
   const html = await response.text();
   assert.match(html, /twee cookies: één met een willekeurig nummer \(90 dagen\) en één die onthoudt via welke link je kwam \(tot je de browser sluit\)/);
   assert.match(html, /Vraagt je browser om niet gevolgd te worden, dan meten we niets/);
+  assert.match(html, /dan onthouden we alleen die keuze, in één cookie \(1 jaar\)/);
 });
 
 test('the page describes one vacancy in one city to search engines', async () => {
