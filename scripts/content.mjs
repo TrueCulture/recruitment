@@ -102,8 +102,18 @@ export function postLinks(codes = []) {
 }
 
 const block = (text) => ['```text', text, '```'];
+const asSentence = (line) => (/[.?!]$/.test(line) ? line : `${line}.`);
+/** What a screen reader says about the image: the headline runs over two lines but is one sentence. */
+const altText = (visual) => [`${visual.headline} ${visual.accent}`, visual.sub, visual.footer, visual.tag].map(asSentence).join(' ');
+/** Texts that belong to a message besides the message itself. Each has its own "Wanneer" if when_to_use_<field> exists. */
+const EXTRA_MESSAGES = {
+  text_na_reactie: 'Bericht na een reactie op een post',
+  opening_als_iemand_zelf_vroeg: 'Andere openingszin, als iemand zelf om informatie vroeg',
+  opening_na_een_belafspraak: 'Andere openingszin, na een belafspraak met iemand die nog niet had gesolliciteerd',
+  bericht_na_doorgestuurde_sollicitatie: 'Ander bericht, voor wie zijn sollicitatie via WhatsApp doorstuurt',
+};
 const dutchDate = (date) => new Date(`${date}T12:00:00Z`).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-const CHANNELS = { linkedin_page: 'LinkedIn-bedrijfspagina', linkedin_personal: 'LinkedIn, vanaf je eigen profiel', linkedin_job: 'LinkedIn-vacature', indeed: 'Indeed', whatsapp: 'WhatsApp' };
+const CHANNELS = { linkedin_page: 'LinkedIn-bedrijfspagina', linkedin_personal: 'LinkedIn, vanaf je eigen profiel', linkedin_job: 'LinkedIn-vacature', indeed: 'Indeed', whatsapp: 'WhatsApp', other: 'Op papier' };
 
 /**
  * The texts a colleague places or sends by hand, in one file: every text in a block that copies exactly,
@@ -132,15 +142,21 @@ export function handout(selection = []) {
     if (post.kind === 'profile') {
       out.push('Naam', ...block(c.name), '', 'Slogan', ...block(c.tagline), '', 'Over ons', ...block(c.about), '');
       out.push(`Branche: ${c.industry}`, '', `Specialismen: ${c.specialties.join(', ')}`, '', `Knop "${c.button}", met dit adres`, ...block(full(c.link_path)), '');
+    } else if (c.type === 'poster') {
+      out.push(`Printen: content/beelden/${post.code}.pdf`, '', `Wanneer: ${c.when_to_use}`, '');
+    } else if (c.type === 'status') {
+      out.push(`Beeld: content/beelden/${post.code}.png`, '', 'Tekst erbij', ...block(c.text.replace('[link]', full(c.link_path))), '', `Wanneer: ${c.when_to_use}`, '');
+      // Another channel gets its own link, otherwise nobody can tell which of the two works.
+      for (const [name, path] of Object.entries(c.links ?? {}).filter(([, path]) => path !== c.link_path)) out.push(name, ...block(full(path)), '');
     } else if (post.kind === 'organic_post') {
       out.push('Tekst van de post', ...block(c.text), '', 'Eerste reactie, direct na het plaatsen', ...block(c.first_comment.replace('[link]', full(c.link_path))), '');
-      out.push(`Beeld: content/beelden/${post.code}.png`, '', 'Alt-tekst van het beeld', ...block([c.visual.headline, c.visual.accent, c.visual.sub, c.visual.footer, c.visual.tag].map((line) => (/[.?!]$/.test(line) ? line : `${line}.`)).join(' ')), '');
+      out.push(`Beeld: content/beelden/${post.code}.png`, '', 'Alt-tekst van het beeld', ...block(altText(c.visual)), '');
       out.push('Antwoord je onder de post op een vraag, zet er dan geen link bij: de link staat al in de eerste reactie.', '');
     } else if (post.kind === 'message_template') {
       const text = (value) => block(c.link_path && !c.links ? value.replace('[link]', full(c.link_path)) : value);
       out.push('Bericht', ...text(c.text), '');
       if (c.when_to_use) out.push(`Wanneer: ${c.when_to_use}`, '');
-      for (const [field, label] of [['text_na_reactie', 'Bericht na een reactie op een post'], ['opening_als_iemand_zelf_vroeg', 'Andere openingszin, als iemand zelf om informatie vroeg'], ['opening_zonder_functie', 'Andere openingszin, als iemand geen functie koos']]) {
+      for (const [field, label] of Object.entries(EXTRA_MESSAGES)) {
         if (c[field]) out.push(label, ...text(c[field]), '');
         if (c[`when_to_use_${field.replace('text_', '')}`]) out.push(`Wanneer: ${c[`when_to_use_${field.replace('text_', '')}`]}`, '');
       }
@@ -150,7 +166,7 @@ export function handout(selection = []) {
           // "[Zeg erbij ...]" is for the colleague: it goes under the block, not in it.
           const notes = [...answer.matchAll(/\[([^\]]+)\]/g)].map((m) => m[1]);
           const spoken = answer.replace(/\s*\[[^\]]+\]/g, '').trim();
-          if (question === 'Een andere vraag') out.push(`**${question}**: ${answer}`, '');
+          if (!spoken) out.push(`**${question}**: ${notes.join(' ')}`, '');
           else out.push(`**${question}**`, ...block(spoken), ...notes.map((note) => `Zelf aanvullen: ${note}`), '');
         }
       }
@@ -158,10 +174,14 @@ export function handout(selection = []) {
         out.push('### Links, klaar om te kopiëren', '');
         for (const [name, path] of Object.entries(c.links)) out.push(name, ...block(full(path)), '');
       }
-    } else {
-      out.push(...Object.entries(c).flatMap(([field, value]) => (typeof value === 'string' && value.includes('\n') ? [field, ...block(value), ''] : [`${field}: ${typeof value === 'string' ? value : JSON.stringify(value)}`, ''])));
-    }
-    if (c.posting_notes && post.kind !== 'job_listing') out.push(`Aanwijzingen: ${c.posting_notes}`, '');
+    } else if (post.kind === 'job_listing') {
+      out.push('Titel', ...block(c.title), '', `Plaats: ${c.location}`, '', `Dienstverband: ${c.job_type}`, '');
+      if (c.workplace) out.push(`Werkplek: ${c.workplace}`, '');
+      out.push(`Loon: ${c.pay_field}`, '', 'Tekst van de vacature', ...block(c.description), '', `Zo solliciteren mensen: ${c.apply_method}`, '');
+      if (c.link_path) out.push('Link naar de vacature', ...block(full(c.link_path)), '');
+      if (c.solliciteren_via_linkedin) out.push('Andere alinea onder "Solliciteren", als mensen via LinkedIn zelf solliciteren', ...block(c.solliciteren_via_linkedin), '');
+    } else throw new Error(`Onbekende soort: ${post.kind}`);
+    if (c.posting_notes) out.push(`Aanwijzingen: ${c.posting_notes}`, '');
   }
   return out.join('\n');
 }
@@ -282,7 +302,7 @@ export function packet(selection = []) {
     measureNotice(settings['site.company']),
     '',
     '## Vaste teksten van de site (staan in site/lib/render.js, niet in de hash; meld problemen bij de vacaturepagina\'s)',
-    '[bovenbalk] knop "Solliciteer"   [kruimelpad] Vacatures / functie / regio',
+    '[bovenbalk] gele knop: bij "form" "Solliciteer", bij "app" "App ons"   [kruimelpad] Vacatures / functie / regio',
     '[regel boven "Goed om te weten"] Veelgestelde vragen',
     '[eerste scherm, volgorde op een telefoon] de grote gele knop, direct daaronder de regel die erbij hoort, daaronder twee even grote knoppen voor de andere twee manieren om contact op te nemen',
     '[lead_contact] welke knop de grote gele is: "form" = het sollicitatieformulier (daaronder appen en bellen), "app" = WhatsApp (daaronder "Solliciteer" en bellen). Zo ook halverwege de pagina, in het slotblok en in de plakbalk',

@@ -36,12 +36,13 @@ is niet te herstellen.
 1. **Feiten.** Is elke bewering terug te vinden in `content/feiten.md`? Let op bedragen, beloftes over
    verdiensten, contract, uren, werkplek, opdrachtgevers, doorgroeien en cijfers over het team. "€300+ per
    dag" staat nooit zonder uitleg: in dezelfde of de eerstvolgende zinnen staat dat je een vast uurloon met
-   provisie krijgt en dat wat je verdient van je resultaat afhangt. Er staat geen ander bedrag en geen bedrag
-   per uur. Een verzonnen of opgerekte bewering is altijd een blocker, hoe goed hij ook klinkt.
+   provisie krijgt en dat wat je verdient van je resultaat afhangt. Het enige andere bedrag is het voorbeeld uit
+   `content/feiten.md`: €320 bij 4 nieuwe klanten op een dag. Er staat geen bedrag per uur. Een verzonnen of
+   opgerekte bewering is altijd een blocker, hoe goed hij ook klinkt.
 2. **Eerlijk beeld van het werk.** Dit is werk waarbij je de hele dag op locatie mensen aanspreekt, mensen
    helpt om klant te worden en vaak nee hoort. Je hebt een vast uurloon; wat er aan provisie bovenop komt, hangt
-   af van je resultaat. Weet een kandidaat dat na het lezen van de hele pagina of post? Een tekst die dat
-   wegpoetst, levert mensen op die na een week stoppen. Op wat voor plekken het precies is, vertelt het bedrijf
+   af van je resultaat. Weet een kandidaat dat na het lezen van de hele pagina of post, ook dat hij zelf op mensen
+   af stapt? Een tekst die dat wegpoetst, levert mensen op die na een week stoppen. Op wat voor plekken het precies is, vertelt het bedrijf
    in het eerste gesprek: staat dat er duidelijk bij, en wekt de tekst geen verkeerd beeld? Iets ontkennen of
    een onjuiste indruk geven is een blocker. Druk, schaarste ("nog maar 2 plekken") en overdrijving horen er
    niet in.

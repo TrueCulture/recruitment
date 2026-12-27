@@ -52,7 +52,8 @@ as $$
         / count(distinct e.visitor) filter (where e.event = 'view' and e.landing_slug is not null), 1) end,
     'overview_visitors', count(distinct e.visitor) filter (where e.event = 'view' and e.landing_slug is null),
     'overview_to_vacancy', count(distinct e.visitor) filter (where e.event = 'nav_click'),
-    'overview_apply_clicks', count(distinct e.visitor) filter (where e.event = 'cta_click' and e.landing_slug is null))
+    'overview_apply_clicks', count(distinct e.visitor) filter (where e.event = 'cta_click' and e.landing_slug is null),
+    'overview_contact_clicks', count(distinct e.visitor) filter (where e.event in ('cta_click', 'wa_click') and e.landing_slug is null))
   from recruitment.events e
   where e.ts >= p_from and e.ts < p_to;
 $$;
@@ -348,6 +349,7 @@ as $$
         select e.source, e.medium,
           count(distinct e.visitor) filter (where e.event = 'view') as visitors,
           count(distinct e.visitor) filter (where e.event = 'cta_click') as apply_clicks,
+          count(distinct e.visitor) filter (where e.event in ('cta_click', 'wa_click')) as contact_clicks,
           count(*) filter (where e.event = 'apply') as applications
         from recruitment.events e, t where e.ts >= t.d0 - interval '7 days' and e.ts < t.d0
         group by 1, 2) s),
@@ -398,6 +400,7 @@ as $$
         select e.source, e.medium,
           count(distinct e.visitor) filter (where e.event = 'view') as visitors,
           count(distinct e.visitor) filter (where e.event = 'cta_click') as apply_clicks,
+          count(distinct e.visitor) filter (where e.event in ('cta_click', 'wa_click')) as contact_clicks,
           count(*) filter (where e.event = 'apply') as applications
         from ev28 e group by 1, 2) s),
     'by_device', (
@@ -405,7 +408,8 @@ as $$
         select coalesce(e.device, '?') as device,
           count(distinct e.visitor) filter (where e.event = 'view') as visitors,
           count(distinct e.visitor) filter (where e.event = 'scroll50') as read_half,
-          count(distinct e.visitor) filter (where e.event = 'cta_click') as apply_clicks
+          count(distinct e.visitor) filter (where e.event = 'cta_click') as apply_clicks,
+          count(distinct e.visitor) filter (where e.event in ('cta_click', 'wa_click')) as contact_clicks
         from ev28 e where e.landing_slug is not null group by 1) s),
     'button_positions', (
       select coalesce(jsonb_agg(to_jsonb(s) order by s.clicks desc), '[]'::jsonb) from (

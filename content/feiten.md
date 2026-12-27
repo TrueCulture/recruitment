@@ -2,7 +2,8 @@
 
 Dit is de enige bron voor wat de agent over het bedrijf en het werk mag beweren. Er zijn twee soorten bronnen:
 
-- **de website**, trueculture.nl (gecontroleerd op 26 december 2026);
+- **de website**, trueculture.nl (gecontroleerd op 27 december 2026, nadat de wervingsteksten daar waren
+  herschreven);
 - **het bedrijf zelf**, dat de agent iets heeft laten weten. Daar staat de datum bij.
 
 Staat iets hier niet, dan komt het niet in een vacaturetekst, post of bericht. Verandert de website of laat
@@ -32,17 +33,21 @@ meteen overkomen als een verkoopbureau dat langs de deuren gaat. De uitleg volgt
 De functie heet **promotor**. Er is één functie, op verschillende locaties; de drie soorten werk op de website
 zijn voor kandidaten geen aparte vacatures meer.
 
-**Anders verwoorden is iets anders dan liegen.** Wie de pagina leest, weet daarna: je voert op verschillende
-locaties gesprekken met mensen; je vertelt over het aanbod van een opdrachtgever en helpt mensen om klant te
+**Anders verwoorden is iets anders dan liegen.** Wie een pagina, vacature of post leest, weet daarna: je spreekt op
+verschillende locaties zelf mensen aan; je vertelt over het aanbod van een opdrachtgever en helpt mensen om klant te
 worden; niet iedereen zegt ja; je hebt een vast uurloon, en wat je daarbovenop verdient hangt af van je resultaat.
 Op wat voor plekken en hoe dat precies gaat, hoort iemand in het eerste gesprek, voordat hij ergens aan vastzit:
-dat staat er ook bij. Vraagt iemand er eerder naar, bijvoorbeeld of het werk deur-aan-deur is of verkoop, dan is
-het antwoord eerlijk: ja, dat hoort erbij. Ontken het nooit.
+dat staat er ook bij. Vraagt iemand er eerder naar, bijvoorbeeld waar hij werkt, of het deur-aan-deur is of verkoop, dan
+is het antwoord eerlijk: ja, dat hoort erbij. Ontken het nooit. De vaste antwoorden staan in `wa-antwoord-2`.
+
+**Het eerste gesprek is het belletje** binnen 24 uur nadat iemand zijn nummer heeft achtergelaten. De collega vertelt
+dan uit zichzelf op wat voor plekken het werk is, wat het uurloon is en welke projecten er lopen
+(`content/belscript.md`).
 
 ## Contact (het bedrijf, 27 december 2026)
 
 Alles leidt naar contact. Iemand die zijn nummer achterlaat in het formulier en iemand die zelf belt of appt,
-zijn even waardevol: zet het formulier, appen en bellen allebei duidelijk in beeld.
+zijn even waardevol: zet het formulier, appen en bellen alle drie duidelijk in beeld.
 
 ## Het bedrijf
 
@@ -77,10 +82,11 @@ Wat je doet, volgens de website:
 - "Je geeft uitleg, beantwoordt vragen en helpt mensen om klant te worden. Ideaal als je houdt van drukte en
   afwisseling."
 
-Waar je werkt: "In Groningen, Friesland en Drenthe. Je werkt met je team op wisselende locaties: in
-woonwijken, in winkelstraten en op evenementen." Genoemd worden ook winkelcentra, stations, beurzen en
-winkels. In teksten schrijft de agent alleen "op verschillende locaties" (zie "Woordkeuze"); de soorten plekken
-staan hier zodat een eerlijke vraag een eerlijk antwoord krijgt. Het werk is op locatie, niet online.
+Waar je werkt: "Op verschillende locaties in Groningen, Friesland en Drenthe, altijd samen met je team. We zijn
+gevestigd in Groningen." En: "Soms bel je bij mensen thuis aan, soms sta je op straat of op een event." Genoemd
+worden woonwijken, winkelstraten, winkelcentra, stations, evenementen, beurzen en winkels. In teksten schrijft de
+agent alleen "op verschillende locaties" (zie "Woordkeuze"); de soorten plekken staan hier zodat een eerlijke vraag
+een eerlijk antwoord krijgt. Het werk is op locatie, niet online.
 
 Teamleider is geen vacature voor buitenstaanders: het is een doorgroeistap voor wie al een tijd bij het
 bedrijf werkt en goede resultaten haalt.
@@ -88,10 +94,10 @@ bedrijf werkt en goede resultaten haalt.
 Pagina's: één per provincie (Groningen, Friesland, Drenthe), en één voor heel Noord-Nederland waar alle posts
 en berichten naar verwijzen.
 
-Plaatsen: het bedrijf zit in Groningen. In de vacaturegegevens voor Google noemt de site ook Leeuwarden en
-Assen, maar in de broncode staat dat dit een voorlopige invulling is. Leeuwarden en Assen zijn dus NIET
-bevestigd: noem ze nergens als plaats waar gewerkt wordt, en maak pas een pagina voor een plaats als het
-bedrijf heeft bevestigd waar de teams op pad gaan (vraag in de backlog).
+Plaatsen: het bedrijf zit in Groningen. Andere plaatsen zijn NIET bevestigd: voor Friesland en Drenthe noemt de
+website alleen de provincie. (Tot 27 december 2026 stonden er Leeuwarden en Assen, als voorlopige invulling.) Noem zo'n
+plaats dus nergens, en maak pas een pagina voor een plaats als het bedrijf heeft bevestigd waar de teams op pad gaan
+(vraag in de backlog).
 
 ## Wat het bedrijf vraagt
 
@@ -107,19 +113,22 @@ Je houdt van drukte en afwisseling. Geen ervaring of cv nodig.
     vertellen we wat het voor jou is."
   - "€300+ per dag" is de kop, zonder "is mogelijk" (het bedrijf, 27 december 2026). Direct eronder staat dat je
     een vast uurloon met provisie krijgt en dat wat je verdient van je resultaat afhangt. Het bedrag staat
-    nergens zonder die uitleg in dezelfde of de eerstvolgende zin. Een ander bedrag noemt de agent niet.
+    nergens zonder die uitleg in dezelfde of de eerstvolgende zin.
+  - Het enige rekenvoorbeeld: "Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat €320"
+    (website en het bedrijf, 27 december 2026). Noem de €320 alleen samen met het aantal klanten en met dat het van je
+    resultaat afhangt. Reken er niet mee door naar een week of een maand. Een ander bedrag noemt de agent niet.
   - "In het eerste gesprek rekenen we samen uit wat realistisch is voor jou" (website).
   - Noem provisie altijd samen met het vaste uurloon. "Verdienen per resultaat", zoals het op de website
     stond, gebruikt de agent niet meer: het klinkt alsof er geen vast loon is.
 - Training: gratis, en veel; je leert hoe je een goed gesprek voert en mensen overtuigt (het bedrijf, 27 december
   2026). "Een training vanaf je eerste dag". "Je krijgt een
-  training over gesprekken voeren en over het project waar je aan werkt." "Je begint met een training en krijgt
-  onderweg tips van ervaren collega's. Zo word je elke week beter in gesprekken voeren." In het antwoord op de
-  vraag over ervaring: "Je krijgt een training en je team helpt je op weg."
-- Sfeer: een gezellig team, bedrijfsuitjes en borrels (het bedrijf, 27 december 2026).
+  training over gesprekken voeren en over het project waar je aan werkt." Je "krijgt onderweg tips van ervaren
+  collega's". In het antwoord op de vraag over ervaring: "Je krijgt een training en je team helpt je op weg."
+- Sfeer: "Een gezellig team, met borrels en bedrijfsuitjes" (website en het bedrijf, 27 december 2026).
 - Team: "Je werkt nooit alleen. Je gaat met je team op pad, je krijgt coaching en samen vieren jullie de
-  successen." "Een hecht team om je heen". Of je het gesprek met z'n tweeën voert of alleen, staat er niet.
-- Doorgroeien: "Kans om door te groeien naar teamleider".
+  successen." Of je het gesprek met z'n tweeën voert of alleen, staat er niet.
+- Doorgroeien: "Haal je goede resultaten en help je graag anderen? Dan kun je doorgroeien naar teamleider." De agent
+  schrijft "kans om door te groeien naar teamleider".
 - Parttime of fulltime: "Ja, ook naast je studie of een andere baan. Geef in je sollicitatie aan hoeveel
   dagen per week je beschikbaar bent, dan kijken we samen wat past." Het formulier biedt: 1 à 2 dagen,
   3 à 4 dagen, fulltime of "weet ik nog niet".
@@ -138,6 +147,15 @@ Je houdt van drukte en afwisseling. Geen ervaring of cv nodig.
    "Eerlijk en zonder verplichtingen."
 4. Training en eerste dag: "Je krijgt een training en gaat daarna samen met je team" op pad.
 
+**Zolang de website niet zelf kan mailen** (gecontroleerd op 27 december 2026), is het formulier na de laatste knop nog
+niet verstuurd. De bezoeker ziet dan "Nog één tik" en "Je gegevens staan klaar, maar zijn nog niet verstuurd. Stuur ze
+naar ons door en we bellen je binnen 24 uur", met knoppen voor WhatsApp en e-mail. De belofte van 24 uur geldt dus vanaf
+het moment dat de gegevens bij het bedrijf binnen zijn. Een tekst die het formulier noemt, moet in allebei de gevallen
+kloppen.
+
+Over de kennismaking is verder niets bekend: waar, hoe lang, met wie, en of iemand iets moet voorbereiden of meenemen.
+Alleen dat een cv en een motivatiebrief niet nodig zijn.
+
 ## Een werkdag
 
 - Samen van start: "Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan voor
@@ -145,6 +163,15 @@ Je houdt van drukte en afwisseling. Geen ervaring of cv nodig.
 - In gesprek: je voert gesprekken op locatie. "Niet iedereen zegt ja, en dat is normaal."
 - Samen afsluiten: "Aan het eind van de dag kijk je met je team terug: wat ging goed, wat kan beter en wat
   heb je verdiend?"
+
+## Regels van Indeed (opgezocht op 27 december 2026)
+
+Bij werk met provisie of directe verkoop schrijft Indeed voor dat in de vacature staat waar iemand gaat werken en welk
+product of welke dienst hij promoot. Een vage vacature voor "marketing" kan worden verborgen of verwijderd. Bronnen:
+[Indeed over misleidende inhoud](https://nl.indeed.com/help/employers/articles/misleading-content-and-activities) en
+[de richtlijnen voor werkgevers](https://nl.indeed.com/personeel/hulpmiddelen-voor-werving/howtohub/regels-en-richtlijnen-voor-het-plaatsen-van-vacatures-op-indeed-voor-werkgevers).
+Het bedrijf noemt het product liever niet. In de tekst voor Indeed staat daarom de invulplek [soort product of dienst]:
+het bedrijf vult daar zelf één soortnaam in, of plaatst de vacature niet op Indeed.
 
 ## Bewust niet gebruikt, ook al staat het op de website
 
@@ -167,8 +194,9 @@ een belofte, en de feiten hierboven dragen die belofte niet.
 ## Wat NIET bekend is en dus nergens beweerd wordt
 
 - Hoe hoog het uurloon en de provisie zijn, hoe hoog de bonus is en welk doel erbij hoort, en wat je gemiddeld
-  verdient. Noem geen ander bedrag dan "€300+ per dag".
-- Wanneer je wordt uitbetaald, reiskosten, vervoer, werktijden, minimumleeftijd.
+  verdient. Noem geen ander bedrag dan "€300+ per dag" en het voorbeeld van €320.
+- Of het vaste uurloon in de €320 zit. Zeg dus niet dat het er nog bovenop komt, en ook niet dat het erin zit.
+- Wanneer je wordt uitbetaald, reiskosten, vervoer, werktijden, minimumleeftijd, soort contract en aantal uren.
 - Namen van opdrachtgevers. Het gaat om verschillende producten en diensten van verschillende opdrachtgevers; het
   bedrijf wil dat liever niet specificeren (27 december 2026). Vraagt een platform er verplicht naar, leg het
   dan aan het bedrijf voor.

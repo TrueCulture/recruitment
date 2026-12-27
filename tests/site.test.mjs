@@ -69,10 +69,10 @@ test('the large button is the form or a message; the other two ways to get in to
     return page;
   };
   try {
-    const form = ['top: formulier (btn-primary btn-sm)', 'hero: formulier (btn-primary)', 'hero: appen (btn-ghost)', 'bel-hero: bellen (btn-ghost)', 'mid: formulier (btn-dark)', 'bottom: formulier (btn-dark)', 'bottom: appen (btn-ghost)', 'bel-bottom: bellen (btn-ghost)', 'sticky: formulier (btn-primary)', 'sticky: appen (btn-wa)', 'bel-sticky: bellen (btn-call)'];
+    const form = ['top: formulier (btn-primary btn-sm)', 'hero: formulier (btn-primary)', 'hero: appen (btn-ghost)', 'bel-hero: bellen (btn-ghost)', 'mid: formulier (btn-dark)', 'mid: appen (btn-ghost)', 'bel-mid: bellen (btn-ghost)', 'bottom: formulier (btn-dark)', 'bottom: appen (btn-ghost)', 'bel-bottom: bellen (btn-ghost)', 'sticky: formulier (btn-primary)', 'sticky: appen (btn-wa)', 'bel-sticky: bellen (btn-call)'];
     assert.deepEqual(await ask(''), form, 'the form is the large button when nothing else is said');
     assert.deepEqual(await ask('form'), form);
-    assert.deepEqual(await ask('app'), ['top: formulier (btn-primary btn-sm)', 'hero: appen (btn-primary)', 'hero: formulier (btn-ghost)', 'bel-hero: bellen (btn-ghost)', 'mid: appen (btn-dark)', 'bottom: appen (btn-dark)', 'bottom: formulier (btn-ghost)', 'bel-bottom: bellen (btn-ghost)', 'sticky: appen (btn-primary)', 'sticky: formulier (btn-ghost)', 'bel-sticky: bellen (btn-call)']);
+    assert.deepEqual(await ask('app'), ['top: appen (btn-primary btn-sm)', 'hero: appen (btn-primary)', 'hero: formulier (btn-ghost)', 'bel-hero: bellen (btn-ghost)', 'mid: appen (btn-dark)', 'mid: formulier (btn-ghost)', 'bel-mid: bellen (btn-ghost)', 'bottom: appen (btn-dark)', 'bottom: formulier (btn-ghost)', 'bel-bottom: bellen (btn-ghost)', 'sticky: appen (btn-primary)', 'sticky: formulier (btn-ghost)', 'bel-sticky: bellen (btn-call)']);
   } finally {
     writeFileSync(fixturePath, original);
   }

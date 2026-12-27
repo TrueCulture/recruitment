@@ -1,5 +1,8 @@
-// Makes the image that goes with a LinkedIn post, from the texts in the post's own `visual` field
-// (headline, accent, sub). The image says nothing the post does not say.
+// Makes the image that goes with a post, from the texts in the post's own `visual` field (headline, accent, sub).
+// The image says nothing the post does not say. `visual.format` is one of:
+//   (none)   a square for the LinkedIn feed
+//   story    upright, for a WhatsApp status or an Instagram story, with the three key points
+//   poster   A4 to print, with a QR code to the post's own link; also saved as PDF
 //
 //   node scripts/visuals.mjs                      -> content/beelden/<code>.png for every post with a visual
 //   node scripts/visuals.mjs <map> <code>...      -> the same, in another folder or for some posts
@@ -7,6 +10,8 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { isAbsolute, join } from 'node:path';
 import { posts } from '../content/posts.mjs';
+import { siteUrl } from '../content/vacatures.mjs';
+import { qrSvg } from './qr.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const [dir = 'content/beelden', ...codes] = process.argv.slice(2);
@@ -19,19 +24,21 @@ const esc = (text) => String(text ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp
 /** Every sentence of a heading on its own line: "Geen cv. Geen ervaring." reads as two statements. */
 const lines = (text) => esc(text).replace(/([.!?]) (?=\S)/g, '$1<br>');
 
+const FONTS = `@font-face{font-family:"Archivo";src:url(${asset('fonts/archivo.woff2', 'font/woff2')}) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:"Inter";src:url(${asset('fonts/inter.woff2', 'font/woff2')}) format("woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0}`;
+
 /** Square, because that works in the LinkedIn feed on a phone and on a desktop. */
 const SIZE = 1200;
-const html = (visual) => `<!doctype html><html lang="nl"><head><meta charset="utf-8"><style>
-@font-face{font-family:"Archivo";src:url(${asset('fonts/archivo.woff2', 'font/woff2')}) format("woff2");font-weight:100 900;font-stretch:62% 125%}
-@font-face{font-family:"Inter";src:url(${asset('fonts/inter.woff2', 'font/woff2')}) format("woff2");font-weight:100 900}
-*{box-sizing:border-box;margin:0}
+const square = ({ visual }) => `<!doctype html><html lang="nl"><head><meta charset="utf-8"><style>
+${FONTS}
 body{width:${SIZE}px;height:${SIZE}px;padding:88px;display:flex;flex-direction:column;background:radial-gradient(120% 90% at 100% 0,#2a2710 0,#050505 58%);color:#fff;font-family:Inter,sans-serif}
 img{width:300px;height:auto}
 main{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
 h1{font-family:Archivo,sans-serif;font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:900;text-transform:uppercase;line-height:.93;letter-spacing:-.005em;word-spacing:.08em;font-size:200px}
 h1 span{display:block}
 h1 em{display:block;font-style:normal;color:#fece00}
-p{margin-top:44px;font-size:44px;line-height:1.3;font-weight:500;color:#e6e6e2;max-width:960px}
+p{margin-top:44px;font-size:44px;line-height:1.3;font-weight:500;color:#e6e6e2;max-width:960px;text-wrap:pretty}
 footer{display:flex;align-items:center;justify-content:space-between;gap:32px}
 .how{font-size:36px;font-weight:700;color:#fece00}
 .where{font-size:30px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#bdbdb7;text-align:right}
@@ -41,32 +48,98 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:32px}
 <footer><span class="how">${esc(visual.footer)}</span><span class="where">${esc(visual.tag)}</span></footer>
 </body></html>`;
 
+const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+/** *text* is bold; a phone number is larger too, because calling counts as much as scanning the code. */
+const contact = (line) => esc(line).replace(/\*([^*]+)\*/g, (_, bold) => `<b${/^0\d/.test(bold) ? ' class="phone"' : ''}>${bold}</b>`);
+const points = (visual) => `<ul>${visual.points.map((point) => `<li>${check}<span>${esc(point)}</span></li>`).join('')}</ul>`;
+
+/** Upright. An app draws its own buttons over the top and bottom, so nothing that matters stands there. */
+const story = ({ visual }) => `<!doctype html><html lang="nl"><head><meta charset="utf-8"><style>
+${FONTS}
+body{width:1080px;height:1920px;padding:270px 84px 300px;display:flex;flex-direction:column;background:radial-gradient(120% 70% at 100% 0,#2a2710 0,#050505 60%);color:#fff;font-family:Inter,sans-serif}
+img{width:330px;height:auto}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+h1{font-family:Archivo,sans-serif;font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:900;text-transform:uppercase;line-height:.93;letter-spacing:-.005em;word-spacing:.08em}
+h1 span{display:block}
+h1 em{display:block;font-style:normal;color:#fece00}
+p{margin-top:48px;font-size:48px;line-height:1.3;font-weight:500;text-wrap:balance}
+ul{list-style:none;padding:0;margin-top:56px;display:grid;gap:26px}
+li{display:flex;align-items:center;gap:24px;font-size:44px;font-weight:600}
+li svg{width:46px;height:46px;flex:none;color:#fece00}
+footer{font-size:44px;line-height:1.35;color:#e6e6e2}
+footer b{display:block;font-size:58px;color:#fece00}
+</style></head><body>
+<img src="${asset('wordmark.png', 'image/png')}" alt="">
+<main><h1><span>${lines(visual.headline)}</span><em>${lines(visual.accent)}</em></h1><p>${esc(visual.sub)}</p>${points(visual)}</main>
+<footer>${esc(visual.footer)}<b>${esc(visual.tag)}</b></footer>
+</body></html>`;
+
+/** A4 for an ordinary printer: dark where the message is, white where the QR code needs it. */
+const poster = ({ visual, link_path: path }) => `<!doctype html><html lang="nl"><head><meta charset="utf-8"><style>
+${FONTS}
+@page{size:A4;margin:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{width:794px;height:1123px;display:flex;flex-direction:column;background:#fff;color:#050505;font-family:Inter,sans-serif}
+.top{flex:1;min-height:0;padding:56px 60px 40px;display:flex;flex-direction:column;background:radial-gradient(120% 90% at 100% 0,#2a2710 0,#050505 58%);color:#fff}
+img{width:220px;height:auto}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+h1{font-family:Archivo,sans-serif;font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:900;text-transform:uppercase;line-height:.93;letter-spacing:-.005em;word-spacing:.08em}
+h1 span{display:block}
+h1 em{display:block;font-style:normal;color:#fece00}
+p{margin-top:26px;font-size:27px;line-height:1.35;font-weight:500;text-wrap:balance}
+ul{list-style:none;padding:0;margin-top:30px;display:grid;gap:13px}
+li{display:flex;align-items:center;gap:14px;font-size:23px;font-weight:600;white-space:nowrap}
+li svg{width:25px;height:25px;flex:none;color:#fece00}
+.bottom{display:flex;align-items:center;gap:36px;padding:34px 60px 40px;border-top:12px solid #fece00}
+/* Large enough to scan from about a metre away. The code has a white edge of its own, so it may stand close to the rest. */
+.qr{width:300px;height:300px;flex:none;margin:-20px 0 -20px -26px}
+.qr svg{display:block;width:100%;height:100%}
+h2{font-family:Archivo,sans-serif;font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:900;text-transform:uppercase;font-size:45px;line-height:1.02;word-spacing:.08em;text-wrap:balance}
+.how{margin-top:14px;font-size:21px;line-height:1.5;font-weight:500}
+.how b{font-weight:700}
+.how .phone{font-size:32px;line-height:1.35}
+</style></head><body>
+<div class="top"><img src="${asset('wordmark.png', 'image/png')}" alt="">
+<main><h1><span>${lines(visual.headline)}</span><em>${lines(visual.accent)}</em></h1><p>${esc(visual.sub)}</p>${points(visual)}</main></div>
+<div class="bottom"><div class="qr">${qrSvg(`${siteUrl}${path}`)}</div><div><h2>${esc(visual.footer)}</h2><p class="how">${visual.contact.map(contact).join('<br>')}</p></div></div>
+</body></html>`;
+
+/** Per format: the page, its size, how dense the pixels are and how large the heading may get. */
+const FORMATS = {
+  square: { html: square, width: SIZE, height: SIZE, scale: 1, largest: 200, smallest: 72, tallest: 560 },
+  story: { html: story, width: 1080, height: 1920, scale: 1, largest: 210, smallest: 90, tallest: 620 },
+  poster: { html: poster, width: 794, height: 1123, scale: 2, largest: 150, smallest: 60, tallest: 420 },
+};
+
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: SIZE, height: SIZE }, deviceScaleFactor: 1 });
 for (const post of posts.filter((p) => p.content.visual && (!codes.length || codes.includes(p.code)))) {
-  await page.setContent(html(post.content.visual), { waitUntil: 'load' });
+  const format = FORMATS[post.content.visual.format ?? 'square'];
+  const page = await browser.newPage({ viewport: { width: format.width, height: format.height }, deviceScaleFactor: format.scale });
+  await page.setContent(format.html(post.content), { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
   // The largest heading that fits: no word wider than the image, and room left for the line below it. When both
   // parts fit on a line of their own at nearly that size, that reads better than one of them broken in two.
-  const size = await page.evaluate(() => {
+  const size = await page.evaluate(({ largest: top, smallest, tallest }) => {
     const heading = document.querySelector('h1');
     const main = document.querySelector('main');
     const parts = [...heading.children];
     const largest = (from, to, extra = () => true) => {
       for (let px = from; px >= to; px -= 4) {
         heading.style.fontSize = `${px}px`;
-        const fits = heading.scrollWidth <= heading.clientWidth && main.scrollHeight <= main.clientHeight && heading.getBoundingClientRect().height <= 560;
+        const fits = heading.scrollWidth <= heading.clientWidth && main.scrollHeight <= main.clientHeight && heading.getBoundingClientRect().height <= tallest;
         if (fits && extra(px)) return px;
       }
       return 0;
     };
-    const free = largest(200, 72) || 72;
-    const whole = largest(200, Math.round(free * 0.85), (px) => parts.every((part) => part.getBoundingClientRect().height <= px));
+    const free = largest(top, smallest) || smallest;
+    const whole = largest(top, Math.round(free * 0.85), (px) => parts.every((part) => part.getBoundingClientRect().height <= px));
     heading.style.fontSize = `${whole || free}px`;
     return whole || free;
-  });
+  }, { largest: format.largest, smallest: format.smallest, tallest: format.tallest });
   await page.screenshot({ path: join(out, `${post.code}.png`) });
+  if (post.content.visual.format === 'poster') await page.pdf({ path: join(out, `${post.code}.pdf`), format: 'A4', printBackground: true, preferCSSPageSize: true });
+  await page.close();
   console.log(`${post.code}.png (kop ${size}px)`);
 }
 await browser.close();

@@ -1,0 +1,181 @@
+{
+  "round": 1,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:wa-status-1",
+      "content_hash": "1306092900b29579d8cc1456cdbcabf7",
+      "score": 6,
+      "verdict": "revise",
+      "summary": "De feiten kloppen, maar het beeld zegt niet wat het werk is of waar, en de collega weet niet wat hij moet doen als iemand reageert.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "visual.points",
+          "problem": "Het beeld zegt niet wat het werk is en niet waar. Er staat alleen \"Bijbaan of fulltime\", \"Geen ervaring nodig, gratis training\" en \"Gezellig team, met uitjes en borrels\". In een Instagram-story is er geen bijschrift: daar ziet iemand alleen \"€300+ per dag als promotor\" en \"App me\". Zonder uitleg over het werk lijkt dat op de \"snel geld, app me\"-berichten waar banken en politie voor waarschuwen. Ook (m/v/x) ontbreekt op het beeld.",
+          "fix": "points: [\"Met een gezellig team op pad in Groningen, Friesland en Drenthe\", \"Je spreekt mensen aan en helpt ze om klant te worden\", \"Bijbaan of fulltime (m/v/x)\", \"Geen ervaring nodig, gratis training\"]. Uitgeprobeerd met scripts/visuals.mjs: het past, en de kop blijft even groot."
+        },
+        {
+          "severity": "major",
+          "where": "text",
+          "problem": "De tekst maakt het werk zachter dan het is: \"voert gesprekken en helpt mensen om klant te worden\". Nergens staat dat je zelf mensen aanspreekt en dat niet iedereen ja zegt. In li-post-05-start en li-bericht-2 staat dat laatste er wel bij, en hier is er ruimte voor.",
+          "fix": "We zoeken promotors (m/v/x) in Groningen, Friesland en Drenthe. App me gerust, of kijk hier: [link]\n\nJe gaat met een team op pad naar verschillende locaties, spreekt mensen aan en helpt ze om klant te worden. Niet iedereen zegt ja, en dat is normaal. Je krijgt een vast uurloon, met provisie erbovenop. Bijbaan of fulltime, en ervaring heb je niet nodig. Iets voor jou, of voor iemand die je kent?"
+        },
+        {
+          "severity": "major",
+          "where": "posting_notes",
+          "problem": "Er staat niet wat de collega doet als iemand reageert. De eerste uitnodiging is \"App me\", dus reacties komen binnen op een privételefoon. Zonder vervolgstap bereikt een geïnteresseerde het bedrijf niet, of geeft de collega een nummer door zonder dat te vragen.",
+          "fix": "Krijg je een reactie, antwoord dan eerlijk, met de vaste antwoorden uit wa-antwoord-2 (die staan bij de kant-en-klare berichten). Wil iemand verder, stuur dan de link of laat diegene zelf appen of bellen naar 06 42787443. Geef een naam of nummer alleen door aan het team als diegene dat goedvindt. Deel het beeld hooguit eens in de twee weken opnieuw."
+        },
+        {
+          "severity": "minor",
+          "where": "text, plaats van de link",
+          "problem": "De link staat helemaal achteraan (vanaf teken 351) en is zelf 119 tekens lang. Voor zover ik weet kort WhatsApp een lang bijschrift in; dan is de link pas te zien als iemand het bijschrift openklapt. Ik kon dat hier niet nakijken.",
+          "fix": "In de tekst hierboven staat de link in de eerste alinea. Zet de status één keer op een echte telefoon en kijk of de link zichtbaar is en opent, voordat het team hem krijgt."
+        },
+        {
+          "severity": "minor",
+          "where": "link_path en when_to_use",
+          "problem": "Voor Instagram geldt dezelfde link als voor WhatsApp: \"utm_source=whatsapp&utm_medium=status\". Bezoek uit een Instagram-story telt dan mee als WhatsApp, en na vier weken weet niemand welk van de twee werkt. Voor de linksticker staat de link ook nergens los klaar.",
+          "fix": "Voeg een tweede link toe: /werk/promotor-noord-nederland?utm_source=instagram&utm_medium=story&utm_content=wa-status-1. Laat handout beide links in een eigen blok zetten; bij een status slaat het script het veld links nu over. when_to_use: \"Voor collega's die de vacature in hun eigen WhatsApp-status of Instagram-story willen delen. Delen is vrijwillig. WhatsApp: het beeld met de tekst als bijschrift. Instagram: alleen het beeld, met de Instagram-link in een linksticker op de plek van het adres onderaan.\""
+        },
+        {
+          "severity": "minor",
+          "where": "visual.footer",
+          "problem": "\"App me of kijk op\" past niet bij een Instagram-story: daar heeft niet iedereen je nummer.",
+          "fix": "Stuur me een bericht of kijk op"
+        }
+      ]
+    },
+    {
+      "item": "post:wa-doorsturen-1",
+      "content_hash": "2bb80443a1f225c4a20b875b3888239c",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Eerlijk over het loon en met goede regels (één voor één, één keer), maar het werk is te zacht beschreven en het leest als een advertentie.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "text, eerste alinea",
+          "problem": "Een vriend leest \"voert gesprekken en helpt mensen om klant te worden\" en weet niet dat hij zelf mensen moet aanspreken en dat niet iedereen ja zegt. Ook staat er niet dat hij in het eerste gesprek hoort op wat voor plekken hij werkt. li-bericht-2, hetzelfde soort bericht, zegt wel \"Niet iedereen zegt ja, en dat hoort erbij\". Juist een vriend neemt het je kwalijk als het anders blijkt te zijn.",
+          "fix": "Hoi [voornaam], [één eigen zin: waarom je aan diegene denkt]. Bij True Culture zoeken we promotors.\n\nJe gaat met een team op pad naar verschillende locaties in Noord-Nederland, spreekt mensen aan en helpt ze om klant te worden. Niet iedereen zegt ja, en dat hoort erbij. Op wat voor plekken je werkt, hoor je in het eerste gesprek. Je bent in loondienst: een vast uurloon, met provisie erbovenop. Het kan als bijbaan of fulltime en ervaring heb je niet nodig.\n\nIs dat iets voor jou, of ken je iemand? Hier staat de vacature: [link]\n\nVragen? App me gerust."
+        },
+        {
+          "severity": "minor",
+          "where": "text, opening",
+          "problem": "Alleen [voornaam] is persoonlijk; de rest is voor iedereen gelijk en leest als een advertentie. Van een vriend verwacht je minstens één eigen zin.",
+          "fix": "Zet na de naam \"[één eigen zin: waarom je aan diegene denkt]\", zoals in de tekst hierboven. Vul when_to_use aan met: \"Vul bij de tweede haken in je eigen woorden in waarom je aan diegene denkt, zonder iets te beloven.\""
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes",
+          "problem": "Er staat niet wat de collega doet als iemand ja zegt, en niet wat hij doet als er niets terugkomt. Over het loon spreken de aanwijzingen elkaar tegen: hier \"Beloof niets over loon\", en in wa-antwoord-2 \"Noem het uurloon dat erbij hoort\".",
+          "fix": "Vraagt iemand wat het werk precies is of wat hij verdient, gebruik dan de vaste antwoorden uit wa-antwoord-2 (die staan bij de kant-en-klare berichten). Het bedrag van het uurloon laat je aan het team over: dat hoort iemand in het eerste gesprek. Beloof niet dat iemand wordt aangenomen. Wil iemand verder, laat diegene dan solliciteren via de link of zelf appen of bellen naar 06 42787443. Geef een nummer alleen door als diegene dat goedvindt. Komt er geen antwoord, laat het dan daarbij."
+        },
+        {
+          "severity": "minor",
+          "where": "text",
+          "problem": "\"zoeken we nog promotors\": door \"nog\" klinkt het alsof er bijna geen plek meer is. Dat staat nergens.",
+          "fix": "Bij True Culture zoeken we promotors."
+        }
+      ]
+    },
+    {
+      "item": "post:poster-1",
+      "content_hash": "091852c322b39d8c6f5283e7f4e03ec1",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "De uitleg staat goed leesbaar onder de kop en de QR-code werkt, maar er staat niet dat je mensen aanspreekt en ook nee hoort. En \"school\" moet eruit.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "visual.points[1]",
+          "problem": "Wie alleen de poster ziet en belt, weet niet dat je zelf mensen aanspreekt en dat niet iedereen ja zegt. Er staat: \"Je voert gesprekken en helpt mensen om klant te worden\". Een poster staat op zichzelf, en onder het laatste punt is ruimte over.",
+          "fix": "points: [\"Met je team op pad naar verschillende locaties\", \"Je spreekt mensen aan en helpt ze om klant te worden\", \"Niet iedereen zegt ja, maar je uurloon krijg je gewoon\", \"Bijbaan of fulltime, in Groningen, Friesland en Drenthe\", \"Geen ervaring of cv nodig, gratis training\"]. Uitgeprobeerd: vijf punten passen, en de kop blijft even groot."
+        },
+        {
+          "severity": "major",
+          "where": "when_to_use",
+          "problem": "De poster mag volgens de aanwijzing hangen bij een \"school\". Op een middelbare school zijn de lezers 12 tot 18 jaar. Vanaf welke leeftijd iemand kan beginnen is niet bekend (feiten.md), en het uurloon hangt af van de leeftijd. \"€300+ per dag\" levert daar sollicitaties op waar het bedrijf misschien niets mee kan, en klachten van ouders en school.",
+          "fix": "Printen op A4 (100%, in kleur) en ophangen waar het mag. Vraag altijd eerst toestemming, bijvoorbeeld bij een sportclub, supermarkt, bibliotheek of buurthuis. Hang hem niet op een middelbare school zolang het bedrijf niet heeft laten weten vanaf welke leeftijd iemand kan beginnen."
+        },
+        {
+          "severity": "minor",
+          "where": "visual.contact",
+          "problem": "\"Of app of bel ons\" leest stroef door twee keer \"of\". Het nummer is ook klein: 16 punt, tegenover 34 punt voor \"Scan en bekijk de vacature\", terwijl appen en bellen even zwaar tellen.",
+          "fix": "contact: [\"Vragen? App of bel ons:\", \"*06 42787443*\", \"*werk.trueculture.nl*\"], met het nummer op 32 px in scripts/visuals.mjs. Uitgeprobeerd: elke regel past."
+        },
+        {
+          "severity": "minor",
+          "where": "QR-code (scripts/visuals.mjs)",
+          "problem": "De code klopt: een andere lezer dan die van de test haalt uit de png en de pdf precies het adres uit link_path. Hij is met 5,3 cm wel klein voor een prikbord. Op nagebootste telefoonfoto's was hij leesbaar tot 60 cm, en met 6,7 cm tot 1 meter.",
+          "fix": ".qr{width:300px;height:300px;flex:none;margin:-20px 0 -20px -26px}. Uitgeprobeerd: het past, ook met vijf punten erboven."
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes",
+          "problem": "\"bezoek via de poster telt mee als bron \"poster\"\" geldt alleen voor wie scant. Wie het adres intypt, telt als direct, en wie belt of appt zie je niet terug. Alle posters hebben dezelfde code, dus je weet later ook niet welke plek werkte.",
+          "fix": "De QR-code opent de vacature voor heel Noord-Nederland. Alleen wie scant, telt mee als bron \"poster\". Vraag bellers en appers daarom waar ze ons zagen. Scan de code na het printen één keer met je telefoon om te zien of hij werkt. Geef door waar en wanneer je de poster ophangt, en haal hem weg als de vacature sluit of als de afgesproken tijd om is."
+        }
+      ]
+    },
+    {
+      "item": "post:wa-afspraak-1",
+      "content_hash": "68c418df6bc355506ee5438372846995",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Vriendelijk en duidelijk, maar \"Je hoeft niets voor te bereiden\" staat niet in de feiten. Wat er wel over de kennismaking staat, werkt beter.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "text, tweede alinea",
+          "problem": "\"Je hoeft niets voor te bereiden\" staat niet in feiten.md. Daar staat alleen dat een cv en motivatiebrief niet nodig zijn. Het is een klein zinnetje, maar het zegt wat het bedrijf van iemand verwacht, en dat heeft het bedrijf niet bevestigd.",
+          "fix": "Schrap de zin, of laat het bedrijf hem eerst bevestigen. Dit staat wel in de feiten: \"We kijken samen of het werk en het team bij je passen, eerlijk en zonder verplichtingen. Een cv is niet nodig. Neem je vragen gerust mee.\""
+        },
+        {
+          "severity": "minor",
+          "where": "text, eerste alinea",
+          "problem": "Dag, tijd en adres staan midden in een zin met twee keer \"op\". Wie de afspraak op de dag zelf terugzoekt, moet lezen in plaats van kijken. Hoe lang het duurt staat er niet, en dat wil iedereen weten.",
+          "fix": "Hoi [voornaam], leuk dat je komt kennismaken! Dit is de afspraak:\n\n[dag en datum] om [tijd]\n[adres]\nHet duurt ongeveer [duur].\n\nWe kijken samen of het werk en het team bij je passen, eerlijk en zonder verplichtingen. Een cv is niet nodig. Neem je vragen gerust mee.\n\nKomt er iets tussen? Laat het even weten, dan zoeken we een ander moment. Kun je het niet vinden, bel dan dit nummer.\n\nTot dan! [naam], True Culture"
+        },
+        {
+          "severity": "minor",
+          "where": "when_to_use",
+          "problem": "Er staat niet wat je doet als iemand geen WhatsApp heeft, en niet dat het nummer alleen voor deze sollicitatie is. In wa-antwoord-2 staat dat laatste wel.",
+          "fix": "Direct na het telefoongesprek waarin jullie de kennismaking hebben afgesproken, vanaf het WhatsApp-nummer van het bedrijf. Heeft iemand geen WhatsApp, stuur dan dezelfde tekst als sms. Gebruik het nummer alleen voor deze sollicitatie."
+        }
+      ]
+    },
+    {
+      "item": "post:wa-herinnering-1",
+      "content_hash": "7cef1f14e858aaae6f9a64da86e22f6f",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goed: kort, zonder beweringen die niet kloppen, één keer en zonder druk. De twee kleine punten houden hem niet tegen.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text",
+          "problem": "De afzender staat pas helemaal aan het eind, en \"Lukt het nog?\" en \"Komt er iets tussen?\" vragen twee keer hetzelfde.",
+          "fix": "Hoi [voornaam], [naam] van True Culture hier. Morgen om [tijd] maken we kennis, op dit adres: [adres]. Laat je even weten of dat lukt?\n\nKomt er iets tussen, dan zoeken we een ander moment. Tot morgen!"
+        },
+        {
+          "severity": "minor",
+          "where": "when_to_use",
+          "problem": "Twee gevallen ontbreken: de afspraak is pas gisteren gemaakt (dan volgt de herinnering meteen op de bevestiging), en iemand antwoordt niet.",
+          "fix": "De dag voor de kennismaking, in de middag. Eén keer, en niet als de afspraak pas gisteren of vandaag is gemaakt. Geen antwoord? Ga ervan uit dat iemand komt. Komt iemand niet opdagen, bel dan één keer om te vragen of er iets tussen kwam."
+        }
+      ]
+    }
+  ],
+  "overall": "Op één zinnetje na is alles terug te vinden in de feiten, en onder \"€300+ per dag\" staat de uitleg er direct en leesbaar bij: op het statusbeeld en de poster vind ik die kop zo niet misleidend, mits het bedrijf kan laten zien dat zulke dagen echt voorkomen. Het grootste risico is dat iemand alleen het beeld ziet: het statusbeeld zegt niet wat het werk is of waar, en status, doorstuurbericht en poster zeggen geen van drieën dat je zelf mensen aanspreekt en ook nee hoort. De grootste kans is de persoonlijke route via collega's, als vaststaat wat een collega doet zodra iemand reageert.",
+  "questions_for_company": [
+    "Vanaf welke leeftijd kan iemand beginnen, en wat geldt er voor wie jonger is dan 18 (uren, avonden, soorten plekken)? Nodig voor de poster en het belscript.",
+    "Is de €320 bij 4 nieuwe klanten met of zonder het vaste uurloon? Het uurloon hangt af van de leeftijd, dus als het erbij zit, kan het bedrag niet voor iedereen hetzelfde zijn.",
+    "Hoeveel nieuwe klanten haalt iemand in de eerste weken gemiddeld op een dag, en hoe vaak komt iemand op €300 of meer? Zonder die cijfers kan een collega niet uitrekenen wat realistisch is, en kan het bedrijf de kop niet onderbouwen als iemand ernaar vraagt.",
+    "Wat zijn de antwoorden op: wanneer komt het loon, reiskosten, vervoer, werktijden, soort contract en aantal uren, hoe lang duurt de training, loopt het uurloon dan door, en voer je gesprekken alleen of met z'n tweeën?",
+    "Hoe gaat de kennismaking: waar, hoe lang, met wie, en moet iemand iets meenemen of voorbereiden?",
+    "Krijgt een collega iets als hij iemand aanbrengt? Zo ja, dan hoort dat in de status en het doorstuurbericht te staan.",
+    "Hoe lang bewaren jullie de gegevens van iemand met wie het niets wordt, en staat dat zo in de privacyverklaring?"
+  ]
+}

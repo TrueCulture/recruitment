@@ -143,7 +143,7 @@ export default async function handler(req, res) {
   try {
     if (path === '/werk/t') return await handleTrack(req, res, cookies);
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, '', { Allow: 'GET, HEAD' });
-    if (path === '/') return send(res, 302, '', { Location: '/werk' });
+    if (path === '/') return send(res, 302, '', { Location: `/werk${url.search}` });
     if (path === '/robots.txt') {
       // Search engines must always get an answer here, also when the database cannot be reached.
       const known = await getSite().catch(() => null);

@@ -158,7 +158,7 @@ test('the bar at the bottom keeps its text on one line on narrow phones and make
       assert.deepEqual(bar.filter((b) => b.pos.startsWith('cta') || large === 'app').filter((b) => b.width !== 56 && !b.fits).map((b) => b.pos), [], `${where}: the text stays inside its button`);
       assert.ok(bar[2].right <= width && (await page.evaluate(() => document.documentElement.scrollWidth)) <= width, `${where}: nothing runs off the screen`);
       // With another contact button in view the bar steps aside.
-      await page.locator('a[data-pos="mid"]').scrollIntoViewIfNeeded();
+      await page.locator('a[data-pos="mid"]').first().scrollIntoViewIfNeeded();
       await page.waitForFunction(() => !document.querySelector('.sticky').classList.contains('show'));
       await context.close();
     }
@@ -238,6 +238,7 @@ test('the visit is measured: view, reading half, opening a question and clicking
 
 test('the form, a message and a call are all in view: one large button, the other two equally large under it', { skip: !chromium }, async () => {
   await eachVariant(async (key, large) => {
+    const { hero } = JSON.parse(original).variants.find((v) => v.key === key).content;
     for (const [viewport, agent] of [[{ width: 320, height: 640 }, PHONE], [{ width: 390, height: 844 }, PHONE], [{ width: 1280, height: 800 }, DESKTOP]]) {
       await fetch(`${base}/__events`, { method: 'DELETE' });
       const { context, page } = await open(viewport, agent);
@@ -246,7 +247,7 @@ test('the form, a message and a call are all in view: one large button, the othe
         const [first] = await page.locator(`${place} .actions > a`).evaluateAll(read);
         const [left, call] = await page.locator(`${place} .talk a`).evaluateAll(read);
         const where = `variant ${key}, ${place} at ${viewport.width}px`;
-        assert.deepEqual([first.text, left.text], large === 'app' ? ['Stuur ons een appje', 'Solliciteer'] : ['Solliciteer in 2 minuten', 'App ons'], where);
+        assert.deepEqual([first.text, left.text], large === 'app' ? [hero.whatsapp, 'Solliciteer'] : [hero.cta, hero.whatsapp], where);
         const [form, app] = large === 'app' ? [left, first] : [first, left];
         assert.ok(form.href.startsWith(FORM) && app.href.startsWith('https://wa.me/31642787443?text='), where);
         assert.equal(call.text, viewport.width < 600 ? 'Bel ons' : 'Bel ons +31 6 42787443', `${where}: the number is written out where you cannot tap to call`);
@@ -272,7 +273,7 @@ test('the WhatsApp button opens a chat about this vacancy', { skip: !chromium },
     const link = page.locator('.hero a[data-pos="hero"][data-t="wa_click"]');
     const href = new URL(await link.getAttribute('href'));
     assert.equal(href.origin + href.pathname, 'https://wa.me/31642787443', key);
-    assert.equal(href.searchParams.get('text'), 'Hoi! Ik zag de vacature Promotor in Friesland en wil graag meer weten.', key);
+    assert.equal(href.searchParams.get('text'), JSON.parse(original).settings['site.apply'].whatsapp_text.replace('{functie}', 'Promotor').replace('{stad}', 'Friesland'), key);
     const [popup] = await Promise.all([context.waitForEvent('page'), link.click()]);
     await popup.close();
     const [click] = await waitForEvent('wa_click');

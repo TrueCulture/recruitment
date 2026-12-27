@@ -48,15 +48,15 @@ export const DEFAULTS = {
   },
   index: {
     seo: {
-      title: 'Vacatures promotor in Groningen, Friesland en Drenthe | True Culture',
+      title: 'Vacatures promotor in Groningen, Friesland en Drenthe',
       description: 'Bijbaan of fulltime als promotor in Noord-Nederland, met een vast uurloon plus provisie. Kies je regio en solliciteer in 2 minuten, zonder cv.',
     },
     eyebrow: 'Vacatures in Noord-Nederland',
     h1: '€300+ per dag *als promotor*',
-    intro: '*Je krijgt een vast uurloon, met provisie erbovenop. Wat je verdient, hangt af van je resultaat.* Met je team ga je op pad naar verschillende locaties in Noord-Nederland. Je voert gesprekken en helpt mensen om klant te worden.',
+    intro: '*Je krijgt een vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.* Met je team ga je op pad naar verschillende locaties in Noord-Nederland. Je voert gesprekken en helpt mensen om klant te worden.',
     jump: 'Maakt de regio je niet uit? Solliciteer direct',
     apply_heading: 'Solliciteer direct',
-    apply_text: 'Dat duurt 2 minuten. Geef aan waar je woont en hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past. Liever eerst iemand spreken? App of bel ons.',
+    apply_text: 'Dat duurt 2 minuten. Geef aan waar je woont en hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past. Liever eerst een vraag stellen? App of bel ons.',
     cta: 'Solliciteer in 2 minuten',
     cta_note: 'Geen cv nodig. We bellen je binnen 24 uur.',
     whatsapp: 'App ons',
@@ -215,7 +215,7 @@ const eyebrowHtml = (text) => {
 };
 
 export const measureNotice = (company) =>
-  `We meten hoe deze pagina's worden gebruikt, zodat we ze kunnen verbeteren: welke pagina je bekijkt, hoe ver je leest, op welke knoppen en vragen je klikt, of je een telefoon of computer gebruikt en via welke link je kwam. Je ziet één van de versies van een pagina die we met elkaar vergelijken. Daarvoor plaatsen we twee cookies: één met een willekeurig nummer (90 dagen) en één die onthoudt via welke link je kwam (tot je de browser sluit). In die meting staat geen naam, e-mailadres of IP-adres, en er zijn geen advertentie- of volgcookies van andere partijen. Vraagt je browser om niet gevolgd te worden, dan meten we niets en plaatsen we geen cookies. We bewaren deze metingen 12 maanden. Solliciteer je, dan geven we aan het sollicitatieformulier door via welke pagina, versie en link je kwam. Je gegevens vul je pas in op het sollicitatieformulier van ${company.short || company.name}. Vragen over deze meting? Mail of app ons.`;
+  `We meten hoe deze pagina's worden gebruikt, zodat we ze kunnen verbeteren: welke pagina je bekijkt, hoe ver je leest, op welke knoppen en vragen je klikt, of je een telefoon of computer gebruikt en via welke link je kwam. Je ziet één van de versies van een pagina die we met elkaar vergelijken. Daarvoor plaatsen we twee cookies: één met een willekeurig nummer (90 dagen) en één die onthoudt via welke link je kwam (tot je de browser sluit). In die meting staat geen naam, e-mailadres of IP-adres, en er zijn geen advertentie- of volgcookies van andere partijen. Vraagt je browser om niet gevolgd te worden, dan meten we niets en plaatsen we geen cookies. We bewaren deze metingen 12 maanden. Solliciteer je, dan geven we aan het sollicitatieformulier door via welke pagina, versie en link je kwam. Op deze pagina's vul je geen gegevens in: dat doe je pas op het sollicitatieformulier van ${company.short || company.name}. App of bel je ons, dan zien we je telefoonnummer. Vragen over deze meting? Mail of app ons.`;
 
 function footer(settings) {
   const c = settings.company;
@@ -258,12 +258,15 @@ export function renderLanding({ site, landing, role, variant, attribution, origi
 
   const applyButton = (pos, cls = 'btn btn-primary', extra = '', label = cta) =>
     `<a class="${cls}" href="${esc(apply)}" data-t="cta_click" data-pos="${pos}"${extra}>${esc(label)} ${ICON.arrow}</a>`;
-  // The form, a message and a call count the same. `lead_contact` says which one is the large button (form or app);
-  // the other two stand directly under it, equally large.
+  // The form, a message and a call count the same. `lead_contact` says which one is the large button (form or app)
+  // and the yellow button in the top bar; the other two stand directly under the large one, equally large.
   const appFirst = content.lead_contact === 'app';
   const applySmall = (pos) => `<a class="btn btn-ghost" href="${esc(apply)}" data-t="cta_click" data-pos="${pos}">${ICON.pencil}Solliciteer</a>`;
   const lead = (pos, cls = 'btn-primary', extra = '') => (appFirst ? appButton({ whatsapp, pos, label: hero.whatsapp, cls, extra }) : applyButton(pos, `btn ${cls}`, extra));
   const others = (pos) => `<div class="talk">${appFirst ? applySmall(pos) : appButton({ whatsapp, pos, label: hero.whatsapp })}${callButton({ settings, pos, label: hero.call })}</div>`;
+  /** The three ways to get in touch, the same at the top, halfway and (without the note) at the bottom of the page. */
+  const contact = (pos, cls, place = '', extra = '') =>
+    `<div class="actions${place ? ` ${place}` : ''}">${lead(pos, cls, extra)}${hero.cta_note ? `<p class="note">${esc(hero.cta_note)}</p>` : ''}${others(pos)}</div>`;
   const bar = appFirst
     ? `${appButton({ whatsapp, pos: 'sticky', label: 'App ons', cls: 'btn-primary' })}<a class="btn btn-ghost" href="${esc(apply)}" data-t="cta_click" data-pos="sticky">Solliciteer</a>`
     : `${applyButton('sticky', 'btn btn-primary', '', 'Solliciteer')}${appButton({ whatsapp, pos: 'sticky', label: hero.whatsapp, round: true })}`;
@@ -282,7 +285,7 @@ export function renderLanding({ site, landing, role, variant, attribution, origi
 <p class="kicker">${esc(content.lists_kicker || 'De vacature')}</p>
 <h2>${esc(content.lists_heading || 'Dit kun je verwachten')}</h2>
 ${listCards(group)}
-<div class="mid-cta">${lead('mid', 'btn-dark')}<span class="sub" style="margin:0">${esc(hero.cta_note || '')}</span></div>
+${contact('mid', 'btn-dark', 'mid')}
 </div></section>`);
       afterLists = true;
     } else if (section.type === 'text') {
@@ -324,14 +327,14 @@ ${section.note ? `<p class="faq-note">${esc(section.note)}</p>` : ''}
 <body class="has-sticky">
 <a class="skip" href="#inhoud">Naar inhoud</a>
 ${preview ? '<div class="preview">Voorbeeld: deze versie staat nog niet live en wordt niet meegeteld.</div>' : ''}
-${topBar(settings, `<a class="btn btn-primary btn-sm" href="${esc(apply)}" data-t="cta_click" data-pos="top">Solliciteer</a>`)}
+${topBar(settings, appFirst ? appButton({ whatsapp, pos: 'top', label: 'App ons', cls: 'btn-primary', size: ' btn-sm' }) : `<a class="btn btn-primary btn-sm" href="${esc(apply)}" data-t="cta_click" data-pos="top">Solliciteer</a>`)}
 <main id="inhoud">
 <section class="hero"><div class="wrap hero-grid">
 <div>
 <nav class="crumbs" aria-label="Kruimelpad"><a href="/werk">Vacatures</a> / ${esc(role.name)} / ${esc(landing.city)}</nav>
 <h1><span class="eyebrow">${eyebrowHtml(hero.eyebrow || `${role.job_title} · ${landing.city}`)}</span> ${rich(hero.h1 || role.job_title)}</h1>
 <p class="lead">${rich(hero.intro || '')}</p>
-<div class="actions">${lead('hero', 'btn-primary', ' data-first-cta')}${hero.cta_note ? `<p class="note">${esc(hero.cta_note)}</p>` : ''}${others('hero')}</div>
+${contact('hero', 'btn-primary', '', ' data-first-cta')}
 <ul class="trust">${(content.trust ?? []).map((t) => `<li>${ICON.check}${esc(t)}</li>`).join('')}</ul>
 </div>
 <dl class="facts" aria-label="De vacature in het kort">${(content.facts ?? []).map((f) => `<div><dt>${esc(f.label)}</dt><dd>${body(f.value)}</dd></div>`).join('')}</dl>

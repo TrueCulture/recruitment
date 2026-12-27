@@ -11,7 +11,7 @@ const LONGEST = { stad: 'Noord-Nederland', provincie: 'Noord-Nederland', functie
 const fillLongest = (text) => String(text).replace(/\{(stad|provincie|functie)\}/g, (_, key) => LONGEST[key]);
 
 /** Amounts the company has published itself. Anything else is an invented number. */
-const PUBLISHED_AMOUNTS = ['€300+'];
+const PUBLISHED_AMOUNTS = ['€300+', '€320'];
 /** Words for things the company has not published or confirmed (amounts, contract, expenses). */
 const UNPUBLISHED = [
   'basisloon', 'minimumloon', 'gegarandeerd', 'garantie', 'vast contract', 'zzp', 'freelance',
@@ -27,8 +27,9 @@ const PAY = [
   [(text) => /\d[\d.,]*\s*(euro )?(bruto |netto )?per uur/i.test(text), 'noem geen bedrag per uur: dat hangt af van de leeftijd'],
   [(text) => /leeftijd/i.test(text) && !/uurloon/i.test(text), '"leeftijd" gaat alleen over het uurloon, nooit over wie er mag solliciteren'],
 ];
-/** The one amount never stands alone: what explains it must be in the same text, or right under the headline. */
+/** The one amount never stands alone: what explains it must be in the same paragraph, or right under the headline. */
 const EXPLAINS_AMOUNT = /hangt af van je resultaat|afhankelijk van je resultaat/i;
+const BUILT_FROM = [[/vaste? uurloon/i, 'het vaste uurloon'], [/provisie/i, 'de provisie']];
 /**
  * Words the company does not want candidates to see: many people stop reading at them before they know what
  * the work is ("Woordkeuze" in content/feiten.md). The work itself is still described, in neutral words.
@@ -36,7 +37,7 @@ const EXPLAINS_AMOUNT = /hangt af van je resultaat|afhankelijk van je resultaat/
 const AVOID = [
   [/\bsales|sales\b|salesb/i, '"sales": schrijf "promotor" of "marketingbureau"'],
   [/verkop|verkoop/i, '"verkoop": schrijf wat je doet, bijvoorbeeld "helpt mensen om klant te worden"'],
-  [/deur[\s-]aan[\s-]deur|(aan|langs|bij) de deur|huis[\s-]aan[\s-]huis|aanbel|\bbelt? (je |jij )?aan\b|\bbellen (we |ze |jullie )?aan\b/i, '"deur-aan-deur" of "aanbellen": schrijf "op verschillende locaties", of "in woonwijken" als de plek ertoe doet'],
+  [/deur[\s-]aan[\s-]deur|(aan|langs|bij) de deur|huis[\s-]aan[\s-]huis|aanbel|\bbelt? (je |jij )?aan\b|\bbellen (we |ze |jullie )?aan\b/i, '"deur-aan-deur" of "aanbellen": schrijf "op verschillende locaties"'],
   [/in-?store|\bevents?\b/i, '"in-store" of "events": schrijf "op locatie"'],
   [/woonwijk|winkelstra|winkelcentr|evenement|\bbeurs\b|beurzen|\bstations?\b/i, 'geen opsomming van plekken: schrijf "op verschillende locaties in Noord-Nederland"'],
   [/straatwerv|klantenwerv|\bwerv(en|er|ers|ing)\b|\bwerft?\b/i, '"werven": schrijf "in gesprek met mensen" of "mensen helpen om klant te worden"'],
@@ -69,7 +70,9 @@ function strings(value, path = '') {
 /** A headline may be the amount alone; the caller checks that the explanation stands directly under it. */
 const HEADLINES = /^(hero\.h1|visual\.(headline|accent)|site\.index\.h1)$/;
 /** Someone who asks straight out gets the straight answer, in plain words (content/feiten.md, "Woordkeuze"). */
-const STRAIGHT_ANSWERS = /^answers\.Is dit /;
+const STRAIGHT_ANSWERS = /^answers\.(Is dit |Waar werk ik)/;
+/** What the company fills in itself before a listing is placed. Anything else between brackets was left behind. */
+const FILL_IN = '[soort product of dienst]';
 
 /** Rules that hold for every text the agent writes. */
 function claims(value, problems) {
@@ -77,18 +80,26 @@ function claims(value, problems) {
     for (const stray of text.match(/\{[^}]*\}/g) ?? []) {
       if (!/^\{(stad|provincie|functie)\}$/.test(stray)) problems.push(`${path}: onbekende invulplek ${stray}`);
     }
-    for (const amount of text.match(/€\s?\d[\d.,]*\+?/g) ?? []) {
-      if (!PUBLISHED_AMOUNTS.includes(amount.replace(/\s/g, ''))) problems.push(`${path}: bedrag ${amount} staat niet op trueculture.nl`);
-      else if (!HEADLINES.test(path) && !EXPLAINS_AMOUNT.test(text)) problems.push(`${path}: bij ${amount} hoort dat wat je verdient van je resultaat afhangt`);
-    }
-    // Notes for the team may name what is unknown or must not be promised; texts for candidates may not.
-    if (!/(^|\.)(posting_notes|when_to_use\w*|pay_field|apply_method)$/.test(path)) {
-      for (const word of UNPUBLISHED) {
-        if (text.toLowerCase().includes(word)) problems.push(`${path}: "${word}" gaat over iets dat het bedrijf niet heeft gepubliceerd`);
+    for (const paragraph of text.split(/\n\s*\n/)) {
+      for (const amount of paragraph.match(/€\s?\d+(?:[.,]\d+)*\+?/g) ?? []) {
+        if (!PUBLISHED_AMOUNTS.includes(amount.replace(/\s/g, ''))) problems.push(`${path}: bedrag ${amount} staat niet op trueculture.nl`);
+        else if (HEADLINES.test(path)) continue;
+        else if (!EXPLAINS_AMOUNT.test(paragraph)) problems.push(`${path}: bij ${amount} hoort in dezelfde alinea dat wat je verdient van je resultaat afhangt`);
+        // The only worked example: the amount belongs to four new customers on one day.
+        else if (/320/.test(amount) && !/4 nieuwe klanten op een dag/i.test(paragraph)) problems.push(`${path}: €320 staat alleen bij "4 nieuwe klanten op een dag"`);
+        else for (const [pattern, what] of BUILT_FROM) if (!pattern.test(paragraph)) problems.push(`${path}: bij ${amount} hoort in dezelfde alinea ${what}`);
       }
-      for (const [wrong, why] of PAY) if (wrong(text)) problems.push(`${path}: ${why}`);
-      for (const [pattern, why] of OVERSTATED) if (pattern.test(text)) problems.push(`${path}: ${why}`);
-      if (!STRAIGHT_ANSWERS.test(path)) for (const [pattern, why] of AVOID) if (pattern.test(text)) problems.push(`${path}: woordkeuze, ${why}`);
+    }
+    // Notes for the team may name what is unknown or must not be promised; texts for candidates may not. What stands
+    // between square brackets is an instruction for whoever sends the text, so it does not reach a candidate either.
+    if (!/(^|\.)(posting_notes|when_to_use\w*|pay_field|apply_method)$/.test(path)) {
+      const read = text.replace(/\[[^\]]*\]/g, ' ');
+      for (const word of UNPUBLISHED) {
+        if (read.toLowerCase().includes(word)) problems.push(`${path}: "${word}" gaat over iets dat het bedrijf niet heeft gepubliceerd`);
+      }
+      for (const [wrong, why] of PAY) if (wrong(read)) problems.push(`${path}: ${why}`);
+      for (const [pattern, why] of OVERSTATED) if (pattern.test(read)) problems.push(`${path}: ${why}`);
+      if (!STRAIGHT_ANSWERS.test(path)) for (const [pattern, why] of AVOID) if (pattern.test(read)) problems.push(`${path}: woordkeuze, ${why}`);
     }
     if (/\s{2,}|\s$|^\s/.test(text) && !text.includes('\n')) problems.push(`${path}: dubbele of losse spaties`);
   }
@@ -181,13 +192,25 @@ export function checkPost(post) {
     need('description', 4000, 900);
     if (/[!€]|\d|\p{Extended_Pictographic}/u.test(c.title ?? '')) problems.push('title: alleen de functienaam, zonder bedrag, cijfers, uitroeptekens of emoji');
     if (/https?:\/\/|www\.|@|\+31|06[\s-]?\d/.test(c.description ?? '')) problems.push('description: geen links, e-mailadressen of telefoonnummers in de vacaturetekst');
+    for (const open of String(c.description ?? '').match(/\[[^\]]*\]/g) ?? []) if (open !== FILL_IN) problems.push(`description: onbekende invulplek ${open}`);
+    // Indeed prescribes that the text names the product or service (content/feiten.md, "Regels van Indeed").
+    if (post.channel === 'indeed' && !String(c.description ?? '').includes(FILL_IN)) problems.push(`description: Indeed wil het soort product of dienst in de tekst; de invulplek ${FILL_IN} ontbreekt`);
   } else if (post?.kind === 'organic_post') {
-    need('text', 1500, 300);
-    need('first_comment', 400);
-    if (/https?:\/\/|www\./.test(c.text ?? '')) problems.push('text: de link hoort in de eerste reactie, niet in de post');
     if (!/\/werk(\/|\?|$)/.test(c.link_path ?? '')) problems.push('link_path: verwijst niet naar een vacaturepagina');
     if (!String(c.link_path ?? '').includes(`utm_content=${post.code}`)) problems.push('link_path: de code van de post ontbreekt in utm_content, dan is het resultaat niet te meten');
     if (c.visual) explainedUnder(`${c.visual.headline} ${c.visual.accent}`, c.visual.sub, 'visual.sub', problems);
+    if (c.type === 'poster' || c.type === 'status') {
+      // On paper, or in a colleague's own status: there is no first comment to put the link in.
+      need('text', 700, 40);
+      need('when_to_use', 300);
+      if (!c.visual) problems.push('visual: ontbreekt');
+      if (c.type === 'status' && !String(c.text ?? '').includes('[link]')) problems.push('text: de plek voor de link ([link]) ontbreekt');
+      claims({ ...c, code: post?.code, landing_slug: post?.landing_slug }, problems);
+      return problems;
+    }
+    need('text', 1500, 300);
+    need('first_comment', 400);
+    if (/https?:\/\/|www\./.test(c.text ?? '')) problems.push('text: de link hoort in de eerste reactie, niet in de post');
     const hook = String(c.text ?? '').split('\n')[0];
     explainedUnder(hook, String(c.text ?? '').split('\n').slice(1).join(' ').trim(), 'text', problems);
     if (hook.length > 140) problems.push(`text: de eerste regel is ${hook.length} tekens; boven de 140 valt hij weg achter "meer weergeven"`);

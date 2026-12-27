@@ -16,7 +16,7 @@
 -- EXPECT {"27_application_row": {"counted_for_t2": true, "page": true, "no_visitor_id": true}}
 -- EXPECT {"28_daily_signals": ["meting-onvolledig", "doel-bereikt", "doel-bereikt"]}
 -- EXPECT {"29_goals": {"bezoekers-per-week": 800, "sollicitaties-per-week": 1, "doorklik-naar-formulier": 14}}
--- EXPECT {"30_week": {"visitors": 800, "read_half": 0, "apply_clicks": 112, "apply_click_rate": 14, "whatsapp_clicks": 0, "contact_clicks": 112, "contact_rate": 14, "applications": 1, "overview_visitors": 0, "overview_to_vacancy": 0, "overview_apply_clicks": 0}}
+-- EXPECT {"30_week": {"visitors": 800, "read_half": 0, "apply_clicks": 112, "apply_click_rate": 14, "whatsapp_clicks": 0, "contact_clicks": 112, "contact_rate": 14, "applications": 1, "overview_visitors": 0, "overview_to_vacancy": 0, "overview_apply_clicks": 0, "overview_contact_clicks": 0}}
 -- EXPECT {"31_next_test": {"decision": "wait", "arms": [{"key": "T2", "control": true, "visitors": 0}, {"key": "T3", "control": false, "visitors": 0}]}}
 -- EXPECT {"32_contact_counts_form_message_and_call": 5, "33_form_metric_counts_the_form_only": 2, "34_contact_goal": 14.4}
 do $$

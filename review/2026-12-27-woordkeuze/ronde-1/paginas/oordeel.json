@@ -1,0 +1,166 @@
+{
+  "round": 1,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "variant:promotor:A",
+      "content_hash": "149f9027c3ff82d3fae2216b527e1d90",
+      "score": 6,
+      "verdict": "revise",
+      "summary": "De toon klopt, maar \"binnen 24 uur\" is opgerekt, de uitleg zegt niet dat de €300+ zelf niet vast is, en het aanspreken en de soort plekken staan te verstopt.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "sections[6].items[0] en items[1] (stap 1 en 2), en de vraag \"Hoe snel hoor ik iets?\"",
+          "problem": "\"We bellen je binnen 24 uur\" wordt hier aan iedereen beloofd. Stap 1 heet \"Solliciteer, app of bel\", stap 2 \"We bellen je binnen 24 uur\". Het bedrijf belooft dat alleen aan wie het formulier invult (feiten.md, Solliciteren). Voor wie appt is het niet bevestigd, en voor wie net heeft gebeld slaat het nergens op. Een opgerekte belofte met een termijn mag niet naar buiten, ook al is het met een paar woorden te herstellen. Verder verwijst de pagina zes keer naar \"het eerste gesprek\" zonder te zeggen welk gesprek dat is: het telefoontje of de kennismaking.",
+          "fix": "Stap 1, titel blijft: \"Solliciteren duurt 2 minuten. Je vult je naam, telefoonnummer, e-mailadres en woonplaats in, en hoeveel dagen per week je beschikbaar bent. Geen cv of motivatiebrief. Liever eerst een vraag stellen? App of bel ons.\" Stap 2, titel \"Het eerste gesprek\": \"Heb je het formulier ingevuld, dan bellen we je binnen 24 uur. We vertellen hoe het werk eruitziet, op wat voor plekken je komt, hoe je verdient en welke projecten er lopen. Je kunt al je vragen stellen.\" Vraag \"Hoe snel hoor ik iets?\": \"Heb je het formulier ingevuld? Dan bellen we je binnen 24 uur op het nummer dat je hebt opgegeven.\" Vertelt het bedrijf hoe snel het op een appje reageert, zet dat dan eerst in feiten.md en daarna erbij."
+        },
+        {
+          "severity": "major",
+          "where": "hero.intro, en dezelfde zin in site.index.intro op /werk",
+          "problem": "De uitleg zegt niet dat de €300+ zelf geen vast bedrag is. Onder \"€300+ PER DAG\" begint hij met \"Je krijgt een vast uurloon, met provisie erbovenop\". Wie snel leest, leest: €300 is vast en de plus is de provisie. \"Wat je verdient, hangt af van je resultaat\" legt de link met het bedrag niet. De zin die dat wel doet (\"Zo kun je op een dag €300+ verdienen. Hoeveel het wordt, hangt af van je resultaat.\") staat op een telefoon 2,7 schermen lager, en wie op het eerste scherm beslist, ziet die niet. De plek van de uitleg is wel goed: in alle 63 metingen (negen formaten van 320x480 tot 1280x800, A, B en /werk) staat hij direct onder de kop in beeld.",
+          "fix": "De kop blijft, alleen de tweede zin verandert: \"*Je krijgt een vast uurloon, met provisie erbovenop. Of je die €300+ haalt, hangt af van je resultaat.* Met je team ga je op pad naar verschillende locaties in {stad}. Je voert gesprekken en helpt mensen om klant te worden.\" Zet dezelfde zin in site.index.intro en in DEFAULTS in site/lib/render.js: een test eist dat die twee gelijk zijn. Wil het bedrijf deze zin niet, dan is dit het minimum: \"Wat je op een dag verdient, hangt af van je resultaat.\""
+        },
+        {
+          "severity": "major",
+          "where": "sections[1], het blok \"Wat je verdient\"",
+          "problem": "\"Provisie\" en \"resultaat\" worden nergens uitgelegd, terwijl de hele beloning eraan hangt. Een scholier van 17 leest \"Hoeveel het wordt, hangt af van je resultaat\" en weet niet wat hij daarvoor moet doen. De broncode van trueculture.nl zegt het sinds vandaag wel: \"Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat €320\" (lib/cms/seed.ts regel 72 en drizzle/content/2026-12-27-uurloon-en-op-locatie.json). feiten.md kent dit nog niet. Zo vertelt de vacaturepagina minder dan de website waar de sollicitatieknop op uitkomt.",
+          "fix": "Alinea 1: \"Je bent bij ons in loondienst en krijgt een vast uurloon, ook op een dag waarop niemand ja zegt. Wordt iemand via jou klant, dan krijg je daar provisie bovenop. Haal je je doel, dan krijg je ook een bonus.\" Alinea 2: \"Zo kun je op een dag €300+ verdienen. Hoeveel het wordt, hangt af van je resultaat: hoeveel mensen er via jou klant worden. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.\" Alinea 3 blijft. Kijk eerst of de zin ook echt op de website staat, en zet dan in feiten.md, met bron en datum, dat een resultaat een nieuwe klant is. Noem de €320 niet: €300+ is het enige bedrag. Bevestigt het bedrijf het aantal, zeg dan ook hoeveel nieuwe klanten je op een dag ongeveer nodig hebt voor €300+. Let op: alinea 1 en 2 staan ook in de vier vacatureteksten voor Indeed en LinkedIn (payText), die veranderen dus mee."
+        },
+        {
+          "severity": "major",
+          "where": "sections[0].body[0], sections[4].items[2], sections[5].items[1] en de vraag \"Wat voor werk is het precies?\"",
+          "problem": "Dat jij zelf op mensen afstapt, staat op de hele pagina één keer: \"Mensen aanspreken en nieuwsgierig maken\", het tweede punt van een lijstje, op een telefoon ruim vier schermen diep. Het is de kern van het werk; wie dat pas op de eerste dag ontdekt, haakt af. Overal waar het werk wordt beschreven, is het verzacht: \"Je maakt een praatje\", \"Op locatie ga je met mensen in gesprek\", \"Je gaat op locatie met mensen in gesprek\". Zo kan iemand denken dat de mensen naar hem toe komen. En van de eis \"Je durft mensen aan te spreken en een nee neem je niet persoonlijk\" (feiten.md) staat alleen de tweede helft er nog.",
+          "fix": "Over de functie: \"Als promotor ga je met je team op pad naar verschillende locaties. Je spreekt mensen aan, maakt ze nieuwsgierig en vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden.\" Wat we vragen: \"Je durft mensen aan te spreken en een nee neem je niet persoonlijk\". Werkdag, In gesprek: \"Op locatie spreek je mensen aan en ga je met ze in gesprek. Niet iedereen zegt ja, en dat is normaal.\" Vraag, met als kop \"Wat voor werk is het?\": \"Je spreekt op locatie mensen aan en vertelt over een product, dienst of organisatie van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden. Het werk is op locatie, niet online. Hoe dat precies gaat, vertellen we je in het eerste gesprek.\" De intro bovenaan mag zacht blijven."
+        },
+        {
+          "severity": "major",
+          "where": "sections[0].body[2]",
+          "problem": "Dat je nog hoort op wat voor plekken je werkt, staat alleen in een dichtgeklapte vraag onderaan. Het bedrijf noemt de plekken bewust niet. Dat is eerlijk zolang het er duidelijk bij staat (feiten.md: \"dat staat er ook bij\"). In de zichtbare tekst staat alleen \"waar je aan de slag gaat\", en dat leest als: in welke stad. Wie later hoort hoe het gaat, kan zeggen dat hem niets is verteld. In dezelfde zin staat \"en hoe een dag eruitziet\", terwijl de pagina dat zelf al vertelt onder \"Zo ziet je werkdag eruit\".",
+          "fix": "\"We zijn een marketingbureau uit Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je mensen spreekt en welke projecten er nu lopen, vertellen we je in het eerste gesprek. Je zit dan nog nergens aan vast.\""
+        },
+        {
+          "severity": "major",
+          "where": "sections[7].items[3], de vraag \"Krijg ik een vast loon?\"",
+          "problem": "\"Provisie en bonussen komen daar bovenop\" zegt meer dan de rest van de pagina. Het blok \"Wat je verdient\" en de lijst \"Wat je krijgt\" zeggen terecht dat je een bonus krijgt \"als je je doel haalt\" (feiten.md: bij behaalde doelen); hier is die voorwaarde weg. Ook de vraag zelf belooft te veel: \"Krijg ik een vast loon?\" met als antwoord \"Ja\", terwijl alleen het uurloon vast is en over het aantal uren niets bekend is. En \"Al onze functies\" past niet meer bij één functie.",
+          "fix": "Vraag: \"Krijg ik een vast uurloon?\" Antwoord: \"Ja. Je bent in loondienst en krijgt een vast uurloon, ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie, en een bonus als je je doel haalt. Hoe hoog je uurloon is, hangt af van je leeftijd: bel of app ons, dan vertellen we wat het voor jou is.\""
+        },
+        {
+          "severity": "major",
+          "where": "het formulier achter de grote knop (site.apply, en apply_slug in content/vacatures.mjs:140)",
+          "problem": "Een ingevuld formulier komt nu niet vanzelf bij het bedrijf aan. Volgens CLAUDE.md kan trueculture.nl nog niet zelf mailen, en volgens de broncode leest iemand na het invullen: \"Nog één tik. Je gegevens staan klaar, maar zijn nog niet verstuurd.\" Hij moet alles zelf via WhatsApp of e-mail doorsturen. Wie daar stopt, wordt niet gebeld, terwijl de knop hem wel als contact telt. Daarnaast geeft de knop vacature=promotor mee, maar die keuze bestaat in het formulier niet. De lijst \"Welke vacature spreekt je het meest aan?\" blijft op \"Nog geen voorkeur\" staan en toont verder Promotor op locatie, Straatwerving, Events en Teamleider: woorden die het bedrijf niet meer wil, en een functie die geen vacature is. Of dit live ook zo is, kon ik hier niet nakijken.",
+          "fix": "Geen andere tekst, wel een voorwaarde: zet A pas live en start de test pas als één proefsollicitatie vanaf een telefoon echt in het postvak is aangekomen. Vraag het bedrijf om het mailen aan te zetten, en om in het formulier de keuze \"Promotor\" te maken (met promotor als waarde) of dat veld weg te laten. Leg daarna in een test vast welke waarden het formulier kent, zodat apply_slug niet opnieuw naar niets wijst."
+        },
+        {
+          "severity": "minor",
+          "where": "halverwege de pagina (site/lib/render.js:285)",
+          "problem": "Halverwege staat maar één knop, terwijl het pakket zegt dat ook daar alle drie de manieren van contact staan (\"Zo ook halverwege de pagina\"). De plakbalk verdwijnt zodra die knop in beeld komt. Op dat stuk kan een lezer op een telefoon in A alleen solliciteren, terwijl het bedrijf formulier, appen en bellen allemaal duidelijk in beeld wil.",
+          "fix": "Zet na de regel met hero.cta_note ${others('mid')} neer, en in de CSS .mid-cta .talk{max-width:26rem}, .light .btn-ghost{border-color:rgba(5,5,5,.35);color:var(--ink)} en .light .btn-ghost:hover{border-color:var(--ink)}. Uitgeprobeerd op 390 px in A en B: past goed. De knoppenlijst in tests/site.test.mjs (regel 72 en 75) en de zoekopdracht in tests/browser.test.mjs (regel 161, met .first()) moeten dan mee. Maak in dezelfde wijziging de achtergrond van de plakbalk dekkend (#050505): nu schemert de tekst eronder er licht doorheen."
+        },
+        {
+          "severity": "minor",
+          "where": "training: sections[2].items[2] tegenover sections[6].items[3]",
+          "problem": "De pagina zegt twee dingen over de training. \"Veel gratis training, vanaf je eerste dag\" tegenover stap 4 \"Training en je eerste dag: Je krijgt een training (...). Daarna ga je met je team op pad.\" Is de training op je eerste dag of ervoor? En \"gratis\" naast \"vast uurloon\" roept de vraag op of je tijdens de training betaald krijgt. Dat is niet bekend (feiten.md).",
+          "fix": "Stap 4, titel \"Je eerste dag: training\", tekst \"Je begint met een training over gesprekken voeren en over het project waar je aan werkt. Daarna ga je met je team op pad.\" Of je dan je uurloon krijgt, is een vraag aan het bedrijf."
+        },
+        {
+          "severity": "minor",
+          "where": "\"Waar\" in de kernpunten, de vraag \"Waar ga ik werken?\" en de drie provinciepagina's",
+          "problem": "Omdat de soort plekken bewust vaag blijft, moet de regio precies zijn, en dat is hij niet. Op de pagina voor Noord-Nederland, waar alle posts naartoe gaan, staat nergens welke provincies dat zijn. Op de pagina voor Groningen is niet te zien of de stad of de provincie wordt bedoeld: \"gevestigd in Groningen\" is de stad, \"locaties in Groningen\" de provincie. De provinciepagina's zijn verder woord voor woord gelijk (6 van de 1223 woorden verschillen), dus Google kan ze als kopieën zien en er maar één tonen.",
+          "fix": "Vraag \"Waar ga ik werken?\": \"Op verschillende locaties in {stad}, altijd met je team. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je aan de slag gaat en waar je team verzamelt, vertellen we je in het eerste gesprek.\" De nieuwe tekst voor sections[0].body[2] noemt de provincies ook in de zichtbare tekst. Echte verschillen per provincie kunnen pas als het bedrijf vertelt in welke plaatsen de teams komen."
+        },
+        {
+          "severity": "minor",
+          "where": "hero.intro en sections[2].items[0]",
+          "problem": "\"Helpt mensen om klant te worden\": klant van wat? Dat blijft op het eerste scherm open. En de lijst \"Wat je krijgt\" noemt wel de bonus, maar niet het vaste uurloon. Wie alleen de lijstjes leest, mist zo het belangrijkste.",
+          "fix": "Intro: \"... en helpt mensen om klant te worden bij een van onze opdrachtgevers.\" Op 320x480 blijft de knop dan in beeld, maar valt de regel onder de knop net weg; op 390 px past alles. Lijst: \"Een baan in loondienst met een vast uurloon, als bijbaan of fulltime\". Met al mijn voorstellen samen komt B op 706 woorden, en de grens is 700. Kort daarom sections[0].body[1] in tot \"Je werkt nooit alleen en je krijgt coaching. Niet iedereen zegt ja, en dat is normaal.\" en het derde punt van \"Wat je doet\" tot \"Vertellen over het aanbod van een opdrachtgever en vragen beantwoorden\". Dan heeft A 692 woorden en B 698."
+        },
+        {
+          "severity": "minor",
+          "where": "voettekst over de meting (site/lib/render.js:217)",
+          "problem": "\"Je gegevens vul je pas in op het sollicitatieformulier van True Culture\" klopte toen het formulier de enige weg was. Wie appt of belt, deelt zijn nummer ook. De rest van de voettekst klopt met wat de site doet.",
+          "fix": "\"Op deze pagina's vul je geen gegevens in: dat doe je pas op het sollicitatieformulier van True Culture. App of bel je ons, dan zien we je telefoonnummer.\""
+        },
+        {
+          "severity": "minor",
+          "where": "taal: sections[5].items[0], de vraag \"Wat voor werk is het precies?\", sections[6].items[0], closing.text en het onderste blok op /werk",
+          "problem": "Een paar zinnen lopen niet. \"Je hoort naar welke locatie jullie gaan\" doet denken aan één vaste zaal of winkel. \"Het werk is dus niet online\": \"dus\" volgt nergens uit. De vraag wat het werk \"precies\" is, krijgt als antwoord dat je dat later precies hoort. \"Solliciteren duurt 2 minuten: je naam, telefoonnummer, ...\" is geen zin. En \"Liever eerst iemand spreken? App of bel ons\": wie appt, spreekt niemand.",
+          "fix": "Werkdag, stap 1, met de zin van de website: \"Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan voor vandaag is.\" In het slotblok en op /werk: \"Liever eerst een vraag stellen? App of bel ons.\" De andere zinnen staan hierboven al uitgeschreven."
+        },
+        {
+          "severity": "minor",
+          "where": "overzichtspagina /werk, titel in Google",
+          "problem": "\"Vacatures promotor in Groningen, Friesland en Drenthe | True Culture\" is 68 tekens en wordt in Google waarschijnlijk afgekapt. Voor vacaturepagina's geldt hooguit 65; deze titel wordt door niets gecontroleerd. De rest van de overzichtspagina is te herleiden en klopt met de vacaturepagina's.",
+          "fix": "\"Vacatures promotor in Groningen, Friesland en Drenthe\" (53 tekens), ook in DEFAULTS in site/lib/render.js. Laat check-content ook deze titel meten."
+        },
+        {
+          "severity": "minor",
+          "where": "ontbreekt: werktijden, uitbetaling, vervoer en leeftijd (sections[7].note)",
+          "problem": "Vier dingen die elke kandidaat wil weten, staan nergens: op welke tijden je werkt, wanneer je wordt uitbetaald, hoe je op de locatie komt en vanaf welke leeftijd het kan. De antwoorden staan niet in feiten.md; het zijn dus vragen voor het bedrijf en geen tekst om zelf te verzinnen. De pagina kan wel laten merken dat je ernaar mag vragen, en dat levert ook contact op.",
+          "fix": "\"Staat je vraag er niet tussen, bijvoorbeeld over werktijden of wanneer je wordt uitbetaald? App of bel ons, of stel hem in het eerste belletje. Je zit nergens aan vast.\""
+        }
+      ]
+    },
+    {
+      "item": "variant:promotor:B",
+      "content_hash": "8a0be7d1544c2f80befe1dd75f546b7b",
+      "score": 5,
+      "verdict": "revise",
+      "summary": "De knop \"Stuur ons een appje\" is goed, maar de tekst eromheen is nog voor het formulier geschreven: \"binnen 24 uur\" geldt niet voor een appje en bovenin blijft \"Solliciteer\" geel.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "closing.text, en sections[6].items[1] (stap 2)",
+          "problem": "Boven de grote knop \"Stuur ons een appje\" staat \"We bellen je binnen 24 uur\". Die belofte geldt alleen voor wie het formulier invult (feiten.md); hier leest iemand: app ons, dan bellen we je binnen 24 uur. De hele slottekst is: \"Solliciteer in 2 minuten, zonder cv of motivatiebrief. We bellen je binnen 24 uur. Liever eerst iemand spreken? App of bel ons.\" Hij noemt dus ook een andere eerste stap dan de knop die eronder staat. Appen is in deze variant de hoofdroute, dus stap 1 en 2 (\"Solliciteer, app of bel\", dan \"We bellen je binnen 24 uur\") wegen hier nog zwaarder dan in A.",
+          "fix": "Alleen in B: closing.text \"Stuur ons een appje en vraag wat je wilt weten. Of solliciteer in 2 minuten, zonder cv of motivatiebrief: dan bellen we je binnen 24 uur.\" (137 tekens, uitgeprobeerd.) Zet closing.text bij de changes van B: het hoort bij de knop, net als hero.cta_note, en neem het op in de hypothese. De stappen en de vraag \"Hoe snel hoor ik iets?\" veranderen in A en B gelijk, zie variant:promotor:A."
+        },
+        {
+          "severity": "major",
+          "where": "bovenbalk (site/lib/render.js:327)",
+          "problem": "In B is de gele knop bovenin nog steeds \"Solliciteer\", terwijl de test juist vergelijkt welke van de drie de grote gele knop is. Op een telefoon staan zo twee gele knoppen in het eerste scherm, met het formulier als eerste. Op een computer schuift de bovenbalk mee: daar blijft het gele \"Solliciteer\" de hele pagina in beeld, en de app-knop niet. Het verschil tussen A en B wordt daardoor kleiner, en met weinig bezoekers is alleen een groot verschil aan te tonen. Na de start kan dit niet meer worden aangepast zonder de test te verstoren.",
+          "fix": "Laat de bovenbalk lead_contact volgen: bij \"app\" een gele knop \"App ons\" (appButton met pos 'top', label 'App ons', cls 'btn-primary' en size ' btn-sm'), bij \"form\" zoals nu. Uitgeprobeerd op telefoon (320 en 390 px) en computer: past. Neem het op in de hypothese en pas de knoppenlijst in tests/site.test.mjs (regel 75) aan."
+        },
+        {
+          "severity": "major",
+          "where": "gedeeld met variant:promotor:A",
+          "problem": "De rest van de tekst is gelijk aan A, dus de grote punten gelden hier ook: de uitleg onder de kop die niet zegt dat de €300+ zelf niet vast is (hero.intro), \"provisie\" en \"resultaat\" zonder uitleg (sections[1]), het aanspreken dat maar één keer voorkomt en de halve eis (sections[0], [4] en [5]), \"op wat voor plekken\" dat alleen in een dichte vraag staat (sections[0].body[2]) en het antwoord over loon en bonussen (sections[7].items[3]). Ook de kleine punten bij A gelden hier, behalve die over het slotblok.",
+          "fix": "Zie de teksten bij variant:promotor:A. Verwerk ze in de basispagina, zodat A en B alleen verschillen op de knop en de tekst die bij de knop hoort. In mijn kladkopie, met al mijn voorstellen erin en de twee genoemde testbestanden aangepast, slagen de inhoudsregels en alle 52 tests."
+        },
+        {
+          "severity": "minor",
+          "where": "halverwege de pagina (site/lib/render.js:285)",
+          "problem": "Halverwege staat in B alleen \"Stuur ons een appje\", en de plakbalk is dan weg. Wie geen WhatsApp heeft of liever solliciteert, ziet daar geen andere weg.",
+          "fix": "Zet de andere twee knoppen eronder, zie variant:promotor:A."
+        },
+        {
+          "severity": "minor",
+          "where": "na het appje: hero.cta_note en de vragen",
+          "problem": "Nergens staat wat er gebeurt nadat je hebt geappt: hoe snel je antwoord krijgt en of je daarmee al hebt gesolliciteerd. Voor de hoofdroute van deze variant is dat de eerste vraag. Het antwoord staat niet in feiten.md.",
+          "fix": "Vraag het bedrijf hoe snel het op appjes reageert en zet het in feiten.md. Daarna past het onder de knop, bijvoorbeeld in plaats van \"Een cv is niet nodig.\" Laat de regel tot die tijd zoals hij is."
+        },
+        {
+          "severity": "minor",
+          "where": "meetbaarheid",
+          "problem": "Gelijke kliks zijn hier geen gelijke uitkomst. Na een klik op appen is iemand één tik van een verstuurd bericht. Na een klik op het formulier moet hij nog zeven velden door en, zolang de website niet mailt, alles zelf doorsturen. De beslisregel kan dus zeggen dat er geen verschil is, of A laten winnen, terwijl B meer mensen oplevert. De varianten zelf verschillen alleen op drie plekken en de grote knop staat op dezelfde hoogte: dat is goed.",
+          "fix": "Start de test pas als het formulier zelf aankomt. Laat het team daarna per week tellen hoeveel appjes, telefoontjes en formulieren er binnenkomen, en zet dat naast de kliks voordat er een winnaar komt. Kijk apart naar telefoon en computer: op een computer kost een appje juist meer moeite."
+        }
+      ]
+    }
+  ],
+  "overall": "De eerste indruk klopt: een promotor die met een team op pad gaat, geen woord uit de lijst, niets ontkend, geen druk of schaarste, en de uitleg onder \"€300+ per dag\" staat op elk gemeten scherm direct in beeld. Het grootste risico is dat de eerlijkste zinnen te zacht zijn of te ver weg staan (de €300+ is niet vast, jij spreekt mensen aan, de soort plekken hoor je nog) en dat het formulier achter de grote knop van A nog niet vanzelf aankomt. De grootste kans is uitleggen wat een resultaat is: dat maakt €300+ geloofwaardiger dan welke andere zin ook.",
+  "questions_for_company": [
+    "De kop \"€300+ per dag\" vind ik met de aangescherpte uitleg verdedigbaar, maar alleen als jullie hem kunnen onderbouwen. Kunnen jullie uit loonstroken laten zien dat promotors dit op een dag verdienen, hoe vaak dat gebeurt, of het bruto is en of uurloon en bonus erin zitten? Naar mijn weten valt een personeelsadvertentie onder de Nederlandse Reclame Code en moet de adverteerder zo'n bedrag aannemelijk kunnen maken.",
+    "In de broncode van trueculture.nl staat sinds vandaag: \"bij 4 nieuwe klanten op een dag is dat €320\". Klopt dat, zit het uurloon erin, en mag de vacaturepagina zeggen hoeveel nieuwe klanten je ongeveer nodig hebt voor €300+?",
+    "Krijg je provisie voor elke nieuwe klant, en houd je die ook als de klant binnen de bedenktijd opzegt?",
+    "Hoe snel reageren jullie op een appje, en op welke tijden is de telefoon bereikbaar? Geldt \"binnen 24 uur\" ook in het weekend en op feestdagen?",
+    "Kan het formulier op trueculture.nl zelf gaan mailen, en kan de keuzelijst met vacatures daar \"Promotor\" worden of verdwijnen? Willen jullie daarna één proefsollicitatie doen vanaf een telefoon?",
+    "In de broncode staat bij de vragen op de sollicitatiepagina van trueculture.nl: \"Soms bel je bij mensen thuis aan, soms sta je op straat of op een event.\" De vacaturepagina zegt dat je dat in het eerste gesprek hoort. Is dat verschil de bedoeling? Een kandidaat kan beide binnen een minuut lezen.",
+    "Voer je een gesprek alleen of samen met een collega? De pagina zegt \"Je werkt nooit alleen\".",
+    "Krijg je tijdens de training je uurloon, en hoe lang duurt de training? Naar mijn weten telt training die je voor het werk verplicht moet volgen als arbeidstijd (artikel 7:611a BW). Is hij betaald, dan is \"betaalde training\" een sterker argument dan \"gratis training\".",
+    "Geldt voor iedereen vanaf 21 jaar hetzelfde uurloon? Nu weet een herintreder van 45 niet wat \"hangt af van je leeftijd\" voor hem betekent. Naar mijn weten mag een uurloon met de leeftijd meelopen zoals het wettelijk minimumjeugdloon dat doet, en is daarbuiten een goede reden nodig.",
+    "Wat zijn de werktijden, wanneer word je uitbetaald, hoe kom je op de locatie en vanaf welke leeftijd mag je beginnen?",
+    "In welke plaatsen gaan de teams op pad, waar verzamelen ze, en werk je alleen in de provincie die je kiest of ook daarbuiten?",
+    "Hoeveel mensen spreek je ongeveer op een dag aan, en hoeveel daarvan zeggen ja? Dat zegt een kandidaat meer dan \"niet iedereen zegt ja\".",
+    "Loontransparantie: de Nederlandse invoering van de Europese richtlijn 2023/970 was aangekondigd voor 1 januari 2027; de huidige stand kon ik hier niet nalezen. Sollicitanten krijgen dan recht op informatie over het loon, bijvoorbeeld in de vacature of vóór het gesprek. Hoe willen jullie dat doen als het uurloon niet op de pagina staat?"
+  ]
+}
