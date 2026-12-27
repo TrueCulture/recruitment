@@ -1,0 +1,59 @@
+{
+  "round": 2,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:fb-groep-1",
+      "content_hash": "4458c33ffff7d2b57dbf759ca59f797a",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "De post zelf is eerlijk en leest goed, en alle punten uit ronde 1 zijn echt opgelost, maar de aanwijzing stuurt een collega bij een privébericht naar een antwoord dat naar iemands leeftijd vraagt en een telefoontje belooft.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "posting_notes (privébericht)",
+          "problem": "\"Stuurt iemand jou een privébericht, antwoord dan met de vaste antwoorden\": de enige vaste antwoorden die de aanwijzing noemt, zijn die van wa-antwoord-2. Daar staat bij \"Wat verdien ik?\": \"Wat realistisch is voor jou, rekenen we samen uit als ik je bel. Je uurloon hangt af van je leeftijd: hoe oud ben je? Dan zeg ik je meteen wat het is.\" Dat antwoord is gemaakt voor wie het nummer van het bedrijf beantwoordt. Een collega vraagt dan vanaf zijn eigen Facebook-account een onbekende, misschien een scholier, naar zijn leeftijd, en belooft een uurloon en een telefoontje die hij niet kan geven. Het botst met \"vraag niemand naar zijn leeftijd\" in dezelfde aanwijzing, en persoonlijke vragen in een privébericht doen denken aan een nepvacature. Ook \"Voor wie werk ik?\" (\"vertel ik je graag als ik je bel\") en \"Ik wil graag meer weten\" (\"wat je uurloon is, vertel ik je graag\") passen niet bij een collega. Bij wa-status-1 en wa-doorsturen-1 staat het wel goed: eigen antwoorden, en \"Vraag niet naar iemands leeftijd en beloof geen telefoontje\".",
+          "fix": "Vervang posting_notes door de tekst hieronder. De bevindingen 2, 3 en 4 zijn er ook in verwerkt. Getest in een proefkopie: 2349 tekens, check-content en de 16 tests in tests/content.test.mjs slagen. Zorg dat wa-doorsturen-1 in de uitdraai voor het team staat, want daar staan de twee antwoorden.\n\nMag een vacature voor deur-aan-deur of verkoop niet in de groep, of moet er een uurloon bij staan? Plaats de post daar dan niet. Vraag je het de beheerder, zeg dan eerlijk dat deur-aan-deur erbij hoort. Open de link eerst zelf op je telefoon, zonder wifi: openen de vacature en het formulier? Plaats dan het beeld en de tekst samen, onder je eigen naam. Is True Culture jouw bedrijf, schrijf dan \"True Culture is mijn bedrijf\" in plaats van \"Ik werk bij True Culture\".\n\nOnder de post leest iedereen mee: antwoord kort en eerlijk, noem nooit een uurloon of wat je zelf verdient, en vraag niemand naar zijn leeftijd. Schrijf bij een vraag over het uurloon: \"Dat hangt af van je leeftijd. App of bel ons op 06 42787443, dan vertellen we wat het voor jou is.\" Vraagt iemand wat jij verdient, schrijf dan: \"Dat zet ik liever niet online. Je krijgt een vast uurloon, en de provisie die erbij komt, hangt af van je resultaat.\" Vraagt iemand hoe vaak je €300+ haalt, schrijf dan: \"Dat kan ik je niet beloven: het hangt af van je resultaat. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.\" Vraagt iemand op wat voor plekken we werken, of het deur-aan-deur is of verkoop, antwoord dan meteen en eerlijk met het vaste antwoord uit wa-antwoord-2: ja, dat hoort erbij. Vraagt iemand vanaf welke leeftijd het kan, noem dan geen grens: vraag het na in het team en kom er dezelfde dag op terug. Laat kritische reacties staan: antwoord één keer en ga niet in discussie.\n\nStuur mensen die reageren geen bericht uit jezelf: vraag of ze willen appen of bellen. Stuurt iemand jou een privébericht, noem dan ook daar geen uurloon, vraag niet naar een leeftijd en beloof geen telefoontje. Wil diegene meer weten, stuur dan de link uit je post. Vraagt diegene wat hij verdient of voor wie je werkt, stuur dan het antwoord dat bij wa-doorsturen-1 staat. Voor andere vragen gebruik je de vaste antwoorden uit wa-antwoord-2. Laat diegene daarna zelf appen, bellen of solliciteren. Geef een naam of nummer alleen door als diegene dat goedvindt.\n\nHaalt een beheerder de post weg, plaats hem dan niet opnieuw. Is de vacature gesloten, haal je post dan weg. Zet in de wekelijkse mail \"Vragen van kandidaten\" in welke groepen de post staat en sinds welke dag: alle groepen delen één code. Wie de telefoon of WhatsApp beantwoordt, vraagt waar iemand ons zag."
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes (reacties onder de post)",
+          "problem": "Op de vraag wat hij zelf verdient, moet de collega schrijven: \"Dat hangt af van je resultaat. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.\" De vraag gaat over de collega, het antwoord over de vrager. Dat klinkt ingestudeerd, terwijl de hele groep meeleest. Ook ontbreekt houvast voor een vraag die bij een bijbaan snel komt: vanaf welke leeftijd het kan. Noemt de collega dan zelf een leeftijd, dan staat er iets onder de vacature wat niet in feiten.md staat.",
+          "fix": "Vraagt iemand wat jij verdient, schrijf dan: \"Dat zet ik liever niet online. Je krijgt een vast uurloon, en de provisie die erbij komt, hangt af van je resultaat.\" Vraagt iemand hoe vaak je €300+ haalt, schrijf dan: \"Dat kan ik je niet beloven: het hangt af van je resultaat. In het eerste gesprek rekenen we samen uit wat realistisch is voor jou.\" En: Vraagt iemand vanaf welke leeftijd het kan, noem dan geen grens: vraag het na in het team en kom er dezelfde dag op terug."
+        },
+        {
+          "severity": "minor",
+          "where": "when_to_use, posting_notes (groepsregels)",
+          "problem": "De collega let alleen op \"mag een vacature met provisie, en op welke dag?\". Voor zover ik weet (ik kon het niet nazoeken) weren groepen ook vacatures voor deur-aan-deur en verkoop, of willen ze het loon in de post zien. De post zegt niet dat deur-aan-deur erbij hoort, dus een collega kan denken dat zo'n regel niet voor hem geldt. Vraagt iemand er daarna naar en is het antwoord ja, dan voelt de beheerder zich misleid.",
+          "fix": "Begin posting_notes met: Mag een vacature voor deur-aan-deur of verkoop niet in de groep, of moet er een uurloon bij staan? Plaats de post daar dan niet. Vraag je het de beheerder, zeg dan eerlijk dat deur-aan-deur erbij hoort."
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes (laatste zinnen)",
+          "problem": "\"Vraag wie appt of belt waar hij ons zag\" struikelt: je leest eerst \"vraag wie er appt\". De zin is bovendien voor wie de telefoon beantwoordt, niet voor wie plaatst. En er staat niet dat de post weg moet als de vacature sluit; in een groep blijft hij anders gewoon te vinden.",
+          "fix": "Wie de telefoon of WhatsApp beantwoordt, vraagt waar iemand ons zag. En: Is de vacature gesloten, haal je post dan weg."
+        },
+        {
+          "severity": "minor",
+          "where": "text alinea 4 en 5",
+          "problem": "\"Op wat voor plekken we werken en wat je uurloon is, vertellen we je ook in het eerste gesprek\" laat twee dingen open zonder reden. Voor het uurloon is die er wel, en hij staat op de pagina en in li-post-05 en li-post-08: het hangt af van je leeftijd. Ook staat er niet dat het eerste gesprek een telefoontje is; alle vier de LinkedIn-posts zeggen dat wel. Wie het niet weet, denkt aan een sollicitatiegesprek op kantoor. Juist in een groep die op nepvacatures let, helpt allebei. En \"Het team is gezellig, met bedrijfsuitjes en borrels\" loopt stroef; zo zegt een collega het niet.",
+          "fix": "Laatste zin van alinea 4: \"We hebben een gezellig team, met bedrijfsuitjes en borrels.\" Alinea 5: \"Op wat voor plekken we werken en wat je uurloon is (dat hangt af van je leeftijd), vertellen we je ook in het eerste gesprek. Dat is een telefoontje, en je zit nog nergens aan vast. Wil je het nu al weten? App of bel ons: 06 42787443.\" De hele tekst is dan 1199 tekens (maximaal 1200) en slaagt in check-content."
+        },
+        {
+          "severity": "minor",
+          "where": "visual.sub",
+          "problem": "\"Vast uurloon, met provisie erbovenop.\" is geen hele zin, en op het beeld breekt hij af na \"Vast\": het belangrijkste begrip staat zo over twee regels.",
+          "fix": "\"Als promotor (m/v/x) spreek je mensen aan in Groningen, Friesland en Drenthe. Je krijgt een vast uurloon, met provisie erbovenop.\" Het blijven drie regels, \"vast uurloon\" blijft bij elkaar en de kop blijft 200 px (getest met scripts/visuals.mjs)."
+        }
+      ]
+    }
+  ],
+  "overall": "Elke bewering klopt met feiten.md, de tekst is voor iedereen (m/v/x), de schrijver zegt eerlijk dat hij bij True Culture werkt, en ook ingeklapt is te zien wat het werk is. De gewijzigde zinnen \"Zo kun je op een dag €300+ verdienen. Wat je verdient, hangt af van je resultaat.\" zijn akkoord: ze lopen goed en kloppen of het uurloon nu in dat bedrag zit of niet. Het grootste risico is het gesprek na de post, waar de aanwijzing een collega nu het verkeerde antwoord in handen geeft; de grootste kans is dat een echte collega onder zijn eigen naam ook op lastige vragen gewoon antwoord geeft.",
+  "questions_for_company": [
+    "Hoe vaak haalt een promotor €300 of meer op een dag? In een groep komt die vraag snel, en de collega kan nu alleen zeggen dat hij het niet kan beloven. (Open sinds eerdere rondes.)",
+    "Vanaf welke leeftijd kan iemand beginnen? Bij een bijbaan vragen scholieren en ouders daar meteen naar, en feiten.md heeft geen antwoord.",
+    "Loopt het uurloon door tijdens de training? Zo ja, dan kan er \"betaalde training\" staan. Dat zegt meer dan \"gratis\": voor zover ik weet (niet nagezocht) moet een werkgever verplichte training al gratis geven (artikel 7:611a BW).",
+    "Mag een collega die de post plaatst het uurloon per leeftijd weten en in een privébericht noemen? Nu moet hij iedereen doorsturen naar 06 42787443.",
+    "In welke plaatsen gaan de teams op pad en waar verzamelen ze? In een groep over één plaats is dat een logische vraag. (Open sinds ronde 1.)"
+  ]
+}

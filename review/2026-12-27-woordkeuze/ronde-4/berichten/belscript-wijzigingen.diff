@@ -1,0 +1,70 @@
+--- /tmp/claude-0/s/941740714951/scratchpad/r3-paginas/content/belscript.md	2026-12-27 13:15:26.000000000 +0000
++++ content/belscript.md	2026-12-27 13:42:33.436823853 +0000
+@@ -10,6 +10,7 @@
+ 
+ - op wat voor plekken we werken en hoe dat gaat;
+ - dat je ook vaak nee hoort;
++- dat je eerst gratis training krijgt en altijd met je team op pad gaat;
+ - wat het vaste uurloon voor diegene is;
+ - dat iemand nog nergens aan vastzit.
+ 
+@@ -18,10 +19,12 @@
+ - het uurloon per leeftijd, de provisie per nieuwe klant, en de bonus met het doel dat erbij hoort;
+ - of het uurloon in het voorbeeld van €320 zit, en wat een dag met 4 nieuwe klanten per leeftijd oplevert;
+ - hoeveel uur een werkdag duurt, en hoeveel nieuwe klanten iemand in de eerste weken gemiddeld op een dag haalt;
++- de drie dagbedragen uit stap 4, per leeftijd al uitgerekend: dan hoef je dat niet aan de telefoon te doen;
+ - werktijden, vervoer, reiskosten, wanneer het loon komt en wat voor contract iemand krijgt;
+ - hoe lang de training duurt en of het uurloon dan doorloopt;
+ - of je de gesprekken alleen voert of met z'n tweeën;
+-- welke projecten er nu lopen en waar het team in deze regio verzamelt.
++- welke projecten er nu lopen en waar het team in deze regio verzamelt;
++- op welke dagen en tijden iemand kan kennismaken, op welk adres, en hoe lang dat duurt.
+ 
+ ## 1. Openen
+ 
+@@ -47,14 +50,20 @@
+ 
+ > Je gaat met je team op pad, steeds naar andere plekken. In woonwijken bellen we bij mensen thuis aan, zonder afspraak.
+ > En we staan in winkelstraten en op evenementen: daar spreek je mensen aan die langskomen. Je maakt een praatje, vertelt
+-> over het aanbod van een opdrachtgever en helpt wie interesse heeft om klant te worden. Niet iedereen zegt ja. Je hoort
+-> dus ook vaak nee, en dat is normaal. Hoe klinkt dat voor jou?
++> over een product of dienst van een van onze opdrachtgevers en helpt wie interesse heeft om klant te worden. Niet
++> iedereen zegt ja. Je hoort dus ook vaak nee, en dat is normaal. Hoe klinkt dat voor jou?
+ 
+-Laat daarna een stilte vallen. Iemand die twijfelt, kan dat beter nu zeggen dan na een week.
++Laat daarna een stilte vallen. Iemand die twijfelt, kan dat beter nu zeggen dan na een week. Vertel dan wat iemand van
++ons krijgt:
++
++> Je hoeft dit nog niet te kunnen. Je krijgt eerst gratis training. Daarna ga je met je team op pad, en ervaren collega's
++> geven je onderweg tips.
+ 
+ - Vraagt iemand of dat deur-aan-deur is, of verkoop? Zeg dan gewoon ja, dat hoort erbij.
+-- Twijfelt iemand, praat hem dan niet om. Zeg: "Denk er rustig over na. Zal ik je [dag] terugbellen?" Bel dan nog één
+-  keer, en daarna niet meer.
++- Twijfelt iemand, vraag dan waarover en geef één keer eerlijk antwoord. Vertel ook eerst wat het uurloon is (stap 4), en
++  dat kennismaken kan zonder dat je ergens aan vastzit.
++- Blijft iemand twijfelen, praat hem dan niet om. Zeg: "Denk er rustig over na. Zal ik je [dag] terugbellen?" Bel dan nog
++  één keer, en daarna niet meer.
+ 
+ Vertel ook welke projecten er nu lopen, waar het team verzamelt en hoe een dag eruitziet.
+ 
+@@ -107,8 +116,8 @@
+ Let bij iedereen op dezelfde drie punten. Twijfel je, nodig iemand dan uit. Een accent, een naam of de situatie thuis is
+ nooit een reden om nee te zeggen.
+ 
+-> Zullen we kennismaken? Dan kijken we samen of het werk bij je past, en je zit nergens aan vast. Kan [dag] om [tijd]?
+-> Mag ik je de afspraak even appen?
++> Zullen we kennismaken? Dat is in [plaats] en duurt ongeveer [duur]. Dan kijken we samen of het werk bij je past, en je
++> zit nergens aan vast. Kan [dag] om [tijd]? Mag ik je de afspraak even appen?
+ 
+ Spreek liefst binnen een paar dagen af. Stuur meteen `wa-afspraak-1`, en de middag ervoor `wa-herinnering-1`. Is de
+ kennismaking morgen of overmorgen, dan is de eerste genoeg.
+@@ -134,6 +143,8 @@
+ ## Na het gesprek
+ 
+ - Schrijf over iemand alleen op wat je nodig hebt: dagen, afspraak en open vragen. Geen oordeel over hoe iemand klinkt.
++- Zet op een apart blaadje een streepje bij waar iemand de vacature zag: poster, status, via een collega of online. Zonder
++  naam: het is alleen om te tellen, voor de mail hieronder.
+ - Wordt het niets, gooi dan alles weg wat je van diegene hebt, uiterlijk vier weken later: je aantekeningen, het
+   appgesprek, de mail met de sollicitatie en het nummer in je telefoon. Dat beloven we in onze privacyverklaring.
+ - Mail eens per week naar info@trueculture.nl, met als onderwerp "Vragen van kandidaten", of beantwoord de mail met dat

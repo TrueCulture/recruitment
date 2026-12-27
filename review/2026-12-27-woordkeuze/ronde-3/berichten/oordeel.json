@@ -1,0 +1,105 @@
+{
+  "round": 3,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:li-uitnodiging-2",
+      "content_hash": "925552260437a3d9c2f0f3edb79731d9",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: in 186 tekens staat wie zoekt, waar, wat je doet en dat het uurloon vast is. Eén vraag waar je makkelijk ja of nee op zegt, zonder druk. Ongewijzigd sinds ronde 2.",
+      "findings": []
+    },
+    {
+      "item": "post:li-bericht-2",
+      "content_hash": "dfae1ae81f3699b98632e44d737b2711",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: de drie punten uit ronde 2 zijn opgelost. Eerlijk over aanspreken, nee horen en provisie, en vragen, appen, bellen en solliciteren staan er alle vier in.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text, laatste zin",
+          "problem": "Op een telefoon (nagebouwd op 390 px) breekt het nummer over twee regels: \"+31 6\" en daaronder \"42787443\". En \"of app of bel\" leest stroef. In wa-doorsturen-1 en fb-groep-1 staat het nummer zoals mensen het hier schrijven.",
+          "fix": "\"Wil je eerst iets weten, bijvoorbeeld op wat voor plekken je werkt of wat je uurloon is? Vraag het gerust hier. Appen of bellen kan ook: 06 42787443\" (Getest: komt door de inhoudsregels.)"
+        }
+      ]
+    },
+    {
+      "item": "post:wa-antwoord-2",
+      "content_hash": "a5cfc6e52f04759d4baaf87112d60f47",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: alle acht punten uit ronde 2 zijn opgelost, het bedrag klopt met feiten.md en op een rechte vraag volgt een recht ja. Er blijven zes kleine verbeterpunten over.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "answers: Kan het als bijbaan? (onder 18)",
+          "problem": "De regel voor jonger dan 18 staat alleen bij \"Wat verdien ik?\". Maar wie 16 is, vraagt juist of het als bijbaan kan. Op \"Hoi, ik ben 16, kan dit als bijbaan?\" vindt de collega nu: \"Ja, ook naast je studie of een andere baan. Je kunt 1 à 2 dagen per week werken, 3 à 4 dagen of fulltime.\" Vanaf welke leeftijd iemand kan beginnen, is niet bekend (feiten.md), dus misschien klopt dat \"ja\" niet. Het belscript vangt dit in het gesprek alsnog op; daarom houdt het de tekst niet tegen.",
+          "fix": "Zet achter het antwoord: \"[Is iemand jonger dan 18, stuur dit antwoord dan niet en maak nog geen afspraak: app 'Ik zoek uit wat er voor jou kan en laat het je vandaag weten' en vraag het na in het team. Dat geldt bij elke vraag.]\" In de uitdraai staat dat dan direct onder het blok. (Getest.)"
+        },
+        {
+          "severity": "minor",
+          "where": "answers: Ik wil graag meer weten",
+          "problem": "Waarschijnlijk het meest verstuurde antwoord, en op een telefoon is het één blok van zestien regels zonder witregel (nagebouwd op 390 px). De zinnen zelf zijn goed: eerlijk, kort en niets dubbel. Het hele bericht past net op één scherm; op een kleine telefoon moet je scrollen.",
+          "fix": "Dezelfde woorden, met twee witregels erin: één vóór \"Je bent in loondienst, met een vast uurloon.\" en één vóór \"Op wat voor plekken je werkt\". Dan zijn het drie korte alinea's: het werk, het geld, en wat je nog hoort. (Getest, ook in het hele bericht.)"
+        },
+        {
+          "severity": "minor",
+          "where": "uitdraai: begin, antwoord en slot",
+          "problem": "Wie de drie blokken letterlijk na elkaar plakt, krijgt \"Leuk dat je appt!Ja, dat hoort erbij.\" De witregels uit de beoordeelde tekst vallen weg, en de uitleg ertussen zegt daar niets over. Ook heet elke aanwijzing onder een antwoord \"Zelf aanvullen\", terwijl er ook staat wat je juist niet moet sturen.",
+          "fix": "In handout() (scripts/content.mjs): \"Plak hieronder het vaste antwoord op de vraag, met een witregel ervoor en erna. Je mag de drie stukken ook als drie appjes na elkaar sturen. De antwoorden staan verderop.\" En \"Let op:\" in plaats van \"Zelf aanvullen:\", ook in de test op de uitdraai. Dit zit niet in de hash en kan dus zonder nieuwe ronde. (Getest.)"
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes: belafspraak bevestigen",
+          "problem": "Het bericht vraagt \"Wanneer komt het uit?\", maar er staat niet wat je terugstuurt als iemand een tijd noemt. Zonder bevestiging weet een kandidaat niet of de afspraak staat, en verwacht die het telefoontje niet.",
+          "fix": "Achter \"Het hele bericht is voor je eerste antwoord.\": \"Noemt iemand een tijd, app dan terug: 'Top, dan bel ik je [dag] om [tijd].'\" (Getest.)"
+        },
+        {
+          "severity": "minor",
+          "where": "answers: Wat verdien ik? (aanwijzing)",
+          "problem": "\"Dan zeg ik je meteen wat het is\" lukt alleen als de collega de uurlonen bij de hand heeft, en dat staat er niet bij. Ook staat er niet dat je erbij zegt of het bedrag bruto is.",
+          "fix": "Begin de aanwijzing met: \"Houd de lijst met het uurloon per leeftijd bij de hand, en zeg erbij of het bruto is.\" (Getest.)"
+        },
+        {
+          "severity": "minor",
+          "where": "answers, ontbreekt: Nederlands spreken",
+          "problem": "Er is geen vast antwoord op \"Moet ik goed Nederlands spreken?\". In een studentenstad als Groningen komt die vraag waarschijnlijk vaak, ook in het Engels. Het antwoord staat in feiten.md: \"Je spreekt goed Nederlands.\"",
+          "fix": "\"Moet ik goed Nederlands spreken?\": \"Ja, dat vragen we wel. Je voert gesprekken met mensen en geeft ze uitleg.\" (Getest.)"
+        }
+      ]
+    },
+    {
+      "item": "post:wa-geen-gehoor-2",
+      "content_hash": "8d8c7228eb906c7d2d2966af0847689a",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: kort, persoonlijk, één vraag, geen druk, en elke zin klopt met de feiten. Alleen terugbellen staat er niet in, terwijl dat na een gemiste oproep het snelst is.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text, laatste alinea",
+          "problem": "Terugbellen staat er niet in, terwijl dat voor wie net een oproep miste het snelst is. Het bericht noemt alleen een tijd doorgeven en appen. Voor het bedrijf telt zelf bellen even zwaar (feiten.md, \"Contact\").",
+          "fix": "\"Terugbellen mag ook, op dit nummer. Liever eerst appen? Stel je vraag gerust hier.\" (Getest. Volgens feiten.md is het nummer voor appen en bellen hetzelfde.)"
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes, als het stil blijft",
+          "problem": "Er staat niet dat de gegevens weg moeten als iemand nooit reageert. Het belscript noemt de vier weken alleen onder \"Na het gesprek\", en hier is er geen gesprek geweest.",
+          "fix": "Achter \"Daarna niet meer.\": \"Blijft het stil, verwijder dan uiterlijk vier weken later het gesprek en de gegevens.\" (Getest. Dit is wat de privacyverklaring belooft.)"
+        }
+      ]
+    }
+  ],
+  "overall": "Alle vier kunnen zo de deur uit: elke bewering staat in feiten.md, de punten uit ronde 1 en 2 zijn echt opgelost, en wie vraagt of het deur-aan-deur is, krijgt een eerlijk ja. Het grootste risico is een scholier van onder de 18 die op de vraag over een bijbaan een \"ja\" op schrift krijgt; de grootste kans is het meest verstuurde antwoord, dat met twee witregels veel makkelijker leest op een telefoon. De redenen om eerdere punten niet over te nemen (plekken alleen noemen als iemand ernaar vraagt, de grens van 21 jaar, geen antwoordtermijn voor appjes) vind ik voor deze berichten goed.",
+  "questions_for_company": [
+    "Vanaf welke leeftijd kan iemand beginnen, en wat kan iemand van 16 of 17 bij jullie doen? (Open sinds ronde 1.) Zodra dit bekend is, kan er een vast antwoord op komen.",
+    "Bellen jullie kandidaten met hetzelfde nummer als waarmee jullie appen (06 42787443)? Dan kan er in de berichten bij staan dat iemand op dat nummer kan terugbellen en wordt gebeld.",
+    "Zit het vaste uurloon in de €320 bij 4 nieuwe klanten, en telt de bonus mee? Dat is waarschijnlijk de eerste vraag na het antwoord op \"Wat verdien ik?\". (Open sinds ronde 2.)",
+    "Heeft de collega die appjes beantwoordt een lijst met het uurloon per leeftijd, met erbij of het bruto is? (Open sinds ronde 2.)",
+    "Krijg je tijdens de training je uurloon? \"Gratis training\" staat in het LinkedIn-bericht en in twee vaste antwoorden, en roept die vraag op. (Open sinds ronde 1.)",
+    "Mag op het sollicitatieformulier staan dat jullie bellen of appen? wa-geen-gehoor-2 gaat naar iemand die zijn nummer gaf om gebeld te worden. (Open sinds ronde 1.)",
+    "Gebruiken jullie de app WhatsApp Business? Voor zover ik weet kunnen de vaste antwoorden daar als snelle antwoorden in staan, en kan de link naar de privacyverklaring in het profiel. (Het eerste deel staat open sinds ronde 2.)"
+  ]
+}

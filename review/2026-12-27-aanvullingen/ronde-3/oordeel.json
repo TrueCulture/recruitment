@@ -1,0 +1,88 @@
+{
+  "round": 3,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:wa-status-1",
+      "content_hash": "541f9e94b2689a2d2679483af797d248",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: het beeld zegt meteen wat het werk is, waar en hoe je betaald wordt, en de link staat in de eerste regels van het bijschrift.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "posting_notes, \"Voor andere vragen\"",
+          "problem": "Eén vast antwoord past nog niet bij een collega. Op een status reageren mensen vaak met \"Vertel!\". De collega pakt dan in wa-antwoord-2 \"Ik wil graag meer weten\", en dat eindigt met \"wat je uurloon is, vertel ik je graag: hier of aan de telefoon\". Dat kan hij niet, en dezelfde aanwijzing zegt \"beloof geen telefoontje\". Dit is een rest van de grote bevinding uit ronde 2. Het houdt de status niet tegen: over loon en opdrachtgevers heeft de collega nu eigen antwoorden, en wat het werk is kan hij zelf vertellen.",
+          "fix": "Zet bij wa-doorsturen-1 een derde antwoord (zie de bevinding daar) en maak de zin hier: \"Vraagt iemand wat voor werk het is, wat hij verdient of voor wie je werkt, stuur dan het antwoord dat bij wa-doorsturen-1 staat.\" De rest van de aanwijzing blijft gelijk. Uitgeprobeerd: komt door check-content.mjs en de inhoudstests. De hash verandert, dus dit vraagt een nieuwe ronde; het kan ook mee met de volgende versie."
+        },
+        {
+          "severity": "minor",
+          "where": "uitdraai (scripts/content.mjs), regel \"Beeld\"",
+          "problem": "In de uitdraai staat \"Beeld: content/beelden/wa-status-1.png\". Dat is een plek in de repository. Een collega met alleen een telefoon weet niet hoe hij daar komt, en zonder beeld kan hij de status niet plaatsen.",
+          "fix": "Stuur het beeld als bijlage mee, of zet in de uitdraai het volledige adres van het bestand en open dat één keer op een telefoon. Ik kon zo'n adres hier niet proberen. De tekst en de hash veranderen niet, dus dit vraagt geen nieuwe ronde."
+        }
+      ]
+    },
+    {
+      "item": "post:wa-doorsturen-1",
+      "content_hash": "6a6064fe6cce5dd2b2c4adbf8735e19a",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: persoonlijk, eerlijk over het werk en het loon, met link en nummer op één telefoonscherm, en de vragen over loon en opdrachtgever hebben een eigen antwoord.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "answers",
+          "problem": "Een eigen antwoord op \"Wat voor werk is het?\" ontbreekt. Voor die vraag gaat de collega nu naar wa-antwoord-2, waar \"Ik wil graag meer weten\" een uurloon en een telefoontje belooft die hij niet kan geven.",
+          "fix": "Zet als eerste in answers, \"Wat voor werk is het?\": \"Je gaat met een team op pad en spreekt mensen aan. Je maakt een praatje, vertelt over het aanbod van een van onze opdrachtgevers en beantwoordt vragen. Heeft iemand interesse, dan help je diegene om klant te worden. Niet iedereen zegt ja, en dat is normaal. Ervaring heb je niet nodig: je krijgt gratis training en je team helpt je op weg.\\n\\nWil je weten op wat voor plekken we werken? Vraag het gerust, dan vertel ik het je.\" En begin posting_notes met: \"Vraagt iemand wat voor werk het is, wat hij verdient of voor wie je werkt, stuur dan het antwoord dat hierboven staat.\" Uitgeprobeerd: komt door check-content.mjs en de inhoudstests, en staat goed in de uitdraai."
+        },
+        {
+          "severity": "minor",
+          "where": "text, \"Op wat voor plekken je werkt\"",
+          "problem": "\"Op wat voor plekken je werkt, hoor je in het eerste gesprek.\" Van een vriend die dit werk doet, klinkt dat alsof hij iets achterhoudt. Hij weet het zelf, en een eerlijk antwoord mag.",
+          "fix": "Op wat voor plekken we werken, hoor je in het eerste gesprek. Je mag het ook mij vragen."
+        }
+      ]
+    },
+    {
+      "item": "post:poster-1",
+      "content_hash": "6739080f8bc26e81708009a7c9c9feae",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: loon, werk en nee horen staan er eerlijk op, het nummer valt op, en de QR-code in de png en de pdf opent de juiste pagina, ook in zwart-wit.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "uitdraai (scripts/content.mjs), regel \"Printen\"",
+          "problem": "\"Printen: content/beelden/poster-1.pdf\" zegt een collega niet waar hij het bestand vindt.",
+          "fix": "Stuur de pdf als bijlage mee, of zet het volledige adres van het bestand in de uitdraai. De tekst en de hash veranderen niet."
+        }
+      ]
+    },
+    {
+      "item": "post:wa-afspraak-1",
+      "content_hash": "142f3055f32700347d9bede1b8dd6d38",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: dag, tijd, adres en duur zijn in één blik terug te vinden, en er staat niets in wat het bedrijf niet heeft bevestigd.",
+      "findings": []
+    },
+    {
+      "item": "post:wa-herinnering-1",
+      "content_hash": "31ce1a907b6d569a11a6eeda97ff4327",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goedgekeurd: kort, met de afzender voorop en één vraag zonder druk, en het moment van versturen klopt nu met het belleidraad.",
+      "findings": []
+    }
+  ],
+  "overall": "De vijf teksten en beelden kunnen naar buiten: alle beweringen staan in feiten.md, en elke link en de QR-code openen de juiste pagina. Het grootste risico zit nu in het belletje: wie twijfelt, wordt volgens het belleidraad weggestuurd om na te denken voordat hij iets over de training of zijn uurloon heeft gehoord. De grootste kans is de persoonlijke route via collega's, mits zij het beeld en de poster als bestand krijgen en de uitdraai opnieuw is gemaakt, met wa-antwoord-2 en wa-geen-gehoor-2 erbij.",
+  "questions_for_company": [
+    "Waar is de kennismaking, hoe lang duurt die en met wie? En kan iemand uit Friesland of Drenthe ook dichterbij kennismaken?",
+    "Vanaf welke leeftijd kan iemand beginnen, en wat geldt er onder de 18? Dit staat open sinds ronde 1.",
+    "Wat verdient iemand per leeftijd op een dag zonder nieuwe klanten, op een gewone dag in de eerste weken en op een dag met 4 nieuwe klanten? En zit het uurloon in de €320?",
+    "Hoe lang duurt de training, en loopt het uurloon dan door?",
+    "Klopt het dat je in dit werk vaak nee hoort? In het belleidraad staat het al, in de posts wacht het nog op bevestiging.",
+    "Krijgt een collega iets als hij iemand aanbrengt? Zo ja, dan hoort dat in de status en het doorstuurbericht te staan."
+  ]
+}

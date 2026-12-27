@@ -170,6 +170,8 @@ export default async function handler(req, res) {
     // A short address in a message or on the poster. Never cached: a changed link must work at once.
     const short = shortLink(site, path);
     if (short) return send(res, 302, '', { Location: short, 'Cache-Control': 'no-store' });
+    // A typing error in such an address (/poster1): show the vacancies, not "this page does not exist".
+    if (/^\/[a-z0-9-]+$/i.test(path) && path !== '/werk') return send(res, 302, '', { Location: '/werk', 'Cache-Control': 'no-store' });
 
     if (path === '/sitemap.xml' || path === '/werk/sitemap.xml') {
       return send(res, 200, sitemap(site, origin), { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=600' });

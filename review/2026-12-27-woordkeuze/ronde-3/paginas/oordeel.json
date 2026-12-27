@@ -1,0 +1,101 @@
+{
+  "round": 3,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "variant:promotor:A",
+      "content_hash": "5ee7e12e98086e03d6311acc31c3a430",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Kan live: eerlijk over loon, aanspreken en nee horen, de drie manieren van contact zijn op een telefoon bijna overal in beeld, en de blocker van ronde 2 is weg.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "site: het blok \"Solliciteer direct\" op /werk, op schermen van 345 tot en met 365 px breed (site/assets/styles.css)",
+          "problem": "Op 360 px, de breedte van veel Android-telefoons, breekt de knop \"App ons\" over twee regels en worden \"App ons\" en \"Bel ons\" 74 px hoog in plaats van 56. De regel .undecided .btn zet de ruimte links en rechts terug op 1rem. Het pakket toont dit blok op een telefoon alleen op 320 en 390 px, en daar gaat het goed. De vacaturepagina's zelf hebben dit niet.",
+          "fix": "Zet direct onder de regel \".undecided .btn{padding-left:1rem;padding-right:1rem}\" deze regel: .undecided .talk .btn{padding-left:.5rem;padding-right:.5rem}   Uitgeprobeerd van 320 tot en met 412 px: alle knoppen staan weer op één regel en alle tests slagen. Neem dit mee voor de uitrol; het mag zonder nieuwe ronde, met deze test onderaan tests/browser.test.mjs (zonder het herstel faalt hij op 345 px): test('the contact buttons on the overview keep their text on one line', { skip: !chromium }, async () => { for (const width of [320, 345, 360, 375, 390]) { const { context, page } = await open({ width, height: 640 }, PHONE, '/werk'); const heights = await page.locator('.undecided .btn').evaluateAll((list) => list.map((b) => Math.round(b.getBoundingClientRect().height))); assert.deepEqual(heights, [56, 56, 56], `${width}px wide`); await context.close(); } });"
+        },
+        {
+          "severity": "minor",
+          "where": "eerste scherm op kleine telefoons (375x553, 360x560 en 320x480), in A en B",
+          "problem": "De grote knop en de regel eronder staan op elke gemeten telefoon in beeld. Op deze drie formaten vallen de twee knoppen eronder voor een deel onder de rand; vanaf 360x616 staan ze er helemaal op.",
+          "fix": "Geen wijziging nodig: je ziet dat er nog twee knoppen staan, en verderop houdt de balk onderaan alle drie de manieren in beeld. Wordt de intro in een volgende versie korter, dan schuiven ze vanzelf omhoog."
+        },
+        {
+          "severity": "minor",
+          "where": "site: sterk ingezoomd scherm, het blok @media (max-width:17.5rem) in site/assets/styles.css",
+          "problem": "Nieuw sinds ronde 2, door overflow-wrap:anywhere. Op 240 px staat op de halve knop in B \"Sollicitee\" met de r op de volgende regel, op alle drie de plekken. In stap 1 breekt \"telefoonnummer\" op dezelfde manier, ook in A. De rest past: vanaf 240 px is er nergens zijwaarts scrollen.",
+          "fix": "Zet in dat blok deze regel erbij: .actions .talk .btn{font-size:.8125rem}   En vervang daar .steps li{padding:1rem 1rem 1rem 3.75rem} door .steps li{padding:1rem .75rem 1rem 3.25rem}. Uitgeprobeerd in A en B van 240 tot en met 280 px: er breekt geen woord meer en alle tests slagen. Kan in dezelfde wijziging mee."
+        },
+        {
+          "severity": "minor",
+          "where": "sections[7].items[2].a, de vraag \"Waar ga ik werken?\" (A en B)",
+          "problem": "Wie deze vraag opent, is nieuwsgierig. Het antwoord eindigt met wachten: \"Op wat voor plekken je aan de slag gaat en waar je team verzamelt, vertellen we je in het eerste gesprek.\" \"Het eerste gesprek\" staat acht keer op de pagina, vaak op een plek waar iemand iets nog niet te horen krijgt. Dit is het beste moment om hem te laten appen of bellen, en het team heeft het eerlijke antwoord al klaar (wa-antwoord-2, \"Waar werk ik?\").",
+          "fix": "Voeg aan het eind van het antwoord toe: \"Wil je het nu al weten? App of bel ons.\" Getoetst met check-content: A blijft op 690 woorden en B op 694, zonder meldingen. Doe dit niet nu, want dan verandert de hash. Neem het mee in de volgende versie, in A en B tegelijk."
+        },
+        {
+          "severity": "minor",
+          "where": "site: een kort adres met een tikfout (site/api/app.js)",
+          "problem": "De korte adressen werken, ook met hoofdletters en met een schuine streep erachter. Maar wie van een poster /poster1 of /poster overtypt, leest: \"Deze pagina bestaat niet. De vacature die je zoekt is er niet (meer).\" Dat klopt niet, en iemand die al wilde kijken, kan daar afhaken.",
+          "fix": "Zet direct onder de regel \"if (short) return ...\" deze regel: if (/^\\/[a-z0-9-]+$/i.test(path) && path !== '/werk') return send(res, 302, '', { Location: '/werk', 'Cache-Control': 'no-store' });   In tests/site.test.mjs verwachten /bestaat-niet, /constructor, /weg en /ook dan location \"/werk\" in plaats van status 404. Uitgeprobeerd: alle tests slagen, en /werk/bestaat-niet blijft een 404. Niet nodig voor deze uitrol."
+        },
+        {
+          "severity": "minor",
+          "where": "privacyverklaring op trueculture.nl, naast de voettekst",
+          "problem": "De voettekst klopt met wat de site doet. In een echte browser blijft na \"Zet de meting uit\" alleen de cookie tcw_uit over (365 dagen) en wordt er niets meer opgeslagen, ook niet vanuit een tabblad dat al openstond. Maar volgens achtergrond.md noemt de privacyverklaring twee cookies, en voor wie de meting uitzet is er nu een derde.",
+          "fix": "Vraag het bedrijf om deze zin in de privacyverklaring: \"Zet je de meting op werk.trueculture.nl uit, dan onthoudt één cookie een jaar lang alleen die keuze.\" Dit houdt de uitrol niet tegen: de voettekst noemt de cookie zelf al."
+        },
+        {
+          "severity": "minor",
+          "where": "uitdraai voor het team, de regels over /werk/niet-meten (scripts/content.mjs, regel 165 en 166)",
+          "problem": "\"Open dit adres één keer op je telefoon en op je computer\" is niet genoeg, want de keuze geldt per browser. De apps van Facebook, Instagram en LinkedIn openen links voor zover ik weet in een eigen browser. Een collega die daar een link test, telt dan toch mee, en bij weinig bezoekers zie je dat terug in de test.",
+          "fix": "\"Plak dit adres één keer in de browser die je altijd gebruikt, op je telefoon en op je computer. Dan tellen je eigen bezoeken aan de vacaturepagina's, bijvoorbeeld om een link te testen, niet mee in de cijfers. Open je een link in de app van Facebook, Instagram of LinkedIn, dan kan je bezoek wel meetellen:\" Uitgeprobeerd: de tests van de uitdraai slagen."
+        },
+        {
+          "severity": "minor",
+          "where": "stand van ronde 1 en 2, en de acht punten in achtergrond.md",
+          "problem": "Opgelost: de blocker van ronde 2 (geen zin telt uurloon en provisie nog op tot €320, en check-content weigert de oude alinea), de dubbele zin \"Niet iedereen zegt ja\", twee keer \"binnen\" in één zin, en de link naar de privacyverklaring. De acht punten: 1 is terecht, want in het blok staat nu dat €300+ geen vast bedrag is. 2, 6 en 8 zijn terecht: eerst een antwoord van het bedrijf, dan pas een tekst. 3, 4 en 5 gaan over de posts en botsen niet met deze pagina's. Bij 7 kon ik de datum niet nakijken; voor de pagina maakt hij niet uit zolang iemand zijn uurloon in het eerste gesprek hoort.",
+          "fix": "Geen tekstwijziging. Houd bij het livezetten deze volgorde aan: eerst de sitecode, dan de instellingen met site.redirects en site.links, dan de teksten en pagina's, en pas daarna het experiment. Open daarna /werk/gezondheid?diep=1, /groningen en één oud adres."
+        }
+      ]
+    },
+    {
+      "item": "variant:promotor:B",
+      "content_hash": "e85b2c47644a32245b88947a4d31c8a7",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Kan live: een appje is overal de grote knop, het formulier en bellen staan er direct onder, en B verschilt op precies vier plekken van A.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "hero.cta_note",
+          "problem": "\"Vraag wat je wilt weten. Een cv is niet nodig.\" klopt, maar noemt het sterkste argument van deze variant niet: het bericht staat al klaar (\"Hoi! Ik zag de vacature Promotor in Groningen en wil graag meer weten.\"). Iemand hoeft alleen op verzenden te tikken. Wie niet weet wat hij moet vragen, ziet dat nu niet.",
+          "fix": "\"Je bericht staat al klaar. Geen cv nodig.\" Getoetst: geen meldingen, en de regel past van 320 tot en met 412 px op één regel. Doe dit niet nu, want dan verandert de hash. Bewaar het voor de volgende versie of de volgende test."
+        },
+        {
+          "severity": "minor",
+          "where": "na het appje: stap 1 en 2 (sections[6]) en de vraag \"Hoe snel hoor ik iets?\"",
+          "problem": "Wie appt, leest nergens hoe snel hij antwoord krijgt en of hij daarmee al heeft gesolliciteerd. Dit staat open sinds ronde 1. Geen termijn noemen is nu terecht, want het antwoord staat niet in feiten.md.",
+          "fix": "Leg beide vragen voor aan het bedrijf. Mag solliciteren ook met een appje, zet dat dan in feiten.md en vervang in stap 1 \"Liever eerst een vraag stellen? App of bel ons.\" door \"Liever appen? Stuur ons je naam, je woonplaats en het aantal dagen per week.\" Getoetst: A komt dan op 695 woorden en B op 699. Zo omzeilt iemand ook de extra stap die het formulier nu nog heeft."
+        },
+        {
+          "severity": "minor",
+          "where": "gedeeld met variant:promotor:A",
+          "problem": "De kleine punten bij A gelden hier ook, want de tekst en de site zijn gedeeld. Het afgebroken woord \"Solliciteer\" op een ingezoomd scherm zie je alleen in B.",
+          "fix": "Zie de oplossingen bij variant:promotor:A. Voor B hoeft er niets extra te veranderen."
+        }
+      ]
+    }
+  ],
+  "overall": "Beide varianten en de nieuwe sitecode kunnen live; neem de opmaakregel voor 360 px mee in de uitrol. Het grootste risico zit buiten de tekst: het formulier verstuurt nog niets zelf, en de kop \"€300+ per dag\" staat alleen sterk als het bedrijf kan laten zien hoe vaak iemand 4 nieuwe klanten op een dag haalt. De grootste kans is het appje: dat heeft geen extra stap zoals het formulier, en het wordt sterker met een naam en een antwoordtijd erbij.",
+  "questions_for_company": [
+    "Hoe vaak haalt een promotor 4 nieuwe klanten op een dag, en wat verdient iemand gemiddeld op een dag in de eerste maand? Daarmee kunnen jullie de kop onderbouwen als iemand ernaar vraagt.",
+    "Hoe snel antwoorden jullie op een appje, en op welke dagen en tijden nemen jullie de telefoon op? Geldt \"binnen 24 uur\" ook in het weekend en rond oud en nieuw?",
+    "Telt een appje met naam, woonplaats en het aantal dagen per week als sollicitatie?",
+    "Wie beantwoordt de appjes en telefoontjes, en mogen die voornaam en een foto op de pagina? Nu staat er alleen \"App ons\" en \"Bel ons\".",
+    "Wanneer kan het formulier op trueculture.nl zelf mailen? Tot die tijd moet iemand zijn gegevens na het invullen nog zelf doorsturen.",
+    "Wat zijn de werktijden, wanneer word je uitbetaald, hoe kom je op de locatie, vanaf welke leeftijd kun je beginnen, en krijg je tijdens de training je uurloon?",
+    "Krijgt iedereen vanaf 21 jaar hetzelfde uurloon? Dan kan de pagina zeggen dat alleen wie jonger is een ander uurloon heeft.",
+    "Kan er een zin over de cookie van \"Zet de meting uit\" in de privacyverklaring, en wat zijn het KvK-nummer en het vestigingsadres voor de voettekst?"
+  ]
+}

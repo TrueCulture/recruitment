@@ -90,13 +90,28 @@ test('a page that is zoomed in on a phone never scrolls sideways', { skip: !chro
       showOnly(key);
       await Promise.all([260, 240].flatMap((width) => ['/werk', PATH].map(async (path) => {
         const { context, page } = await open({ width, height: 480 }, PHONE, path);
-        const [overflow, cut] = await page.evaluate(() => [
+        const [overflow, cut, broken] = await page.evaluate(() => [
           // The bar at the bottom is fixed, so what sticks out there does not make the page wider: measured by itself.
           Math.max(document.documentElement.scrollWidth, ...[...document.querySelectorAll('.sticky a')].map((e) => Math.ceil(e.getBoundingClientRect().right))) - document.documentElement.clientWidth,
           [...document.querySelectorAll('main a, main button, header a, h1')].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map((e) => e.textContent.trim().slice(0, 40)),
+          // A word that starts on one line and ends on the next, like "Sollicitee-r".
+          [...document.querySelectorAll('main, header')].flatMap((part) => {
+            const found = [];
+            const walker = document.createTreeWalker(part, NodeFilter.SHOW_TEXT);
+            for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+              for (const match of node.data.matchAll(/[\p{L}\d]{4,}/gu)) {
+                const range = document.createRange();
+                range.setStart(node, match.index);
+                range.setEnd(node, match.index + match[0].length);
+                if (new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1) found.push(match[0]);
+              }
+            }
+            return found;
+          }),
         ]);
         assert.ok(overflow <= 0, `variant ${key}, ${path} at ${width}: ${overflow}px wider than the screen`);
         assert.deepEqual(cut, [], `variant ${key}, ${path} at ${width}: text that sticks out of its button or heading`);
+        assert.deepEqual(broken, [], `variant ${key}, ${path} at ${width}: words broken in two`);
         await context.close();
       })));
     }
@@ -325,4 +340,13 @@ test('every link and image has a name a screen reader can read', { skip: !chromi
     assert.equal(await page.evaluate(() => document.documentElement.lang), 'nl');
     await context.close();
   }
+});
+
+test('the contact buttons on the overview keep their text on one line', { skip: !chromium }, async () => {
+  await Promise.all([320, 345, 360, 375, 390].map(async (width) => {
+    const { context, page } = await open({ width, height: 640 }, PHONE, '/werk');
+    const heights = await page.locator('.undecided .btn').evaluateAll((list) => list.map((b) => Math.round(b.getBoundingClientRect().height)));
+    assert.deepEqual(heights, [56, 56, 56], `${width}px wide`);
+    await context.close();
+  }));
 });

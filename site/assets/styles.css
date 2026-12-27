@@ -120,6 +120,7 @@ section{padding:3.5rem 0}
 .undecided{margin-top:2.5rem;padding:1.5rem;border:1px solid var(--line);border-radius:1.5rem;background:var(--ink2)}
 .undecided h2{font-size:clamp(1.75rem,7vw,2.5rem)}
 .undecided .btn{padding-left:1rem;padding-right:1rem}
+.undecided .talk .btn{padding-left:.5rem;padding-right:.5rem}
 .roles{display:grid;gap:1rem;margin-top:2rem}
 .role{padding:1.5rem;border:1px solid var(--line);border-radius:1.5rem;background:var(--ink2)}
 .role p{margin-top:.75rem;color:var(--muted)}
@@ -178,7 +179,8 @@ footer strong{color:var(--paper)}
   .top .btn-primary svg{display:none}
   .facts div{flex-direction:column;gap:.1rem}
   .facts dd{text-align:left}
-  .steps li{padding:1rem 1rem 1rem 3.75rem}
+  .steps li{padding:1rem .75rem 1rem 3.25rem}
+  .actions .talk .btn{font-size:.8125rem}
   .steps li::before{left:1rem;top:.9rem}
   .region{padding:1rem}
   .region .go{display:none}

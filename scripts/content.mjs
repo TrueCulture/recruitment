@@ -130,16 +130,19 @@ export function postLinks(codes = []) {
 const block = (text) => ['```text', text, '```'];
 const asSentence = (line) => (/[.?!]$/.test(line) ? line : `${line}.`);
 /** What a screen reader says about the image: the headline runs over two lines but is one sentence. */
-const altText = (visual) => [`${visual.headline} ${visual.accent}`, visual.sub, visual.footer, visual.tag].map(asSentence).join(' ');
+export const altText = (visual) => [`${visual.headline} ${visual.accent}`, visual.sub, visual.footer, visual.tag].map(asSentence).join(' ');
 /** Texts that belong to a message besides the message itself. Each has its own "Wanneer" if when_to_use_<field> exists. */
 const EXTRA_MESSAGES = {
   text_na_reactie: 'Bericht na een reactie op een post',
   opening_als_iemand_zelf_vroeg: 'Andere openingszin, als iemand zelf om informatie vroeg',
   opening_na_een_belafspraak: 'Andere eerste alinea, na een belafspraak met iemand die nog niet had gesolliciteerd',
   bericht_na_doorgestuurde_sollicitatie: 'Ander bericht, voor wie via WhatsApp solliciteert',
+  voicemail: 'Voicemail: spreek dit in',
 };
 /** Where one of the fixed answers goes. The message is cut there: a colleague pastes three blocks, and never edits one. */
-const ANSWER_SPOT = '[antwoord op de vraag: zie de vaste antwoorden]';
+export const ANSWER_SPOT = '[antwoord op de vraag: zie de vaste antwoorden]';
+/** Where a colleague opens an image or the poster on a telephone. The repository is public, and this is its main branch. */
+export const fileLink = (name) => `https://raw.githubusercontent.com/TrueCulture/recruitment/claude/laughing-noether-060xnj/content/beelden/${name}`;
 const dutchDate = (date) => new Date(`${date}T12:00:00Z`).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const CHANNELS = { linkedin_page: 'LinkedIn-bedrijfspagina', linkedin_personal: 'LinkedIn, vanaf je eigen profiel', linkedin_job: 'LinkedIn-vacature', indeed: 'Indeed', whatsapp: 'WhatsApp', facebook: 'Facebook, vanaf je eigen profiel', other: 'Op papier' };
 
@@ -162,8 +165,9 @@ export function handout(selection = []) {
     '',
     'Staat er iets tussen [vierkante haken], dan vul je dat zelf in. Staan er nog haken in je bericht, dan is het niet af.',
     '',
-    'Open dit adres één keer op je telefoon en op je computer. Dan tellen je eigen bezoeken aan de vacaturepagina\'s, bijvoorbeeld',
-    'om een link te testen, niet mee in de cijfers:',
+    'Plak dit adres één keer in de browser die je altijd gebruikt, op je telefoon en op je computer. Dan tellen je eigen bezoeken',
+    'aan de vacaturepagina\'s, bijvoorbeeld om een link te testen, niet mee in de cijfers. Open je een link in de app van Facebook,',
+    'Instagram of LinkedIn, dan kan je bezoek wel meetellen:',
     ...block(`${settings['site.address'].url}/werk/niet-meten`),
     '',
   ];
@@ -174,21 +178,21 @@ export function handout(selection = []) {
       out.push('Naam', ...block(c.name), '', 'Slogan', ...block(c.tagline), '', 'Over ons', ...block(c.about), '');
       out.push(`Branche: ${c.industry}`, '', `Specialismen: ${c.specialties.join(', ')}`, '', `Knop "${c.button}", met dit adres`, ...block(publicLink(c.link_path)), '');
     } else if (c.type === 'poster') {
-      out.push(`Printen: content/beelden/${post.code}.pdf`, '', `Wanneer: ${c.when_to_use}`, '');
+      out.push('Printen: open dit bestand', ...block(fileLink(`${post.code}.pdf`)), '', `Wanneer: ${c.when_to_use}`, '');
     } else if (c.type === 'status') {
-      out.push(`Beeld: content/beelden/${post.code}.png`, '', 'Tekst erbij', ...block(c.text.replace('[link]', publicLink(c.link_path))), '', `Wanneer: ${c.when_to_use}`, '');
+      out.push('Beeld: open dit adres en bewaar het beeld', ...block(fileLink(`${post.code}.png`)), '', 'Tekst erbij', ...block(c.text.replace('[link]', publicLink(c.link_path))), '', `Wanneer: ${c.when_to_use}`, '');
       // Another channel gets its own link, otherwise nobody can tell which of the two works.
       for (const [name, path] of Object.entries(c.links ?? {}).filter(([, path]) => path !== c.link_path)) out.push(name, ...block(publicLink(path)), '');
     } else if (c.type === 'group') {
-      out.push('Tekst van de post', ...block(c.text.replace('[link]', publicLink(c.link_path))), '', `Beeld: content/beelden/${post.code}.png`, '', `Wanneer: ${c.when_to_use}`, '');
+      out.push('Tekst van de post', ...block(c.text.replace('[link]', publicLink(c.link_path))), '', 'Beeld: open dit adres en bewaar het beeld', ...block(fileLink(`${post.code}.png`)), '', `Wanneer: ${c.when_to_use}`, '');
     } else if (post.kind === 'organic_post') {
       out.push('Tekst van de post', ...block(c.text), '', 'Eerste reactie, direct na het plaatsen', ...block(c.first_comment.replace('[link]', publicLink(c.link_path))), '');
-      out.push(`Beeld: content/beelden/${post.code}.png`, '', 'Alt-tekst van het beeld', ...block(altText(c.visual)), '');
+      out.push('Beeld: open dit adres en bewaar het beeld', ...block(fileLink(`${post.code}.png`)), '', 'Alt-tekst van het beeld', ...block(altText(c.visual)), '');
       out.push('Antwoord je onder de post op een vraag, zet er dan geen link bij: de link staat al in de eerste reactie.', '');
     } else if (post.kind === 'message_template') {
       const text = (value) => block(c.link_path && !c.links ? value.replace('[link]', publicLink(c.link_path)) : value);
       const [begin, end] = c.text.split(ANSWER_SPOT).map((part) => part.trim());
-      if (end) out.push('Begin van je bericht', ...text(begin), '', 'Plak hieronder het vaste antwoord op de vraag. De antwoorden staan verderop.', '', 'Slot van je bericht', ...text(end), '');
+      if (end) out.push('Begin van je bericht', ...text(begin), '', 'Plak hieronder het vaste antwoord op de vraag, met een witregel ervoor en erna. Je mag de drie stukken ook als drie appjes na elkaar sturen. De antwoorden staan verderop.', '', 'Slot van je bericht', ...text(end), '');
       else out.push('Bericht', ...text(c.text), '');
       if (c.when_to_use) out.push(`Wanneer: ${c.when_to_use}`, '');
       for (const [field, label] of Object.entries(EXTRA_MESSAGES)) {
@@ -202,7 +206,7 @@ export function handout(selection = []) {
           const notes = [...answer.matchAll(/\[([^\]]+)\]/g)].map((m) => m[1]);
           const spoken = answer.replace(/\s*\[[^\]]+\]/g, '').trim();
           if (!spoken) out.push(`**${question}**: ${notes.join(' ')}`, '');
-          else out.push(`**${question}**`, ...block(spoken), ...notes.map((note) => `Zelf aanvullen: ${note}`), '');
+          else out.push(`**${question}**`, ...block(spoken), ...notes.map((note) => `Let op: ${note}`), '');
         }
       }
       if (c.links) {
@@ -215,7 +219,7 @@ export function handout(selection = []) {
       if (c.workplace) out.push(`Werkplek: ${c.workplace}`, '');
       out.push(`Loon: ${c.pay_field}`, '', 'Tekst van de vacature', ...block(c.description), '', `Zo solliciteren mensen: ${c.apply_method}`, '');
       if (c.link_path) out.push('Link naar de vacature', ...block(publicLink(c.link_path)), '');
-      if (c.solliciteren_via_linkedin) out.push('Andere alinea onder "Solliciteren", als mensen via LinkedIn zelf solliciteren', ...block(c.solliciteren_via_linkedin), '');
+      if (c.solliciteren_via_linkedin) out.push('Andere alinea onder "Solliciteren", als mensen via LinkedIn zelf solliciteren', ...block(c.solliciteren_via_linkedin), '', `Wanneer: ${c.when_to_use_solliciteren_via_linkedin}`, '');
     } else throw new Error(`Onbekende soort: ${post.kind}`);
     if (c.posting_notes) out.push(`Aanwijzingen: ${c.posting_notes}`, '');
   }

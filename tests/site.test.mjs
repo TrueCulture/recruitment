@@ -530,14 +530,15 @@ test('a short address opens the page of a post, with the codes of that post', as
     // Somebody types it from a poster or hears it on the phone.
     for (const typed of ['/Groningen', '/GRONINGEN/', '/groningen?fbclid=abc']) assert.equal((await get(typed)).headers.get('location'), PAGE, typed);
     assert.equal((await get('/alles')).headers.get('location'), '/werk?utm_source=poster');
-    assert.equal((await get('/bestaat-niet')).status, 404);
-    assert.equal((await get('/constructor')).status, 404, 'only names that are in the setting');
+    // A typing error (/poster1) shows the vacancies; only names that are in the setting open something else.
+    for (const typed of ['/bestaat-niet', '/constructor', '/poster1']) assert.equal((await get(typed)).headers.get('location'), '/werk', typed);
+    for (const path of ['/werk/bestaat-niet', '/wp-login.php', '/a/b']) assert.equal((await get(path)).status, 404, path);
     assert.deepEqual((await (await get('/werk/gezondheid?diep=1')).json()).problems, []);
 
     // The setting can never send a visitor to another site, and the self-check reports a link that leads nowhere.
     site.settings['site.links'] = { weg: 'https://voorbeeld.nl/', ook: '//voorbeeld.nl', dood: '/werk/bestaat-niet?utm_source=whatsapp' };
     writeFileSync(fixturePath, JSON.stringify(site));
-    for (const path of ['/weg', '/ook']) assert.equal((await get(path)).status, 404, path);
+    for (const path of ['/weg', '/ook']) assert.equal((await get(path)).headers.get('location'), '/werk', path);
     const health = await (await get('/werk/gezondheid?diep=1')).json();
     assert.equal(health.ok, false);
     assert.deepEqual(health.problems, ['weg', 'ook', 'dood'].map((code) => `korte link ${code}: opent geen pagina die live staat`));

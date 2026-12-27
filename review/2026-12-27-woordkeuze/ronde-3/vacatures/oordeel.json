@@ -1,0 +1,106 @@
+{
+  "round": 3,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "post:indeed-promotor-groningen",
+      "content_hash": "ccd49d08e57096bf30c7b1efa5260fcd",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Kan de deur uit zodra het bedrijf de twee invulplekken heeft ingevuld: elke zin klopt met feiten.md, de eerste alinea zegt meteen wat het werk is, waar het is en hoe je betaald krijgt, en alle punten uit ronde 1 en 2 zijn echt opgelost.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "when_to_use, [op wat voor plekken] en [soort product of dienst]",
+          "problem": "feiten.md vraagt om alle producten en alle plekken te noemen: \"Zijn het meer producten of plekken, dan noemt het ze allemaal.\" De aanwijzing zegt dat alleen bij het product: \"Zijn het er meer, noem ze allemaal.\" Het bedrijf noemt de plekken liever niet, dus de kans bestaat dat er straks alleen \"op straat en op evenementen\" staat. De zin dat je over de plekken nog uitleg krijgt, zit niet in de Indeed-versie. De vacature geeft dan een verkeerd beeld, en na het invullen leest er geen criticus meer mee. Het voorbeeld zelf (\"bij hen thuis, op straat en op evenementen\") is eerlijk en volledig; daarom houd ik de tekst hier niet voor tegen. Klein taalpunt: bij meer producten klopt 'en' niet (\"vertelt over krantenabonnementen en energiecontracten van een van onze opdrachtgevers\"), 'of' wel.",
+          "fix": "Doe dit voordat het team de uitdraai krijgt. Het kan zonder nieuwe ronde, want de hash blijft gelijk. Zet in handout() in scripts/content.mjs, direct na de regel met 'Eerst regelen, voordat je iets plaatst': if (post.channel === 'indeed') out.push(\"Vul op allebei de plekken alles in wat klopt, juist ook als jullie bij mensen thuis komen: wie iets weglaat, geeft een verkeerd beeld van het werk. Zijn het meer producten, zet er dan 'of' tussen: 'krantenabonnementen of energiecontracten'.\", ''); Uitgeprobeerd in een kopie: de vier hashes blijven gelijk en alle 16 tests in content.test.mjs slagen. Zet dezelfde twee zinnen in de volgende versie in when_to_use."
+        },
+        {
+          "severity": "minor",
+          "where": "description, Wat je verdient",
+          "problem": "Op een telefoon is dit één blok van 13 regels, met €300+ en €320 er middenin. Juist dit stuk wil een kandidaat snel kunnen vinden. Op de vacaturepagina zijn het aparte alinea's.",
+          "fix": "Voor de volgende versie, in content/posts.mjs: const pay = `${payText[0]}\\n\\n${payText[1]}`; Dan begint \"Op een dag kun je €300+ verdienen\" een eigen alinea, met de uitleg erbij. Uitgeprobeerd: komt door de inhoudsregels en de tests."
+        }
+      ]
+    },
+    {
+      "item": "post:indeed-promotor-friesland",
+      "content_hash": "c6ddb0c085544211548f1a30c800f617",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Dezelfde tekst als Groningen, op de provincie na, en net zo goed; de voorwaarde over de plaats klopt nu (\"en dat de functie daar nu openstaat\") en staat boven de titel, zodat niemand een plaats gokt.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "when_to_use, [op wat voor plekken] en [soort product of dienst]",
+          "problem": "De aanwijzing zegt alleen bij het product \"noem ze allemaal\", niet bij de plekken, terwijl feiten.md het voor allebei vraagt. Laat iemand weg dat het team bij mensen thuis komt, dan geeft de vacature een verkeerd beeld. De uitleg staat bij indeed-promotor-groningen.",
+          "fix": "Dezelfde regel in handout() als bij indeed-promotor-groningen; die geldt meteen voor alle drie de Indeed-vacatures en verandert de hash niet."
+        },
+        {
+          "severity": "minor",
+          "where": "description, Wat je verdient",
+          "problem": "Eén blok van 13 regels op een telefoon, met de bedragen er middenin. Zie indeed-promotor-groningen.",
+          "fix": "Voor de volgende versie: een witregel voor \"Op een dag kun je €300+ verdienen\", met de aanpassing die bij indeed-promotor-groningen staat."
+        }
+      ]
+    },
+    {
+      "item": "post:indeed-promotor-drenthe",
+      "content_hash": "673ce31ea990463ce92884d8cf42589a",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Dezelfde tekst als Groningen, op de provincie na, en net zo goed; de voorwaarde over de plaats klopt nu (\"en dat de functie daar nu openstaat\") en staat boven de titel, zodat niemand een plaats gokt.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "when_to_use, [op wat voor plekken] en [soort product of dienst]",
+          "problem": "De aanwijzing zegt alleen bij het product \"noem ze allemaal\", niet bij de plekken, terwijl feiten.md het voor allebei vraagt. Laat iemand weg dat het team bij mensen thuis komt, dan geeft de vacature een verkeerd beeld. De uitleg staat bij indeed-promotor-groningen.",
+          "fix": "Dezelfde regel in handout() als bij indeed-promotor-groningen; die geldt meteen voor alle drie de Indeed-vacatures en verandert de hash niet."
+        },
+        {
+          "severity": "minor",
+          "where": "description, Wat je verdient",
+          "problem": "Eén blok van 13 regels op een telefoon, met de bedragen er middenin. Zie indeed-promotor-groningen.",
+          "fix": "Voor de volgende versie: een witregel voor \"Op een dag kun je €300+ verdienen\", met de aanpassing die bij indeed-promotor-groningen staat."
+        }
+      ]
+    },
+    {
+      "item": "post:li-job-promotor-groningen",
+      "content_hash": "97d219f54c6f8f621ea4d374752ed10d",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Kan de deur uit: de zin met €320 is nu die van het bedrijf zelf, de tekst zegt eerlijk dat je over de plekken nog uitleg krijgt, en de korte link opent (lokaal getest) de goede pagina met de code van deze vacature in de sollicitatieknop.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "solliciteren_via_linkedin, posting_notes",
+          "problem": "Voor de tweede route, solliciteren via LinkedIn zelf, mist wie plaatst twee instellingen. De alinea belooft \"Een cv of motivatiebrief is niet nodig\" en vraagt \"Geef aan hoeveel dagen per week je beschikbaar bent\", maar de aanwijzingen regelen alleen het telefoonnummer. Voor zover ik weet vraagt LinkedIn standaard om een cv (dat kon ik hier niet nalezen); wie er geen heeft, haakt dan af. En zonder eigen vraag is er geen plek om het aantal dagen in te vullen. Bij Indeed staat allebei wel in apply_method.",
+          "fix": "Zonder nieuwe ronde, want de hash blijft gelijk: zet in handout() in scripts/content.mjs, direct na het blok met solliciteren_via_linkedin, de regel: Gebruik je deze alinea, stel dan bij LinkedIn in: een cv is niet verplicht, het telefoonnummer wel. Voeg ook de vraag toe: \"Hoeveel dagen per week ben je beschikbaar?\" Uitgeprobeerd in een kopie: alle 16 tests in content.test.mjs slagen. Zet het in de volgende versie in posting_notes."
+        },
+        {
+          "severity": "minor",
+          "where": "description, Solliciteren",
+          "problem": "Appen en bellen tellen voor het bedrijf even zwaar als het formulier, maar de tekst noemt alleen het formulier. Wie eerst iets wil vragen, weet niet dat dat op de pagina achter de knop meteen kan. Dat telt hier extra, omdat een klik naar het formulier nu nog geen sollicitatie is.",
+          "fix": "Voor de volgende versie, aan het eind van de alinea en alleen in viaSite (content/posts.mjs): \"Liever eerst een vraag stellen? Op onze vacaturepagina kun je ons ook appen of bellen.\" Uitgeprobeerd: komt door de inhoudsregels en de tests."
+        },
+        {
+          "severity": "minor",
+          "where": "description, Wat je verdient",
+          "problem": "Eén blok van 13 regels op een telefoon, met de bedragen er middenin. Zie indeed-promotor-groningen.",
+          "fix": "Voor de volgende versie: een witregel voor \"Op een dag kun je €300+ verdienen\", met de aanpassing die bij indeed-promotor-groningen staat."
+        }
+      ]
+    }
+  ],
+  "overall": "Alle vier de vacatures kunnen de deur uit: de blockers en grote punten uit ronde 1 en 2 zijn echt opgelost, en de Indeed-tekst loopt goed als het product en de plekken zijn ingevuld. Het grootste risico zit nu buiten de tekst, in wat het bedrijf zelf op de twee invulplekken van Indeed zet; één regel in de uitdraai vangt dat op en hoort erin voordat het team hem krijgt. De grootste kans ligt bij het bedrijf: werktijden, vervoer en de minimumleeftijd wil iemand weten voordat hij solliciteert, en die staan in geen van de vier.",
+  "questions_for_company": [
+    "Alleen voor Indeed: welk product of welke dienst promoot het team nu in Groningen, en op wat voor plekken spreken jullie mensen aan? Noem ze allemaal, ook als jullie bij mensen thuis komen. Willen jullie dat niet, dan gaan deze drie vacatures niet op Indeed.",
+    "In welke plaats in Friesland en in Drenthe werkt het team, en staat de functie daar nu open?",
+    "Nog open uit ronde 1 en 2: welke werktijden gelden (ook 's avonds of in het weekend), is eigen vervoer nodig, vanaf welke leeftijd kun je beginnen, wat voor contract is het en wanneer krijg je je loon?",
+    "Nog open uit ronde 1 en 2: krijg je tijdens de training je uurloon?",
+    "Nog open uit ronde 2: zit het vaste uurloon in de €320 bij 4 nieuwe klanten, en hoeveel nieuwe klanten haalt iemand in de eerste weken gemiddeld op een dag?",
+    "Nog open uit ronde 1 en 2: hangt het uurloon alleen tot 21 jaar van de leeftijd af?",
+    "Nog open uit ronde 1 en 2: bellen jullie ook in het weekend en rond feestdagen binnen 24 uur, ook na een sollicitatie via Indeed of LinkedIn?"
+  ]
+}

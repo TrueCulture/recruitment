@@ -7,6 +7,7 @@ import { checkPost, checkSettings, checkVariant } from '../scripts/check-content
 import { contentHash, pgJsonbText } from '../scripts/pgjson.mjs';
 import { buildSite, handout, publicLink, shortLinks } from '../scripts/content.mjs';
 import { posts } from '../content/posts.mjs';
+import { teamPage } from '../scripts/teampagina.mjs';
 
 test('every vacancy text passes the content rules', () => {
   for (const role of roles) for (const key of variantKeys) assert.deepEqual(checkVariant(variantContent(role, key)), [], `${role.slug} ${key}`);
@@ -254,7 +255,7 @@ test('what the team copies from the handout can be sent as it is', () => {
   // An instruction for the colleague ("[Zeg erbij ...]") stays outside the answer that is copied.
   const answers = text.slice(text.indexOf('### Vaste antwoorden'), text.indexOf('### Links, klaar om te kopiëren'));
   for (const [, b] of answers.matchAll(/```text\n([\s\S]*?)\n```/g)) assert.doesNotMatch(b, /[\[\]]/, `an answer with square brackets in it: ${b.slice(0, 80)}`);
-  assert.match(answers, /Zelf aanvullen: Staat de leeftijd al in het bericht, noem dan direct het uurloon\./);
+  assert.match(answers, /Let op: Houd de lijst met het uurloon per leeftijd bij de hand[^\n]+Staat de leeftijd al in het bericht, noem dan direct het uurloon\./);
   // The first answer is cut where the fixed answer goes, so nobody has to edit a message on a telephone.
   const reply = handout(['wa-antwoord-2']);
   assert.match(reply, /Begin van je bericht\n```text\nHoi! \[naam\] van True Culture hier\. Leuk dat je appt!\n```/);
@@ -277,4 +278,35 @@ test('what the team copies from the handout can be sent as it is', () => {
     assert.doesNotMatch(part, /\b(pay_field|apply_method|posting_notes|job_type|when_to_use|link_path|solliciteren_via_linkedin)\b/, `${code}: the name of a field`);
   }
   assert.throws(() => handout(['bestaat-niet']), /Onbekende post/);
+});
+
+test('the page for the team shows the approved texts and nothing else', () => {
+  const codes = posts.filter((p) => p.code !== 'wa-antwoord-2').map((p) => p.code);
+  const html = teamPage(['wa-antwoord-2', ...codes], '2026-12-27');
+  const data = JSON.parse(html.match(/<script type="application\/json" id="data">(.*?)<\/script>/s)[1]);
+  assert.equal(data.items.length, codes.length);
+  for (const item of data.items) {
+    const c = posts.find((p) => p.code === item.code).content;
+    assert.notEqual(item.title, item.code, `${item.code} has a name a colleague understands`);
+    for (const { label, text } of item.copies) {
+      assert.doesNotMatch(text, /\[link\]/, `${item.code} ${label}: the address is filled in`);
+      assert.doesNotMatch(text, /https:\/\/werk\.trueculture\.nl\/werk\//, `${item.code} ${label}: the short address`);
+    }
+    // Leaving out the address, what is copied is word for word what was approved.
+    const main = item.copies.find((x) => ['Bericht', 'Tekst van de post', 'Tekst erbij', 'Tekst van de vacature'].includes(x.label));
+    if (main) assert.equal(main.text, (c.text ?? c.description).replace('[link]', c.link_path ? publicLink(c.link_path) : '[link]'));
+  }
+  // The same message with another opening: only the first paragraph differs.
+  const message = data.items.find((x) => x.code === 'li-bericht-2').copies;
+  assert.equal(message.length, 2);
+  assert.notEqual(message[0].text.split('\n\n')[0], message[1].text.split('\n\n')[0]);
+  assert.deepEqual(message[0].text.split('\n\n').slice(1), message[1].text.split('\n\n').slice(1));
+  // The first reply: opening, answer and closing together are the approved message.
+  const reply = posts.find((p) => p.code === 'wa-antwoord-2').content;
+  assert.equal([data.reply.begin, '[antwoord op de vraag: zie de vaste antwoorden]', data.reply.end].join('\n\n'), reply.text);
+  assert.equal(data.reply.answers.length, Object.keys(reply.answers).length);
+  // Every message the call guide mentions is a link on the page, by its name.
+  const guide = data.guide.map((g) => g.html).join('');
+  assert.doesNotMatch(guide, /`|klaar-om-te-plaatsen/);
+  for (const [, code] of guide.matchAll(/href="#([^"]+)"/g)) assert.ok(codes.includes(code), code);
 });
