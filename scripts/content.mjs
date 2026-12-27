@@ -2,12 +2,13 @@
 //
 //   node scripts/content.mjs fixture               tests/fixture.json: the site's content for local runs and tests
 //   node scripts/content.mjs hashes                the content hash of every variant, post and site setting, to compare with the database
-//   node scripts/content.mjs links [code...]       every link of a post in full, ready to copy for whoever places or sends it
+//   node scripts/content.mjs links [code...]       the short address of every link of a post, and the page it opens
 //   node scripts/content.mjs handout [code[@date]...]
 //                                                  content/klaar-om-te-plaatsen.md: the approved texts for the team, ready to copy
 //   node scripts/content.mjs sql                   db/003_seed.sql: first load of the database, everything as concept
 //   node scripts/content.mjs structure-sql         statements for the roles, the pages (as concept) and the experiment
 //   node scripts/content.mjs settings-sql          statements that put the texts of the overview, footer and links in the database
+//   node scripts/content.mjs links-sql             statement that adds the short addresses (post-sql and settings-sql include it)
 //   node scripts/content.mjs variant-sql B         statements that put variant B (of every role) in the database
 //   node scripts/content.mjs post-sql [code...]    statements that put posts in the database
 //   node scripts/content.mjs packet review/ronde-1 [B] [post-code...]
@@ -33,10 +34,35 @@ export const variantId = (roleSlug, key) => stableId(`tc-variant:${roleSlug}:${k
 export const postId = (code) => stableId(`tc-post:${code}`);
 const isControl = (key) => Boolean(variants[key].control);
 
+const slugOf = (name) => name.split(',')[0].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/**
+ * Short addresses, so that a message does not carry a long link with campaign codes: /<code> opens the page behind
+ * a post, /<code>-<name> its other links, and /<region> the page of a region. The site reads them from 'site.links'.
+ */
+export function shortLinks() {
+  const links = Object.fromEntries(regions.map((c) => [c.slug, `/werk/${roles[0].landing_prefix}-${c.slug}`]));
+  const add = (code, path) => {
+    if (links[code] && links[code] !== path) throw new Error(`Korte link ${code} wijst naar twee adressen`);
+    links[code] = path;
+  };
+  for (const { code, content } of posts) {
+    if (content.link_path) add(code, content.link_path);
+    for (const [name, path] of Object.entries(content.links ?? {})) if (path !== content.link_path) add(`${code}-${slugOf(name)}`, path);
+  }
+  return links;
+}
+
+/** The address to copy for a path that a post links to. */
+export function publicLink(path) {
+  const code = Object.entries(shortLinks()).find(([, target]) => target === path)?.[0];
+  return `${siteUrl}${code ? `/${code}` : path}`;
+}
+
 export function buildSite({ status = 'live' } = {}) {
   const now = '2026-12-26T12:00:00.000Z';
   return {
-    settings,
+    settings: { ...settings, 'site.links': shortLinks() },
     roles: roles.map((r) => ({ slug: r.slug, name: r.name, job_title: r.job_title, apply_slug: r.apply_slug, employment_types: ['PART_TIME', 'FULL_TIME'], sort_order: r.sort_order })),
     landings: roles.flatMap((r) =>
       regions.map((c, i) => ({
@@ -89,14 +115,14 @@ on conflict (code) do update set content = excluded.content where recruitment.po
     );
 }
 
-/** Every link of a post with the address of the vacancy site in front: nobody types an address by hand. */
+/** Every link of a post as the address to copy, with the page it opens: nobody types an address by hand. */
 export function postLinks(codes = []) {
   const out = [];
   for (const p of posts.filter((x) => !codes.length || codes.includes(x.code))) {
     const links = p.content.links ?? (p.content.link_path ? { Link: p.content.link_path } : {});
     if (!Object.keys(links).length) continue;
     out.push(`${p.code}`);
-    for (const [name, path] of Object.entries(links)) out.push(`  ${name}: ${siteUrl}${path}`);
+    for (const [name, path] of Object.entries(links)) out.push(`  ${name}: ${publicLink(path)}   (opent ${path})`);
   }
   return out;
 }
@@ -113,7 +139,7 @@ const EXTRA_MESSAGES = {
   bericht_na_doorgestuurde_sollicitatie: 'Ander bericht, voor wie zijn sollicitatie via WhatsApp doorstuurt',
 };
 const dutchDate = (date) => new Date(`${date}T12:00:00Z`).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-const CHANNELS = { linkedin_page: 'LinkedIn-bedrijfspagina', linkedin_personal: 'LinkedIn, vanaf je eigen profiel', linkedin_job: 'LinkedIn-vacature', indeed: 'Indeed', whatsapp: 'WhatsApp', other: 'Op papier' };
+const CHANNELS = { linkedin_page: 'LinkedIn-bedrijfspagina', linkedin_personal: 'LinkedIn, vanaf je eigen profiel', linkedin_job: 'LinkedIn-vacature', indeed: 'Indeed', whatsapp: 'WhatsApp', facebook: 'Facebook, vanaf je eigen profiel', other: 'Op papier' };
 
 /**
  * The texts a colleague places or sends by hand, in one file: every text in a block that copies exactly,
@@ -125,7 +151,6 @@ export function handout(selection = []) {
   const unknown = wanted.filter(([code]) => !posts.some((p) => p.code === code));
   if (unknown.length) throw new Error(`Onbekende post: ${unknown.map(([code]) => code).join(', ')}`);
   const chosen = wanted.length ? wanted.map(([code, date]) => [posts.find((p) => p.code === code), date]) : posts.map((p) => [p, undefined]);
-  const full = (path) => `${siteUrl}${path}`;
   const out = [
     '# Klaar om te plaatsen',
     '',
@@ -141,19 +166,21 @@ export function handout(selection = []) {
     out.push('---', '', `## ${post.code}`, '', `Waar: ${CHANNELS[post.channel] ?? post.channel}${date ? `   Wanneer: ${dutchDate(date)}` : ''}`, '');
     if (post.kind === 'profile') {
       out.push('Naam', ...block(c.name), '', 'Slogan', ...block(c.tagline), '', 'Over ons', ...block(c.about), '');
-      out.push(`Branche: ${c.industry}`, '', `Specialismen: ${c.specialties.join(', ')}`, '', `Knop "${c.button}", met dit adres`, ...block(full(c.link_path)), '');
+      out.push(`Branche: ${c.industry}`, '', `Specialismen: ${c.specialties.join(', ')}`, '', `Knop "${c.button}", met dit adres`, ...block(publicLink(c.link_path)), '');
     } else if (c.type === 'poster') {
       out.push(`Printen: content/beelden/${post.code}.pdf`, '', `Wanneer: ${c.when_to_use}`, '');
     } else if (c.type === 'status') {
-      out.push(`Beeld: content/beelden/${post.code}.png`, '', 'Tekst erbij', ...block(c.text.replace('[link]', full(c.link_path))), '', `Wanneer: ${c.when_to_use}`, '');
+      out.push(`Beeld: content/beelden/${post.code}.png`, '', 'Tekst erbij', ...block(c.text.replace('[link]', publicLink(c.link_path))), '', `Wanneer: ${c.when_to_use}`, '');
       // Another channel gets its own link, otherwise nobody can tell which of the two works.
-      for (const [name, path] of Object.entries(c.links ?? {}).filter(([, path]) => path !== c.link_path)) out.push(name, ...block(full(path)), '');
+      for (const [name, path] of Object.entries(c.links ?? {}).filter(([, path]) => path !== c.link_path)) out.push(name, ...block(publicLink(path)), '');
+    } else if (c.type === 'group') {
+      out.push('Tekst van de post', ...block(c.text.replace('[link]', publicLink(c.link_path))), '', `Beeld: content/beelden/${post.code}.png`, '', `Wanneer: ${c.when_to_use}`, '');
     } else if (post.kind === 'organic_post') {
-      out.push('Tekst van de post', ...block(c.text), '', 'Eerste reactie, direct na het plaatsen', ...block(c.first_comment.replace('[link]', full(c.link_path))), '');
+      out.push('Tekst van de post', ...block(c.text), '', 'Eerste reactie, direct na het plaatsen', ...block(c.first_comment.replace('[link]', publicLink(c.link_path))), '');
       out.push(`Beeld: content/beelden/${post.code}.png`, '', 'Alt-tekst van het beeld', ...block(altText(c.visual)), '');
       out.push('Antwoord je onder de post op een vraag, zet er dan geen link bij: de link staat al in de eerste reactie.', '');
     } else if (post.kind === 'message_template') {
-      const text = (value) => block(c.link_path && !c.links ? value.replace('[link]', full(c.link_path)) : value);
+      const text = (value) => block(c.link_path && !c.links ? value.replace('[link]', publicLink(c.link_path)) : value);
       out.push('Bericht', ...text(c.text), '');
       if (c.when_to_use) out.push(`Wanneer: ${c.when_to_use}`, '');
       for (const [field, label] of Object.entries(EXTRA_MESSAGES)) {
@@ -172,13 +199,13 @@ export function handout(selection = []) {
       }
       if (c.links) {
         out.push('### Links, klaar om te kopiëren', '');
-        for (const [name, path] of Object.entries(c.links)) out.push(name, ...block(full(path)), '');
+        for (const [name, path] of Object.entries(c.links)) out.push(name, ...block(publicLink(path)), '');
       }
     } else if (post.kind === 'job_listing') {
       out.push('Titel', ...block(c.title), '', `Plaats: ${c.location}`, '', `Dienstverband: ${c.job_type}`, '');
       if (c.workplace) out.push(`Werkplek: ${c.workplace}`, '');
       out.push(`Loon: ${c.pay_field}`, '', 'Tekst van de vacature', ...block(c.description), '', `Zo solliciteren mensen: ${c.apply_method}`, '');
-      if (c.link_path) out.push('Link naar de vacature', ...block(full(c.link_path)), '');
+      if (c.link_path) out.push('Link naar de vacature', ...block(publicLink(c.link_path)), '');
       if (c.solliciteren_via_linkedin) out.push('Andere alinea onder "Solliciteren", als mensen via LinkedIn zelf solliciteren', ...block(c.solliciteren_via_linkedin), '');
     } else throw new Error(`Onbekende soort: ${post.kind}`);
     if (c.posting_notes) out.push(`Aanwijzingen: ${c.posting_notes}`, '');
@@ -186,9 +213,15 @@ export function handout(selection = []) {
   return out.join('\n');
 }
 
+/** Adds the short addresses and never takes one away: an old message or poster must keep opening its page. */
+export const linksSql = () =>
+  `insert into recruitment.settings (key, value) values ('site.links', ${j(shortLinks())}) on conflict (key) do update set value = recruitment.settings.value || excluded.value, updated_at = now();`;
+
 /** The texts of the overview page, the footer, the links and the address of the site. */
-export const settingsSql = () =>
-  Object.entries(settings).map(([key, value]) => `insert into recruitment.settings (key, value) values (${q(key)}, ${j(value)}) on conflict (key) do update set value = excluded.value, updated_at = now();`);
+export const settingsSql = () => [
+  ...Object.entries(settings).map(([key, value]) => `insert into recruitment.settings (key, value) values (${q(key)}, ${j(value)}) on conflict (key) do update set value = excluded.value, updated_at = now();`),
+  linksSql(),
+];
 
 /** The roles, their pages (as concept: a page goes live by hand, after its text) and the experiment. */
 export const structureSql = () => [
@@ -380,10 +413,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     console.log(structureSql().join('\n'));
   } else if (command === 'settings-sql') {
     console.log(settingsSql().join('\n'));
+  } else if (command === 'links-sql') {
+    console.log(linksSql());
   } else if (command === 'variant-sql') {
     console.log(args.flatMap((key) => variantSql(key)).join('\n'));
   } else if (command === 'post-sql') {
-    console.log(postSql(args).join('\n'));
+    // With the short addresses: a post without its link in the setting would send people to an error page.
+    console.log([...postSql(args), linksSql()].join('\n'));
   } else if (command === 'hashes') {
     for (const i of items()) console.log(`${i.item.padEnd(40)} ${i.id}  ${i.hash}`);
     // The texts of the overview page and the footer live in settings: no critic gate, so compare them too.

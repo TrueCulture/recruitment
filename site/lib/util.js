@@ -25,6 +25,17 @@ export function fill(value, vars) {
   return value;
 }
 
+/**
+ * The page behind a short address: /<code> for a post or message, /<region> for a page (setting 'site.links',
+ * code -> path with campaign codes). Only paths on this site count, so the setting can never send anyone away.
+ */
+export function shortLink(site, path) {
+  const code = /^\/([a-z0-9]+(?:-[a-z0-9]+)*)$/i.exec(path)?.[1].toLowerCase();
+  const links = site?.settings?.['site.links'] ?? {};
+  const target = code && Object.hasOwn(links, code) ? String(links[code]) : '';
+  return /^\/werk(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?(?:\?[\w=&.-]+)?$/.test(target) ? target : null;
+}
+
 export function parseCookies(header) {
   const cookies = {};
   for (const part of String(header ?? '').split(';')) {

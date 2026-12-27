@@ -44,6 +44,28 @@
       "promotor-events-en-in-store-groningen": "promotor-groningen",
       "promotor-events-en-in-store-friesland": "promotor-friesland",
       "promotor-events-en-in-store-drenthe": "promotor-drenthe"
+    },
+    "site.links": {
+      "groningen": "/werk/promotor-groningen",
+      "friesland": "/werk/promotor-friesland",
+      "drenthe": "/werk/promotor-drenthe",
+      "noord-nederland": "/werk/promotor-noord-nederland",
+      "li-job-promotor-groningen": "/werk/promotor-groningen?utm_source=linkedin&utm_medium=job&utm_content=li-job-promotor-groningen",
+      "li-profiel-2": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=social&utm_content=li-profiel-2",
+      "li-post-05-start": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=social&utm_content=li-post-05-start",
+      "li-post-06-werkdag": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=social&utm_content=li-post-06-werkdag",
+      "li-post-07-nee": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=social&utm_content=li-post-07-nee",
+      "li-post-08-bijbaan": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=social&utm_content=li-post-08-bijbaan",
+      "li-bericht-2": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=bericht&utm_content=li-bericht-2",
+      "wa-antwoord-2": "/werk/promotor-noord-nederland?utm_source=whatsapp&utm_medium=bericht&utm_content=wa-antwoord-2",
+      "wa-antwoord-2-groningen": "/werk/promotor-groningen?utm_source=whatsapp&utm_medium=bericht&utm_content=wa-antwoord-2",
+      "wa-antwoord-2-friesland": "/werk/promotor-friesland?utm_source=whatsapp&utm_medium=bericht&utm_content=wa-antwoord-2",
+      "wa-antwoord-2-drenthe": "/werk/promotor-drenthe?utm_source=whatsapp&utm_medium=bericht&utm_content=wa-antwoord-2",
+      "wa-status-1": "/werk/promotor-noord-nederland?utm_source=whatsapp&utm_medium=status&utm_content=wa-status-1",
+      "wa-status-1-instagram-story": "/werk/promotor-noord-nederland?utm_source=instagram&utm_medium=story&utm_content=wa-status-1",
+      "wa-doorsturen-1": "/werk/promotor-noord-nederland?utm_source=whatsapp&utm_medium=vrienden&utm_content=wa-doorsturen-1",
+      "fb-groep-1": "/werk/promotor-noord-nederland?utm_source=facebook&utm_medium=groep&utm_content=fb-groep-1",
+      "poster-1": "/werk/promotor-noord-nederland?utm_source=poster&utm_medium=print&utm_content=poster-1"
     }
   },
   "roles": [

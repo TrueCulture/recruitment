@@ -169,8 +169,20 @@ footer strong{color:var(--paper)}
 }
 /* Narrower than any phone (a zoomed-in page): everything keeps fitting next to each other. */
 @media (max-width:17.5rem){
-  .sticky .btn-primary{font-size:.8125rem;padding-left:.25rem;padding-right:.25rem}
-  .sticky .btn-ghost{font-size:.8125rem;padding-left:.25rem;padding-right:.25rem}
+  body{overflow-wrap:anywhere}
+  h1{font-size:14vw}
+  .top .wrap{gap:.4rem}
+  .top-talk{gap:.25rem}
+  .top-talk .btn{width:2.25rem}
+  .top .btn-primary{padding-left:.75rem;padding-right:.75rem;white-space:nowrap}
+  .top .btn-primary svg{display:none}
+  .facts div{flex-direction:column;gap:.1rem}
+  .facts dd{text-align:left}
+  .steps li{padding:1rem 1rem 1rem 3.75rem}
+  .steps li::before{left:1rem;top:.9rem}
+  .region{padding:1rem}
+  .region .go{display:none}
+  .sticky .btn-primary,.sticky.app-first .btn-primary,.sticky .btn-ghost{font-size:.8125rem;padding-left:.25rem;padding-right:.25rem}
   .sticky .btn-primary svg,.talk svg{display:none}
 }
 /* Phones: the overview shows the first regions without scrolling. */

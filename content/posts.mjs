@@ -429,6 +429,37 @@ Vragen? App me gerust.`,
     },
   },
   {
+    code: 'fb-groep-1',
+    channel: 'facebook',
+    kind: 'organic_post',
+    landing_slug: campaignPage,
+    content: {
+      type: 'group',
+      // In a group about jobs people look out for scams: who is asking comes first, and the pay with its explanation.
+      text: `Zoek je een bijbaan of fulltime werk in Groningen, Friesland of Drenthe? Ons team zoekt promotors (m/v/x).
+
+Ik werk bij True Culture, een marketingbureau uit Groningen. We gaan met een team op pad naar verschillende locaties. Daar spreek je mensen aan en vertel je over het aanbod van een van onze opdrachtgevers. Heeft iemand interesse, dan help je diegene om klant te worden. Niet iedereen zegt ja, en dat is normaal.
+
+Je bent in loondienst en krijgt een vast uurloon, ook op een dag waarop niemand ja zegt. Daarbovenop krijg je provisie. Samen kan dat op een dag €300+ zijn. Hoeveel het wordt, hangt af van je resultaat.
+
+Ervaring of een cv heb je niet nodig: je krijgt gratis training. Het team is gezellig, met bedrijfsuitjes en borrels.
+
+Wil je eerst weten op wat voor plekken we werken of wat je uurloon is? App of bel ons: ${phone}.
+
+De vacature staat hier, solliciteren duurt 2 minuten: [link]`,
+      visual: {
+        headline: 'Bijbaan of',
+        accent: 'fulltime werk?',
+        sub: 'Word promotor (m/v/x) in Groningen, Friesland of Drenthe. Je krijgt een vast uurloon, met provisie erbovenop.',
+        footer: 'Geen ervaring of cv nodig',
+        tag: visualFooter.tag,
+      },
+      link_path: linkTo('facebook', 'groep', 'fb-groep-1'),
+      when_to_use: "Voor collega's die in een Facebook-groep zitten over werk of over hun eigen plaats. Lees eerst de regels van de groep: mag een vacature, en op welke dag? Twijfel je, vraag het de beheerder. Eén keer per groep, vanaf je eigen profiel, en hooguit een paar groepen per dag.",
+      posting_notes: `Plaats het beeld en de tekst samen, en bekijk de post daarna zelf: opent de link? Onder de post leest iedereen mee: antwoord kort en eerlijk, noem nooit een uurloon en vraag niemand naar zijn leeftijd. Schrijf bij een vraag over het uurloon: "Dat hangt af van je leeftijd. App of bel ons op ${phone}, dan vertellen we wat het voor jou is." Vraagt iemand of het deur-aan-deur of verkoop is, zeg dan ja, met het vaste antwoord uit wa-antwoord-2. Stuur mensen die reageren geen bericht uit jezelf: vraag of ze willen appen of bellen. Haalt een beheerder de post weg, plaats hem dan niet opnieuw. Geef door in welke groep hij staat: alle groepen delen één code.`,
+    },
+  },
+  {
     code: 'poster-1',
     channel: 'other',
     kind: 'organic_post',

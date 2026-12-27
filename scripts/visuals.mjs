@@ -10,7 +10,7 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { isAbsolute, join } from 'node:path';
 import { posts } from '../content/posts.mjs';
-import { siteUrl } from '../content/vacatures.mjs';
+import { publicLink } from './content.mjs';
 import { qrSvg } from './qr.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -101,7 +101,7 @@ h2{font-family:Archivo,sans-serif;font-stretch:62%;font-variation-settings:"wdth
 </style></head><body>
 <div class="top"><img src="${asset('wordmark.png', 'image/png')}" alt="">
 <main><h1><span>${lines(visual.headline)}</span><em>${lines(visual.accent)}</em></h1><p>${esc(visual.sub)}</p>${points(visual)}</main></div>
-<div class="bottom"><div class="qr">${qrSvg(`${siteUrl}${path}`)}</div><div><h2>${esc(visual.footer)}</h2><p class="how">${visual.contact.map(contact).join('<br>')}</p></div></div>
+<div class="bottom"><div class="qr">${qrSvg(publicLink(path))}</div><div><h2>${esc(visual.footer)}</h2><p class="how">${visual.contact.map(contact).join('<br>')}</p></div></div>
 </body></html>`;
 
 /** Per format: the page, its size, how dense the pixels are and how large the heading may get. */

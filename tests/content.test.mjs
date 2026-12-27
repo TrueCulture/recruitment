@@ -2,10 +2,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { campaignPage, pathOf, regions, roles, settings, variantContent, variantKeys, variants } from '../content/vacatures.mjs';
-import { DEFAULTS } from '../site/lib/render.js';
+import { DEFAULTS, selfCheck } from '../site/lib/render.js';
 import { checkPost, checkSettings, checkVariant } from '../scripts/check-content.mjs';
 import { contentHash, pgJsonbText } from '../scripts/pgjson.mjs';
-import { handout } from '../scripts/content.mjs';
+import { buildSite, handout, publicLink, shortLinks } from '../scripts/content.mjs';
 import { posts } from '../content/posts.mjs';
 
 test('every vacancy text passes the content rules', () => {
@@ -222,6 +222,21 @@ test('the local content hash equals the one the database computes', () => {
 test('the texts the site falls back on when a setting is missing are the current ones', () => {
   // If the database ever misses a setting, the site must not show an older text (such as towns that are not confirmed).
   assert.deepEqual(DEFAULTS, { company: settings['site.company'], apply: { ...settings['site.apply'], url: DEFAULTS.apply.url }, index: settings['site.index'] });
+});
+
+test('every link the team gets is a short address that the site knows', () => {
+  const links = shortLinks();
+  for (const post of posts) {
+    for (const path of new Set([post.content.link_path, ...Object.values(post.content.links ?? {})].filter(Boolean))) {
+      const address = new URL(publicLink(path));
+      assert.equal(address.search, '', `${post.code}: ${address}`);
+      assert.ok(address.href.length <= 60, `${post.code}: ${address} is long`);
+      assert.equal(links[address.pathname.slice(1)], path, post.code);
+    }
+  }
+  assert.doesNotMatch(handout(posts.map((p) => p.code)), /utm_/, 'no campaign codes in what the team copies');
+  for (const region of regions) assert.match(links[region.slug], new RegExp(`-${region.slug}$`), 'a region has an address of its own');
+  assert.deepEqual(selfCheck({ site: buildSite(), origin: 'https://werk.trueculture.nl' }).problems, []);
 });
 
 test('what the team copies from the handout can be sent as it is', () => {

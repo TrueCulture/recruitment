@@ -33,14 +33,18 @@ Wat je kunt meten:
   de tekst staan naam en woonplaats: neem die niet over. Appjes ziet alleen het team, en daar staat de herkomst niet in.
   Een klik naar het formulier levert zo minder vaak een sollicitatie op dan een klik op appen: zet dat erbij als je de
   uitslag van een test bespreekt.
+- Appjes en telefoontjes: alleen wat het team zelf meldt. Een collega mailt eens per week naar het eigen adres, met
+  onderwerp "Vragen van kandidaten": hoeveel mensen appten, belden en kwamen kennismaken, en welke vragen nog niet op de
+  pagina staan, met het antwoord erbij. Lees die mail in de wekelijkse run, zet de aantallen in `metrics` van je run en
+  een nieuw antwoord eerst in `content/feiten.md`. Staat er toch een naam of nummer in, neem die niet over.
 
 ## Harde regels
 
 1. **Alleen feiten van het bedrijf zelf.** De bron is `content/feiten.md`: wat op trueculture.nl staat en wat het
    bedrijf heeft geantwoord. Verzin geen bedragen, werktijden, opdrachtgevers, aantallen of ervaringen. Alle
-   functies zijn in loondienst, met een vast uurloon en provisie erbovenop. Het enige bedrag is "€300+ per dag".
-   Dat mag de kop zijn, maar direct eronder staat altijd dat je een vast uurloon met provisie krijgt en dat wat je
-   verdient van je resultaat afhangt. Noem nooit een bedrag per uur: dat hangt af van de leeftijd ("bel of app ons,
+   functies zijn in loondienst, met een vast uurloon en provisie erbovenop. Er zijn twee bedragen: "€300+ per dag" en
+   het voorbeeld "bij 4 nieuwe klanten op een dag is het €320". Het eerste mag de kop zijn, maar direct eronder staat
+   altijd dat je een vast uurloon met provisie krijgt en dat wat je verdient van je resultaat afhangt. Noem nooit een bedrag per uur: dat hangt af van de leeftijd ("bel of app ons,
    dan vertellen we wat het voor jou is"). Zinnen die meer beloven dan de feiten dragen, gebruik je niet, ook niet
    als ze op trueculture.nl staan (de lijst "Bewust niet gebruikt"; `npm test` weigert ze). Ontbreekt een feit dat
    kandidaten nodig hebben, zet dan een vraag in `recruitment.backlog` (kind `question`) en noem hem in het
@@ -88,6 +92,12 @@ Er is één functie, `promotor`, met vier pagina's: `promotor-groningen`, `promo
 `promotor-noord-nederland`. De laatste is de pagina waar alle posts en berichten naar verwijzen; hij staat niet in
 Google. De negen adressen van de oude pagina's sturen door (instelling `site.redirects`).
 
+Berichten en posts krijgen een kort adres: `https://werk.trueculture.nl/<code>` opent de pagina achter die post, met de
+codes voor de meting erbij. `https://werk.trueculture.nl/groningen` (en `friesland`, `drenthe`, `noord-nederland`) opent
+de pagina van die regio: handig aan de telefoon. De korte adressen staan in de instelling `site.links`; `post-sql` zet
+ze er vanzelf bij en haalt er nooit een weg, want een oud bericht of een poster moet blijven werken. Verdwijnt een
+pagina, zet haar dan in `site.redirects`: de zelfcontrole meldt elke korte link die nergens meer uitkomt.
+
 De sollicitatieknop opent `https://trueculture.nl/solliciteren?vacature=...` met de pagina (`utm_campaign`) en
 de variant plus eventueel de post (`utm_content`) in de link. Zo is elke sollicitatie terug te voeren. Appen en
 bellen staan er met even grote knoppen bij; welke van de drie de grote gele knop is, bepaalt `lead_contact` in de
@@ -120,12 +130,12 @@ verbetering is een nieuwe variant of post, met eigen criticus-rondes.
 npm test                                         # inhoudsregels + alle tests (ook in een echte browser)
 npm run test:db                                  # de regels in de database, op een wegwerpdatabase; na elke wijziging in db/
 node scripts/content.mjs hashes                  # hash per tekst en per site-instelling, om te vergelijken met de database
-node scripts/content.mjs links <code>...         # elke link van een post volledig, met het adres van de site ervoor
+node scripts/content.mjs links <code>...         # het korte adres van elke link van een post, en welke pagina het opent
 node scripts/content.mjs handout <code[@datum]>...  # content/klaar-om-te-plaatsen.md: de goedgekeurde teksten voor het team
 node scripts/content.mjs variant-sql C           # SQL die variant C als concept in de database zet
 node scripts/content.mjs structure-sql           # SQL voor functies, pagina's en experiment (nieuw is concept)
 node scripts/content.mjs settings-sql            # SQL voor de site-instellingen; staat meteen live, dus eerst de criticus
-node scripts/content.mjs post-sql <code>...      # SQL die posts als concept in de database zet
+node scripts/content.mjs post-sql <code>...      # SQL die posts als concept in de database zet, met hun korte adressen
 node scripts/content.mjs packet review/<map>/ronde-1 C <code>...   # pakket voor de criticus (zonder namen: alles)
 node scripts/check-content.mjs                   # alleen de inhoudsregels, met per tekst wat er mis is
 node scripts/shots.mjs review/<map>/ronde-1      # schermafbeeldingen van elke variant op telefoon en desktop
@@ -181,7 +191,8 @@ Doel: elke week iets aantoonbaar beter maken. Werk in deze volgorde.
 
 1. Begin met `select recruitment.start_run('weekly');` (zie "Vastleggen") en doe dan eerst de dagelijkse
    controle (stap 1 tot en met 6 hierboven).
-2. **Analyseer de week.** `select recruitment.week_report();` Kijk naar: waar haken bezoekers af (bezoek →
+2. **Analyseer de week.** `select recruitment.week_report();` en de mail "Vragen van kandidaten", als die er is (zie
+   "Wat je kunt meten"). Kijk naar: waar haken bezoekers af (bezoek →
    half gelezen → contact), welke pagina's en bronnen presteren onder het gemiddelde, hoe mensen contact zoeken
    (formulier, appen of bellen) en met welke knop, welke vragen worden geopend (een veel geopende vraag hoort hoger
    op de pagina of in de intro), telefoon tegenover desktop. Trek alleen conclusies uit genoeg bezoekers; bij minder
@@ -212,7 +223,7 @@ Doel: elke week iets aantoonbaar beter maken. Werk in deze volgorde.
    - wat je hebt verbeterd en waarom, met links naar nieuwe pagina's;
    - nieuwe vacatures en posts: de volledige tekst, zodat het team ze kent (maak ook
      `content/klaar-om-te-plaatsen.md` opnieuw met `handout` voor alles wat `ready` is: daaruit kopieert
-     het team de teksten en de volledige links);
+     het team de teksten en de links);
    - het plan voor volgende week;
    - open verzoeken om toegang, elk in één regel.
 
@@ -232,6 +243,18 @@ De regels staan in de database (`recruitment.settings`, sleutel `agent.rules`) e
 | `control_stays` | Minstens 95% kans dat de uitdager slechter is. | `close_experiment` met de letter van de controle. |
 | `no_difference` | 56 dagen of 1500 bezoekers per variant zonder winnaar. | `close_experiment` met de controle. Test daarna iets dat sterker verschilt. |
 | `not_measurable` | Er staat geen controle of geen uitdager live. | Herstel dat. |
+
+In de uitslag heet het aantal bezoekers dat contact zocht nog `apply_clicks`: dat zijn alle drie de manieren, niet
+alleen het formulier.
+
+Twee uitzonderingen op "niets doen":
+- Verandert er tijdens een test iets waardoor kliks van ervoor en erna niet te vergelijken zijn (bijvoorbeeld:
+  trueculture.nl kan zelf mailen, of de knoppen veranderen), start de klok dan opnieuw en schrijf op waarom:
+  `update recruitment.experiments set started_at = now() where slug = '<slug>' and status = 'running';`
+  Doe dat nooit omdat de uitslag tegenvalt of omdat het lang duurt.
+- Zolang trueculture.nl niet zelf kan mailen (toegangsverzoek `e-mail-website` staat open), wijs je het formulier niet
+  aan als winnaar van "formulier of appje": een klik naar het formulier is dan nog geen sollicitatie. Laat de test
+  doorlopen en leg het uit in het weekrapport.
 
 Na het afsluiten: verwerk de winnaar in `content/vacatures.mjs` (de tekst van de winnaar wordt `basePage`, de
 winnaar krijgt `control: true` en lege `changes`, de verliezer verdwijnt uit `variants`) en controleer dat de
@@ -285,15 +308,15 @@ werken.
 
 Posts staan in `content/posts.mjs`: vacatureteksten voor Indeed en LinkedIn, posts voor LinkedIn,
 profielteksten en berichtsjablonen. Elke post heeft een `code`; die code staat ook in de link
-(`utm_content`), zodat je per post ziet wat hij oplevert. Links staan als pad (`/werk/...`); bij het plaatsen
-zet je het adres van de site ervoor.
+(`utm_content`), zodat je per post ziet wat hij oplevert. Links staan als pad (`/werk/...`); wie plaatst of verstuurt,
+krijgt het korte adres (opdracht `links` of `handout`).
 
 1. Schrijf de post, `npm test`, zet hem in de database met `post-sql <code>` en vergelijk de hash.
 2. Criticus, minstens drie rondes. Dan `update recruitment.posts set status = 'ready', planned_for = '<datum>' where code = '<code>';`
 3. Plaatsen (als je toegang hebt): plaats de tekst precies zoals goedgekeurd, en dan
    `update recruitment.posts set status = 'published', published_url = '<link>' where code = '<code>';`
    Plaatst of verstuurt het team zelf, geef het dan `content/klaar-om-te-plaatsen.md` (opdracht `handout`):
-   daarin staat elke tekst in een blok dat letterlijk te kopiëren is, met de volledige link. Een
+   daarin staat elke tekst in een blok dat letterlijk te kopiëren is, met de link erbij. Een
    berichtsjabloon blijft `ready`: het team gebruikt het telkens opnieuw.
 4. Een vacature op Indeed staat er 30 dagen. Zet hem daarna op `retired` en plaats een nieuwe versie.
 
@@ -314,7 +337,10 @@ Niets gaat de deur uit zonder minstens drie rondes. Elke ronde:
    de tekst vindt; noem wel de bevindingen die je niet hebt overgenomen, met je reden, zodat hij erover
    oordeelt. Is het pakket groot (meer dan een stuk of acht onderdelen), splits het dan: één criticus voor de
    pagina's (`.../ronde-<n>/paginas/`) en één voor de posts (`.../ronde-<n>/posts/`), tegelijk gestart, elk
-   met een eigen `pakket.md` en `oordeel.json`. Wijzig geen teksten of sitecode terwijl een criticus bezig is.
+   met een eigen `pakket.md` en `oordeel.json`. Wijzig geen teksten of sitecode terwijl een criticus bezig is. Wil je
+   intussen doorwerken, geef elke criticus dan een eigen kopie van de repository in de tijdelijke map, laat hem daar
+   werken en zet zijn oordeel daarna in `review/`. Geef hem een eigen map voor proefbestanden: een criticus heeft
+   eens per ongeluk een werkmap van de agent overschreven.
 3. Leg de ronde vast: voer de uitvoer van `node scripts/content.mjs review-sql review/.../ronde-<n>/oordeel.json`
    uit (bij een gesplitste ronde voor elk oordeel). Ook als het oordeel `revise` of `reject` is. Neem de SQL
    letterlijk over en controleer daarna het aantal rijen van die ronde in `recruitment.critic_reviews`.
@@ -345,7 +371,8 @@ wijzigt. `tests/fixture.json` zijn de huidige teksten en wordt door `npm test` z
 | Eigen vacaturepagina's | Staan live; Google kan ze vinden via de sitemap en de vacaturegegevens op elke pagina. | Niets. |
 | Indeed | Drie vacatureteksten (`indeed-*`), klaar om te plaatsen, plus een feed op `/werk/feed/indeed.xml` die uit staat (aanzetten: instelling `site.feeds` op `{"indeed": true}` in `recruitment.settings`, pas als de vacatures geplaatst mogen worden). | Inloggen in het werkgeversaccount: dat heeft het bedrijf, de agent niet. Indeed heeft geen koppeling om gratis vacatures te plaatsen. Plaatsen gaat in het account zelf, via een browser op de computer van het bedrijf als de sessie die heeft; anders plakt het team de teksten. Vraagt Indeed om welk product of welke dienst het gaat, leg dat dan aan het bedrijf voor (vraag 12): het bedrijf noemt het liever niet. |
 | LinkedIn | Bedrijfsprofiel, vier posts met beeld (`node scripts/visuals.mjs` maakt de beelden in `content/beelden/`), berichtsjablonen en één gratis vacature. | Een bedrijfspagina (aangemaakt vanaf een persoonlijk profiel) en een koppeling of browser om te plaatsen. Berichten en uitnodigingen aan personen verstuurt een collega zelf, met de hand, vanaf het eigen profiel: LinkedIn staat geautomatiseerd versturen niet toe. Jij levert de tekst en zegt wie in aanmerking komt (regio en het signaal dat iemand openstaat voor werk; nooit foto, naam of leeftijd). |
-| WhatsApp | Antwoordsjablonen voor het team. | Niets: het team antwoordt zelf. |
+| WhatsApp en telefoon | Vaste antwoorden (`wa-antwoord-2`), een bericht na een gemiste oproep, een bevestiging en herinnering voor de kennismaking (`wa-afspraak-1`, `wa-herinnering-1`) en het belleidraad `content/belscript.md` voor het eerste gesprek. | Niets: het team antwoordt en belt zelf. Het belleidraad heeft geen poort in de database: leg een wijziging daarin wel aan de criticus voor. |
+| Collega's en eigen kring | Een beeld voor een status of verhaal (`wa-status-1`), een tekst om door te sturen (`wa-doorsturen-1`) en een A4-poster met QR-code (`poster-1`, ook als pdf). Alle drie hebben een eigen code in de link. | Niets: een collega plaatst, stuurt door of hangt op. Een beloning voor wie iemand aandraagt, noem je pas als het bedrijf die heeft. |
 | E-mail aan het team | Het slotbericht van elke run wordt gemaild. Nieuwe vacatures en posts mail je ook los, met de volledige tekst, alleen naar het eigen adres van het bedrijf. | De Gmail-koppeling (staat in alle taken). Verstuur nooit een e-mail aan een kandidaat of iemand anders. |
 
 Krijg je toegang tot een nieuw kanaal: lees eerst de regels van dat kanaal, plaats alleen goedgekeurde

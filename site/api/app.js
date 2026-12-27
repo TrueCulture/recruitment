@@ -3,7 +3,7 @@ import { randomBytes } from 'node:crypto';
 import { getPreview, getSite, track, trackerReachable } from '../lib/data.js';
 import { indeedFeed, liveJobs, robots, sitemap } from '../lib/feed.js';
 import { renderIndex, renderLanding, renderMessage, selfCheck } from '../lib/render.js';
-import { cleanTag, deviceOf, isBot, isUuid, isVisitorId, newVisitorId, parseCookies, pickVariant, sourceFromReferrer } from '../lib/util.js';
+import { cleanTag, deviceOf, isBot, isUuid, isVisitorId, newVisitorId, parseCookies, pickVariant, shortLink, sourceFromReferrer } from '../lib/util.js';
 
 const VISITOR_COOKIE = 'tcw';
 const SOURCE_COOKIE = 'tcw_src';
@@ -153,6 +153,10 @@ export default async function handler(req, res) {
     const previewId = isUuid(url.searchParams.get('v')) ? url.searchParams.get('v') : null;
     const site = previewId ? await getPreview(previewId) : await getSite();
     origin = publicOrigin(site, origin);
+
+    // A short address in a message or on the poster. Never cached: a changed link must work at once.
+    const short = shortLink(site, path);
+    if (short) return send(res, 302, '', { Location: short, 'Cache-Control': 'no-store' });
 
     if (path === '/sitemap.xml' || path === '/werk/sitemap.xml') {
       return send(res, 200, sitemap(site, origin), { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=600' });

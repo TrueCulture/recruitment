@@ -480,6 +480,43 @@ test('the address of a page that moved leads to the new page, with the source of
   assert.equal((await get(PAGE)).status, 200, 'a page that is still live is not redirected');
 });
 
+test('a short address opens the page of a post, with the codes of that post', async () => {
+  const site = JSON.parse(original);
+  site.settings['site.redirects'] = { 'promotor-oud': 'promotor-deur-aan-deur-groningen' };
+  site.settings['site.links'] = {
+    'wa-antwoord-2': `${PAGE}?utm_source=whatsapp&utm_medium=bericht&utm_content=wa-antwoord-2`,
+    groningen: PAGE,
+    alles: '/werk?utm_source=poster',
+    verhuisd: '/werk/promotor-oud?utm_source=whatsapp',
+  };
+  writeFileSync(fixturePath, JSON.stringify(site));
+  try {
+    const response = await get('/wa-antwoord-2');
+    assert.equal(response.status, 302);
+    assert.equal(response.headers.get('location'), site.settings['site.links']['wa-antwoord-2']);
+    assert.equal(response.headers.get('cache-control'), 'no-store', 'a changed link works at once');
+    const page = await get(response.headers.get('location'));
+    assert.equal(page.status, 200);
+    assert.equal(applyLink(await page.text()).searchParams.get('utm_content').endsWith('-wa-antwoord-2'), true, 'the application carries the code');
+    // Somebody types it from a poster or hears it on the phone.
+    for (const typed of ['/Groningen', '/GRONINGEN/', '/groningen?fbclid=abc']) assert.equal((await get(typed)).headers.get('location'), PAGE, typed);
+    assert.equal((await get('/alles')).headers.get('location'), '/werk?utm_source=poster');
+    assert.equal((await get('/bestaat-niet')).status, 404);
+    assert.equal((await get('/constructor')).status, 404, 'only names that are in the setting');
+    assert.deepEqual((await (await get('/werk/gezondheid?diep=1')).json()).problems, []);
+
+    // The setting can never send a visitor to another site, and the self-check reports a link that leads nowhere.
+    site.settings['site.links'] = { weg: 'https://voorbeeld.nl/', ook: '//voorbeeld.nl', dood: '/werk/bestaat-niet?utm_source=whatsapp' };
+    writeFileSync(fixturePath, JSON.stringify(site));
+    for (const path of ['/weg', '/ook']) assert.equal((await get(path)).status, 404, path);
+    const health = await (await get('/werk/gezondheid?diep=1')).json();
+    assert.equal(health.ok, false);
+    assert.deepEqual(health.problems, ['weg', 'ook', 'dood'].map((code) => `korte link ${code}: opent geen pagina die live staat`));
+  } finally {
+    writeFileSync(fixturePath, original);
+  }
+});
+
 test('the public address is a setting: search engines get it on whichever address the site is opened', async () => {
   const site = JSON.parse(original);
   site.settings['site.address'] = { url: 'https://werk.voorbeeld.nl' };

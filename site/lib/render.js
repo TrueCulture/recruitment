@@ -1,7 +1,7 @@
 // Turns the vacancy content from the database into HTML pages.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { esc, fill, jsonForScript } from './util.js';
+import { esc, fill, jsonForScript, shortLink } from './util.js';
 
 function asset(name) {
   for (const base of [join(process.cwd(), 'assets'), new URL('../assets/', import.meta.url).pathname]) {
@@ -469,6 +469,13 @@ export function selfCheck({ site, origin }) {
       }
     }
     pages.push({ slug: landing.slug, variants: variants.map((v) => v.key).sort().join('') });
+  }
+  // A short address in a message or on paper must keep opening a page that is live.
+  const live = new Set(pages.map((page) => page.slug));
+  for (const code of Object.keys(site.settings?.['site.links'] ?? {})) {
+    const target = shortLink(site, `/${code}`);
+    const slug = target?.split('?')[0].split('/')[2];
+    if (!target || (slug && !live.has(slug) && !live.has(site.settings['site.redirects']?.[slug]))) problems.push(`korte link ${code}: opent geen pagina die live staat`);
   }
   return { pages, problems };
 }

@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { posts } from '../content/posts.mjs';
-import { siteUrl } from '../content/vacatures.mjs';
+import { publicLink, shortLinks } from '../scripts/content.mjs';
 import { qrMatrix, qrSvg } from '../scripts/qr.mjs';
 
 const MASKS = [
@@ -67,9 +67,12 @@ test('a QR code holds exactly the text it was made from', () => {
 
 test('the poster sends people to its own page, with its own code', () => {
   for (const post of posts.filter((p) => p.content.type === 'poster')) {
-    const address = read(qrMatrix(`${siteUrl}${post.content.link_path}`));
-    assert.match(address, /^https:\/\/[a-z.]+\/werk\/[a-z-]+\?/);
-    assert.equal(new URL(address).searchParams.get('utm_content'), post.code);
+    const address = read(qrMatrix(publicLink(post.content.link_path)));
+    // The shorter the address, the larger the squares and the easier the code is to scan: at most 29 by 29.
+    assert.ok(qrMatrix(address).length <= 29, `${address}: ${qrMatrix(address).length} squares wide`);
+    const page = shortLinks()[new URL(address).pathname.slice(1)];
+    assert.match(page, /^\/werk\/[a-z-]+\?/);
+    assert.equal(new URLSearchParams(page.split('?')[1]).get('utm_content'), post.code);
     assert.match(qrSvg(address), /^<svg [^>]*viewBox="0 0 \d+ \d+"/);
   }
 });

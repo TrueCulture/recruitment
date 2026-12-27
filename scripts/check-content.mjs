@@ -199,6 +199,16 @@ export function checkPost(post) {
     if (!/\/werk(\/|\?|$)/.test(c.link_path ?? '')) problems.push('link_path: verwijst niet naar een vacaturepagina');
     if (!String(c.link_path ?? '').includes(`utm_content=${post.code}`)) problems.push('link_path: de code van de post ontbreekt in utm_content, dan is het resultaat niet te meten');
     if (c.visual) explainedUnder(`${c.visual.headline} ${c.visual.accent}`, c.visual.sub, 'visual.sub', problems);
+    if (c.type === 'group') {
+      // In a group the link stands in the post, and whoever posts it says that they work here.
+      need('text', 1200, 300);
+      need('when_to_use', 300);
+      if (!c.visual) problems.push('visual: ontbreekt');
+      if (!String(c.text ?? '').includes('[link]')) problems.push('text: de plek voor de link ([link]) ontbreekt');
+      if (!/ik werk bij True Culture/i.test(c.text ?? '')) problems.push('text: wie in een groep plaatst, zegt dat hij bij True Culture werkt');
+      claims({ ...c, code: post?.code, landing_slug: post?.landing_slug }, problems);
+      return problems;
+    }
     if (c.type === 'poster' || c.type === 'status') {
       // On paper, or in a colleague's own status: there is no first comment to put the link in.
       need('text', 700, 40);

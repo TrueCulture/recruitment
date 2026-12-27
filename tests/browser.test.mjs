@@ -83,6 +83,28 @@ async function open(viewport, userAgent, path = PATH) {
   return { context, page, errors };
 }
 
+test('a page that is zoomed in on a phone never scrolls sideways', { skip: !chromium }, async () => {
+  // 390 pixels at 150% leaves 260, a small phone at 150% leaves 240.
+  try {
+    for (const key of variantKeys) {
+      showOnly(key);
+      await Promise.all([260, 240].flatMap((width) => ['/werk', PATH].map(async (path) => {
+        const { context, page } = await open({ width, height: 480 }, PHONE, path);
+        const [overflow, cut] = await page.evaluate(() => [
+          // The bar at the bottom is fixed, so what sticks out there does not make the page wider: measured by itself.
+          Math.max(document.documentElement.scrollWidth, ...[...document.querySelectorAll('.sticky a')].map((e) => Math.ceil(e.getBoundingClientRect().right))) - document.documentElement.clientWidth,
+          [...document.querySelectorAll('main a, main button, header a, h1')].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map((e) => e.textContent.trim().slice(0, 40)),
+        ]);
+        assert.ok(overflow <= 0, `variant ${key}, ${path} at ${width}: ${overflow}px wider than the screen`);
+        assert.deepEqual(cut, [], `variant ${key}, ${path} at ${width}: text that sticks out of its button or heading`);
+        await context.close();
+      })));
+    }
+  } finally {
+    writeFileSync(fixturePath, original);
+  }
+});
+
 test('on a phone the apply button is visible without scrolling, in every variant of every vacancy', { skip: !chromium }, async () => {
   // What the browser of a common phone shows (390x664), an older iPhone (375x548), a small Android phone
   // (360x560) and the smallest screen still in use (320x480), each with the browser's own bars in place.
