@@ -61,7 +61,7 @@ Wat je kunt meten:
 | Werkkopie van de teksten | `content/vacatures.mjs`, `content/posts.mjs` | Hieruit maak je de SQL voor de database. De hash van elke tekst moet gelijk zijn aan die in de database. |
 | Feiten | `content/feiten.md` | Wat het bedrijf heeft gepubliceerd, en wat uitdrukkelijk niet bekend is. |
 | Criticus | `.claude/agents/criticus.md` | Rol, beoordelingspunten en het uitvoerformaat van de criticus. |
-| Database-opbouw | `db/*.sql` | Is al uitgevoerd; hier staat wat er is. `db/tests/gate_and_rules.sql` bewijst de poort en de beslisregels, `db/tests/runs.sql` de regels van het logboek. |
+| Database-opbouw | `db/*.sql` | Is al uitgevoerd; hier staat wat er is. `npm run test:db` bouwt hieruit een wegwerpdatabase op deze computer en bewijst daarop de poort en de beslisregels (`db/tests/gate_and_rules.sql`) en de regels van het logboek (`db/tests/runs.sql`). Draai die proeven nooit op de echte database. |
 
 De sollicitatieknop opent `https://trueculture.nl/solliciteren?vacature=...` met de pagina (`utm_campaign`) en
 de variant plus eventueel de post (`utm_content`) in de link. Zo is elke sollicitatie terug te voeren.
@@ -69,6 +69,10 @@ de variant plus eventueel de post (`utm_content`) in de link. Zo is elke sollici
 Deze werkomgeving kan Supabase en Vercel niet rechtstreeks bereiken. Gebruik de koppelingen:
 - Database: `mcp__Supabase__execute_sql` met `project_id` `ziycmirhzbwovxegmitq`. Bij meerdere statements krijg je
   alleen het resultaat van het laatste terug: eindig met een `select` die het resultaat laat zien.
+  Verwijder nooit iets met een losse opdracht (`delete`, `truncate`, `drop`): de koppeling vraagt dan een mens
+  om bevestiging, en in een geplande run antwoordt niemand. De run staat dan bijna vier minuten stil en de
+  opdracht mislukt. Geen stap in dit draaiboek heeft het nodig; opruimen doet `recruitment.cleanup()`. Krijg je
+  toch zo'n melding, herhaal de opdracht dan niet: doe wat zonder kan en noem het in je slotbericht.
 - Site: `mcp__Vercel__web_fetch_vercel_url`. Een hele pagina ophalen kost veel; gebruik de zelfcontrole.
 
 ### Tabellen
@@ -76,7 +80,8 @@ Deze werkomgeving kan Supabase en Vercel niet rechtstreeks bereiken. Gebruik de 
 `roles` (functies), `landings` (pagina per functie en plaats), `variants` (tekst per functie en variantletter),
 `experiments`, `posts` (vacatures op Indeed/LinkedIn, posts, profielteksten, berichtsjablonen),
 `critic_reviews` (alleen toevoegen), `history` (elke versie van elke tekst), `events` (anonieme metingen),
-`goals`, `needs` (toegang), `backlog` (ideeën), `runs` (logboek), `settings`.
+`goals`, `needs` (toegang), `backlog` (ideeën), `runs` (logboek), `settings`. Doelen, toegangsverzoeken en
+ideeën leven alleen in de database; `db/003_seed.sql` is daarvan de beginstand en werk je niet bij.
 
 Statussen: variant `concept → live → paused/retired`; post `concept → ready → published → retired`;
 pagina `concept → live → paused/archived`. Een tekst die `live` of `ready` is, kan niet meer veranderen: een
@@ -86,6 +91,7 @@ verbetering is een nieuwe variant of post, met eigen criticus-rondes.
 
 ```bash
 npm test                                         # inhoudsregels + alle tests (ook in een echte browser)
+npm run test:db                                  # de regels in de database, op een wegwerpdatabase; na elke wijziging in db/
 node scripts/content.mjs hashes                  # hash per tekst en per site-instelling, om te vergelijken met de database
 node scripts/content.mjs links <code>...         # elke link van een post volledig, met het adres van de site ervoor
 node scripts/content.mjs handout <code[@datum]>...  # content/klaar-om-te-plaatsen.md: de goedgekeurde teksten voor het team
@@ -334,13 +340,19 @@ waarom). Werk ook `recruitment.backlog` bij (`status`, `outcome`) en `recruitmen
 
 De werkkopie hoort gelijk te zijn aan de database. Heb je `content/`, `review/` of code gewijzigd: `npm test`,
 commit met een duidelijke boodschap en push naar de hoofdtak van deze repository
-(`claude/laughing-noether-060xnj`, de tak waar de site van uitrolt). Mag je sessie daar niet naartoe pushen,
-push dan naar de tak die je sessie wel mag gebruiken en leg de naam vast:
+(`claude/laughing-noether-060xnj`, de tak waar de site van uitrolt). Een geplande run begint op een eigen tak
+van zijn sessie. Naar de hoofdtak pushen hoort dan toch bij de opdracht. Haal hem eerst op, want een andere
+sessie kan intussen hebben gepusht: `git fetch origin claude/laughing-noether-060xnj`,
+`git merge --no-edit origin/claude/laughing-noether-060xnj`, en dan
+`git push origin HEAD:claude/laughing-noether-060xnj`. Mag je sessie daar niet naartoe pushen, probeer het dan
+niet op een andere manier: push naar de tak die je sessie wel mag gebruiken en leg de naam vast:
 `insert into recruitment.settings (key, value) values ('agent.werkkopie', '{"branch": "<tak>", "commit": "<hash>"}') on conflict (key) do update set value = excluded.value, updated_at = now();`
-Elke run kijkt aan het begin of `agent.werkkopie` naar een andere tak wijst dan de hoofdtak; zo ja, haal die tak
-op (`git fetch origin <tak>` en `git merge`) voordat je iets verandert. Tekstwijzigingen hebben geen uitrol
-nodig; alleen wijzigingen in `site/` wel, en die rollen uit vanaf de hoofdtak. Maak geen pull request tenzij
-het bedrijf erom vraagt.
+Lukt de push naar de hoofdtak terwijl `agent.werkkopie` nog een andere tak noemt, zet hem dan op de hoofdtak
+(zelfde opdracht, met `claude/laughing-noether-060xnj`). Elke run kijkt aan het begin of `agent.werkkopie` naar
+een andere tak wijst dan de hoofdtak; zo ja, haal die tak op (`git fetch origin <tak>` en `git merge`) voordat
+je iets verandert. Het vangnet zet de hoofdtak daarna gelijk (zie "Geplande taken"). Tekstwijzigingen hebben
+geen uitrol nodig; alleen wijzigingen in `site/` wel, en die rollen uit vanaf de hoofdtak. Maak geen pull
+request tenzij het bedrijf erom vraagt.
 
 ## Geplande taken
 
@@ -350,26 +362,51 @@ Drie geplande taken in Claude houden de agent draaiend.
 | --- | --- | --- | --- |
 | Recruitment: dagelijkse controle | dinsdag tot en met zondag, 06:43 | elke keer een nieuwe sessie | "Dagelijkse run" |
 | Recruitment: wekelijkse verbeterronde | maandag, 05:37 | elke keer een nieuwe sessie | "Wekelijkse run" (met de dagelijkse controle erin) |
-| Recruitment: vangnet | elke dag, 09:13 | het gesprek waarin de agent is gebouwd | Doet de run van vandaag als die niet is gedaan |
+| Recruitment: vangnet | elke dag, 09:13 | het gesprek waarin de agent is gebouwd | Doet de run van vandaag als die niet is gedaan, en werkt de hoofdtak bij als een run die niet kon bereiken |
 
 De eerste twee mailen hun slotbericht naar het team. Ze hebben in hun instellingen drie dingen nodig: de
 koppelingen Supabase en Vercel en de repository `TrueCulture/recruitment`. Die voegt het bedrijf toe in de
 instellingen van de taak; een sessie kan dat niet zelf. Ontbreekt er een, dan stopt de run direct en zegt het
-slotbericht wat er ontbreekt.
+slotbericht wat er ontbreekt. Voor elke koppeling die erbij komt (Gmail, LinkedIn Hiring Pro) geldt hetzelfde:
+een run kan hem pas gebruiken als hij in de instellingen van die taak staat.
 
-Het vangnet draait in het gesprek waarin de agent is gebouwd, omdat dat gesprek de koppelingen heeft. Het
-vraagt de database wat er vandaag nog moet gebeuren:
+Het vangnet draait in het gesprek waarin de agent is gebouwd, omdat dat gesprek de koppelingen heeft en naar
+de hoofdtak pusht. Het vraagt de database wat er vandaag nog moet gebeuren:
 ```sql
-select recruitment.run_due();   -- due: none | daily | weekly, met de reden
+select recruitment.run_due() as run,   -- due: none | daily | weekly, met de reden
+  (select s.value ->> 'branch' from recruitment.settings s where s.key = 'agent.werkkopie') as werkkopie,
+  (select count(*) from recruitment.runs r where r.kind = 'weekly' and r.origin = 'taak' and r.status in ('ok', 'attention')) as weekruns_door_taak;
 ```
-- `none`: de run van vandaag is gedaan of nog bezig. Eén regel als antwoord, verder niets.
-- `daily` of `weekly`: de geplande taak deed de run niet, de run mislukte, of de laatste wekelijkse run is meer
-  dan acht dagen geleden. Het vangnet doet hem zelf, met `start_run('<soort>', 'vangnet')`, en meldt het
-  resultaat in het gesprek en met een pushmelding.
-- `retire_net` is `true`: de geplande taken hebben zeven van de laatste acht dagen zelf gedraaid en het vangnet
-  was niet nodig. Het vangnet zet zichzelf dan uit (`update_trigger` met `enabled=false`) en zegt dat. Valt een
-  geplande taak later weer uit, dan staat dat in zijn slotbericht; het team zet het vangnet dan weer aan of
-  vraagt de run in het gesprek.
+- `none`: de run van vandaag is gedaan of nog bezig. Is er ook niets bij te werken, dan is één regel genoeg.
+- `daily` of `weekly`: de geplande taak deed de run niet, de run mislukte, of de wekelijkse run van deze week is
+  nog niet gelukt. Het vangnet doet hem zelf, met `start_run('<soort>', 'vangnet')`, en meldt het resultaat in
+  het gesprek en met een pushmelding.
+- `werkkopie` noemt een andere tak dan de hoofdtak: een run kon niet naar de hoofdtak pushen. Werk hem bij (zie
+  onder).
+- `retire_net` is `true` en `weekruns_door_taak` is 2 of meer: de geplande taken hebben zeven van de laatste
+  acht dagen zelf gedraaid, ook de wekelijkse run is twee keer gelukt, en het vangnet was niet nodig, ook niet
+  om de hoofdtak bij te werken. Het vangnet zet zichzelf dan uit (`update_trigger` met `enabled=false`) en zegt
+  dat. Valt een geplande taak later weer uit, of kan een run niet naar de hoofdtak pushen, dan staat dat in zijn
+  slotbericht; het team zet het vangnet dan weer aan of vraagt het werk in het gesprek.
+
+**De hoofdtak bijwerken.** Kon een run niet naar de hoofdtak pushen, dan staat zijn werk op een eigen tak en
+wijst `agent.werkkopie` daarheen. De site rolt alleen uit vanaf de hoofdtak en elke nieuwe sessie begint
+daar. Loopt er geen run, dan zet het vangnet de hoofdtak gelijk:
+1. `select recruitment.start_run('manual', 'vangnet');` Zo telt het bijwerken als werk van het vangnet en zet
+   het zichzelf niet uit zolang dit nodig is.
+2. Probeer het eerst naast de hoofdtak: `git fetch origin claude/laughing-noether-060xnj <tak>`,
+   `git checkout -B bijwerken origin/claude/laughing-noether-060xnj` en `git merge --no-edit origin/<tak>`.
+   Bij een conflict: `git merge --abort`, niets pushen, melden.
+3. `npm test`. Faalt er iets: niets pushen, melden wat faalt. Maakt de test `tests/fixture.json` opnieuw aan,
+   commit dat dan mee.
+4. Lees het verschil met de hoofdtak (`git diff --stat origin/claude/laughing-noether-060xnj`, en de inhoud van
+   alles buiten `review/`). Staat er iets in dat niet bij het logboek van die run past, push dan niets en meld
+   het. Raakt het `site/`, push dan alleen als `review/` laat zien dat een criticus die wijziging heeft
+   beoordeeld: de regel "ook de site gaat langs de criticus" geldt hier ook.
+5. Alles goed: `git checkout claude/laughing-noether-060xnj`, `git merge --ff-only bijwerken`,
+   `git push -u origin claude/laughing-noether-060xnj`, zet `agent.werkkopie` op de hoofdtak, controleer de
+   uitrol en de zelfcontrole van de site.
+6. Sluit de run af in het logboek (`ok`, of `attention` als er niets gepusht is, met de reden) en meld het.
 
 De nummers van de drie taken staan in `recruitment.settings`, sleutel `agent.taken`. De opdracht van een taak
 wijzig je alleen als het draaiboek verandert op een punt dat in de opdracht staat.

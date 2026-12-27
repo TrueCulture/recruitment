@@ -1,17 +1,35 @@
--- Proves that the critic gate and the experiment rules work, on the real database, without leaving a trace:
--- everything happens in one block that ends with an exception, so the database rolls all of it back.
--- Run it with execute_sql after any change to db/002_functions.sql or db/005_reports.sql.
--- The "error" it returns is the result: TESTRESULT {...}. Every step named "blocked"/"allowed" in lower case
--- is as it should be; a value in CAPITALS is a failure.
+-- Proves that the critic gate and the experiment rules work. Run it with "npm run test:db" after any change to
+-- db/002_functions.sql or db/005_reports.sql: that builds a throwaway database and compares every step with the
+-- EXPECT lines below. Do not run it on the real database: it deletes rows, and the Supabase connector then asks
+-- a person to confirm. The block ends with an exception that carries the result, so it never leaves a trace.
+-- EXPECT {"01_broken_shape": "blocked", "02_page_live_without_text": "blocked", "03_live_without_reviews": "blocked"}
+-- EXPECT {"04_insert_as_live": "blocked", "05_live_after_two_rounds": "blocked"}
+-- EXPECT {"06_live_when_third_round_says_revise": "blocked", "07_live_when_approval_is_for_other_text": "blocked"}
+-- EXPECT {"08_same_round_twice": "blocked", "09_live_after_approval_of_this_text": "allowed", "10_change_live_text": "blocked"}
+-- EXPECT {"11_edit_review": "blocked", "12_delete_review": "blocked", "13_page_live_with_approved_text": "allowed"}
+-- EXPECT {"14_post_published_directly": "blocked", "15_post_ready_without_reviews": "blocked", "16_post_ready_then_published": "allowed"}
+-- EXPECT {"17_start_without_live_challenger": "blocked", "18_started": "wait", "19_big_difference_day_2": "wait"}
+-- EXPECT {"20_big_difference_day_20": "variant_wins", "21_challenger_much_worse": "control_stays"}
+-- EXPECT {"22_about_equal_day_20": "wait", "23_about_equal_day_60": "no_difference"}
+-- EXPECT {"24_closed": {"kept": "T2", "rule_said": "variant_wins", "followed_rule": true, "experiment": "decided", "variants": [{"key": "T1", "status": "retired", "control": true}, {"key": "T2", "status": "live", "control": true}]}}
+-- EXPECT {"25_application_first": "recorded", "26_application_again": "duplicate"}
+-- EXPECT {"27_application_row": {"counted_for_t2": true, "page": true, "no_visitor_id": true}}
+-- EXPECT {"28_daily_signals": ["meting-onvolledig", "doel-bereikt", "doel-bereikt"]}
+-- EXPECT {"29_goals": {"bezoekers-per-week": 800, "sollicitaties-per-week": 1, "doorklik-naar-formulier": 14}}
+-- EXPECT {"30_week": {"visitors": 800, "read_half": 0, "apply_clicks": 112, "apply_click_rate": 14, "whatsapp_clicks": 0, "applications": 1, "overview_visitors": 0, "overview_to_vacancy": 0, "overview_apply_clicks": 0}}
+-- EXPECT {"31_next_test": {"decision": "wait", "arms": [{"key": "T2", "control": true, "visitors": 0}, {"key": "T3", "control": false, "visitors": 0}]}}
 do $$
 declare
   res jsonb := '{}'::jsonb;
   v_a uuid := gen_random_uuid();
   v_b uuid := gen_random_uuid();
+  v_c uuid := gen_random_uuid();
   v_p uuid := gen_random_uuid();
   v_ex uuid;
+  v_ex2 uuid;
   c jsonb := '{"hero":{"h1":"Test","intro":"Test"},"sections":[],"facts":[],"seo":{}}'::jsonb;
   c2 jsonb := '{"hero":{"h1":"Test twee","intro":"Test"},"sections":[],"facts":[],"seo":{}}'::jsonb;
+  c3 jsonb := '{"hero":{"h1":"Test drie","intro":"Test"},"sections":[],"facts":[],"seo":{}}'::jsonb;
   pc jsonb := '{"title":"Test"}'::jsonb;
   d jsonb;
   page text := (select l.slug from recruitment.landings l where l.role_slug = 'deur-aan-deur' order by l.slug limit 1);
@@ -170,6 +188,16 @@ begin
     '29_goals', (select jsonb_object_agg(g ->> 'key', g -> 'value') from jsonb_array_elements(d -> 'goals') g));
   d := recruitment.week_report(((now() at time zone 'Europe/Amsterdam')::date + 1));
   res := res || jsonb_build_object('30_week', d -> 'this_week');
+
+  -- The winner is the control from here on: the next test runs against it and starts counting at zero.
+  insert into recruitment.experiments (slug, name, hypothesis, metric) values ('zz-test-2', 'Test', 'Test', 'cta_click') returning id into v_ex2;
+  insert into recruitment.variants (id, role_slug, key, experiment_id, hypothesis, content, is_control) values (v_c, 'deur-aan-deur', 'T3', v_ex2, 'test', c3, false);
+  insert into recruitment.critic_reviews (item_type, item_id, round, content_hash, score, verdict, summary, findings, reviewer)
+  select 'variant', v_c, g, md5(c3::text), 9, 'approve', 't', '[]', 'test' from generate_series(1, 3) g;
+  update recruitment.variants set status = 'live' where id = v_c;
+  d := recruitment.start_experiment('zz-test-2');
+  res := res || jsonb_build_object('31_next_test', jsonb_build_object('decision', d ->> 'decision',
+    'arms', (select jsonb_agg(jsonb_build_object('key', r ->> 'variant_key', 'control', r -> 'is_control', 'visitors', r -> 'visitors') order by r ->> 'variant_key') from jsonb_array_elements(d -> 'report') r)));
 
   raise exception 'TESTRESULT %', res;
 end $$;

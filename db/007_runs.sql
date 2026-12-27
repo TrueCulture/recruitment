@@ -45,9 +45,10 @@ begin
 end $$;
 
 -- What is still to do today (Dutch date): due = none | daily | weekly, with the reason. A run counts when it
--- ended as ok or attention; a run that is busy keeps a second one out. retire_net: the scheduled tasks did
--- the run themselves on seven of the last eight days and the safety net was not needed, so it can switch
--- itself off.
+-- ended as ok or attention; a run that is busy keeps a second one out. A weekly run that did not succeed on
+-- Monday stays due on the days after it, except in the week in which the agent started. retire_net: the
+-- scheduled tasks did the run themselves on seven of the last eight days and the safety net was not needed,
+-- so it can switch itself off.
 create or replace function recruitment.run_due()
 returns jsonb
 language sql
@@ -56,6 +57,7 @@ set search_path = ''
 as $$
   with t as (
     select recruitment.today_start() as d0,
+      date_trunc('week', now() at time zone 'Europe/Amsterdam') at time zone 'Europe/Amsterdam' as monday,
       extract(isodow from now() at time zone 'Europe/Amsterdam')::int as weekday
   ),
   r as (
@@ -69,7 +71,8 @@ as $$
       (select r.kind from r where r.busy and r.kind in ('daily', 'weekly') order by r.started_at desc limit 1) as busy_kind,
       exists (select 1 from r, t where r.kind = 'weekly' and r.done and r.started_at >= t.d0) as weekly_today,
       exists (select 1 from r, t where r.kind in ('daily', 'weekly') and r.done and r.started_at >= t.d0) as run_today,
-      coalesce((select max(r.started_at) from r where r.kind = 'weekly' and r.done), (select min(r.started_at) from r)) as weekly_ref,
+      exists (select 1 from r, t where r.kind = 'weekly' and r.done and r.started_at >= t.monday) as weekly_this_week,
+      exists (select 1 from r, t where r.started_at < t.monday) as before_this_week,
       (select count(distinct (r.started_at at time zone 'Europe/Amsterdam')::date) from r
         where r.origin = 'taak' and r.kind in ('daily', 'weekly') and r.done and r.started_at > now() - interval '8 days') as task_days,
       exists (select 1 from r where r.origin = 'vangnet' and r.started_at > now() - interval '8 days') as net_used
@@ -85,7 +88,7 @@ as $$
     select v.due, v.reason from (values
       (1, 'none', format('Er loopt nu een run (%s). Start geen tweede.', s.busy_kind), s.busy_kind is not null),
       (2, 'weekly', 'Het is maandag en de wekelijkse run van vandaag is nog niet gedaan.', t.weekday = 1 and not s.weekly_today),
-      (3, 'weekly', 'De laatste geslaagde wekelijkse run is meer dan 8 dagen geleden: haal hem vandaag in.', t.weekday <> 1 and coalesce(s.weekly_ref < now() - interval '8 days', false)),
+      (3, 'weekly', 'De wekelijkse run van deze week is nog niet gelukt: haal hem vandaag in.', t.weekday <> 1 and s.before_this_week and not s.weekly_this_week),
       (4, 'daily', 'De dagelijkse run van vandaag is nog niet gedaan.', not s.run_today),
       (5, 'none', 'De run van vandaag is al gedaan.', true)
     ) as v(prio, due, reason, applies) where v.applies order by v.prio limit 1

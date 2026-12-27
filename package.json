@@ -8,6 +8,7 @@
     "fixture": "node scripts/content.mjs fixture",
     "dev": "node scripts/dev.mjs",
     "test": "node scripts/content.mjs fixture && node scripts/check-content.mjs && node --test tests/*.test.mjs",
+    "test:db": "node scripts/db-test.mjs",
     "check": "node scripts/check-content.mjs"
   }
 }
