@@ -493,6 +493,28 @@ test('with one role the overview shows a tile per region', async () => {
   }
 });
 
+test('a page for a search phrase is found in search engines, but brings no second set of vacancy data and no tile', async () => {
+  withOneRole((s) => {
+    s.landings.push({ ...s.landings[0], slug: 'bijbaan-groningen', indexable: true, in_feed: false, sort_order: 9 });
+    s.settings['site.feeds'] = { indeed: true };
+  });
+  try {
+    const response = await get('/werk/bijbaan-groningen');
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.doesNotMatch(html, /<meta name="robots" content="noindex/, 'search engines may show it');
+    assert.doesNotMatch(html, /application\/ld\+json/, 'the vacancy data belongs to the page per region');
+    assert.equal(applyLink(html).searchParams.get('utm_campaign'), 'bijbaan-groningen');
+    assert.match(await (await get('/sitemap.xml')).text(), /bijbaan-groningen/);
+    for (const path of ['/werk', '/werk/feed/indeed.xml']) assert.doesNotMatch(await (await get(path)).text(), /bijbaan-groningen/, path);
+    const health = await (await get('/werk/gezondheid?diep=1')).json();
+    assert.ok(health.pages.some((p) => p.slug === 'bijbaan-groningen'));
+    assert.deepEqual(health.problems.filter((problem) => !problem.includes('door te sturen')), []);
+  } finally {
+    writeFileSync(fixturePath, original);
+  }
+});
+
 test('a page that is only meant for links in posts works, but is not offered to search engines or job boards', async () => {
   withOneRole((s) => {
     s.landings.push({ ...s.landings[0], slug: 'promotor-noord-nederland', city: 'Noord-Nederland', region: 'Noord-Nederland', indexable: false, in_feed: false, sort_order: 9 });

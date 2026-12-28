@@ -19,7 +19,7 @@
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { experiment, goals, hypothesisOf, needs, pathOf, regions, roles, settings, siteUrl, variantContent, variantKeys, variants } from '../content/vacatures.mjs';
+import { experiment, goals, hypothesisOf, needs, pathOf, regions, regionsOf, roles, settings, siteUrl, variantContent, variantKeys, variants } from '../content/vacatures.mjs';
 import { posts } from '../content/posts.mjs';
 import { contentHash } from './pgjson.mjs';
 import { SHARE, measureNotice } from '../site/lib/render.js';
@@ -54,6 +54,8 @@ export function shortLinks() {
   }
   // Under every vacancy page a visitor can forward it. The code in the link shows how many people come in that way.
   for (const c of regions) add(`deel-${c.slug}`, `/werk/${roles[0].landing_prefix}-${c.slug}?utm_source=whatsapp&utm_medium=doorgestuurd&utm_content=deelknop`);
+  // A page for a search phrase is forwarded as itself, with the same codes.
+  for (const r of roles.slice(1)) for (const c of regionsOf(r)) add(`deel-${r.landing_prefix}-${c.slug}`, `/werk/${r.landing_prefix}-${c.slug}?utm_source=whatsapp&utm_medium=doorgestuurd&utm_content=deelknop`);
   return links;
 }
 
@@ -69,14 +71,14 @@ export function buildSite({ status = 'live' } = {}) {
     settings: { ...settings, 'site.links': shortLinks() },
     roles: roles.map((r) => ({ slug: r.slug, name: r.name, job_title: r.job_title, apply_slug: r.apply_slug, employment_types: ['PART_TIME', 'FULL_TIME'], sort_order: r.sort_order })),
     landings: roles.flatMap((r) =>
-      regions.map((c, i) => ({
+      regionsOf(r).map((c, i) => ({
         slug: `${r.landing_prefix}-${c.slug}`,
         role_slug: r.slug,
         city: c.city,
         region: c.region,
         status,
         indexable: c.indexable,
-        in_feed: c.indexable,
+        in_feed: c.indexable && r.feed !== false,
         sort_order: i + 1,
         published_at: now,
         updated_at: now,
@@ -288,9 +290,9 @@ export const structureSql = () => [
   ),
   `insert into recruitment.experiments (slug, name, hypothesis, metric) values (${q(experiment.slug)}, ${q(experiment.name)}, ${q(experiment.hypothesis)}, ${q(experiment.metric)}) on conflict (slug) do nothing;`,
   ...roles.flatMap((r) =>
-    regions.map(
+    regionsOf(r).map(
       (c, i) =>
-        `insert into recruitment.landings (slug, role_slug, city, region, indexable, in_feed, sort_order) values (${q(`${r.landing_prefix}-${c.slug}`)}, ${q(r.slug)}, ${q(c.city)}, ${q(c.region)}, ${c.indexable}, ${c.indexable}, ${i + 1}) on conflict (slug) do nothing;`,
+        `insert into recruitment.landings (slug, role_slug, city, region, indexable, in_feed, sort_order) values (${q(`${r.landing_prefix}-${c.slug}`)}, ${q(r.slug)}, ${q(c.city)}, ${q(c.region)}, ${c.indexable}, ${c.indexable && r.feed !== false}, ${i + 1}) on conflict (slug) do nothing;`,
     ),
   ),
 ];

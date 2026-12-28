@@ -152,9 +152,56 @@ export const roles = [
   },
 ];
 
+// The same job, for who searches for "bijbaan Groningen" instead of "promotor": the days per week, the working hours and
+// the weekend stand at the top. It is not a second vacancy. The buttons open the same application (apply_slug), search
+// engines get no second set of vacancy data and the overview does not list it (feed: false), and it exists for
+// Groningen only until the figures say it brings visitors.
+const sideJobHours = {
+  type: 'text',
+  heading: 'Werken naast je studie of baan',
+  body: [
+    'Je kunt aan de slag vanaf 1 à 2 dagen per week, ook naast je studie of een andere baan. Werken kan in principe elke dag, dus ook in het weekend, van 9.00 tot 15.00 uur. Avonddiensten zijn eventueel ook mogelijk.',
+    'Laat weten hoeveel dagen per week je kunt, dan kijken we samen wat past.',
+  ],
+};
+roles.push({
+  ...roles[0],
+  slug: 'bijbaan',
+  name: 'Bijbaan',
+  landing_prefix: 'bijbaan',
+  sort_order: 2,
+  regions: ['groningen'],
+  feed: false,
+  card: 'Als promotor met je team op pad, vanaf 1 à 2 dagen per week. Met een vast uurloon.',
+  page: (page) => {
+    page.seo = {
+      title: 'Bijbaan in {stad} als promotor, vanaf 1 à 2 dagen',
+      description: 'Bijbaan in {stad} naast je studie of een andere baan: als promotor werk je vanaf 1 à 2 dagen per week, ook in het weekend. Vast uurloon plus provisie.',
+    };
+    page.hero.eyebrow = 'Bijbaan · {stad}';
+    // The headline and the two sentences under it stay word for word: the image of a shared link repeats them.
+    page.hero.intro = '*Je krijgt een vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.* Als promotor maak je mensen enthousiast en help je ze om klant te worden, op verschillende locaties in {stad}. Dat kan als bijbaan, vanaf 1 à 2 dagen per week.';
+    page.facts = [
+      { label: 'Dagen per week', value: 'Vanaf 1 à 2, fulltime kan ook' },
+      { label: 'Werktijden', value: '9.00 tot 15.00 uur, weekend kan ook' },
+      { label: 'Waar', value: 'Verschillende locaties in {stad}' },
+      { label: 'Verdienen', value: 'Vast uurloon plus provisie' },
+    ];
+    page.trust = ['Naast je studie of een andere baan', 'Geen ervaring nodig, gratis training', 'Gezellig team, met uitjes en borrels'];
+    // "Wat je doet" says what "Over de functie" and the working day already say: without it the page stays within its length.
+    page.sections = [sideJobHours, ...page.sections.filter((section) => section.heading !== 'Wat je doet')];
+    // The block at the top answers the questions about days and hours word for word: here they are not asked again.
+    const faq = page.sections.find((section) => section.type === 'faq');
+    faq.items = faq.items.filter((item) => item !== questions.sideJob && item !== questions.when);
+  },
+});
+
+/** The regions a role has a page for: all of them, unless the role names its own. */
+export const regionsOf = (role) => regions.filter((region) => !role.regions || role.regions.includes(region.slug));
+
 /** The page for a role as the control variant shows it. Other variants are this page with a few changes. */
 function basePage(role) {
-  return {
+  const page = {
     seo: {
       title: `Vacature ${role.job_title.toLowerCase()} in {stad}: bijbaan of fulltime`,
       description: `Als ${role.job_title.toLowerCase()} in {stad} krijg je een vast uurloon plus provisie. Geen ervaring of cv nodig: je krijgt gratis training. Solliciteer in 2 minuten.`,
@@ -200,6 +247,8 @@ function basePage(role) {
     ],
     closing: { heading: 'Zin om te beginnen?', text: 'Solliciteer in 2 minuten, zonder cv of motivatiebrief: dan bellen we je binnen 24 uur. Liever eerst een vraag stellen? App of bel ons.' },
   };
+  role.page?.(page);
+  return page;
 }
 
 /**
