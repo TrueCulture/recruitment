@@ -2,7 +2,8 @@
 import { randomBytes } from 'node:crypto';
 import { getPreview, getSite, imageReachable, track, trackerReachable } from '../lib/data.js';
 import { indeedFeed, liveJobs, robots, sitemap } from '../lib/feed.js';
-import { SHARE_IMAGE, renderIndex, renderLanding, renderMeasureSwitch, renderMessage, selfCheck } from '../lib/render.js';
+import { checkLead, formOn, formState, isProof, leadMail, mailReady, network, newRef, phoneText, proofAllowed, seen, sendMail, sendOnce } from '../lib/lead.js';
+import { SHARE_IMAGE, renderIndex, renderLanding, renderMeasureSwitch, renderMessage, selfCheck, settingsOf } from '../lib/render.js';
 import { cleanTag, deviceOf, isBot, isUuid, isVisitorId, newVisitorId, parseCookies, pickVariant, shortLink, sourceFromReferrer } from '../lib/util.js';
 
 const VISITOR_COOKIE = 'tcw';
@@ -50,6 +51,8 @@ function html(res, status, body, nonce, extra = {}) {
     ...extra,
   });
 }
+
+const json = (res, status, body) => send(res, status, JSON.stringify(body), { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
 
 function cookie(name, value, secure, maxAge) {
   return `${name}=${encodeURIComponent(value)}; Path=/; SameSite=Lax${secure ? '; Secure' : ''}${maxAge ? `; Max-Age=${maxAge}` : ''}`;
@@ -144,6 +147,83 @@ async function handleTrack(req, res, cookies) {
   return send(res, 204, '');
 }
 
+/** The measurement may not keep an applicant waiting: the mail is out. A missed count is found back in the mailbox. */
+const briefly = (work) => Promise.race([work, new Promise((done) => setTimeout(done, 1_000))]);
+
+/**
+ * Someone leaves a name and a number on a vacancy page. The team gets it by e-mail at once. The answer is only "ok" when the
+ * mail service has taken that mail; anything else shows the visitor a message that is ready to send by WhatsApp. The
+ * measurement gets the page, version, link and device, and a reference that is also in the mail: no name, no number and not
+ * the number of the visitor's cookie. Of someone who asked not to be measured it gets nothing, and the mail says so.
+ */
+async function handleLead(req, res, cookies, url) {
+  if (req.method !== 'POST') return send(res, 405, '', { Allow: 'POST' });
+  const site = await getSite();
+  if (formState(site) === 'uit') return json(res, 404, { ok: false });
+  // Only from our own pages. A browser always says where it sends from; a script that leaves that out is refused too.
+  const sender = URL.canParse(req.headers.origin ?? '') ? new URL(req.headers.origin).host : '';
+  if (sender !== url.host && sender !== new URL(publicOrigin(site, url.origin)).host) {
+    console.error('[lead] refused:', sender || 'no origin', 'at', url.host);
+    return json(res, 403, { ok: false });
+  }
+  let data;
+  try {
+    data = JSON.parse(await readBody(req));
+  } catch {
+    return json(res, 400, { ok: false });
+  }
+  // Still closed: only the test of the agent gets through.
+  if (!formOn(site) && !proofAllowed(site, data?.proef)) return json(res, 404, { ok: false });
+  // A field no visitor sees: a script fills it in. Not "ok", because a browser that fills in forms by itself may do it too.
+  if (String(data?.tc_extra ?? '').trim()) return json(res, 400, { ok: false });
+  const { lead, errors } = checkLead(data);
+  if (Object.keys(errors).length) return json(res, 422, { ok: false, fouten: errors });
+  // More than people do: eight from one connection, or thirty in all, within ten minutes.
+  const address = String(req.headers['x-real-ip'] ?? req.headers['x-forwarded-for'] ?? '').split(',')[0].trim();
+  if (seen(`adres:${network(address)}`) > 8 || seen('alles') > 30) return json(res, 429, { ok: false });
+
+  const landing = site.landings.find((l) => l.slug === data.l && l.status === 'live');
+  const role = site.roles.find((r) => r.slug === landing?.role_slug);
+  const variant = site.variants.find((v) => v.id === data.v && v.role_slug === role?.slug);
+  const [source, medium, , content] = (Array.isArray(data.o) ? data.o : []).map((part) => cleanTag(part));
+  const origin = untracked(req, cookies)
+    ? null
+    : { source: source || 'direct', medium: medium || 'werk', campaign: landing?.slug ?? 'overzicht', content: [variant?.key, content].filter(Boolean).join('-') };
+  const ref = newRef();
+  const mail = leadMail({ lead, job: role?.job_title ?? site.roles[0]?.job_title ?? 'Promotor', region: landing?.city ?? '', origin, ref });
+  const outcome = await sendOnce(`${lead.phone} ${lead.name.toLowerCase()}`, () => sendMail({ to: process.env.CONTACT_TO_EMAIL || settingsOf(site).company.email, ...mail }));
+  if (!outcome) {
+    // Only that it went wrong, so the agent hears of it: nothing about who tried it or on which page.
+    await briefly(track({ e: 'apply_failed' }));
+    return json(res, 502, { ok: false });
+  }
+  if (outcome === 'sent' && origin && !isProof(lead.name)) {
+    await briefly(track({ e: 'apply', visitor: null, l: landing?.slug ?? null, r: role?.slug ?? null, v: variant?.id ?? null, ...origin, device: deviceOf(req.headers['user-agent']), m: { ref } }));
+  }
+  return json(res, 200, { ok: true, nummer: phoneText(lead.phone) });
+}
+
+/**
+ * The test of the agent goes the whole way: through the form, at the address visitors use, into the mailbox. True when the form
+ * says it was sent; whether it arrives is for the agent to see. The time in the name makes every test one of its own: the
+ * form sends one mail per person, and an earlier test in the mailbox proves nothing.
+ */
+async function proveForm(address, code) {
+  const time = new Date().toLocaleTimeString('nl-NL', { timeZone: 'Europe/Amsterdam', hour: '2-digit', minute: '2-digit' });
+  try {
+    const response = await fetch(`${address}/werk/aanmelden`, {
+      method: 'POST',
+      headers: { origin: address, 'content-type': 'application/json' },
+      body: JSON.stringify({ naam: `Proef van de recruitment agent, ${time} uur`, nummer: '0600000000', proef: code }),
+      signal: AbortSignal.timeout(12_000),
+    });
+    return (await response.json()).ok === true;
+  } catch (error) {
+    console.error('[lead] test failed:', error.name);
+    return false;
+  }
+}
+
 export default async function handler(req, res) {
   let origin = originOf(req);
   const url = new URL(req.url, origin);
@@ -154,6 +234,7 @@ export default async function handler(req, res) {
 
   try {
     if (path === '/werk/t') return await handleTrack(req, res, cookies);
+    if (path === '/werk/aanmelden') return await handleLead(req, res, cookies, url);
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, '', { Allow: 'GET, HEAD' });
     if (path === '/') return send(res, 302, '', { Location: `/werk${url.search}` });
     if (path === '/robots.txt') {
@@ -189,13 +270,18 @@ export default async function handler(req, res) {
     }
     if (path === '/werk/gezondheid') {
       const jobs = liveJobs(site);
-      const health = { ok: true, live_pages: jobs.length, live_variants: site.variants.filter((v) => v.status === 'live').length, at: new Date().toISOString() };
+      const health = { ok: true, live_pages: jobs.length, live_variants: site.variants.filter((v) => v.status === 'live').length, form: formState(site), at: new Date().toISOString() };
+      // ?proef=<code>: one test through the form, for the agent (see proofAllowed). A local run has no public address.
+      const code = url.searchParams.get('proef');
+      if (health.form !== 'uit' && proofAllowed(site, code) && seen('proef') === 1) health.proof_sent = await proveForm(process.env.TCW_FIXTURE ? url.origin : origin, code);
       // ?diep=1: the site also builds every live page in every variant and checks that the tracker can store events.
       if (url.searchParams.has('diep')) {
         const check = selfCheck({ site, origin });
         // The image of a shared link is a file of its own: a page can name one that was never rolled out. A local run has no public address.
         const imageUrl = `${origin}/werk/_/${SHARE_IMAGE}`;
-        const [tracker, image] = await Promise.all([trackerReachable(), process.env.TCW_FIXTURE ? true : imageReachable(imageUrl)]);
+        const [tracker, image, mail] = await Promise.all([trackerReachable(), process.env.TCW_FIXTURE ? true : imageReachable(imageUrl), health.form === 'uit' || mailReady()]);
+        if (health.form === 'klaar') health.mail = mail;
+        if (!mail && health.form === 'aan') check.problems.push('het formulier op de pagina kan niet mailen: de sleutel van de maildienst werkt niet');
         if (!image) check.problems.push(`het beeld bij een gedeelde link is niet op te halen: ${imageUrl}`);
         Object.assign(health, { ok: check.problems.length === 0 && tracker, tracker, pages: check.pages, problems: check.problems });
       }

@@ -1,0 +1,131 @@
+{
+  "round": 3,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "site:formulier-op-de-pagina",
+      "content_hash": "-",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Dit mag open: naam en nummer op de pagina zelf is een veel kleinere stap dan het formulier op de andere website, elk scherm zegt wat er echt is gebeurd, en niet meten, de proef en een tweede poging kloppen (nagespeeld). Er zijn alleen kleine punten; doe eerst de late tik (1) en de naam van de proef (2), liefst voordat het formulier opengaat.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "Eerst doen. site/assets/client.js, de rem op een tweede tik (\"var tap\"), en in tests/form.test.mjs de proef \"on a phone: the second tap of a double one does nothing\"",
+          "problem": "De bevinding uit ronde 2 is half opgelost. Twee snelle tikken op \"Solliciteer\" gaan nu altijd goed: 108 van 108, op zes schermmaten, met 120 tot 400 ms ertussen. Maar de rem telt vanaf de vorige tik, en een echt antwoord duurt al gauw langer dan een halve seconde, omdat de maildienst en de meting ertussen zitten (een inschatting: meten kon ik dat niet). Wie bij \"Even geduld...\" nog een keer tikt op het moment dat \"Gelukt\" verschijnt, raakt dan toch \"Sluiten\", dat op precies dezelfde plek staat. Nagespeeld met een antwoord na 0,6, 1,2 en 2,5 seconden: alle vier de keren was het venster dicht voordat iemand \"Gelukt\" kon lezen. De mail gaat wel weg, dus er gaat geen sollicitatie verloren, maar de sollicitant weet niet of het is gelukt. De nieuwe proef ziet dit niet, omdat de lokale site binnen een paar milliseconden antwoordt.",
+          "fix": "Laat de rem tellen vanaf het moment dat een scherm verschijnt. Bij de andere variabelen: var fresh = 0; In show(), direct na de regel met dialog.showModal(): clearTimeout(fresh); fresh = setTimeout(function () { fresh = 0; }, 500); In plaats van \"var tap = null;\" en de luisteraar eronder: document.addEventListener('click', function (event) { if (!fresh || !event.detail || !event.target.closest || !event.target.closest('.apply a, .apply button')) return; event.preventDefault(); event.stopPropagation(); }, true); Uitgeprobeerd in een kopie: het venster blijft in alle vier de gevallen open en \"Sluiten\" werkt daarna gewoon. Alle 23 proeven slagen, als ze 600 ms wachten voordat ze op een knop in een net verschenen scherm tikken. Laat in de proef het antwoord 1200 ms op zich wachten, anders bewijst hij niets."
+        },
+        {
+          "severity": "minor",
+          "where": "Eerst doen. site/api/app.js, proveForm, en draaiboek/taken.md, \"Het formulier gaat aan\", stap 2",
+          "problem": "De proef gaat echt door het formulier terwijl het nog dicht is, telt niet mee, en een foute code doet niets. Maar elke proef heeft dezelfde naam en hetzelfde nummer, en de site onthoudt tien minuten lang de uitkomst van de eerste. In mijn test zei een tweede proef \"proof_sent\": true, terwijl de maildienst toen weigerde en er geen mail uitging. (Ik maakte daarvoor de teller leeg, zoals wanneer een andere functie de aanvraag krijgt.) En bij een proef later op de dag vindt de agent met newer_than:1d gewoon de oude mail. Dan lijkt het in orde terwijl er niets aankomt, en juist deze proef moet dat uitsluiten.",
+          "fix": "Zet de tijd in de naam: naam: `Proef van de recruitment agent, ${new Date().toLocaleTimeString('nl-NL', { timeZone: 'Europe/Amsterdam', hour: '2-digit', minute: '2-digit' })} uur`. En in stap 2 van het draaiboek: \"Kijk of de tijd in het onderwerp die van deze proef is. Staat er geen proof_sent in het antwoord, dan klopt de code niet of was er in de laatste tien minuten al een proef.\""
+        },
+        {
+          "severity": "minor",
+          "where": "site/assets/styles.css en client.js: lage schermen en grote letters",
+          "problem": "Op 375x553 (een kleine iPhone met de balken van Safari) staat \"Verstuur mijn sollicitatie\" bij het openen maar half in beeld, op 360x560 alleen een randje en op 320x568 helemaal niet: het venster is 659 tot 717 hoog. Wie twijfelt, ziet vier vragen en geen einde. Met letters op 200 procent op 320 breed breekt de kop midden in een woord: \"SOLLICITEE / R ALS / PROMOTOR\". En met grote letters staat op \"Gelukt\" soms \"op 06\" aan het eind van een regel en de rest eronder, terwijl iemand dat nummer juist moet nakijken. Verder klopt elk scherm op 195, 320, 375 en 390 breed en met letters van 150 en 200 procent: niets steekt uit en niets valt over elkaar.",
+          "fix": "In styles.css, boven \"The smallest phones\": @media (max-height:37.5rem) and (max-width:47.99rem){.apply form{padding-top:1rem}.apply .field,.apply fieldset{margin-top:.5rem}.field input{min-height:2.75rem}.apply form .btn{margin-top:.75rem}} In het blok max-width:17.5rem: .apply h2{padding-right:2.5rem;font-size:min(1.25rem,10.5vw)} In client.js: ', op ' + answer.nummer.replace(' ', '\\u00a0') Uitgeprobeerd: op 375x553 staat de knop dan helemaal in beeld, op 360x560 op 4 pixels na, op 320x568 bijna half, en de kop breekt niet meer. De proef die de zin op \"Gelukt\" naleest, heeft dan \\s nodig in plaats van een spatie."
+        },
+        {
+          "severity": "minor",
+          "where": "Pagina /werk, instelling site.index, apply_text",
+          "problem": "Boven de knop staat: \"Solliciteren duurt 2 minuten: geef aan waar je woont en hoeveel dagen per week je beschikbaar bent.\" Het venster vraagt straks om je naam en nummer, en juist die andere twee mag je overslaan. De tekst maakt de stap dus groter dan hij is.",
+          "fix": "\"Solliciteren duurt 2 minuten: laat je naam en nummer achter, dan bellen we je binnen 24 uur.\" Dat klopt ook zolang de knop nog naar trueculture.nl gaat."
+        },
+        {
+          "severity": "minor",
+          "where": "Het venster, onder de knop \"Verstuur mijn sollicitatie\"",
+          "problem": "Hier aarzelde ik als kandidaat het meest: ik laat me liever niet bellen door een nummer dat ik niet ken. In het venster kan ik dan alleen versturen of sluiten; appen zit erachter. Het bedrijf wil formulier, appen en bellen alle drie duidelijk in beeld (content/feiten.md, \"Contact\"), en op \"Gelukt\" en \"Versturen lukt nu niet\" staan ze er wel.",
+          "fix": "Zet onder de knop, voor de zin over je gegevens: \"Liever eerst appen? App ons.\" met dezelfde link als op de pagina, data-t=\"wa_click\" en data-pos=\"form-open\". Dan is ook te zien hoe vaak iemand die weg kiest. Mag na het opengaan."
+        },
+        {
+          "severity": "minor",
+          "where": "Mail aan het team: \"Bel binnen 24 uur.\" en \"Contact gehad? Archiveer deze mail.\"",
+          "problem": "Wie net heeft verstuurd, heeft zijn telefoon nog in de hand en neemt nu het makkelijkst op; de regel noemt alleen de uiterste tijd. En \"contact gehad\" is ruimer dan wat de teampagina en de herinnering zeggen (\"gesproken\"): wie alleen het appje na een gemiste oproep stuurde, archiveert de mail, en dan komt er geen herinnering meer.",
+          "fix": "\"Nieuwe sollicitatie via de vacaturepagina. Bel het liefst meteen, in elk geval binnen 24 uur.\" en \"Gesproken? Archiveer deze mail.\""
+        }
+      ]
+    },
+    {
+      "item": "mail:weekmail",
+      "content_hash": "-",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "De mail werkt: na ongeveer 150 woorden, drie kwart minuut, weet je wat je moet doen en hoe je antwoordt, en het vaste deel mag op één zin na blijven. Maar deze mail gaat maandagochtend de deur uit en is daarna niet meer te herstellen, en twee dingen kloppen er nog niet: punt 1 loopt vast bij een ander Resend-adres, en de beloofde herinnering op nieuwjaarsdag bestaat nu niet.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "Voorbeeld week 53, punt 1 (de sleutel van Resend)",
+          "problem": "(1) \"Het Resend-account moet op info@trueculture.nl staan\" komt pas na alle stappen, en er staat niet wat je doet als dat niet zo is. Op welk adres het account staat, is niet bekend. Is het een ander adres, dan heb je de sleutel al in het verkeerde account gemaakt, mislukt de proef en blijft het formulier dicht. (2) De sleutel moet in twee projecten, maar bij trueculture doet hij pas iets na een nieuwe uitrol van die website (draaiboek/taken.md: \"Hij werkt pas na een nieuwe uitrol\"). Dat staat er niet bij, en de agent mag het niet zelf doen. \"Daarna komt elke sollicitatie meteen in jullie postvak\" klopt dus niet voor wie via trueculture.nl solliciteert. (3) \"Dan test ik het\" zegt niet wanneer: de agent leest een antwoord pas de volgende ochtend. Dit is het punt dat deze week het meeste oplevert.",
+          "fix": "\"Log op resend.com in met info@trueculture.nl, of maak met dat adres een account. Maak een sleutel (\"API Keys\", dan \"Create API Key\") en zet die in Vercel bij het project trueculture-werk: Settings, Environment Variables, naam RESEND_API_KEY. Mail de sleutel nooit. Antwoord \"1 gedaan\": de ochtend erna test ik het. Daarna komt elke sollicitatie van de vacaturepagina meteen in jullie postvak.\" Dat zijn 392 tekens. Het project trueculture kan een andere week, met erbij dat die website daarna opnieuw moet worden uitgerold."
+        },
+        {
+          "severity": "major",
+          "where": "Voorbeeld week 53, \"Wat ik zelf doe\": \"Solliciteert er iemand op donderdag, dan krijgen jullie vrijdagochtend dus gewoon een herinnering.\"",
+          "problem": "Dat klopt alleen als het formulier dan open is, en nu is het dicht. Wie nu solliciteert, stuurt zelf een appje of een mail met \"Sollicitatie: ...\" erboven, en de herinnering zoekt alleen naar \"Nieuwe sollicitatie\" (draaiboek/dagelijks.md, stap 5). Is punt 1 donderdag niet af, dan komt er op nieuwjaarsdag geen herinnering, terwijl het team daar door deze zin wel op rekent. Voor een appje komt er nooit een.",
+          "fix": "\"Vrijdag is het nieuwjaarsdag, en op de pagina staat dat jullie binnen 24 uur bellen. Lukt dat vrijdag niet? App dan wie donderdag solliciteerde dat je zaterdag belt.\" Met deze zin en het nieuwe punt 1 heeft de mail 278 woorden en laat het script hem door (geprobeerd)."
+        },
+        {
+          "severity": "minor",
+          "where": "scripts/content.mjs, WEEK_NUMBERS: \"Hoeveel mensen appten of belden er, en hoeveel namen jullie er aan?\"",
+          "problem": "Dat leest als: hoeveel van die appers en bellers. Wie iemand aannam die via Indeed of het formulier kwam, telt hem dan niet mee, terwijl alleen het bedrijf weet hoeveel promotors er in totaal bij kwamen. (De zin kwam uit ronde 2.) Dezelfde woorden staan op de teampagina en in het belscript.",
+          "fix": "\"Hoeveel mensen appten of belden er, en hoeveel mensen namen jullie in totaal aan?\" Met de twee teksten hierboven erbij komt de mail dan op precies 280 woorden, het maximum (geprobeerd)."
+        },
+        {
+          "severity": "minor",
+          "where": "week-voorbeeld.json, bij_ja van punt 1 (\"uitrollen\") en punt 2 (\"wa-status-2 is geplaatst\")",
+          "problem": "De run die het antwoord leest, begint met een lege sessie. \"uitrollen\" zegt niet wat, en ook niet dat er eerst een proef moet aankomen. En \"wa-status-2 is geplaatst\" klopt niet bij een \"2 ja\" op maandag, zoals in het voorbeeld in de mail: de status gaat pas dinsdag online.",
+          "fix": "Punt 1: \"Volg \"Het formulier gaat aan\" in draaiboek/taken.md: opnieuw uitrollen, één proef, en pas als die in het postvak staat site.form op {\"on\": true}.\" Punt 2: \"Bij gedaan: zet wa-status-2 op published, met 29 december als datum. Bij ja: doe dat pas woensdagochtend.\""
+        }
+      ]
+    },
+    {
+      "item": "team:teampagina-weekmail",
+      "content_hash": "-",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "De tekst is kort, duidelijk en gelijk aan de weekmail, maar één belofte klopt niet met wat de agent volgens zijn draaiboek doet: hij mailt elke dag, ook als er niets nodig is.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "scripts/teampagina.html, blok \"Eén keer per week\", laatste alinea: \"Tussendoor mailt hij alleen als iets niet kan wachten\", naast draaiboek/dagelijks.md (stap 7), taken.md, kanalen.md en wekelijks.md (stap 9)",
+          "problem": "Het draaiboek zegt iets anders: \"Het slotbericht wordt gemaild: Niets nodig: één regel, zoals \"Alles werkt. Gisteren 12 bezoekers, 2 zochten contact, 1 sollicitatie.\"\" En over de geplande taken: \"De eerste twee mailen hun slotbericht naar het team.\" Het bedrijf krijgt dan dinsdag tot en met zondag elke ochtend een mail waar het niets mee hoeft, en op maandag twee: de weekmail, en een mail dat de weekmail is verstuurd. Bij een herinnering komen er ook twee over hetzelfde. Het bedrijf vroeg om zo min mogelijk werk, en wie elke dag \"Alles werkt\" weggooit, gooit op een dag ook \"Vandaag bellen\" weg. Of het in het echt zo gaat, kon ik niet zien: dit volgt uit de teksten.",
+          "fix": "De zin op de pagina is goed: pas het draaiboek aan. dagelijks.md, stap 7: \"Het slotbericht blijft in het logboek. Mail het team alleen als er vandaag iets nodig is: eerst wat, waarom vandaag en hoe (één handeling per regel, hooguit drie). Stuurde je al \"Vandaag bellen\", mail dat dan niet nog een keer.\" taken.md: \"De eerste twee mailen het team alleen als er iets nodig is.\" kanalen.md: \"en een bericht als er vandaag iets nodig is\" in plaats van \"en het slotbericht van een run\". Mailt een geplande taak uit zichzelf na elke run, zet dat dan uit. Kan dat niet, zet dan op de teampagina: \"Elke ochtend krijg je ook één regel, zoals \"Alles werkt\". Daar hoef je niets mee.\""
+        },
+        {
+          "severity": "minor",
+          "where": "scripts/teampagina.html, blok \"Eén keer per week\": \"hoeveel mensen er appten of belden, en hoeveel jullie er aannamen\"",
+          "problem": "Zelfde punt als bij de weekmail: \"er\" leest als \"van die appers en bellers\".",
+          "fix": "\"hoeveel mensen er appten of belden, en hoeveel mensen jullie in totaal aannamen\""
+        }
+      ]
+    },
+    {
+      "item": "team:leidraden-weekmail",
+      "content_hash": "-",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goed: archiveren staat nu bovenaan de lijst na het gesprek, en de belofte over vragen op de pagina is niet meer te stellig. Twee zinnen kunnen preciezer; dat mag ook later.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "content/belscript.md, \"Na het gesprek\", eerste punt: \"Archiveer die mail na het gesprek.\"",
+          "problem": "Er staat niet wat je met de mail doet als er niemand opneemt, en dat komt bij een onbekend nummer vaak voor. Het belscript zegt dan: stuur meteen het appje na een gemiste oproep. Wie de mail daarna archiveert, krijgt geen herinnering meer, en dan belt niemand nog een keer.",
+          "fix": "\"Kwam de sollicitatie per mail? Archiveer die mail na het gesprek. Dan weet iedereen dat het gedaan is, en krijg je de volgende ochtend geen herinnering. Nam er niemand op? Laat de mail dan staan tot je diegene hebt gesproken.\""
+        },
+        {
+          "severity": "minor",
+          "where": "content/belscript.md, \"Na het gesprek\", laatste punt: \"hoeveel mensen er appten of belden, en hoeveel jullie er aannamen\"",
+          "problem": "Zelfde punt als bij de weekmail. In content/kennismaking.md staat het goed: \"Tel hoeveel mensen jullie aannamen\".",
+          "fix": "\"hoeveel mensen er appten of belden, en hoeveel mensen jullie in totaal aannamen\""
+        }
+      ]
+    }
+  ],
+  "overall": "Het formulier is klaar om open te gaan: van vijf velden op een andere website, met daarna zelf nog een appje versturen, naar een naam en een nummer op de pagina zelf, en \"Gelukt\" staat er alleen als de mail echt is aangenomen. Het grootste risico zit nu in de berichten aan het bedrijf: punt 1 van de weekmail loopt vast als het Resend-account op een ander adres staat, en volgens het draaiboek komt er elke dag een mail, terwijl de teampagina zegt van niet. De grootste kans is dat ene punt: is de sleutel er maandag, dan kan het formulier dinsdagochtend open zijn, op de dag dat de eerste WhatsApp-status bezoekers brengt.",
+  "questions_for_company": [
+    "Op welk e-mailadres staat jullie Resend-account? Is dat niet info@trueculture.nl, dan komt de proefmail niet aan.",
+    "Vanaf welk nummer bellen jullie sollicitanten? Is dat altijd hetzelfde nummer, dan kan het op het scherm \"Gelukt\" staan: veel mensen nemen een onbekend nummer niet op."
+  ]
+}

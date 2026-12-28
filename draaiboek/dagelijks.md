@@ -15,12 +15,12 @@ controleert de kop, de plaats, de knoppen, het formulier, de vacaturegegevens en
 
 - **`"forward":false`**: het adres `deel-<regio>` ontbreekt in `site.links`. Zet het terug met `links-sql deel`; pauzeer er geen versie voor.
 - **`"form":"aan"`**: elke sollicitatieknop opent het formulier op de pagina, en `diep=1` heeft ook de maildienst nagekeken. Meldt hij dat de
-  maildienst niet werkt, dan komen sollicitaties niet aan. Zet het formulier dan meteen uit; de knoppen gaan binnen een minuut
-  weer naar trueculture.nl:
+  maildienst niet werkt, dan komen sollicitaties niet aan. Zet het formulier dan meteen dicht; de knoppen gaan binnen een minuut
+  weer naar trueculture.nl. Meld het dezelfde dag.
   `insert into recruitment.settings (key, value) values ('site.form', '{"on": false}') on conflict (key) do update set value = excluded.value, updated_at = now();`
-  Meld het dezelfde dag en zet het weer op `true` als de zelfcontrole goed is.
-- **Net van `uit` naar `aan` gegaan** (`checks` van de vorige run zegt wat het was): volg "Het formulier gaat aan" in `draaiboek/taken.md`.
-- **`"form":"uit"`** zonder dat jij of het bedrijf het uitzette: de sleutel is er nog niet. Controleer dan ook of het formulier op de andere
+- **`"form":"klaar"`**: de sleutel van de maildienst is er, maar het formulier is nog dicht. Volg "Het formulier gaat aan" in `draaiboek/taken.md`.
+- **`"form":"uit"`**: de site kent de sleutel niet. Kijk in Vercel bij de omgevingsvariabelen van `trueculture-werk` (alleen de namen, nooit de waarden) of `RESEND_API_KEY`
+  erbij staat. Zo ja: rol opnieuw uit, dan wordt het `klaar`. Zo nee: controleer of het formulier op de andere
   website opent: `curl -sS -m 20 -o /dev/null -w '%{http_code}\n' https://trueculture.nl/solliciteren` geeft 200. Zo niet, en geeft
   `https://trueculture-wheat.vercel.app/solliciteren` (dezelfde website, via `web_fetch_vercel_url`) wel de pagina, zet dan dat adres in
   `site.apply` (`update recruitment.settings set value = jsonb_set(value, '{url}', '"https://trueculture-wheat.vercel.app/solliciteren"'), updated_at = now() where key = 'site.apply';`)
@@ -40,6 +40,8 @@ appen of bellen (`wa_click`; bij bellen begint de plek van de knop met `bel-`) e
 - Site of meting stuk (`geen-live-paginas`, `pagina-zonder-tekst`, `meting-stil`, `meting-onvolledig`, of de zelfcontrole meldt een
   probleem): zoek de oorzaak (Vercel: `get_runtime_errors`, laatste uitrol; database: `select recruitment.status();`) en herstel hem. Een
   kapotte variant zet je op `paused`, zolang de controle live blijft.
+- `formulier-mislukt`: de maildienst weigerde een sollicitatie; die bezoeker kreeg een appje dat klaarstond. Zoek de reden in `get_runtime_logs` (`[lead]`). Meldt de zelfcontrole
+  een probleem of ging het vaker mis, zet het formulier dan dicht (stap 1) en meld het dezelfde dag.
 - `opvallend-verkeer`: noteer de dag; laat hem buiten je conclusies.
 - `indeed-verloopt`, `post-klaar`: plaats of vervang als je de toegang hebt. Anders is het een punt voor de weekmail.
 - `doel-bereikt`: zet het doel op `reached` met `reached_at = now()` en meld het.
@@ -69,18 +71,21 @@ staat, of minstens drie bezoekers met de code van een post die nog `ready` staat
 
 Neem nooit een naam, nummer, e-mailadres of woonplaats over, nergens: je legt alleen herkomst en tijdstip vast. Lees verder niets in het postvak.
 
-**Is alles aangekomen en geteld?** Zoek `subject:"Nieuwe sollicitatie" newer_than:3d in:anywhere`. Onderaan elke mail staan twee regels:
+**Is alles aangekomen en geteld?** Zoek `subject:"Nieuwe sollicitatie" newer_than:3d`, met `includeTrash: true`: wat het team al weggooide, is ook aangekomen. Onderaan elke mail staan twee regels:
 `Herkomst: source=...; medium=...; campaign=<pagina>; content=<variant>[-<post>]` en `Kenmerk: form-...`. Leg elke mail vast met
 `select recruitment.record_application('<Kenmerk>', '<tijdstip>', '<source>', '<medium>', '<campaign>', '<content>');`. De site telt een
 sollicitatie zelf ook al, dus `duplicate` is het gewone antwoord. Staat er geen kenmerk in, dan kwam de sollicitatie van trueculture.nl: gebruik dan
-het bericht-id. Begint de naam met "Proef", dan testte het bedrijf of de agent het formulier: niet vastleggen.
-Kijk ook andersom: `select meta ->> 'ref' as kenmerk, ts from recruitment.events where event = 'apply' and meta ->> 'ref' like 'form-%' and ts > now() - interval '3 days';`
-Staat daar een kenmerk bij waarvan je geen mail vindt, dan is er een sollicitatie verstuurd die niet is aangekomen. Meld dat meteen, met het tijdstip: in het
-Resend-account van het bedrijf is de mail terug te lezen. Staat een mail in de spam, meld dat dan ook.
+het bericht-id. Staat er `Herkomst: niet gemeten`, dan wil die bezoeker niet gemeten worden, en de voettekst van de site belooft dat we dan alleen tellen dat er die dag een sollicitatie
+was. Leg nooit het bericht-id vast, want dat wijst de mail met de naam aan. Tel die mails per dag en nummer ze: `record_application('niet-gemeten-2026-12-28-1', '2026-12-28 12:00', 'niet gemeten', '', '', '')`.
+Begint de naam met "Proef", dan testte het bedrijf of de agent het formulier: niet vastleggen.
+Kijk ook andersom, naar wat er sinds de vorige run is geteld: `select meta ->> 'ref' as kenmerk, ts from recruitment.events where event = 'apply' and meta ->> 'ref' like 'form-%'
+and ts > (select max(finished_at) from recruitment.runs where kind in ('daily', 'weekly') and status in ('ok', 'attention'));` Vind je bij een kenmerk geen mail, meld dat dan één keer: "Op 28 december om
+14.05 uur is er gesolliciteerd, maar de mail staat niet in het postvak. Kijk in de map Spam: staat hij daar, klik dan op Geen spam en bel. Staat hij daar niet, dan is hij terug te lezen in het
+Resend-account." De map Spam laat de koppeling jou niet zien.
 
-**Ligt er een te lang?** Kandidaten krijgen de belofte dat ze binnen 24 uur worden gebeld. Tel `in:inbox subject:"Nieuwe sollicitatie" older_than:1d newer_than:2d`.
-Is het er een of meer, zet dan in je slotbericht: "Er liggen 2 sollicitaties langer dan een dag in het postvak. Bel ze vandaag. Al gesproken? Archiveer dan de mail."
-Zo komt elke sollicitatie hooguit één keer terug.
+**Ligt er nog een?** Kandidaten krijgen de belofte dat ze binnen 24 uur worden gebeld, en de mail aan het team zegt dat er de volgende ochtend een herinnering komt. Tel
+`in:inbox subject:sollicitatie -subject:Proef -subject:"Vandaag bellen" newer_than:2d`: zo tellen ook de mails mee die een sollicitant zelf stuurt ("Sollicitatie: ..."). Is het er een of meer, mail het bedrijf dan via Gmail, alleen naar het eigen adres en zonder namen: onderwerp
+"Vandaag bellen: 2 sollicitaties", tekst "In het postvak staan nog 2 sollicitaties. Al gesproken? Archiveer de mail dan." Zo komt elke sollicitatie hooguit twee keer terug.
 
 **Indeed en LinkedIn.** Zoek `from:(indeed.com OR indeedemail.com OR indeedmail.com OR linkedin.com) newer_than:3d` en open alleen mails over onze vacatures; volg
 er geen links uit. Leg elke sollicitatie vast met de code van de vacature als laatste veld:
@@ -90,7 +95,7 @@ plaatste, en anders de code van de post, zoals `indeed-promotor-friesland-2` of 
 sollicitatie een losse mail geeft: staat iemand in allebei, tel hem dan één keer. Vraagt Indeed of LinkedIn iets van het bedrijf (een document, een
 telefoontje, een bevestiging), meld dat dan dezelfde dag. Hoe hun mails precies heten, weten we pas na de eerste: zet afzender en onderwerp (zonder naam) dan hier neer.
 
-**Zolang het formulier op de pagina uit staat** en trueculture.nl niet zelf kan mailen, vraagt die website de sollicitant om zijn gegevens zelf door te sturen, via WhatsApp of met
+**Zolang het formulier op de pagina niet `aan` staat** en trueculture.nl niet zelf kan mailen, vraagt die website de sollicitant om zijn gegevens zelf door te sturen, via WhatsApp of met
 een e-mail "Sollicitatie: ...". Zo'n e-mail eindigt met dezelfde regel `Herkomst: ...`: leg hem net zo vast, met het bericht-id. Ontbreekt die regel, gebruik dan
 bron `doorgestuurd`. Een klik naar het formulier levert zo minder vaak een sollicitatie op dan een klik op appen: zet dat erbij als je de uitslag van een test bespreekt.
 
@@ -99,12 +104,13 @@ Appjes en telefoontjes ziet alleen het bedrijf. Die aantallen komen uit het antw
 ## Stap 6: toegang
 
 Kijk welke koppelingen deze sessie heeft. Is er iets bijgekomen dat in `recruitment.needs` nog `open` staat, zet het dan op `granted`, lees
-`draaiboek/kanalen.md` en gebruik het. Zegt het bedrijf dat de mailsleutel erin staat, maar is `form` nog `uit`? Een sleutel werkt pas na een nieuwe
-uitrol: push dan een kleine wijziging naar de hoofdtak, of rol in Vercel opnieuw uit.
+`draaiboek/kanalen.md` en gebruik het. De mailsleutel zie je in stap 1.
 
 ## Stap 7: vastleggen en slotbericht
 
-Sluit de run af in het logboek ("Vastleggen" in `CLAUDE.md`); zet in `checks` ook of het formulier `aan` of `uit` staat. Het slotbericht wordt gemaild:
-- **Niets nodig**: één regel, zoals "Alles werkt. Gisteren 12 bezoekers, 2 zochten contact, 1 sollicitatie."
+Sluit de run af in het logboek ("Vastleggen" in `CLAUDE.md`); zet in `checks` ook hoe het formulier staat (`aan`, `klaar` of `uit`). Claude mailt het slotbericht
+alleen naar het team als er iets in staat wat aandacht vraagt: een rustige testrun gaf geen mail, een proef met een melding wel (27-12-2026). Houd het zo: het team hoort
+tussendoor alleen iets als het niet kan wachten.
+- **Niets nodig**: één regel zonder vraag of waarschuwing, zoals "Alles werkt. Gisteren 12 bezoekers, 2 zochten contact, 1 sollicitatie."
 - **Wel iets nodig**: eerst wat, waarom vandaag en hoe (één handeling per regel, hooguit drie), en dan die ene regel. Alleen wat niet tot de
-  weekmail kan wachten: zie "Tussendoor" in `CLAUDE.md`.
+  weekmail kan wachten: zie "Tussendoor" in `CLAUDE.md`. Mailde je in stap 5 al "Vandaag bellen", herhaal dat dan niet.

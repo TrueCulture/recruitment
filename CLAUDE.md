@@ -54,7 +54,7 @@ vragen: die gaan niet mee. Kies wat deze week het meeste oplevert en laat de res
   een wens: weeg hem af en meld wat je ermee doet.
 - Geen antwoord is geen ja. Laat het punt nog één keer terugkomen en daarna niet meer, tenzij er iets is veranderd.
 - **Tussendoor** stuur je alleen iets als wachten kandidaten, geld of een termijn kost: de site of het formulier is stuk,
-  een sollicitatie ligt langer dan een dag, Indeed of LinkedIn vraagt iets. Is er niets nodig, dan is het slotbericht één regel.
+  een sollicitatie staat de volgende ochtend nog in het postvak, Indeed of LinkedIn vraagt iets. Is er niets nodig, dan is het slotbericht één regel.
 
 ## Zuinig werken
 
@@ -123,11 +123,11 @@ Is het gebruik van het account op, dan stopt een run halverwege en ligt het werk
 Er is één functie, `promotor`, met vier pagina's: `promotor-groningen`, `promotor-friesland`, `promotor-drenthe` en
 `promotor-noord-nederland` (voor posts en berichten; staat niet in Google).
 
-**Het formulier.** Staat de sleutel van de maildienst (`RESEND_API_KEY`) in het Vercel-project `trueculture-werk`, dan opent elke
-sollicitatieknop een formulier op de pagina zelf: naam en nummer, en wie wil zijn woonplaats en dagen per week. De site mailt dat meteen naar
-het postvak en telt het. De zelfcontrole zegt dan `"form":"aan"`. Zonder die sleutel openen de knoppen het formulier op trueculture.nl,
-met de herkomst in de link; dat is ook de uitwijk voor een browser die het venster niet kan tonen. De instelling `site.form` met `{"on": false}` zet
-het formulier binnen een minuut uit. Appen en bellen staan er altijd met even grote knoppen bij; `lead_contact` in de tekst bepaalt of het
+**Het formulier.** Elke sollicitatieknop kan een formulier openen op de pagina zelf: naam en nummer, en wie wil zijn woonplaats en dagen per week. De site mailt dat meteen naar
+het postvak en telt het. Daarvoor zijn twee dingen nodig: de sleutel van de maildienst (`RESEND_API_KEY`) in het Vercel-project `trueculture-werk`, en de instelling `site.form` op
+`{"on": true}`. Die zet je pas als je een proefmail hebt zien aankomen ("Het formulier gaat aan" in `draaiboek/taken.md`). De zelfcontrole zegt `"form":"uit"` (geen sleutel), `"klaar"`
+(wel een sleutel, nog dicht) of `"aan"`. Is het niet `aan`, dan openen de knoppen het formulier op trueculture.nl, met de herkomst in de link; dat is ook de uitwijk voor een browser die het venster niet kan
+tonen. `{"on": false}` zet het binnen een minuut dicht. Appen en bellen staan er altijd met even grote knoppen bij; `lead_contact` in de tekst bepaalt of het
 formulier of het appje de grote gele knop is.
 
 **Tabellen:** `roles`, `landings` (pagina per plaats), `variants` (tekst per variantletter), `experiments`, `posts`, `critic_reviews` (alleen

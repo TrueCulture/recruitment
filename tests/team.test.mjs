@@ -483,9 +483,11 @@ test('the page says from which account a post goes, also when the card about the
 test('the page says what the weekly mail asks, and from which address an answer counts', options, async () => {
   const { page, close } = await open();
   const week = await page.locator('#weekmail').textContent();
-  assert.match(week, /"Recruitment week \.\.\."\. Er staan hooguit drie punten in.+het nummer en ja, nee of gedaan/);
-  assert.match(week, /hoeveel mensen er appten of belden, en hoeveel jullie er aannamen\. Een schatting is genoeg/);
-  assert.match(week, /wat van een ander adres komt, voert de agent niet uit\. Zet er geen namen of nummers van kandidaten in/);
+  assert.match(week, /"Recruitment week \.\.\."\. Daarin staan hooguit drie dingen die hij van jullie nodig heeft.+dat nummer en ja, nee of gedaan, bijvoorbeeld "1 gedaan, 2 ja"/);
+  assert.match(week, /hoeveel mensen er appten of belden, en hoeveel mensen jullie in totaal aannamen\. Een schatting is genoeg/);
+  assert.match(week, /wat van een ander adres komt, voert de agent niet uit\. Zet er geen namen of telefoonnummers van kandidaten in/);
+  // The reminder about an application only stops when the mail is out of the way.
+  assert.match(week, /"Vandaag bellen: 2 sollicitaties"\. Heb je iemand gesproken\? Archiveer dan de mail met de sollicitatie/);
   // Many remarks on the page say "geef het door aan de agent". The top of the page says how, in a way the run-book follows up.
   assert.match(await page.locator('header').textContent(), /doorgeven aan de recruitment agent\? Zet dat in een antwoord op de laatste weekmail \("Recruitment week \.\.\."\), in het postvak info@trueculture\.nl/);
   assert.doesNotMatch(await page.locator('body').innerText(), /Vragen van kandidaten/);

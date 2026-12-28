@@ -1,0 +1,132 @@
+{
+  "round": 2,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "site:formulier-op-de-pagina",
+      "content_hash": "-",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "De drie blockers van ronde 1 zijn in de code echt weg (nagespeeld) en het venster is kort en duidelijk, maar de voettekst klopt nog niet voor wie niet gemeten wil worden, en twee snelle tikken op een telefoon gaan mis.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "Voettekst: site/lib/render.js, measureNotice(company, true), naast draaiboek/dagelijks.md, stap 5 (\"Herkomst: niet gemeten\")",
+          "problem": "De code klopt nu: wie niet gemeten wil worden, krijgt geen rij in de meting en geen kenmerk in de mail (nagespeeld met dnt=1). Maar het draaiboek laat de agent diezelfde sollicitatie daarna alsnog in de meting zetten, met het tijdstip en het bericht-id van de mail. Nagespeeld op een wegwerpdatabase: er komt een rij bij in recruitment.events met bron \"niet gemeten\" en als ref het bericht-id. Dat id wijst precies de mail aan waar naam en nummer in staan. De voettekst zegt \"Vraagt je browser om niet gevolgd te worden, dan meten we niets\" en verderop \"De meting telt je sollicitatie mee\", zonder uitzondering. De eerste zin klopt dus niet, en de twee spreken elkaar tegen, juist voor mensen die er uitdrukkelijk om vroegen. (De teller voor mislukte verzendingen bewaart niets over de bezoeker: die is in orde.)",
+          "fix": "Draaiboek: \"Leg alleen vast dat er die dag een sollicitatie was: record_application('niet-gemeten-<datum>-<volgnummer van die dag>', '<datum> 12:00', 'niet gemeten', '', '', ''). Gebruik nooit het bericht-id: dat wijst de mail aan waar naam en nummer in staan.\" Dubbel tellen kan dan nog steeds niet. Voettekst, het hele stuk over solliciteren: \"Solliciteer je op deze pagina, dan mailen we wat je invult naar ons team. We zetten erbij welke pagina en versie je zag en via welke link je kwam. De meting telt je sollicitatie mee: wanneer, vanaf welke pagina, versie en link, en op wat voor apparaat. Wat je invult, staat daar niet in, wel een kenmerk dat ook in die e-mail staat. Meten we je niet, dan staat in die e-mail alleen wat je invult en welke vacature je zag. We tellen dan alleen dat er die dag een sollicitatie was.\" (\"Wat je invult\" in plaats van \"Je naam en nummer\": ook je woonplaats en je dagen staan er niet in.)"
+        },
+        {
+          "severity": "major",
+          "where": "site/assets/client.js, tikken in het venster op een telefoon",
+          "problem": "De bevinding over dubbelklikken is opgelost voor de muis, niet voor de vinger. (1) Twee snelle tikken op \"Solliciteer\" in de balk onderaan: de tweede tik valt op de link \"privacyverklaring\", die dan net onder de vinger staat en in een nieuw tabblad opent. Wie wil solliciteren, kijkt ineens naar een juridische tekst. Nagespeeld op vier schermmaten (390x664 tot 430x740) met 120 tot 400 ms tussen de tikken: 6 van de 12 keer. (2) Wie ongeduldig nog een keer op \"Verstuur mijn sollicitatie\" tikt, net als het antwoord binnen is, raakt \"Sluiten\": die knop staat op precies dezelfde plek. Het venster is dan dicht voordat iemand \"Gelukt\" heeft gelezen. Bij 250 en 400 ms gebeurde dat op alle vier de maten. De mail gaat wel gewoon weg.",
+          "fix": "Negeer een tweede tik binnen een halve seconde op dezelfde plek, alleen voor links en knoppen in het venster. Zet boven \"var pressed\": var tap = null; document.addEventListener('click', function (event) { var again = tap && event.timeStamp - tap.timeStamp < 500 && Math.abs(event.clientX - tap.clientX) + Math.abs(event.clientY - tap.clientY) < 20; tap = event.detail ? event : null; if (!again || !event.target.closest || !event.target.closest('.apply a, .apply button')) return; event.preventDefault(); event.stopPropagation(); }, true); Uitgeprobeerd in een kopie: alle gevallen hierboven gaan dan goed. Laat de beperking tot links en knoppen staan: zonder die beperking werkt de keuze bij \"Dagen per week\" niet meer. De tests die zelf twee keer snel op dezelfde plek tikken (\"on a phone\" en \"with a mouse\") kregen 500 ms wachttijd; daarna slagen alle 21."
+        },
+        {
+          "severity": "major",
+          "where": "draaiboek/dagelijks.md, stap 5 (\"Kijk ook andersom\"), naast de zin in de mail: \"Wordt het niets, gooi hem dan weg\"",
+          "problem": "Twee oplossingen uit ronde 1 zitten elkaar in de weg. De mail vraagt het team om hem weg te gooien als het niets wordt. De agent zoekt elke ochtend bij elk kenmerk van de laatste drie dagen een mail, en een gewone zoekopdracht in Gmail slaat de prullenbak over. Belt een collega dezelfde dag, wordt het niets en gooit hij de mail weg, dan meldt de agent dat er \"een sollicitatie is verstuurd die niet is aangekomen\", tot drie ochtenden achter elkaar. Na een paar keer loos alarm gelooft niemand het echte alarm nog, en dit is het enige vangnet voor een verdwenen sollicitatie. Dit volgt uit de teksten; in het postvak zelf heb ik het niet nagespeeld.",
+          "fix": "Kijk alleen naar kenmerken van na de vorige run, meld elk kenmerk hooguit één keer, en stel het als vraag: \"Op 28 december om 14.05 uur is er gesolliciteerd, maar ik vind de mail niet in het postvak. Heeft iemand hem al weggegooid? Dan is het goed. Zo niet: kijk bij de spam, en anders in het Resend-account.\""
+        },
+        {
+          "severity": "minor",
+          "where": "Mail aan het team: \"Staat hij de volgende ochtend nog in het postvak, dan krijg je een herinnering\", naast draaiboek/dagelijks.md, stap 5 (\"Ligt er nog een?\")",
+          "problem": "De herinnering bestaat nu echt, maar slaat soms iemand over. newer_than:1d telt 24 uur terug, voor zover ik weet. De run van maandag begint om 05.37 uur en die van dinsdag om 06.43 uur: wat maandag in dat uur binnenkomt, is maandag te laat en dinsdag te oud. Doet het vangnet de run om 09.13 uur, dan valt de ochtend ervoor van 06.43 tot 09.13 uur ertussen. De kans is klein, maar dan rekent een collega op een herinnering die niet komt. Na die ene herinnering stopt het ook: een sollicitatie die twee dagen ligt, meldt niemand meer. En een test met de naam \"Proef\" telt mee als iemand die wacht.",
+          "fix": "Zoek elke dag in:inbox subject:\"Nieuwe sollicitatie\" -subject:Proef newer_than:2d. Dan valt er niets tussen en komt elke sollicitatie hooguit twee keer terug. Tekst van de herinnering: \"In het postvak staan nog 2 sollicitaties. Al gesproken? Archiveer de mail dan.\" (\"van gisteren\" weg.) Maak in CLAUDE.md onder \"Tussendoor\" van \"een sollicitatie ligt langer dan een dag\": \"een sollicitatie staat de volgende ochtend nog in het postvak\"."
+        },
+        {
+          "severity": "minor",
+          "where": "Scherm \"Gelukt\": de regel onder de knop, en het appje erachter",
+          "problem": "\"Klopt je nummer niet, of na 24 uur nog niets gehoord?\" zijn twee halve zinnen aan elkaar. En het appje zegt alleen: \"Hoi! Ik heb op jullie vacaturepagina gesolliciteerd als promotor in Groningen.\" Wie een verkeerd nummer invulde, appt vanaf een nummer dat niet in de mail staat en noemt geen naam. De collega vindt de sollicitatie dan niet, en belt later alsnog het foute nummer.",
+          "fix": "Regel: \"Klopt je nummer niet? Of heb je na 24 uur nog niets gehoord? App ons of bel +31 6 42787443.\" Appje: \"Hoi! Ik ben Sanne de Vries en heb op jullie vacaturepagina gesolliciteerd als promotor in Groningen. Kunnen jullie me op dit nummer bellen?\" De naam kan client.js erin zetten, net als bij \"App mijn gegevens\"."
+        },
+        {
+          "severity": "minor",
+          "where": "site/api/app.js, handleLead, de controle op Origin (regel 164 en 165)",
+          "problem": "De strengere controle doet wat hij moet doen, maar een weigering is nergens te zien. Ziet de functie ooit een ander eigen adres dan de bezoeker, bijvoorbeeld door SITE_ORIGIN of een doorstuurregel, dan krijgt iedereen \"Versturen lukt nu niet\", blijft de zelfcontrole \"aan\" en groen, en hoort de agent niets (nagespeeld: 403, geen telling, geen regel in het logboek). De proefmail komt niet langs deze controle.",
+          "fix": "Sta naast url.host ook de host uit de instelling site.address toe (werk.trueculture.nl), en schrijf een weigering in het logboek: console.error('[lead] refused:', sender || 'geen afzender', url.host). Vraag de collega die met de naam \"Proef\" test om dat op werk.trueculture.nl te doen, meteen nadat het formulier opengaat."
+        }
+      ]
+    },
+    {
+      "item": "mail:weekmail",
+      "content_hash": "-",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "De opzet werkt: eerst hoe het gaat, dan wat nodig is, en het voorbeeld is in ongeveer een minuut gelezen (225 woorden boven de teksten), maar het belangrijkste punt van week 53 belooft te veel en is niet uit te voeren zonder iets op te zoeken.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "Voorbeeld week 53, punt 1 (de sleutel van Resend)",
+          "problem": "\"Zet de sleutel van Resend in Vercel, bij de projecten trueculture-werk en trueculture ... Vanaf dan solliciteren mensen direct op de vacaturepagina.\" (1) \"Vanaf dan\" klopt niet meer: het formulier blijft dicht tot de site opnieuw is uitgerold en de agent een proefmail heeft gezien. (2) Er staat niet waar je die sleutel vindt, en ook niet dat het account op info@trueculture.nl moet staan. Volgens het pakket mailt de standaardafzender alleen naar het adres van de rekening zelf: met een ander adres mislukt de proef en zijn jullie een week verder. (3) Er staat niet dat je de sleutel niet moet mailen, terwijl iemand juist op een mail antwoordt. Het zijn ook twee projecten in één punt, terwijl het tweede kan wachten. Dit is het punt dat deze week het meeste oplevert.",
+          "fix": "\"Maak op resend.com een account met info@trueculture.nl en maak daar een sleutel (\"API Keys\", dan \"Create API Key\"). Plak die in Vercel bij het project trueculture-werk: Settings, Environment Variables, naam RESEND_API_KEY. Mail de sleutel nooit. Antwoord \"1 gedaan\": dan test ik het en zet ik het formulier open. Daarna komt elke sollicitatie meteen in jullie postvak.\" Dat past binnen de 420 tekens. Is er al een account, laat de eerste zin dan weg. Kijk de namen van de knoppen na, en of het gratis is: resend.com was hier niet te openen."
+        },
+        {
+          "severity": "minor",
+          "where": "\"Twee getallen over vorige week\": WEEK_NUMBERS in scripts/content.mjs",
+          "problem": "Hoe je de getallen teruggeeft, staat er niet. Het voorbeeld hoort bij de punten (\"1 gedaan, 2 ja\"), en wie daar zijn getallen achter zet, antwoordt \"1 gedaan, 2 ja, 5, 1\". \"Zet er geen namen of nummers in\" botst met \"Antwoord op deze mail met het nummer\". En \"Zet het erbij, met jullie antwoord\" slaat op twee vragen tegelijk.",
+          "fix": "\"Hoeveel mensen appten of belden er, en hoeveel namen jullie er aan? Een schatting is genoeg, bijvoorbeeld \"5 appten of belden, 1 aangenomen\". Weet je waar ze de vacature zagen? Zet dat erbij. Kregen jullie een vraag die nog niet op de vacaturepagina staat? Schrijf die erbij, met wat jullie zeiden. Zet er geen namen of telefoonnummers in.\""
+        },
+        {
+          "severity": "minor",
+          "where": "scripts/weekmail.mjs, checkWeek en MOST",
+          "problem": "De grenzen (420 tekens per punt en per alinea) laten boven de teksten 523 woorden toe: ruim twee minuten lezen. De test op 190 woorden kijkt alleen naar een kort voorbeeld. Eén drukke week en de mail is niet meer in een minuut gelezen.",
+          "fix": "Tel in weekMail de woorden boven \"De teksten van deze week\" en weiger boven de 280, met de melding: \"De mail is te lang (312 woorden, hooguit 280): schrap in stand, zelf of een punt.\" (Met mijn drie punten voor week 53 komt de bovenkant op ongeveer 270 woorden: iets meer dan een minuut.)"
+        },
+        {
+          "severity": "minor",
+          "where": "Voorbeeld week 53: wat er ontbreekt",
+          "problem": "Vrijdag is het nieuwjaarsdag. Op elke pagina staat dat we binnen 24 uur bellen, en of dat ook op een feestdag geldt, weet niemand (content/feiten.md: \"Feestdagen zijn niet genoemd\"). Er is plek voor een derde punt, en volgende week is het te laat.",
+          "fix": "Punt 3: \"Bellen jullie sollicitanten ook op nieuwjaarsdag binnen 24 uur terug? Bij nee zet ik dat voor die dag op de pagina's.\" Zet in bij_ja dat het in content/feiten.md komt."
+        }
+      ]
+    },
+    {
+      "item": "team:teampagina-weekmail",
+      "content_hash": "-",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Klopt en is in één keer te begrijpen: waar de mail binnenkomt, hoe je antwoordt, vanaf welk adres en wat je er niet in zet; twee kleine verbeteringen.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "scripts/teampagina.html, blok \"Eén keer per week\", eerste alinea",
+          "problem": "\"Er staan hooguit drie punten in die hij van jullie nodig heeft\" loopt stroef: punten heb je niet nodig. En een voorbeeld van een antwoord helpt meer dan de uitleg.",
+          "fix": "\"Daarin staan hooguit drie dingen die hij van jullie nodig heeft, met een nummer ervoor. Antwoord met dat nummer en ja, nee of gedaan, bijvoorbeeld \"1 gedaan, 2 ja\".\""
+        },
+        {
+          "severity": "minor",
+          "where": "scripts/teampagina.html, blok \"Eén keer per week\": wat er ontbreekt",
+          "problem": "Sinds deze ronde mailt de agent ook tussendoor (\"Vandaag bellen: 2 sollicitaties\"). Hier staat alleen de maandagmail, en nergens dat archiveren betekent dat iemand is gesproken.",
+          "fix": "Voeg toe: \"Tussendoor mailt hij alleen als iets niet kan wachten, zoals \"Vandaag bellen: 2 sollicitaties\". Heb je iemand gesproken? Archiveer dan de mail met de sollicitatie.\""
+        }
+      ]
+    },
+    {
+      "item": "team:leidraden-weekmail",
+      "content_hash": "-",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Kort, duidelijk en gelijk aan wat de weekmail vraagt; de zin in content/kennismaking.md is goed zoals hij is, en in content/belscript.md kunnen twee zinnen preciezer.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "content/belscript.md, \"Na het gesprek\", laatste punt",
+          "problem": "\"Kreeg je een vraag die nog niet op de vacaturepagina staat, zet die er dan bij, met het antwoord: dan komt het op de pagina.\" Dat is te stellig. Een vraag als \"Is dit deur-aan-deur?\" staat er met opzet niet op. \"Geen naam of nummer\" kan ook duidelijker, omdat de zin ervoor om getallen vraagt.",
+          "fix": "\"Kreeg je een vraag die nog niet op de vacaturepagina staat, zet die er dan bij, met het antwoord: dan kijkt de agent of het op de pagina kan. Zet er geen namen of telefoonnummers in.\""
+        },
+        {
+          "severity": "minor",
+          "where": "content/belscript.md, \"Na het gesprek\": wat er ontbreekt",
+          "problem": "De herinnering van de agent werkt alleen als iemand de mail na het bellen archiveert. Dat staat onderaan elke mail, maar niet in de lijst die een collega na het gesprek afloopt. Vergeet iemand het, dan krijgt het team de volgende ochtend een herinnering voor iemand die al is gebeld.",
+          "fix": "Voeg toe, als eerste punt: \"Kwam de sollicitatie per mail? Archiveer die mail na het gesprek. Dan weet iedereen dat het gedaan is, en krijg je de volgende ochtend geen herinnering.\""
+        }
+      ]
+    }
+  ],
+  "overall": "Ronde 1 is serieus verwerkt: een verborgen veld geeft geen \"Gelukt\" meer, twee mensen met één nummer zijn twee sollicitaties, en een tweede verzoek krijgt de uitkomst van het eerste (nagespeeld op het echte pad, met een nagemaakte maildienst). Het grootste risico is nu wat er om de code heen gebeurt: het draaiboek zet mensen die niet gemeten willen worden toch in de meting, en de mail en de ochtendcontrole werken elkaar tegen. De grootste kans is punt 1 van de weekmail: staat daar precies wat iemand moet doen, dan kan het formulier deze week nog open.",
+  "questions_for_company": [
+    "Is er al een account bij Resend, en op welk e-mailadres staat het? Met info@trueculture.nl werkt het zonder extra stappen.",
+    "Bellen jullie ook op feestdagen binnen 24 uur terug? Vrijdag is het nieuwjaarsdag, en de belofte staat nu op elke pagina.",
+    "Vanaf welk nummer bellen jullie sollicitanten? Is dat altijd +31 6 42787443, dan kan dat op het scherm \"Gelukt\" staan: veel mensen nemen een onbekend nummer niet op."
+  ]
+}

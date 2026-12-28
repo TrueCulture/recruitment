@@ -21,6 +21,8 @@
 -- EXPECT {"35_application_outside_the_site": {"recorded": ["recorded", "duplicate", "recorded"], "post": 3, "goal_went_up_by": 2, "no_page": true}}
 -- EXPECT {"36_new_control": {"next_to_the_old_one": "blocked", "first_test": "stopped", "decision": "wait", "live": [{"key": "T5", "control": true}, {"key": "T6", "control": false}], "page_shows": ["T5", "T6"], "visitors": 0}}
 -- EXPECT {"32_contact_counts_form_message_and_call": 5, "33_form_metric_counts_the_form_only": 2, "34_contact_goal": 14.4}
+-- EXPECT {"37_form_on_the_page": {"stored": 1, "no_visitor_id": true, "agent_finds_the_mail": "duplicate"}}
+-- EXPECT {"38_form_that_does_not_send": {"counted": 2, "kept": ["last", "n"], "events_added": 0, "signal": 1, "two_days_later": 1}}
 do $$
 declare
   res jsonb := '{}'::jsonb;
@@ -40,6 +42,7 @@ declare
   c6 jsonb := '{"hero":{"h1":"Test zes","intro":"Test"},"sections":[],"facts":[],"seo":{}}'::jsonb;
   pc jsonb := '{"title":"Test"}'::jsonb;
   d jsonb;
+  n bigint;
   page text := (select l.slug from recruitment.landings l where l.role_slug = 'deur-aan-deur' order by l.slug limit 1);
 begin
   update recruitment.experiments set status = 'stopped' where status = 'running';
@@ -234,6 +237,29 @@ begin
     'post', (select p.applications from recruitment.v_posts p where p.code = 'zz-test-post'),
     'goal_went_up_by', (select (g ->> 'value')::numeric from jsonb_array_elements(recruitment.goal_progress()) g where g ->> 'metric' like 'applications%' limit 1) - (d ->> 'value')::numeric,
     'no_page', (select bool_and(e.landing_slug is null and e.variant_id is null and e.visitor is null) from recruitment.events e where e.meta ->> 'ref' like 'zz-mail-1%')));
+
+  -- The form on the page itself: the site stores that it was sent, without the number of the visitor. The agent finds the
+  -- same application in the mailbox and does not count it again. Without a proper reference nothing is stored.
+  perform public.rec_track(jsonb_build_object('e', 'apply', 'visitor', 'c1', 'l', page, 'r', 'deur-aan-deur', 'v', v_c, 'source', 'zz-form', 'content', 'T3-zz', 'm', jsonb_build_object('ref', 'form-0123456789ab')));
+  perform public.rec_track(jsonb_build_object('e', 'apply', 'visitor', 'c1', 'l', page, 'source', 'zz-form', 'm', jsonb_build_object('ref', 'verzonnen')));
+  perform public.rec_track(jsonb_build_object('e', 'apply', 'visitor', 'c1', 'l', page, 'source', 'zz-form'));
+  res := res || jsonb_build_object('37_form_on_the_page', jsonb_build_object(
+    'stored', (select count(*) from recruitment.events e where e.source = 'zz-form'),
+    'no_visitor_id', (select bool_and(e.visitor is null) from recruitment.events e where e.source = 'zz-form'),
+    'agent_finds_the_mail', recruitment.record_application('form-0123456789ab', now(), 'zz-form', 'werk', page, 'T3-zz')));
+
+  -- The mail service refuses an application: counted, seen by the daily run, and nothing kept about who or where.
+  select count(*) into n from recruitment.events;
+  perform public.rec_track(jsonb_build_object('e', 'apply_failed', 'visitor', 'c1', 'l', page));
+  perform public.rec_track(jsonb_build_object('e', 'apply_failed'));
+  res := res || jsonb_build_object('38_form_that_does_not_send', jsonb_build_object(
+    'counted', (select s.value -> 'n' from recruitment.settings s where s.key = 'agent.form_failed'),
+    'kept', (select jsonb_agg(k order by k) from recruitment.settings s, jsonb_object_keys(s.value) k where s.key = 'agent.form_failed'),
+    'events_added', (select count(*) from recruitment.events) - n,
+    'signal', (select count(*) from jsonb_array_elements(recruitment.daily_check() -> 'signals') g where g ->> 'code' = 'formulier-mislukt')));
+  update recruitment.settings set value = jsonb_set(value, '{last}', to_jsonb(now() - interval '2 days')) where key = 'agent.form_failed';
+  perform public.rec_track(jsonb_build_object('e', 'apply_failed'));
+  res := jsonb_set(res, '{38_form_that_does_not_send,two_days_later}', (select s.value -> 'n' from recruitment.settings s where s.key = 'agent.form_failed'));
 
   -- A better text for both arms between two tests: the running test closes, and in the same statement block the old
   -- control retires and the new pair goes live, so a visitor always gets a page. The new test starts counting at zero.

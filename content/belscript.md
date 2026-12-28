@@ -166,6 +166,8 @@ het uurloon te kunnen noemen en omdat er onder de 18 wettelijke regels gelden. V
 
 ## Na het gesprek
 
+- Kwam de sollicitatie per mail? Archiveer die mail na het gesprek. Dan weet iedereen dat het gedaan is, en krijg je de volgende
+  ochtend geen herinnering. Nam er niemand op? Laat de mail dan staan tot je diegene hebt gesproken.
 - Schrijf over iemand alleen op wat je nodig hebt: welke dagen, het uurloon dat je noemde, afspraak en open vragen. Is iemand
   16 of 17, zet dat er dan bij: daarvoor gelden andere werktijden. Geen oordeel over hoe iemand klinkt.
 - Weet je waar iemand de vacature zag? Zet een streepje bij poster, status, Facebook-groep, via een collega of ergens anders
@@ -173,5 +175,6 @@ het uurloon te kunnen noemen en omdat er onder de 18 wettelijke regels gelden. V
 - Wordt het niets, gooi dan alles weg wat je van diegene hebt, uiterlijk vier weken later: je aantekeningen, het
   appgesprek, de mail met de sollicitatie en het nummer in je telefoon. Dat beloven we in onze privacyverklaring.
 - Elke maandag komt er bij info@trueculture.nl een weekmail van de recruitment agent binnen. Die vraagt om twee getallen over de
-  week ervoor: hoeveel mensen er appten of belden, en hoeveel jullie er aannamen. Een schatting is genoeg. Kreeg je een vraag die
-  nog niet op de vacaturepagina staat, zet die er dan bij, met het antwoord: dan komt het op de pagina. Geen naam of nummer.
+  week ervoor: hoeveel mensen er appten of belden, en hoeveel mensen jullie in totaal aannamen. Een schatting is genoeg. Kreeg je
+  een vraag die nog niet op de vacaturepagina staat, zet die er dan bij, met het antwoord: dan kijkt de agent of het op de pagina
+  kan. Zet er geen namen of telefoonnummers in.

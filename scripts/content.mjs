@@ -149,7 +149,7 @@ export const JOB_MAIL = {
 
 /** What only the company knows. Two numbers, once a week: applications by the form, Indeed and LinkedIn are counted in the mailbox. */
 export const WEEK_NUMBERS =
-  'Hoeveel mensen appten of belden er, en hoeveel mensen namen jullie aan? Een schatting is genoeg. Weet je waar ze de vacature zagen, of kregen jullie een vraag die nog niet op de vacaturepagina staat? Zet het erbij, met jullie antwoord. Zet er geen namen of nummers in.';
+  'Hoeveel mensen appten of belden er, en hoeveel mensen namen jullie in totaal aan? Een schatting is genoeg, bijvoorbeeld "5 appten of belden, 1 aangenomen". Weet je waar ze de vacature zagen? Zet dat erbij. Kregen jullie een vraag die nog niet op de vacaturepagina staat? Schrijf die erbij, met wat jullie zeiden. Zet er geen namen of telefoonnummers in.';
 
 /** What has to be there before the LinkedIn page can be made. On its card, so it disappears from the team page once the page exists. */
 export const PAGE_MAKER = 'Maak de pagina vanaf een LinkedIn-profiel op je eigen naam. Een profiel op de naam van het bedrijf mag niet van LinkedIn, en twee profielen ook niet. Zet True Culture Marketing in je profiel bij je werk. Heb je nog geen profiel? Maak het dan nu aan en voeg een paar bekenden toe. LinkedIn laat een nieuw profiel soms een week wachten: dan schuift de rest van de planning mee.';

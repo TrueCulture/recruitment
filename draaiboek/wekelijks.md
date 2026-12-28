@@ -57,13 +57,14 @@ en de voettekst staan in `recruitment.settings` en hebben geen criticus-poort: l
 
 ## Stap 8: de weekmail
 
-Het bedrijf krijgt één mail per week, en die is in een minuut gelezen. Maak een bestand buiten de repository, bijvoorbeeld `week.json`:
+Het bedrijf krijgt één mail per week, en die is in een minuut gelezen: hooguit 280 woorden boven de teksten, het script weigert er meer. Maak een bestand buiten de repository, bijvoorbeeld `week.json`:
 ```json
 {
   "week": 53,
   "stand": "Vorige week bekeken 84 mensen de vacature. 11 zochten contact: 6 via het formulier en 5 met een appje of een belletje.",
   "zelf": "Deze week zet ik een pagina voor wie een bijbaan in Groningen zoekt online, en test ik of een kortere pagina meer reacties oplevert.",
-  "nodig": [{ "vraag": "Zet dinsdag het beeld op je WhatsApp-status. De tekst staat hieronder.", "bij_ja": "wa-status-2 heeft de status gehaald: zet de datum in de backlog" }],
+  "nodig": [{ "vraag": "Zet dinsdag het beeld op je WhatsApp-status. De tekst staat hieronder.",
+    "bij_ja": "Bij gedaan: zet wa-status-2 op published, met 29 december als datum. Bij ja: doe dat pas woensdagochtend." }],
   "teksten": ["wa-status-2@2026-12-29"]
 }
 ```
@@ -73,17 +74,17 @@ die de punten in `agent.nodig` zet. Voer die SQL uit en verstuur de mail via Gma
 - **`stand`**: hooguit drie zinnen, met de cijfers van de week en wat ze betekenen. Geen lijst met alles wat je deed.
 - **`zelf`**: wat je deze week zelf doet en wat je vorige week live zette, in hooguit drie zinnen.
 - **`nodig`**: hooguit drie punten ("Zo vraag je het" in `CLAUDE.md`). Kijk eerst naar punten zonder antwoord en naar `wachtrij` in `agent.nodig`: daar staat wat
-  nog komt, op volgorde van opbrengst, met wanneer het aan de beurt is. Schrijf een punt zo dat iemand het in een paar minuten kan doen zonder iets op te zoeken.
+  nog komt, op volgorde van opbrengst, met wanneer het aan de beurt is. In `bij_ja` staat precies wat er bij "ja" en bij "gedaan" moet gebeuren: wie het antwoord leest, begint met een lege sessie. Schrijf een punt zo dat iemand het in een paar minuten kan doen zonder iets op te zoeken.
 - **`teksten`**: alleen wat het team deze week zelf plaatst of wat nieuw is, met de datum erachter. De rest staat op de teampagina. Welke teksten het team al volledig in de mail kreeg, staat in
   `actions` van eerdere runs; zet jouw codes er ook in, als `{"gemaild": ["<code>"]}`.
 
-Kwam er twee weken geen antwoord op de twee getallen, laat ze dan een week weg.
+Kwam er twee weken geen antwoord op de twee getallen, laat ze dan een week weg met `"getallen": false`.
 
 ## Stap 9: vastleggen
 
 Werk `content/klaar-om-te-plaatsen.md` (`handout`) en de teampagina bij als er een tekst is veranderd, push de werkkopie en sluit de run af ("Vastleggen" in
 `CLAUDE.md`). Zet in het logboek wat niet in de mail past: de cijfers naast die van de week ervoor en de doelen, wat je hebt geleerd met de aantallen erbij, wat je hebt
-veranderd en waarom, en het plan voor volgende week. Het slotbericht is dan één regel: "Weekmail verstuurd: 2 punten voor jullie."
+veranderd en waarom, en het plan voor volgende week. Het slotbericht is dan één regel, zodat het team op maandag geen tweede mail krijgt: "De weekmail is verstuurd. Verder is er niets nodig."
 
 ## Experimenten
 

@@ -1,0 +1,105 @@
+{
+  "round": 1,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "site:formulier-op-de-pagina",
+      "content_hash": "-",
+      "score": 6,
+      "verdict": "revise",
+      "summary": "Het venster is kort, leesbaar op elk scherm en goed getest, maar het zegt soms \"Gelukt\" terwijl er niets is verstuurd, en de mail en de voettekst beweren dingen die niet kloppen: zo mag het nog niet aan.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "Mail aan het team: site/lib/lead.js, leadMail, regel 64 (done)",
+          "problem": "De mail belooft: \"Staat hij na een dag nog in het postvak, dan krijg je een herinnering.\" Niemand stuurt die: in deze kopie is er geen code, geen geplande taak en geen stap in het draaiboek voor (dit is de enige plek waar hij voorkomt). Een collega die erop rekent, belt iemand niet aan wie wij \"binnen 24 uur\" beloofden. En na een dag is ook te laat: dan zijn die 24 uur om. Verder zegt de mail alleen \"Archiveer\", terwijl de privacyverklaring en het belscript zeggen dat de mail uiterlijk vier weken na afloop weg moet.",
+          "fix": "Schrijf: \"Heb je contact gehad? Archiveer deze mail, dan ziet iedereen dat het gedaan is. Wordt het niets, gooi hem dan weg, uiterlijk vier weken later.\" Wil je de herinnering houden, bouw hem dan in dezelfde wijziging: de dagelijkse run zoekt elke ochtend subject:\"Nieuwe sollicitatie\" in:inbox en mailt het team hoeveel er nog openstaan, zonder namen. Dan klopt deze zin: \"Staat hij de volgende ochtend nog in het postvak, dan krijg je een herinnering.\""
+        },
+        {
+          "severity": "blocker",
+          "where": "Voettekst: site/lib/render.js, measureNotice(company, true); en de mail voor wie niet gemeten wil worden (site/api/app.js, handleLead)",
+          "problem": "Twee zinnen kloppen niet met wat er gebeurt. (1) \"In de meting staat dan alleen dat er een sollicitatie is verstuurd, niet van wie.\" In die rij staan ook het tijdstip, de pagina, de versie, de bron, de code van de link en het soort apparaat, plus een kenmerk dat letterlijk ook in de mail staat, naast naam en nummer (nagespeeld: form-1689ccc7952a in allebei). Wie de mail heeft, weet dus van wie de rij is. (2) \"Vraagt je browser om niet gevolgd te worden, dan meten we niets.\" De site schrijft dan inderdaad niets weg, maar de mail bevat ook voor die bezoeker de regels Herkomst en Kenmerk (getest met dnt=1), en volgens het draaiboek zet de agent elke mail met herkomst alsnog in dezelfde meting. Dit is een privacytekst: die moet precies kloppen.",
+          "fix": "Schrijf: \"Solliciteer je op deze pagina, dan mailen we wat je invult naar ons team. We zetten erbij welke pagina en versie je zag en via welke link je kwam. De meting telt je sollicitatie mee: wanneer, vanaf welke pagina, versie en link, en op wat voor apparaat. Je naam en nummer staan daar niet in, wel een kenmerk dat ook in die e-mail staat.\" En is untracked(req, cookies) waar, zet dan in de mail alleen \"Herkomst: niet gemeten\", zonder kenmerk. Het draaiboek telt zo'n mail dan hooguit in het totaal, zonder pagina, versie of link."
+        },
+        {
+          "severity": "blocker",
+          "where": "site/api/app.js, handleLead, regel 168 (tc_extra) en 176 (seen nummer); zichtbaar op het scherm \"Gelukt\"",
+          "problem": "De bezoeker leest \"Gelukt, Sanne! Je sollicitatie is binnen. We bellen je binnen 24 uur\" terwijl er niets is verstuurd. Nagespeeld, drie manieren. (1) Het verborgen veld is gevuld, bijvoorbeeld door een programma dat formulieren invult: antwoord ok, 0 mails. (2) Twee mensen met hetzelfde nummer binnen tien minuten (broer en zus met een vast nummer, een ouder die voor twee kinderen invult): Tom en Bas krijgen allebei \"Gelukt\", alleen Tom is gemaild. (3) Een tweede verzoek terwijl het eerste nog loopt en daarna mislukt: \"Gelukt\", 0 mails. De kans is klein, maar dit is het verlies dat niemand merkt: de site weet het en zegt het niet.",
+          "fix": "(1) Antwoord op een gevuld tc_extra met json(res, 400, { ok: false }): een script heeft daar niets aan, een mens krijgt het scherm met het appje. (2) Onthoud niet het nummer maar nummer plus naam (kleine letters). (3) Bewaar de belofte van sendMail bij die sleutel; een tweede verzoek wacht daarop en krijgt dezelfde uitkomst, en na een mislukking gaat de sleutel weg. Maak voor elk een test. De huidige test legt het foute antwoord op het verborgen veld juist vast (\"a script does not notice\")."
+        },
+        {
+          "severity": "major",
+          "where": "site/assets/client.js, het deel vanaf form.addEventListener('submit')",
+          "problem": "Een traag netwerk gaat op twee plekken mis (nagespeeld). (1) Wie het venster sluit terwijl er \"Even geduld...\" staat, hoort niets meer. Mislukt het versturen daarna, dan blijft het venster dicht en staat bij heropenen het gewone formulier er, zonder melding: hij denkt dat hij heeft gesolliciteerd. Lukt het wel, dan ziet hij bij heropenen een leeg formulier. (2) Na 15 seconden komt \"Versturen lukt nu niet\", maar het verzoek loopt door. \"Probeer het nog een keer\" toont dan een formulier met een dode knop \"Even geduld...\", zolang de browser wacht, en het appje is weer uit beeld.",
+          "fix": "Maak dit de eerste regel van show: if (!dialog.open) dialog.showModal(); en haal die aanroep weg bij het openen. Dan komt de uitkomst altijd in beeld. Breek het verzoek af na 15 seconden: var stop = new AbortController(); met stop.abort(); in de setTimeout en signal: stop.signal bij fetch. Uitgeprobeerd in een kopie: beide gevallen zijn opgelost, opnieuw proberen geeft één mail, en alle 16 tests slagen."
+        },
+        {
+          "severity": "major",
+          "where": "site/assets/client.js, dialog.addEventListener('click')",
+          "problem": "Dubbelklikken op \"Solliciteer\" op een computer opent het venster en sluit het meteen weer: de tweede klik valt op de achtergrond. Getest op 1280x800 met de bovenste knop, de onderste knop en op /werk: drie keer dicht. Wie gewend is te dubbelklikken, ziet een flits en denkt dat de knop stuk is; met de oude link werkte dat gewoon. Hetzelfde overkomt wie in een veld tekst selecteert en de muis buiten het venster loslaat. Op een telefoon gaat het goed.",
+          "fix": "Sluit alleen bij een enkele klik die ook op de achtergrond begon. Onthoud bij mousedown het doel (pressed = event.target) en gebruik: target === dialog && pressed === dialog && event.detail < 2. Uitgeprobeerd: dubbelklikken en slepen laten het venster open, een gewone klik ernaast sluit het nog steeds."
+        },
+        {
+          "severity": "major",
+          "where": "site/lib/lead.js, formOn (regel 17) en mailReady (regel 110); /werk/gezondheid?diep=1",
+          "problem": "Het venster gaat aan zodra de sleutel er is, ook als er nog nooit een mail is aangekomen. En de zelfcontrole ziet niet dat het misgaat. Nagespeeld met een sleutel die werkt en een maildienst die elke mail weigert: de sollicitant krijgt \"Versturen lukt nu niet\", de controle zegt \"ok\": true en geen problemen. Ook met een afzenderdomein op \"failed\" blijft hij groen. Dan mislukt de knop bij iedereen, is de oude weg weg, en weet niemand het. De standaardafzender onboarding@resend.dev maakt de kans groter: voor zover ik weet mag die alleen naar het adres van de Resend-rekening zelf mailen (niet nagekeken, hun documentatie was hier niet te openen).",
+          "fix": "Zet het venster alleen aan bij site.form = {\"on\": true}. Doe dat pas als de proefmail (?proef=) in de gewone inbox staat en niet bij de spam, en als een collega het op de eigen telefoon heeft geprobeerd met de naam Proef, ook één keer vanuit de app van Indeed en van Instagram: die kon ik hier niet testen. Tel daarna elke mislukte verzending, zonder gegevens: track({ e: 'apply_failed', ... }), toestaan in rec_track, met een signaal in daily_check."
+        },
+        {
+          "severity": "major",
+          "where": "Scherm \"Gelukt\": site/lib/render.js, applyForm, .sent",
+          "problem": "\"Je sollicitatie is binnen.\" De site weet alleen dat de maildienst de mail heeft aangenomen, niet dat het team hem ziet: hij kan nog bij de spam belanden of terugkomen. De sollicitatie staat dan nergens anders, en het scherm zegt niet wat iemand kan doen als er geen telefoontje komt. Alleen de kandidaat zelf kan dat nog herstellen.",
+          "fix": "\"Gelukt, Sanne! Je sollicitatie is verstuurd. We bellen je binnen 24 uur, ook in het weekend, op 06 12345678. Houd je telefoon dus bij de hand. Na 24 uur nog niets gehoord? App ons of bel +31 6 42787443.\" Maak \"App ons\" en het nummer aantikbaar. Het team heeft hier al een vast antwoord voor (bericht_sollicitatie_niet_gevonden)."
+        },
+        {
+          "severity": "major",
+          "where": "Tellen: CLAUDE.md (\"Wat je kunt meten\" en \"Dagelijkse run\", stap 5) naast db/002_functions.sql",
+          "problem": "Het draaiboek laat de agent elke mail vastleggen met het bericht-id van de mail, maar de site heeft dezelfde sollicitatie dan al geteld onder het kenmerk. Nagespeeld op een wegwerpdatabase: met het kenmerk geeft record_application \"duplicate\" (goed), met het bericht-id \"recorded\", en dan staan er 2 rijen voor 1 sollicitatie. Het doel van 10 sollicitaties lijkt zo gehaald bij 5. De database is in orde; de aanwijzing voor de agent ontbreekt in deze kopie.",
+          "fix": "Zet in het draaiboek, tegelijk met deze wijziging: \"Staat onderin de mail 'Kenmerk: form-...', gebruik dat dan als eerste veld in plaats van het bericht-id. 'duplicate' is dan het goede antwoord.\" En de andere kant op, als vangnet: \"Zoek elk kenmerk van de laatste drie dagen op in het postvak, ook bij de spam (in:anywhere). Is er geen mail, meld het dezelfde dag.\" Dat vangt ook verzonnen tellingen, want rec_track neemt 'apply' nu aan van iedereen met de openbare sleutel van het databaseproject. Noteer ook wanneer het venster aangaat en start de klok van de lopende test dan opnieuw: een klik op \"Solliciteer\" betekent vanaf dat moment iets anders."
+        },
+        {
+          "severity": "major",
+          "where": "Scherm \"Gelukt\", knop \"Klopt je nummer niet? Vul het opnieuw in\"; site/api/app.js, handleLead",
+          "problem": "Wie zijn nummer verbetert, stuurt een tweede sollicitatie. Het team krijgt twee mails met precies hetzelfde onderwerp (\"Nieuwe sollicitatie: Sanne, Promotor, Friesland\"), één met het foute en één met het goede nummer, en niets zegt welke klopt. Een collega belt zo een vreemde en vraagt naar Sanne. De meting telt er ook twee (nagespeeld: 2 mails, 2 kenmerken, 2 tellingen).",
+          "fix": "Stuur bij een verbetering het vorige nummer en het kenmerk mee. Onderwerp: \"Ander nummer van Sanne: Promotor, Friesland\". Eerste regel van de mail: \"Sanne heeft het nummer verbeterd. Gebruik dit nummer; 06 20000004 klopt niet.\" Gebruik hetzelfde kenmerk en tel hem op de site niet opnieuw."
+        },
+        {
+          "severity": "major",
+          "where": "Misbruik: site/api/app.js, handleLead, regel 159 (Origin) en 174 (rem per adres); site/lib/lead.js, phoneOf",
+          "problem": "Een script kan het postvak vullen. Origin wordt alleen gecontroleerd als hij er is, en de rem telt alleen per adres. 121 verzoeken met curl als afzender, zonder Origin en telkens met een ander IPv6-adres uit hetzelfde blok, gaven 121 mails. Is het tegoed bij de maildienst op, dan mislukt daarna elke echte sollicitatie. Ook keurt phoneOf betaalnummers goed (0906123456), en die belt een collega dan. Wat wel goed is: de mail vervormen of naar een ander adres sturen lukt niet, in het logboek komen geen gegevens, en voor mensen op één wifi-netwerk is de rem redelijk: acht per tien minuten, en de negende krijgt het scherm met het appje.",
+          "fix": "Weiger een verzoek zonder Origin: een browser stuurt die bij een POST altijd mee (nagekeken in Chromium). Tel een IPv6-adres op de eerste vier groepen. Zet een grens op alles samen, bijvoorbeeld seen('alles') > 30 per tien minuten: daar komt een gewone dag niet aan, en wie erboven valt krijgt het appje. Weiger nummers die met 090 beginnen."
+        },
+        {
+          "severity": "minor",
+          "where": "Scherm \"Versturen lukt nu niet\"",
+          "problem": "\"Dat ligt aan ons.\" Wie zelf even geen internet heeft, krijgt dezelfde zin (getest zonder verbinding), en dan is het niet waar.",
+          "fix": "Laat die zin weg: \"App ons wat je hebt ingevuld, dan bellen we je binnen 24 uur. Het appje staat al klaar.\""
+        },
+        {
+          "severity": "minor",
+          "where": "Venster, regel onder de knop",
+          "problem": "\"We gebruiken je gegevens alleen om contact met je op te nemen over dit werk.\" De privacyverklaring achter de link noemt meer: \"om contact met je op te nemen, een kennismaking te plannen en te kijken of het werk bij je past\". Met \"alleen\" erbij spreken die twee elkaar tegen.",
+          "fix": "\"We gebruiken je gegevens alleen voor je sollicitatie. Lees onze privacyverklaring.\" Dat zijn de woorden uit de verklaring zelf, en het is korter."
+        },
+        {
+          "severity": "minor",
+          "where": "Mail aan het team: site/lib/lead.js, leadMail en sendMail",
+          "problem": "Bellen en appen in één tik werkt goed. Twee dingen lopen dood: \"App Sanne\" staat er ook bij een vast nummer (wa.me/31501234567), en wie op Beantwoorden tikt, mailt de afzender van de maildienst in plaats van Sanne of een collega, met haar naam en nummer eronder.",
+          "fix": "Toon de appknop alleen bij een nummer dat met 06 of een buitenlandse + begint, en geef reply_to mee met het adres van het bedrijf."
+        },
+        {
+          "severity": "minor",
+          "where": "site/api/app.js, handleLead, regel 191 (await track voor het antwoord); site/vercel.json, maxDuration 10",
+          "problem": "De bezoeker wacht op de meting terwijl zijn mail al weg is. In het slechtste geval duurt het 13 seconden (teksten ophalen 4, mail 5, meting 4) en de functie krijgt er 10: dan leest iemand \"Versturen lukt nu niet\" terwijl zijn sollicitatie is verstuurd. Berekend uit de grenzen in de code, niet nagespeeld.",
+          "fix": "Geef de meting bij een sollicitatie hooguit 1 seconde (Promise.race), of zet maxDuration op 15."
+        }
+      ]
+    }
+  ],
+  "overall": "De grootste kans: solliciteren kost nog maar een naam en een nummer, zonder de pagina te verlaten en zonder zelf iets door te sturen. Het grootste risico is een sollicitatie die verdwijnt terwijl iedereen denkt dat het goed zit: de kandidaat leest \"Gelukt\", het team rekent op een herinnering die niet bestaat en de zelfcontrole blijft groen. Bijna alles is met kleine ingrepen te herstellen; zet het venster pas aan als er bewezen een mail in de gewone inbox aankomt.",
+  "questions_for_company": [
+    "Vanaf welk nummer bellen jullie sollicitanten? Is dat altijd +31 6 42787443, dan kan dat op het scherm \"Gelukt\" staan: veel mensen nemen een onbekend nummer niet op.",
+    "Geldt \"binnen 24 uur\" ook op feestdagen? Dat staat nog niet in de feiten, en Nieuwjaarsdag is over een paar dagen.",
+    "Zijn er afspraken met de maildienst (Resend) dat die de gegevens alleen in jullie opdracht verwerkt? Jullie privacyverklaring belooft dat."
+  ]
+}

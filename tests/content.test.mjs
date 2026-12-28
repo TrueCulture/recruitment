@@ -449,20 +449,22 @@ test('the weekly mail starts with what the company has to do, and says it when t
   const quiet = weekMail(WEEK);
   assert.equal(quiet.subject, 'Recruitment week 1: niets nodig');
   assert.match(quiet.html, /Ik heb deze week niets van jullie nodig/);
-  assert.doesNotMatch(quiet.html, /<ol>|De teksten van deze week|undefined|null/);
+  assert.doesNotMatch(quiet.html, /<ol|De teksten van deze week|undefined|null/);
   const one = weekMail({ ...WEEK, nodig: ask(1) });
   assert.equal(one.subject, 'Recruitment week 1: 1 punt voor jullie');
   const { subject, html } = weekMail({ ...WEEK, nodig: ask(2), teksten: ['li-post-09-start@2027-01-07'] });
   assert.equal(subject, 'Recruitment week 1: 2 punten voor jullie');
-  assert.match(html, /<ol><li[^>]*>Vraag 1\?<\/li><li[^>]*>Vraag 2\?<\/li><\/ol>/);
+  assert.match(html, /<ol[^>]*><li[^>]*>Vraag 1\?<\/li><li[^>]*>Vraag 2\?<\/li><\/ol>/);
   // No answer is not a yes, and only the company's own mailbox counts (see the run-book).
   assert.match(html, /met het nummer en ja, nee of gedaan.+Krijg ik geen antwoord, dan doe ik er niets mee/);
-  assert.match(html, /Antwoord vanuit info@trueculture\.nl: wat van een ander adres komt, voer ik niet uit/);
+  // Said once, with the points or else with the numbers: never twice, never not at all.
+  for (const mail of [html, quiet.html]) assert.equal(mail.split('Antwoord vanuit info@trueculture.nl: wat van een ander adres komt, voer ik niet uit').length, 2);
   // What the company has to read fits on one or two screens of a telephone; the texts to copy stand below it.
   const top = readable(html.slice(0, html.indexOf('De teksten van deze week')));
-  assert.ok(top.split(/\s+/).length < 190, `${top.split(/\s+/).length} woorden`);
-  assert.match(top, /Hoeveel mensen appten of belden er, en hoeveel mensen namen jullie aan\? Een schatting is genoeg/);
-  assert.match(top, /Zet er geen namen of nummers in/);
+  assert.ok(top.split(/\s+/).length < 200, `${top.split(/\s+/).length} woorden`);
+  assert.match(top, /Hoeveel mensen appten of belden er, en hoeveel mensen namen jullie in totaal aan\? Een schatting is genoeg, bijvoorbeeld &quot;5 appten of belden, 1 aangenomen&quot;/);
+  // "Antwoord met het nummer" and "geen nummers" would be the opposite of each other.
+  assert.match(top, /Zet er geen namen of telefoonnummers in/);
   assert.doesNotMatch(weekMail({ ...WEEK, getallen: false }).html, /Twee getallen/);
   // What the agent does with a yes is for the agent: it is remembered with the point, not mailed.
   assert.doesNotMatch(html, /Doe 1/);
@@ -471,6 +473,9 @@ test('the weekly mail starts with what the company has to do, and says it when t
   assert.throws(() => weekMail({ ...WEEK, nodig: [{ vraag: 'Mag het?' }] }), /bij_ja/);
   assert.throws(() => weekMail({ ...WEEK, stand: '' }), /"stand" ontbreekt/);
   assert.throws(() => weekMail({ ...WEEK, zelf: 'a'.repeat(500) }), /te lang/);
+  // Every part may fit while the whole does not: a mail of a minute has at most 280 words above the texts.
+  const wordy = 'Vier woorden per zin. '.repeat(19).trim();
+  assert.throws(() => weekMail({ ...WEEK, stand: wordy, zelf: wordy, nodig: ask(3).map((point) => ({ ...point, vraag: wordy })) }), /De mail is te lang \(\d{3} woorden, hooguit 280\): schrap/);
   assert.throws(() => weekMail({ ...WEEK, week: undefined }), /weeknummer/);
 });
 
@@ -488,18 +493,18 @@ test('the weekly mail holds the texts of the week in full, in the order of the w
   // The same vacancy with another paragraph stays on the team page, and the mail says where it is.
   assert.equal(html.split('Over True Culture Marketing<br>').length, 2);
   assert.match(html, /laatste tekst bij deze vacature op de teampagina/);
-  const order = ['Maandag 4 januari', 'Dinsdag 5 januari', 'Donderdag 7 januari'].map((day) => html.indexOf(`<h3>${day}`));
+  const order = ['Maandag 4 januari', 'Dinsdag 5 januari', 'Donderdag 7 januari'].map((day) => html.indexOf(`>${day}`));
   assert.ok(order.every((at, n) => at > (order[n - 1] ?? 0)), String(order));
   // The fixed answers are too many for a mail: it says that they changed, not a heading with nothing under it.
   assert.match(weekMail({ ...WEEK, teksten: [`${REPLY_CODE}@2027-01-11`] }).html, /Vaste antwoorden voor WhatsApp<\/h3>\n<p>Deze zijn vernieuwd/);
   // A message to a candidate has no day of its own: "Dinsdag 29 december: Ja: de eerste training" reads as an appointment.
   const message = weekMail({ ...WEEK, teksten: ['wa-welkom-1@2026-12-29', 'li-post-09-start@2026-12-31'] }).html;
   assert.doesNotMatch(message, /29 december/);
-  assert.match(message, /<h3>Donderdag 31 december: /);
-  assert.match(message, /<h3>Ja: de eerste training<\/h3>\n<p><i>Nadat je hebt gebeld/);
+  assert.match(message, /<h3[^>]*>Donderdag 31 december: /);
+  assert.match(message, /<h3[^>]*>Ja: de eerste training<\/h3>\n<p><i>Nadat je hebt gebeld/);
   // Whatever a colleague puts online has a day, also a status with another subject. What goes to one candidate says where the remarks are.
   for (const { code } of posts.filter((p) => /^wa-(status|bijbaan|werkdag|doorsturen|automatisch)/.test(p.code))) {
-    assert.match(weekMail({ ...WEEK, teksten: [`${code}@2026-12-29`] }).html, /<h3>Dinsdag 29 december: /, code);
+    assert.match(weekMail({ ...WEEK, teksten: [`${code}@2026-12-29`] }).html, /<h3[^>]*>Dinsdag 29 december: /, code);
   }
   assert.match(weekMail({ ...WEEK, teksten: ['wa-afwijzing-1'] }).html, /een nee\.<\/i> Lees eerst <a href="[^"]+">de aanwijzingen op de teampagina<\/a>\./);
   // Without a date the team does not know when, and a text that does not exist is a typing error.

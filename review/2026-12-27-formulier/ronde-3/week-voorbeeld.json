@@ -1,0 +1,10 @@
+{
+  "week": 53,
+  "stand": "De vacaturepagina's staan sinds zondag online in jullie eigen woorden. Er is nog bijna niets geplaatst, dus er zijn nog nauwelijks bezoekers. Deze week draait daarom om bekend worden.",
+  "zelf": "Ik zet een pagina online voor wie een bijbaan in Groningen zoekt. Zodra Indeed de vacature voor Groningen goedkeurt, hoor je het. Vrijdag is het nieuwjaarsdag, en op de pagina staat dat jullie binnen 24 uur bellen. Solliciteert er iemand op donderdag, dan krijgen jullie vrijdagochtend dus gewoon een herinnering.",
+  "nodig": [
+    { "vraag": "Maak op resend.com een sleutel (\"API Keys\", dan \"Create API Key\") en zet die in Vercel bij de projecten trueculture-werk en trueculture: Settings, Environment Variables, naam RESEND_API_KEY. Mail de sleutel nooit. Het Resend-account moet op info@trueculture.nl staan. Antwoord \"1 gedaan\": dan test ik het en zet ik het formulier open. Daarna komt elke sollicitatie meteen in jullie postvak.", "bij_ja": "uitrollen" },
+    { "vraag": "Zet dinsdag het beeld met de tekst hieronder op je WhatsApp-status. Dat kost twee minuten.", "bij_ja": "wa-status-2 is geplaatst" }
+  ],
+  "teksten": ["wa-status-2@2026-12-29"]
+}

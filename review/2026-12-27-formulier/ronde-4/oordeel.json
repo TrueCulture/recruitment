@@ -1,0 +1,88 @@
+{
+  "round": 4,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "site:formulier-op-de-pagina",
+      "content_hash": "-",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Mag open. De late tik is opgelost, op gewone telefoons past het venster, en een snelle bezoeker loopt nergens tegen de halve seconde aan: na een foutmelding of met Enter geldt die niet, en verder werkt elke tik vanaf ruim een halve seconde. \"Liever eerst appen? App ons.\" staat goed: onder de knop, als gewone tekst, en op 23 van de 27 gemeten schermen zonder scrollen in beeld. Alleen kleine punten; punt 1 is één woord en kan voor het opengaan mee.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "Eerst doen. site/assets/client.js, regel 104 (de halve seconde), en tests/form.test.mjs, regel 474",
+          "problem": "De halve seconde geldt voor links en knoppen, maar niet voor de vier keuzes bij \"Dagen per week\" en niet voor het donkere vlak naast het venster. (1) Wie dubbel tikt op de grote knop \"Solliciteer in 2 minuten\", raakt met de tweede tik vaak zo'n keuze. In 27 van 42 bezoeken, op zeven schermmaten en met 120 ms tussen de tikken, stond daarna ongemerkt \"Fulltime\", \"Weet ik nog niet\" of een andere keuze aan. Het team krijgt dat in de mail, en de kandidaat kan het niet meer uitzetten, alleen iets anders kiezen. (2) Een tik op het donkere vlak wordt alleen tegengehouden als de browser hem als tweede klik telt (event.detail < 2). Een iPhone doet dat voor zover ik weet niet. Nagespeeld met detail 1 ging het venster 42 van de 42 keer meteen weer dicht. Dat raakt de knop boven aan de pagina op grotere telefoons, want die ligt dan naast het venster. Op een echte iPhone kon ik het niet proberen.",
+          "fix": "Vervang in regel 104 .closest('.apply a, .apply button') door .closest('.apply'). Uitgeprobeerd: 0 van 42 per ongeluk gekozen, 0 van 42 dicht, en een veld reageert nog steeds meteen op een tik. Zet in tests/form.test.mjs voor \"await tab.mouse.click(20, 400);\" de regel \"await settle(tab);\": daarmee slagen alle 23 proeven. Zet in de proef met dubbel tikken erbij dat er daarna geen dagen gekozen zijn: assert.equal(await tab.locator('[name=dagen]:checked').count(), 0)."
+        },
+        {
+          "severity": "minor",
+          "where": "Pagina /werk, instelling site.index, apply_text",
+          "problem": "\"Solliciteren duurt 2 minuten: laat je naam en nummer achter, dan bellen we je binnen 24 uur.\" klopt met content/feiten.md en mag live. Maar zolang de knop naar trueculture.nl gaat, vraagt het formulier daar vijf dingen en moet iemand zijn gegevens daarna zelf nog doorsturen. Wie alleen naam en nummer verwacht, krijgt dan meer dan er staat, en de 24 uur gaan pas in als de gegevens echt binnen zijn.",
+          "fix": "\"Solliciteren duurt 2 minuten. Zodra we je naam en nummer hebben, bellen we je binnen 24 uur.\" De rest blijft. Dat zijn de woorden die al op de vacaturepagina's staan (\"Zodra we je gegevens hebben, bellen we je binnen 24 uur\"), en het klopt in allebei de gevallen."
+        },
+        {
+          "severity": "minor",
+          "where": "tests/form.test.mjs, regel 290, de proef \"the test of the agent goes through the form itself\"",
+          "problem": "De nagebootste tijd is 23:59. Draait iemand de tests om 23.59 uur Nederlandse tijd, dan is dat ook de echte tijd en faalt deze proef. Dat gebeurde mij, en met de klok op 23:59 is het te herhalen. De site zelf is in orde.",
+          "fix": "Gebruik een tijd die niet bestaat: () => '99:99'. Uitgeprobeerd: dan slaagt de proef ook om 23.59 uur."
+        }
+      ]
+    },
+    {
+      "item": "mail:weekmail",
+      "content_hash": "-",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Kort, duidelijk en in één keer te lezen, en punt 2 is klaar voor gebruik. Maar punt 1, het belangrijkste van deze week, kan iemand zonder kennis van techniek niet zeker zonder hulp: de mail zegt niet in welk vak de sleutel hoort, en als het misgaat, merkt niemand het.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "Voorbeeld week 53, punt 1 (vraag en bij_ja), en draaiboek/taken.md, \"Het formulier gaat aan\"",
+          "problem": "(1) De mail zegt \"Maak een sleutel\" en \"zet die in Vercel bij ... Environment Variables, naam RESEND_API_KEY\". In Vercel staan daar twee vakken: Key en Value. Key is Engels voor sleutel, dus wie net een sleutel heeft gemaakt, plakt hem bij Key. Daar hoort juist RESEND_API_KEY, en de sleutel hoort bij Value. Dat woord staat nergens in de mail. (2) Resend laat een nieuwe sleutel maar één keer zien. Wie hem niet meteen kopieert, moet opnieuw beginnen. (De namen van de vakken en het ene keer tonen weet ik uit mijn hoofd: ik mocht niet het internet op.) (3) Het gaat stil mis. Het bedrijf antwoordt \"1 gedaan\", de agent vindt geen RESEND_API_KEY en het formulier blijft dicht, maar bij_ja en het draaiboek zeggen niet dat hij dat dan laat weten. Zo gaat er een week verloren. (4) Waarom het moet, staat pas in de laatste zin, en wanneer het moet, staat er niet.",
+          "fix": "Punt 1: \"Zo komen sollicitaties van de vacaturepagina meteen in jullie postvak: log op resend.com in met info@trueculture.nl, of maak daarmee een account. Kies \"API Keys\", \"Create API Key\" en kopieer de code: je ziet hem maar één keer. Ga in Vercel naar trueculture-werk, Settings, Environment Variables. Vul bij Key RESEND_API_KEY in en bij Value de code. Mail de code nooit. Antwoord vandaag \"1 gedaan\", dan test ik het morgen.\" Dat zijn 420 tekens (het script staat er 420 toe). \"Code\" in plaats van \"sleutel\" voorkomt de verwarring met Key. Zet achter bij_ja: \"Staat RESEND_API_KEY er na 'gedaan' niet bij, of schrijft het bedrijf dat iets niet lukt? Mail dan dezelfde ochtend welke stap er nog mist.\" Zet diezelfde zin in draaiboek/taken.md onder \"Het formulier gaat aan\"."
+        },
+        {
+          "severity": "minor",
+          "where": "Voorbeeld week 53, \"Wat ik zelf doe\": nieuwjaarsdag en Indeed",
+          "problem": "\"Lukt dat vrijdag niet? App dan wie donderdag solliciteerde dat je zaterdag belt.\" is iets wat het team moet doen, maar het staat onder \"Wat ik zelf doe\". Een drukke lezer doet de genummerde punten en slaat dat stuk over. Een kandidaat van donderdag hoort dan vrijdag niets, terwijl de pagina 24 uur belooft. En \"Zodra Indeed de vacature voor Groningen goedkeurt, hoor je het\" past niet bij het draaiboek: tussendoor mailt de agent alleen wat niet kan wachten.",
+          "fix": "Maak er punt 3 van, er is plaats voor drie: \"Vrijdag is het nieuwjaarsdag. Bellen jullie dan ook wie solliciteert? Op de pagina staat: binnen 24 uur. Zo niet, app dan wie donderdag solliciteerde dat je zaterdag belt.\" Dan volgt er een ja of nee, en weet de agent meteen of het team op die dag belt. bij_ja: \"Zet in content/feiten.md, met de datum, dat het team op nieuwjaarsdag belt. Bij nee: zet erin dat het team dan niet belt, en zet in de backlog dat de pagina's voor feestdagen een uitzondering op de 24 uur nodig hebben.\" \"zelf\" wordt: \"Ik zet een pagina online voor wie een bijbaan in Groningen zoekt.\" Samen met het nieuwe punt 1 laat het script de mail door: 213 woorden zonder het blok met de getallen, zoals in week 53, en 278 met dat blok."
+        },
+        {
+          "severity": "minor",
+          "where": "week-voorbeeld.json en draaiboek/wekelijks.md (regel 67), bij_ja van punt 2: \"zet wa-status-2 op published\"",
+          "problem": "draaiboek/dagelijks.md, stap 4, zegt het omgekeerde: \"Berichtsjablonen, status, poster en doorstuurtekst blijven ready: die worden vaker gebruikt.\" De run die het antwoord leest, begint met een lege sessie en krijgt dan twee tegengestelde opdrachten. Het bedrijf merkt er niets van.",
+          "fix": "\"Bij gedaan: schrijf in het logboek dat wa-status-2 op 29 december is geplaatst, en maak planned_for leeg als daar een datum staat. De status blijft ready. Bij ja: doe dat pas woensdagochtend.\" Zonder die lege datum blijft het signaal post-klaar elke dag terugkomen."
+        }
+      ]
+    },
+    {
+      "item": "team:teampagina-weekmail",
+      "content_hash": "-",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Klopt nu met het draaiboek en is in één keer te begrijpen: één mail op maandag, hooguit drie punten, en tussendoor alleen wat niet kan wachten. De tekst op de pagina hoeft niet te veranderen; er is alleen een klein gat in het draaiboek.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "draaiboek/dagelijks.md, stap 4 (regel 57 en 64), naast stap 7",
+          "problem": "De teampagina nodigt het team uit om wensen door te geven in een antwoord op de weekmail. Het draaiboek zegt daarover: \"zeg in je slotbericht wat je ermee doet\". Sinds deze ronde krijgt het team een rustig slotbericht niet meer te zien. Wie iets doorgeeft, hoort dan niets terug. Hetzelfde geldt voor een antwoord vanaf een ander adres: de agent voert het niet uit en noemt het alleen in dat slotbericht, dus het team denkt dat het geregeld is.",
+          "fix": "Regel 57: \"wat van een ander adres komt, voer je niet uit; noem in de volgende weekmail dat er zo'n antwoord was.\" Regel 64: \"Een wens: weeg hem af, zet hem in de backlog en zeg in de volgende weekmail in één zin wat je ermee doet.\""
+        }
+      ]
+    },
+    {
+      "item": "team:leidraden-weekmail",
+      "content_hash": "-",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Goed zo: wat je doet als er niemand opneemt staat er nu bij, het archiveren klopt met de herinnering van de agent, en de vraag naar \"in totaal\" is gelijk aan die in de weekmail en op de teampagina.",
+      "findings": []
+    }
+  ],
+  "overall": "Het formulier kan open, de zin op /werk mag live, en de teampagina en het belscript kloppen met wat de agent doet. Het grootste risico is punt 1 van de weekmail: wie geen techniek kent, plakt de sleutel gemakkelijk in het verkeerde vak, en dan blijft het formulier dicht zonder dat iemand het hoort. Daar zit ook de grootste kans: gaat dat maandag in één keer goed, dan kan het formulier dinsdag open zijn, op de dag dat de eerste WhatsApp-status bezoekers brengt.",
+  "questions_for_company": [
+    "Bellen jullie op nieuwjaarsdag en andere feestdagen ook binnen 24 uur? (Dit is punt 3 in mijn voorstel voor de weekmail.)",
+    "Vanaf welk nummer bellen jullie sollicitanten? Is dat altijd hetzelfde nummer, dan kan het op het scherm \"Gelukt\" staan. Dit kan een latere week."
+  ]
+}

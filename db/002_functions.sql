@@ -201,7 +201,20 @@ declare
   v_event text := left(p ->> 'e', 20);
   v_variant uuid;
 begin
-  if v_event is null or v_event not in ('view', 'scroll50', 'cta_click', 'wa_click', 'faq_open', 'nav_click') then
+  -- The mail service did not take an application. Only how often in a row and when last, for the signal in daily_check:
+  -- nothing about who tried it or on which page.
+  if v_event = 'apply_failed' then
+    insert into recruitment.settings as s (key, value) values ('agent.form_failed', jsonb_build_object('n', 1, 'last', now()))
+    on conflict (key) do update set updated_at = now(), value = jsonb_build_object('last', now(), 'n',
+      case when (s.value ->> 'last')::timestamptz > now() - interval '1 day' then (s.value ->> 'n')::int + 1 else 1 end);
+    return;
+  end if;
+  if v_event is null or v_event not in ('view', 'scroll50', 'cta_click', 'wa_click', 'faq_open', 'nav_click', 'apply') then
+    return;
+  end if;
+  -- The form on the page was sent. The same reference stands in the e-mail to the team, so the agent, who counts
+  -- applications in the mailbox, never counts this one twice (see record_application). Without it nothing is stored.
+  if v_event = 'apply' and coalesce(p #>> '{m,ref}', '') !~ '^form-[0-9a-f]{12}$' then
     return;
   end if;
   -- A flood of events is noise, not visitors.
@@ -214,7 +227,7 @@ begin
   insert into recruitment.events (event, visitor, landing_slug, role_slug, variant_id, source, medium, campaign, content, device, meta)
   values (
     v_event,
-    left(p ->> 'visitor', 40),
+    case when v_event <> 'apply' then left(p ->> 'visitor', 40) end, -- an application is never tied to what someone looked at
     left(p ->> 'l', 80),
     left(p ->> 'r', 60),
     v_variant,

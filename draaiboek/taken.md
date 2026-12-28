@@ -10,7 +10,7 @@ Drie geplande taken in Claude houden de agent draaiend.
 | Recruitment: wekelijkse verbeterronde | maandag, 05:37 | elke keer een nieuwe sessie | "Wekelijkse run" (met de dagelijkse controle erin) |
 | Recruitment: vangnet | elke dag, 09:13 | het gesprek waarin de agent is gebouwd | Doet de run van vandaag als die niet is gedaan, en werkt de hoofdtak bij als een run die niet kon bereiken |
 
-De eerste twee mailen hun slotbericht naar het team. Ze hebben in hun instellingen de koppelingen Supabase, Vercel en Gmail
+De eerste twee mailen het team alleen als er iets nodig is (stap 7 in `draaiboek/dagelijks.md`), en op maandag de weekmail. Ze hebben in hun instellingen de koppelingen Supabase, Vercel en Gmail
 en de repository `TrueCulture/recruitment` nodig. Die voegt het bedrijf toe in de instellingen van de taak; een sessie kan dat
 niet zelf. Ontbreekt er een, dan stopt de run direct en zegt het slotbericht wat er ontbreekt. Voor elke koppeling die erbij
 komt (Buffer, LinkedIn Hiring Pro) geldt hetzelfde: een run kan hem pas gebruiken als hij in de instellingen van die taak staat.
@@ -73,14 +73,23 @@ geen mail uit. Loop dit af en meld per punt "gelukt" of precies wat er werd gewe
 ## Het formulier gaat aan
 
 Het bedrijf zet de sleutel van de maildienst (`RESEND_API_KEY`) in Vercel, bij het project `trueculture-werk`, en ook bij `trueculture` als die website zelf moet
-mailen. Bekijk of kopieer die sleutel nooit. Hij werkt pas na een nieuwe uitrol. Zegt de zelfcontrole daarna `"form":"aan"`:
-1. `https://trueculture-werk.vercel.app/werk/gezondheid?diep=1` geeft geen `problems`.
-2. Stuur één proefmail: `https://trueculture-werk.vercel.app/werk/gezondheid?proef=<code>`, met de code uit `recruitment.settings`, sleutel `site.proef`. Verwacht
-   `"proof_sent":true`. Zoek hem daarna in het postvak: `subject:"Proef: het formulier op de vacaturepagina mailt" in:anywhere`.
-   Komt hij niet aan, of in de spam, zet het formulier dan uit (`site.form`, zie `draaiboek/dagelijks.md`) en meld het. De gewone oorzaak: zonder eigen domein bezorgt Resend alleen bij
-   het adres waarmee het Resend-account is gemaakt. Is dat een ander adres dan dat van het bedrijf, dan moet trueculture.nl in Resend worden bevestigd.
-3. De knoppen doen nu iets anders, dus de lopende test begint opnieuw: `update recruitment.experiments set started_at = now() where status = 'running';`
-4. Zet `e-mail-website` in `recruitment.needs` op `granted`, het tijdstip in het logboek, en meld het in één regel.
+mailen. Bekijk of kopieer die sleutel nooit. Hij werkt pas na een nieuwe uitrol. Het formulier blijft dicht tot jij hebt gezien dat een mail echt aankomt: anders denkt een
+sollicitant dat hij wordt gebeld, terwijl niemand iets weet. Zegt de zelfcontrole `"form":"klaar"`:
+1. `https://trueculture-werk.vercel.app/werk/gezondheid?diep=1` geeft `"mail":true`. Zo niet, dan klopt de sleutel niet: meld het.
+2. Stuur één proef: `https://trueculture-werk.vercel.app/werk/gezondheid?proef=<code>`, met de code uit `recruitment.settings`, sleutel `agent.proefcode`. De site vult dan zelf het formulier in op het
+   openbare adres, met de naam "Proef van de recruitment agent". Zoek de mail in het postvak: `in:inbox subject:"Nieuwe sollicitatie: Proef" newer_than:1d`, en kijk of de tijd in
+   het onderwerp die van deze proef is. Staat er geen `proof_sent` in het antwoord, dan klopt de code niet of was er in de laatste tien minuten al een proef. Staat de mail er niet, dan blijft het formulier dicht en meld je het:
+   - `"proof_sent":false`: kijk in `get_runtime_logs` bij `[lead]`. Bij `mail refused: 403` is dit de gewone oorzaak: zonder eigen domein bezorgt Resend alleen bij het adres waarmee het Resend-account is
+     gemaakt. Is dat een ander adres dan dat van het bedrijf, dan moet trueculture.nl in Resend worden bevestigd ("Domains") en komt de afzender in Vercel te staan als `EMAIL_FROM`.
+     Bij `refused:` klopt het adres van de site niet met `site.address`.
+   - `"proof_sent":true`, maar niet in het postvak: kijk na een paar minuten nog eens. Daarna staat hij waarschijnlijk in de spam, en die map laat de koppeling jou niet zien. Vraag het bedrijf
+     hem daar op "Geen spam" te zetten.
+3. Zet het formulier open: `insert into recruitment.settings (key, value) values ('site.form', '{"on": true}') on conflict (key) do update set value = excluded.value, updated_at = now();`
+   Na een minuut zegt de zelfcontrole `"form":"aan"`, zonder `problems`.
+4. De knoppen doen nu iets anders, dus de lopende test begint opnieuw: `update recruitment.experiments set started_at = now() where status = 'running';`
+5. Zet `e-mail-website` in `recruitment.needs` op `granted`, het tijdstip in het logboek, en meld het in één regel. Wie wil, kan het zelf op zijn telefoon proberen met de naam "Proef".
+
+Dezelfde proef kan altijd nog eens, ook als het formulier open is: na elke wijziging aan het formulier, en als je twijfelt of mails aankomen.
 
 ## Een taak wijzigen
 

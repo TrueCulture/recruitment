@@ -29,7 +29,7 @@ const quote = (html) => `<blockquote style="margin:6px 0 16px;padding:0 0 0 12px
 const TO_CANDIDATE = /^wa-(?!status|bijbaan|werkdag|doorsturen|automatisch)/;
 
 /** What does not fit here belongs in the log: nobody reads a long mail. */
-const MOST = { points: 3, text: 420, point: 420 };
+const MOST = { points: 3, text: 420, point: 420, words: 280 };
 
 function checkWeek({ week, stand, zelf, nodig = [] }) {
   if (!/^\d+$/.test(String(week ?? ''))) throw new Error('Geef het weeknummer mee ("week").');
@@ -63,7 +63,7 @@ export function weekMail({ week, team, stand, zelf, nodig = [], getallen = true,
   const second = (c) => c.label?.startsWith('Dezelfde tekst');
   const inMail = (value) => value.replace('kopieer dan de laatste tekst hieronder', 'neem dan de laatste tekst bij deze vacature op de teampagina');
   const block = (i) => [
-    `<h3>${personal.includes(i) ? '' : `${day(i)}: `}${esc(i.plan)}</h3>`,
+    `<h3 style="font-size:16px;margin:18px 0 6px">${personal.includes(i) ? '' : `${day(i)}: `}${esc(i.plan)}</h3>`,
     i.answers && !i.copies.length && '<p>Deze zijn vernieuwd. Ze staan al op de teampagina: kies daar een vraag en kopieer het antwoord.</p>',
     personal.includes(i) && i.copies.length && i.when && `<p><i>${esc(i.when)}</i>${i.notes ? ` Lees eerst <a href="${esc(team)}">de aanwijzingen op de teampagina</a>.` : ''}</p>`,
     i.facts.length && i.when && `<p><b>Eerst regelen:</b> ${esc(i.when)}</p>`,
@@ -73,21 +73,27 @@ export function weekMail({ week, team, stand, zelf, nodig = [], getallen = true,
     ...i.copies.filter((c) => !second(c)).map((c) => `<p><b>${esc(c.label)}</b>${c.when ? `<br><i>${esc(c.when)}</i>` : ''}</p>\n${quote(asHtml(c.text))}`),
   ].filter(Boolean).join('\n');
   const texts = [...items, ...personal];
+  // A mail program makes a heading as large as it likes; this keeps the part that needs an answer on one or two screens.
+  const h2 = (text) => `<h2 style="font-size:18px;margin:22px 0 6px">${text}</h2>`;
+  const from = 'Antwoord vanuit info@trueculture.nl: wat van een ander adres komt, voer ik niet uit.';
   const points = nodig.length === 1 ? '1 punt' : `${nodig.length} punten`;
+  const top = `<p>Hoi,</p>
+<p>${esc(stand)}</p>
+${nodig.length ? `${h2('Wat ik van jullie nodig heb')}
+<ol style="margin:6px 0;padding-left:22px">${nodig.map(({ vraag }) => `<li style="margin-bottom:8px">${esc(vraag)}</li>`).join('')}</ol>
+<p>Antwoord op deze mail met het nummer en ja, nee of gedaan. Bijvoorbeeld: ${nodig.length > 1 ? '"1 gedaan, 2 ja"' : '"1 ja"'}. Krijg ik geen antwoord, dan doe ik er niets mee. ${from}</p>` : '<p><b>Ik heb deze week niets van jullie nodig.</b></p>'}
+${getallen ? `${h2('Twee getallen over vorige week')}
+<p>${esc(WEEK_NUMBERS)}${nodig.length ? '' : ` ${from}`}</p>
+` : ''}${h2('Wat ik zelf doe')}
+<p>${esc(zelf)}</p>
+<p>Alle teksten en de planning staan op <a href="${esc(team)}">de teampagina</a>.</p>
+`;
+  const words = top.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length;
+  if (words > MOST.words) throw new Error(`De mail is te lang (${words} woorden, hooguit ${MOST.words}): schrap in "stand", "zelf" of een punt.`);
   return {
     subject: `Recruitment week ${week}: ${nodig.length ? `${points} voor jullie` : 'niets nodig'}`,
-    html: `<p>Hoi,</p>
-<p>${esc(stand)}</p>
-${nodig.length ? `<h2>Wat ik van jullie nodig heb</h2>
-<ol>${nodig.map(({ vraag }) => `<li style="margin-bottom:8px">${esc(vraag)}</li>`).join('')}</ol>
-<p>Antwoord op deze mail met het nummer en ja, nee of gedaan. Bijvoorbeeld: ${nodig.length > 1 ? '"1 gedaan, 2 ja"' : '"1 ja"'}. Krijg ik geen antwoord, dan doe ik er niets mee.</p>` : '<p><b>Ik heb deze week niets van jullie nodig.</b></p>'}
-${getallen ? `<h2>Twee getallen over vorige week</h2>
-<p>${esc(WEEK_NUMBERS)}</p>
-` : ''}<h2>Wat ik zelf doe</h2>
-<p>${esc(zelf)}</p>
-<p>Antwoord vanuit info@trueculture.nl: wat van een ander adres komt, voer ik niet uit. Alle teksten en de planning staan op <a href="${esc(team)}">de teampagina</a>.</p>
-${texts.length ? `<h2>De teksten van deze week</h2>
-<p>Kopieer ze het liefst van <a href="${esc(team)}">de teampagina</a>: daar staan ook de aanwijzingen die erbij horen.</p>
+    html: `${top}${texts.length ? `${h2('De teksten van deze week')}
+<p>Kopieer ze het liefst van de teampagina: daar staan ook de aanwijzingen die erbij horen.</p>
 ${texts.map(block).join('\n')}
 ` : ''}<p>Groet,<br>de recruitment agent</p>`,
   };

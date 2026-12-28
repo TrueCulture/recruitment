@@ -302,6 +302,9 @@ as $$
     select 'attention', 'opvallend-verkeer', format('Eén bezoeker veroorzaakte %s metingen in 24 uur. Dat lijkt op een robot; reken deze dag niet mee.', traffic.busiest_visitor_24h)
       from traffic where traffic.busiest_visitor_24h > 60
     union all
+    select 'attention', 'formulier-mislukt', format('Versturen vanaf de vacaturepagina mislukte %s keer, voor het laatst op %s. Wie het overkwam, kreeg een appje dat klaarstond.', s.value ->> 'n', to_char((s.value ->> 'last')::timestamptz at time zone 'Europe/Amsterdam', 'DD-MM HH24:MI'))
+      from recruitment.settings s where s.key = 'agent.form_failed' and (s.value ->> 'last')::timestamptz > now() - interval '26 hours'
+    union all
     select 'attention', 'bezoek-gedaald', format('Bezoek daalde van %s naar %s bezoekers per week.', f.prev7 ->> 'visitors', f.last7 ->> 'visitors')
       from f where (f.prev7 ->> 'visitors')::int >= 40 and (f.last7 ->> 'visitors')::int * 2 < (f.prev7 ->> 'visitors')::int
     union all

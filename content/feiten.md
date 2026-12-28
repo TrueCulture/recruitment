@@ -200,10 +200,10 @@ Dit staat op trueculture.nl. Hoe het op de vacaturepagina zelf werkt, staat onde
 3. Kennismaking: "We spreken af om kennis te maken en kijken samen of het werk en het team bij je passen."
 4. Training en eerste dag: "Je krijgt een training en gaat daarna samen met je team" op pad.
 
-**Het formulier op de vacaturepagina zelf** (werk.trueculture.nl; het staat aan zodra de sleutel van de maildienst in Vercel staat): naam en
+**Het formulier op de vacaturepagina zelf** (werk.trueculture.nl; het gaat open zodra de sleutel van de maildienst in Vercel staat en een proefmail is aangekomen): naam en
 telefoonnummer, en wie wil zijn woonplaats en dagen per week. Geen cv, geen e-mailadres. De site mailt de sollicitatie direct naar
 info@trueculture.nl en bewaart haar zelf niet; alleen dat er een sollicitatie was, met de herkomst, telt mee in de cijfers. "Je sollicitatie is
-binnen" klopt dus op het moment dat iemand het leest, en de 24 uur gaan dan in. Lukt het versturen niet, dan zegt de pagina dat
+verstuurd" klopt dus op het moment dat iemand het leest, en de 24 uur gaan dan in. Lukt het versturen niet, dan zegt de pagina dat
 en staat er een appje klaar met wat iemand heeft ingevuld.
 
 **Zolang trueculture.nl niet zelf kan mailen** (gecontroleerd op 27 december 2026), is het formulier daar na de laatste knop nog

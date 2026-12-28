@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { DAYS, formOn } from './lead.js';
 import { esc, fill, jsonForScript, shortLink } from './util.js';
 
 function asset(name) {
@@ -20,6 +21,7 @@ const CLIENT_JS = asset('client.js');
 
 const ICON = {
   check: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  close: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   arrow: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   whatsapp: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.5 9c.2 2.8 2.7 5.3 5.5 5.5"/></svg>',
   pencil: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.4 18.6l-4 1 1-4Z"/></svg>',
@@ -59,7 +61,7 @@ export const DEFAULTS = {
     intro: '*Je krijgt een vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.* Met je team ga je op pad naar verschillende locaties in Noord-Nederland. Je voert gesprekken, maakt mensen enthousiast en helpt ze om klant te worden.',
     jump: 'Maakt de regio je niet uit? Solliciteer direct',
     apply_heading: 'Solliciteer direct',
-    apply_text: 'Als promotor spreek je zelf mensen aan. Op wat voor plekken dat is, hoor je in het eerste gesprek. Iedereen is welkom: vrouw, man of x. Solliciteren duurt 2 minuten: geef aan waar je woont en hoeveel dagen per week je beschikbaar bent. Liever eerst een vraag stellen? App of bel ons.',
+    apply_text: 'Als promotor spreek je zelf mensen aan. Op wat voor plekken dat is, hoor je in het eerste gesprek. Iedereen is welkom: vrouw, man of x. Solliciteren duurt 2 minuten: laat je naam en nummer achter, dan bellen we je binnen 24 uur. Liever eerst een vraag stellen? App of bel ons.',
     cta: 'Solliciteer in 2 minuten',
     cta_note: 'Geen cv nodig. We bellen je binnen 24 uur.',
     whatsapp: 'App ons',
@@ -150,6 +152,49 @@ function talkLinks(html, { settings, whatsapp, pos }) {
   return html.replace(/\b(app|bel) of ((?:app|bel) ons)\b/gi, (_, first, second) => `${link(first)} of ${link(second)}`);
 }
 
+/**
+ * The form on the page itself: a name and a number are enough, the team calls back. It opens from every button that says
+ * "Solliciteer". Those buttons stay links to the form on the company website, so a browser that cannot open this one (or
+ * a visitor who opens the link in a new tab) still gets somewhere. `job` and `place` are what the messages by WhatsApp say:
+ * the one with everything that was filled in when sending fails, and the one for who hears nothing afterwards.
+ */
+function applyForm({ site, settings, job, place = '', whatsapp }) {
+  if (!formOn(site)) return '';
+  const field = (name, label, attributes, optional = false) =>
+    `<div class="field"><label for="f-${name}">${label}${optional ? ' <span>(mag je overslaan)</span>' : ''}</label><input id="f-${name}" name="${name}" ${attributes}${optional ? '' : ' required'} aria-describedby="e-${name}"><p class="error" id="e-${name}"></p></div>`;
+  const call = `<a class="btn btn-ghost" href="tel:${esc(settings.company.phone)}" data-t="wa_click" data-pos="bel-form">${ICON.phone}Bel ons<span class="num">${esc(settings.company.phone_display)}</span></a>`;
+  const work = `${job.toLowerCase()}${place ? ` in ${place}` : ''}`;
+  const after = `Hoi! Ik ben {naam} en heb op jullie vacaturepagina gesolliciteerd als ${work}. Kunnen jullie me op dit nummer bellen?`;
+  return `<dialog class="apply" id="aanmelden" aria-labelledby="aanmelden-titel">
+<button class="close" type="button" aria-label="Sluiten">${ICON.close}</button>
+<form novalidate>
+<h2 id="aanmelden-titel" tabindex="-1" autofocus>Solliciteer als ${esc(job.toLowerCase())}</h2>
+<p class="sub">Laat je naam en nummer achter, dan bellen we je binnen 24 uur. Een cv is niet nodig.</p>
+${field('naam', 'Je naam', 'type="text" autocomplete="name" autocapitalize="words" maxlength="80"')}
+${field('nummer', 'Je telefoonnummer', 'type="tel" inputmode="tel" autocomplete="tel" maxlength="30"')}
+${field('plaats', 'Je woonplaats', 'type="text" autocomplete="address-level2" autocapitalize="words" maxlength="60"', true)}
+<fieldset><legend>Dagen per week <span>(mag je overslaan)</span></legend><div class="chips">${DAYS.map((days) => `<label><input type="radio" name="dagen" value="${esc(days)}"><span>${esc(days)}</span></label>`).join('')}</div></fieldset>
+<div class="extra" aria-hidden="true"><label>Laat dit leeg <input name="tc_extra" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn btn-primary" type="submit" data-busy="Even geduld...">Verstuur mijn sollicitatie</button>
+<p class="or">Liever eerst appen? <a class="nb" href="${esc(whatsapp)}" target="_blank" rel="noopener" data-t="wa_click" data-pos="form-open">App ons</a>.</p>
+<p class="fine">We gebruiken je gegevens alleen voor je sollicitatie. Lees onze <a href="${esc(websiteOf(settings))}/privacy" target="_blank" rel="noopener">privacyverklaring</a>.</p>
+</form>
+<div class="sent" tabindex="-1" hidden>
+<h2>Gelukt<span data-name></span>!</h2>
+<p class="sub">Je sollicitatie is verstuurd. We bellen je binnen 24 uur, ook in het weekend<span data-number></span>. Houd je telefoon dus bij de hand.</p>
+<button class="btn btn-primary" type="button" data-close>Sluiten</button>
+<p class="fine">Klopt je nummer niet? Of heb je na 24 uur nog niets gehoord? <a class="nb" href="https://wa.me/${esc(settings.company.whatsapp)}" target="_blank" rel="noopener" data-t="wa_click" data-pos="gelukt" data-after="${esc(after)}">App ons</a> of <a class="nb" href="tel:${esc(settings.company.phone)}" data-t="wa_click" data-pos="bel-gelukt">bel ${esc(settings.company.phone_display)}</a>.</p>
+</div>
+<div class="failed" tabindex="-1" hidden>
+<h2>Versturen lukt nu niet</h2>
+<p class="sub">App ons wat je hebt ingevuld, dan bellen we je binnen 24 uur. Het appje staat al klaar.</p>
+<a class="btn btn-primary" href="${esc(whatsapp)}" target="_blank" rel="noopener" data-t="wa_click" data-pos="form" data-hello="${esc(`Hoi! Ik wil graag aan de slag als ${work}.`)}">${ICON.whatsapp}App mijn gegevens</a>
+${call}
+<p class="fine"><button class="link" type="button" data-again>Probeer het nog een keer</button></p>
+</div>
+</dialog>`;
+}
+
 /** The vacancy text as plain HTML, used for search engines and the Indeed feed. */
 export function jobDescriptionHtml(content) {
   const parts = [];
@@ -171,7 +216,7 @@ export function jobDescriptionHtml(content) {
   return parts.join('');
 }
 
-export function jobPostingJsonLd({ settings, role, landing, content, pageUrl, origin }) {
+export function jobPostingJsonLd({ settings, role, landing, content, pageUrl, origin, form = false }) {
   const types = role.employment_types ?? [];
   const applyHost = new URL(settings.apply.url).host;
   return {
@@ -194,7 +239,7 @@ export function jobPostingJsonLd({ settings, role, landing, content, pageUrl, or
       address: { '@type': 'PostalAddress', ...(landing.city !== landing.region ? { addressLocality: landing.city } : {}), addressRegion: landing.region, addressCountry: 'NL' },
     },
     // Only claim "apply on this site" when the form really is on the same site as the page.
-    ...(applyHost === new URL(pageUrl).host ? { directApply: true } : {}),
+    ...(form || applyHost === new URL(pageUrl).host ? { directApply: true } : {}),
     url: pageUrl,
   };
 }
@@ -265,10 +310,10 @@ const eyebrowHtml = (text) => {
   return place ? `${keep(job)}&nbsp;· <span class="nb">${esc(place)}</span>` : keep(job);
 };
 
-export const measureNotice = (company) =>
-  `We meten hoe deze pagina's worden gebruikt, zodat we ze kunnen verbeteren: welke pagina je bekijkt, hoe ver je leest, op welke knoppen, links en vragen je klikt, of je een telefoon of computer gebruikt en via welke link je kwam. Je ziet één van de versies van een pagina die we met elkaar vergelijken. Daarvoor plaatsen we twee cookies: één met een willekeurig nummer (90 dagen) en één die onthoudt via welke link je kwam (tot je de browser sluit). In die meting staat geen naam, e-mailadres of IP-adres, en er zijn geen advertentie- of volgcookies van andere partijen. Vraagt je browser om niet gevolgd te worden, dan meten we niets en plaatsen we geen cookies. Je kunt de meting ook zelf uitzetten met de link hieronder: dan onthouden we alleen die keuze, in één cookie (1 jaar). We bewaren deze metingen 12 maanden. Solliciteer je, dan geven we aan het sollicitatieformulier door via welke pagina, versie en link je kwam. Op deze pagina's vul je geen gegevens in: dat doe je pas op het sollicitatieformulier van ${company.short || company.name}. App of bel je ons, dan zien we je telefoonnummer. Wat we met de gegevens van je sollicitatie doen, staat in onze privacyverklaring. Vragen over deze meting? Mail of app ons.`;
+export const measureNotice = (company, form = false) =>
+  `We meten hoe deze pagina's worden gebruikt, zodat we ze kunnen verbeteren: welke pagina je bekijkt, hoe ver je leest, op welke knoppen, links en vragen je klikt, of je een telefoon of computer gebruikt en via welke link je kwam. Je ziet één van de versies van een pagina die we met elkaar vergelijken. Daarvoor plaatsen we twee cookies: één met een willekeurig nummer (90 dagen) en één die onthoudt via welke link je kwam (tot je de browser sluit). In die meting staat geen naam, e-mailadres of IP-adres, en er zijn geen advertentie- of volgcookies van andere partijen. Vraagt je browser om niet gevolgd te worden, dan meten we niets en plaatsen we geen cookies. Je kunt de meting ook zelf uitzetten met de link hieronder: dan onthouden we alleen die keuze, in één cookie (1 jaar). We bewaren deze metingen 12 maanden. ${form ? 'Solliciteer je op deze pagina, dan mailen we wat je invult naar ons team. We zetten erbij welke pagina en versie je zag en via welke link je kwam. De meting telt je sollicitatie mee: wanneer, vanaf welke pagina, versie en link, en op wat voor apparaat. Wat je invult, staat daar niet in, wel een kenmerk dat ook in die e-mail staat. Meten we je niet, dan staat in die e-mail alleen wat je invult en welke vacature je zag. We tellen dan alleen dat er die dag een sollicitatie was.' : `Solliciteer je, dan geven we aan het sollicitatieformulier door via welke pagina, versie en link je kwam. Op deze pagina's vul je geen gegevens in: dat doe je pas op het sollicitatieformulier van ${company.short || company.name}.`} App of bel je ons, dan zien we je telefoonnummer. Wat we met de gegevens van je sollicitatie doen, staat in onze privacyverklaring. Vragen over deze meting? Mail of app ons.`;
 
-function footer(settings) {
+function footer(settings, form) {
   const c = settings.company;
   const privacy = `${esc(websiteOf(settings))}/privacy`;
   return `<footer><div class="wrap">
@@ -277,11 +322,14 @@ function footer(settings) {
 <div><strong>Contact</strong><p><a href="mailto:${esc(c.email)}">${esc(c.email)}</a><br><a href="tel:${esc(c.phone)}" data-t="wa_click" data-pos="bel-footer">${esc(c.phone_display)}</a></p></div>
 <div><strong>Meer weten</strong><p><a href="/werk">Alle vacatures</a><br><a href="${esc(websiteOf(settings))}">Website van ${esc(c.short || c.name)}</a><br><a href="${privacy}">Privacyverklaring</a></p></div>
 </div>
-<p class="fine">${body(measureNotice(c)).replace('privacyverklaring', `<a href="${privacy}">$&</a>`)}</p>
+<p class="fine">${body(measureNotice(c, form)).replace('privacyverklaring', `<a href="${privacy}">$&</a>`)}</p>
 <p class="fine"><a href="/werk/niet-meten" rel="nofollow">Zet de meting uit</a></p>
 <p class="fine">© ${new Date().getFullYear()} ${esc(c.name)}</p>
 </div></footer>`;
 }
+
+/** Where the visitor came from, for the form on the page: source, medium, campaign and content, in this order. */
+const cameBy = (attribution) => ['source', 'medium', 'campaign', 'content'].map((key) => attribution?.[key] ?? '');
 
 function scripts(page, nonce) {
   return `<script nonce="${esc(nonce)}">window.__tcw=${jsonForScript(page)}</script>
@@ -377,7 +425,7 @@ ${section.note ? `<p class="faq-note">${linked(esc(section.note), 'faq')}</p>` :
     vacancy: true,
     noindex: preview || landing.indexable === false,
     // A page that is not for search engines repeats a vacancy that has its own page: no second set of vacancy data.
-    jsonLd: preview || landing.indexable === false ? [] : [jobPostingJsonLd({ settings, role, landing, content, pageUrl, origin })],
+    jsonLd: preview || landing.indexable === false ? [] : [jobPostingJsonLd({ settings, role, landing, content, pageUrl, origin, form: formOn(site) })],
   })}
 <body class="has-sticky">
 <a class="skip" href="#inhoud">Naar inhoud</a>
@@ -402,9 +450,10 @@ ${blocks.join('\n')}
 ${passOn({ site, landing, role, origin })}
 </div></section>
 </main>
-${footer(settings)}
+${footer(settings, formOn(site))}
 <div class="sticky${appFirst ? ' app-first' : ''}">${bar}${callButton({ settings, pos: 'sticky', label: hero.call, round: true })}</div>
-${scripts({ l: landing.slug, r: role.slug, v: variant.id, preview: Boolean(preview), track: Boolean(track) }, nonce)}
+${applyForm({ site, settings, job: role.job_title, place: landing.city, whatsapp })}
+${scripts({ l: landing.slug, r: role.slug, v: variant.id, o: cameBy(attribution), preview: Boolean(preview), track: Boolean(track) }, nonce)}
 </body></html>`;
   return html;
 }
@@ -458,8 +507,9 @@ ${cards ? `<div class="undecided" id="solliciteer"><h2>${esc(index.apply_heading
 <div class="actions"><a class="btn btn-primary" href="${esc(apply)}" data-t="cta_click" data-pos="index">${esc(index.cta || 'Solliciteer in 2 minuten')} ${ICON.arrow}</a><p class="note">${esc(index.cta_note || 'Geen cv nodig. We bellen je binnen 24 uur.')}</p><div class="talk">${talk({ pos: 'index' })}</div></div></div>` : ''}
 </div></section>
 </main>
-${footer(settings)}
-${scripts({ l: null, r: null, v: null, preview: false, track: Boolean(track) }, nonce)}
+${footer(settings, formOn(site))}
+${cards ? applyForm({ site, settings, job: roles[0].role.job_title, whatsapp }) : ''}
+${scripts({ l: null, r: null, v: null, o: cameBy(attribution), preview: false, track: Boolean(track) }, nonce)}
 </body></html>`;
 }
 
@@ -475,7 +525,7 @@ ${topBar(settings, '')}
 <p class="lead">${esc(text)}</p>
 <div class="actions"><a class="btn btn-primary" href="/werk">Bekijk alle vacatures ${ICON.arrow}</a><a class="btn btn-ghost" href="${esc(second?.href ?? websiteOf(settings))}">${esc(second?.label ?? 'Naar de website')}</a></div>
 </div></section></main>
-${footer(settings)}
+${footer(settings, formOn(site))}
 </body></html>`;
 }
 
@@ -541,6 +591,7 @@ export function selfCheck({ site, origin }) {
       }
       if (!/href="https:\/\/wa\.me\/\d+[^"]*"[^>]* data-pos="hero"/.test(text)) fail(variant.key, 'de knop om te appen ontbreekt');
       if (!/href="tel:\+\d+"[^>]* data-pos="bel-hero"/.test(text)) fail(variant.key, 'de knop om te bellen ontbreekt');
+      if (formOn(site) && !/<dialog class="apply"[\s\S]*name="naam"[\s\S]*name="nummer"[\s\S]*type="submit"[\s\S]*<\/dialog>/.test(text)) fail(variant.key, 'het formulier op de pagina ontbreekt');
       if (forwards && !text.includes('<p class="pass">')) {
         forward = false;
         fail(variant.key, 'de regel om de vacature door te sturen ontbreekt');

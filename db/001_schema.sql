@@ -126,7 +126,8 @@ create table if not exists recruitment.history (
 create index if not exists history_item_idx on recruitment.history (item_type, item_id, changed_at);
 
 -- Anonymous page events. No names, e-mail addresses or IP addresses: visitor is a random id from a cookie.
--- event 'apply' is never written by the website; the agent adds it when it learns of an application.
+-- event 'apply' is an application: written by the website when the form on the page is sent, or by the agent when it learns
+-- of one in another way. It never carries a visitor number.
 create table if not exists recruitment.events (
   id bigint generated always as identity primary key,
   ts timestamptz not null default now(),
