@@ -567,7 +567,7 @@
       "content": {
         "seo": {
           "title": "Bijbaan in {stad} als promotor, vanaf 1 à 2 dagen",
-          "description": "Bijbaan in {stad} naast je studie of een andere baan: als promotor werk je vanaf 1 à 2 dagen per week, ook in het weekend. Vast uurloon plus provisie."
+          "description": "Bijbaan in {stad}, vanaf 1 à 2 dagen per week. Als promotor spreek je mensen aan en help je ze om klant te worden. Vast uurloon plus provisie."
         },
         "card": {
           "text": "Als promotor met je team op pad, vanaf 1 à 2 dagen per week. Met een vast uurloon."
@@ -576,7 +576,7 @@
         "hero": {
           "eyebrow": "Bijbaan · {stad}",
           "h1": "€300+ per dag *als promotor*",
-          "intro": "*Je krijgt een vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.* Als promotor ga je met je team op pad naar verschillende locaties in {stad}. Dat kan als bijbaan, vanaf 1 à 2 dagen per week.",
+          "intro": "*Je krijgt een vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.* Als promotor spreek je mensen aan en help je ze om klant te worden, op verschillende locaties in {stad}. Dat kan als bijbaan, vanaf 1 à 2 dagen per week.",
           "cta": "Solliciteer in 2 minuten",
           "cta_note": "Geen cv nodig. We bellen je binnen 24 uur.",
           "whatsapp": "App ons",
@@ -593,7 +593,7 @@
           },
           {
             "label": "Waar",
-            "value": "Verschillende locaties in {stad}"
+            "value": "Verschillende locaties in de provincie {provincie}"
           },
           {
             "label": "Verdienen",
@@ -601,7 +601,7 @@
           }
         ],
         "trust": [
-          "Naast je studie of een andere baan",
+          "Naast je studie of baan",
           "Geen ervaring nodig, gratis training",
           "Gezellig team, met uitjes en borrels"
         ],
@@ -612,8 +612,8 @@
             "type": "text",
             "heading": "Werken naast je studie of baan",
             "body": [
-              "Je kunt bij ons aan de slag vanaf 1 à 2 dagen per week, ook naast je studie of een andere baan. In principe kun je elke dag werken, dus ook in het weekend, van 9.00 tot 15.00 uur. Avonddiensten zijn eventueel ook mogelijk.",
-              "Laat ons weten hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past."
+              "Je kunt aan de slag vanaf 1 à 2 dagen per week, ook naast je studie of een andere baan. Werken kan in principe elke dag, dus ook in het weekend, van 9.00 tot 15.00 uur. Avonddiensten zijn eventueel ook mogelijk.",
+              "Laat weten hoeveel dagen je kunt, dan kijken we samen wat past."
             ]
           },
           {
@@ -706,14 +706,6 @@
             "heading": "Goed om te weten",
             "items": [
               {
-                "q": "Kan ik dit als bijbaan doen?",
-                "a": "Ja, ook naast je studie of een andere baan. Het kan vanaf 1 à 2 dagen per week."
-              },
-              {
-                "q": "Op welke dagen en tijden werk ik?",
-                "a": "In principe kun je elke dag werken, dus ook in het weekend, van 9.00 tot 15.00 uur. Avonddiensten zijn eventueel ook mogelijk. Laat ons weten hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past."
-              },
-              {
                 "q": "Heb ik ervaring nodig?",
                 "a": "Nee. Je krijgt gratis training over gesprekken voeren en over het project waar je aan werkt. Wat je wel nodig hebt: energie, een open houding en zin om te leren."
               },
@@ -723,7 +715,7 @@
               },
               {
                 "q": "Waar ga ik werken?",
-                "a": "Op verschillende locaties in {stad}, bijvoorbeeld in een winkelcentrum, en altijd met je team. Het is dus geen online marketing. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je nog meer komt en waar je team verzamelt, vertellen we je in het eerste gesprek. Wil je het nu al weten? App of bel ons."
+                "a": "Op verschillende locaties in de provincie {provincie}, bijvoorbeeld in een winkelcentrum, en altijd met je team. Het is dus geen online marketing. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je nog meer komt en waar je team verzamelt, vertellen we je in het eerste gesprek. Wil je het nu al weten? App of bel ons."
               },
               {
                 "q": "Verdien ik elke dag hetzelfde?",
@@ -761,7 +753,7 @@
       "content": {
         "seo": {
           "title": "Bijbaan in {stad} als promotor, vanaf 1 à 2 dagen",
-          "description": "Bijbaan in {stad} naast je studie of een andere baan: als promotor werk je vanaf 1 à 2 dagen per week, ook in het weekend. Vast uurloon plus provisie."
+          "description": "Bijbaan in {stad}, vanaf 1 à 2 dagen per week. Als promotor spreek je mensen aan en help je ze om klant te worden. Vast uurloon plus provisie."
         },
         "card": {
           "text": "Als promotor met je team op pad, vanaf 1 à 2 dagen per week. Met een vast uurloon."
@@ -770,7 +762,7 @@
         "hero": {
           "eyebrow": "Bijbaan · {stad}",
           "h1": "€300+ per dag *als promotor*",
-          "intro": "*Je krijgt een vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.* Als promotor ga je met je team op pad naar verschillende locaties in {stad}. Dat kan als bijbaan, vanaf 1 à 2 dagen per week.",
+          "intro": "*Je krijgt een vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.* Als promotor spreek je mensen aan en help je ze om klant te worden, op verschillende locaties in {stad}. Dat kan als bijbaan, vanaf 1 à 2 dagen per week.",
           "cta": "Solliciteer in 2 minuten",
           "cta_note": "Je bericht staat al klaar. Geen cv nodig.",
           "whatsapp": "Stuur ons een appje",
@@ -787,7 +779,7 @@
           },
           {
             "label": "Waar",
-            "value": "Verschillende locaties in {stad}"
+            "value": "Verschillende locaties in de provincie {provincie}"
           },
           {
             "label": "Verdienen",
@@ -795,7 +787,7 @@
           }
         ],
         "trust": [
-          "Naast je studie of een andere baan",
+          "Naast je studie of baan",
           "Geen ervaring nodig, gratis training",
           "Gezellig team, met uitjes en borrels"
         ],
@@ -806,8 +798,8 @@
             "type": "text",
             "heading": "Werken naast je studie of baan",
             "body": [
-              "Je kunt bij ons aan de slag vanaf 1 à 2 dagen per week, ook naast je studie of een andere baan. In principe kun je elke dag werken, dus ook in het weekend, van 9.00 tot 15.00 uur. Avonddiensten zijn eventueel ook mogelijk.",
-              "Laat ons weten hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past."
+              "Je kunt aan de slag vanaf 1 à 2 dagen per week, ook naast je studie of een andere baan. Werken kan in principe elke dag, dus ook in het weekend, van 9.00 tot 15.00 uur. Avonddiensten zijn eventueel ook mogelijk.",
+              "Laat weten hoeveel dagen je kunt, dan kijken we samen wat past."
             ]
           },
           {
@@ -900,14 +892,6 @@
             "heading": "Goed om te weten",
             "items": [
               {
-                "q": "Kan ik dit als bijbaan doen?",
-                "a": "Ja, ook naast je studie of een andere baan. Het kan vanaf 1 à 2 dagen per week."
-              },
-              {
-                "q": "Op welke dagen en tijden werk ik?",
-                "a": "In principe kun je elke dag werken, dus ook in het weekend, van 9.00 tot 15.00 uur. Avonddiensten zijn eventueel ook mogelijk. Laat ons weten hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past."
-              },
-              {
                 "q": "Heb ik ervaring nodig?",
                 "a": "Nee. Je krijgt gratis training over gesprekken voeren en over het project waar je aan werkt. Wat je wel nodig hebt: energie, een open houding en zin om te leren."
               },
@@ -917,7 +901,7 @@
               },
               {
                 "q": "Waar ga ik werken?",
-                "a": "Op verschillende locaties in {stad}, bijvoorbeeld in een winkelcentrum, en altijd met je team. Het is dus geen online marketing. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je nog meer komt en waar je team verzamelt, vertellen we je in het eerste gesprek. Wil je het nu al weten? App of bel ons."
+                "a": "Op verschillende locaties in de provincie {provincie}, bijvoorbeeld in een winkelcentrum, en altijd met je team. Het is dus geen online marketing. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je nog meer komt en waar je team verzamelt, vertellen we je in het eerste gesprek. Wil je het nu al weten? App of bel ons."
               },
               {
                 "q": "Verdien ik elke dag hetzelfde?",

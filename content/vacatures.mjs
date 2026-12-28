@@ -161,7 +161,7 @@ const sideJobHours = {
   heading: 'Werken naast je studie of baan',
   body: [
     'Je kunt aan de slag vanaf 1 à 2 dagen per week, ook naast je studie of een andere baan. Werken kan in principe elke dag, dus ook in het weekend, van 9.00 tot 15.00 uur. Avonddiensten zijn eventueel ook mogelijk.',
-    'Laat weten hoeveel dagen per week je kunt, dan kijken we samen wat past.',
+    'Laat weten hoeveel dagen je kunt, dan kijken we samen wat past.',
   ],
 };
 roles.push({
@@ -176,23 +176,26 @@ roles.push({
   page: (page) => {
     page.seo = {
       title: 'Bijbaan in {stad} als promotor, vanaf 1 à 2 dagen',
-      description: 'Bijbaan in {stad} naast je studie of een andere baan: als promotor werk je vanaf 1 à 2 dagen per week, ook in het weekend. Vast uurloon plus provisie.',
+      description: 'Bijbaan in {stad}, vanaf 1 à 2 dagen per week. Als promotor spreek je mensen aan en help je ze om klant te worden. Vast uurloon plus provisie.',
     };
     page.hero.eyebrow = 'Bijbaan · {stad}';
     // The headline and the two sentences under it stay word for word: the image of a shared link repeats them.
-    page.hero.intro = '*Je krijgt een vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.* Als promotor maak je mensen enthousiast en help je ze om klant te worden, op verschillende locaties in {stad}. Dat kan als bijbaan, vanaf 1 à 2 dagen per week.';
+    page.hero.intro = '*Je krijgt een vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.* Als promotor spreek je mensen aan en help je ze om klant te worden, op verschillende locaties in {stad}. Dat kan als bijbaan, vanaf 1 à 2 dagen per week.';
     page.facts = [
       { label: 'Dagen per week', value: 'Vanaf 1 à 2, fulltime kan ook' },
       { label: 'Werktijden', value: '9.00 tot 15.00 uur, weekend kan ook' },
-      { label: 'Waar', value: 'Verschillende locaties in {stad}' },
+      // Who searches for a side job in Groningen means the town; the work is in the whole province.
+      { label: 'Waar', value: 'Verschillende locaties in de provincie {provincie}' },
       { label: 'Verdienen', value: 'Vast uurloon plus provisie' },
     ];
-    page.trust = ['Naast je studie of een andere baan', 'Geen ervaring nodig, gratis training', 'Gezellig team, met uitjes en borrels'];
+    page.trust = ['Naast je studie of baan', 'Geen ervaring nodig, gratis training', 'Gezellig team, met uitjes en borrels'];
     // "Wat je doet" says what "Over de functie" and the working day already say: without it the page stays within its length.
     page.sections = [sideJobHours, ...page.sections.filter((section) => section.heading !== 'Wat je doet')];
     // The block at the top answers the questions about days and hours word for word: here they are not asked again.
     const faq = page.sections.find((section) => section.type === 'faq');
-    faq.items = faq.items.filter((item) => item !== questions.sideJob && item !== questions.when);
+    faq.items = faq.items
+      .filter((item) => item !== questions.sideJob && item !== questions.when)
+      .map((item) => (item === questions.where ? { ...item, a: item.a.replace('locaties in {stad},', 'locaties in de provincie {provincie},') } : item));
   },
 });
 

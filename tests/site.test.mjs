@@ -496,6 +496,7 @@ test('with one role the overview shows a tile per region', async () => {
 test('a page for a search phrase is found in search engines, but brings no second set of vacancy data and no tile', async () => {
   withOneRole((s) => {
     s.landings.push({ ...s.landings[0], slug: 'bijbaan-groningen', indexable: true, in_feed: false, sort_order: 9 });
+    if (Object.keys(s.settings['site.links'] ?? {}).some((code) => code.startsWith('deel-'))) s.settings['site.links']['deel-bijbaan-groningen'] = '/werk/bijbaan-groningen?utm_source=whatsapp&utm_medium=doorgestuurd&utm_content=deelknop';
     s.settings['site.feeds'] = { indeed: true };
   });
   try {
@@ -509,7 +510,7 @@ test('a page for a search phrase is found in search engines, but brings no secon
     for (const path of ['/werk', '/werk/feed/indeed.xml']) assert.doesNotMatch(await (await get(path)).text(), /bijbaan-groningen/, path);
     const health = await (await get('/werk/gezondheid?diep=1')).json();
     assert.ok(health.pages.some((p) => p.slug === 'bijbaan-groningen'));
-    assert.deepEqual(health.problems.filter((problem) => !problem.includes('door te sturen')), []);
+    assert.deepEqual(health.problems, []);
   } finally {
     writeFileSync(fixturePath, original);
   }
