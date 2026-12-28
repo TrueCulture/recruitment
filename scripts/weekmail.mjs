@@ -80,8 +80,8 @@ export function weekMail({ week, team, stand, zelf, nodig = [], getallen = true,
   const top = `<p>Hoi,</p>
 <p>${esc(stand)}</p>
 ${nodig.length ? `${h2('Wat ik van jullie nodig heb')}
-<ol style="margin:6px 0;padding-left:22px">${nodig.map(({ vraag }) => `<li style="margin-bottom:8px">${esc(vraag)}</li>`).join('')}</ol>
-<p>Antwoord op deze mail met het nummer en ja, nee of gedaan. Bijvoorbeeld: ${nodig.length > 1 ? '"1 gedaan, 2 ja"' : '"1 ja"'}. Krijg ik geen antwoord, dan doe ik er niets mee. ${from}</p>` : '<p><b>Ik heb deze week niets van jullie nodig.</b></p>'}
+<ol style="margin:6px 0;padding-left:22px">${nodig.map(({ vraag }) => `<li style="margin-bottom:8px">${esc(vraag).replaceAll('\n', '<br>')}</li>`).join('')}</ol>
+<p>Antwoord op deze mail met het nummer en ja, nee of gedaan. Bijvoorbeeld: ${nodig.length > 1 ? '"1 gedaan, 2 ja"' : '"1 ja"'}. Lukt iets niet? Schrijf dan waar je vastloopt. Krijg ik geen antwoord, dan doe ik er niets mee. ${from}</p>` : '<p><b>Ik heb deze week niets van jullie nodig.</b></p>'}
 ${getallen ? `${h2('Twee getallen over vorige week')}
 <p>${esc(WEEK_NUMBERS)}${nodig.length ? '' : ` ${from}`}</p>
 ` : ''}${h2('Wat ik zelf doe')}

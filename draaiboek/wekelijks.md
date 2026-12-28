@@ -61,7 +61,7 @@ Het bedrijf krijgt één mail per week, en die is in een minuut gelezen: hooguit
 ```json
 {
   "week": 53,
-  "stand": "Vorige week bekeken 84 mensen de vacature. 11 zochten contact: 6 via het formulier en 5 met een appje of een belletje.",
+  "stand": "Vorige week bekeken 84 mensen de vacature. 6 solliciteerden via het formulier en 5 tikten op appen of bellen.",
   "zelf": "Deze week zet ik een pagina voor wie een bijbaan in Groningen zoekt online, en test ik of een kortere pagina meer reacties oplevert.",
   "nodig": [{ "vraag": "Zet dinsdag het beeld op je WhatsApp-status. De tekst staat hieronder.",
     "bij_ja": "Bij gedaan: schrijf in het logboek dat wa-status-2 op 29 december is geplaatst, en maak planned_for leeg. De status blijft ready. Bij ja: doe dat pas woensdagochtend." }],
@@ -71,10 +71,11 @@ Het bedrijf krijgt één mail per week, en die is in een minuut gelezen: hooguit
 `node scripts/weekmail.mjs week.json <adres van de teampagina>` (het adres staat in `recruitment.settings`, sleutel `agent.teampagina`) geeft het onderwerp, de mail en de SQL
 die de punten in `agent.nodig` zet. Voer die SQL uit en verstuur de mail via Gmail, alleen naar het eigen adres van het bedrijf.
 
-- **`stand`**: hooguit drie zinnen, met de cijfers van de week en wat ze betekenen. Geen lijst met alles wat je deed.
+- **`stand`**: hooguit drie zinnen, met de cijfers van de week en wat ze betekenen. Geen lijst met alles wat je deed. Je telt tikken op een knop, niet
+  of iemand echt appte of belde: schrijf het ook zo.
 - **`zelf`**: wat je deze week zelf doet en wat je vorige week live zette, in hooguit drie zinnen.
 - **`nodig`**: hooguit drie punten ("Zo vraag je het" in `CLAUDE.md`). Kijk eerst naar punten zonder antwoord en naar `wachtrij` in `agent.nodig`: daar staat wat
-  nog komt, op volgorde van opbrengst, met wanneer het aan de beurt is. In `bij_ja` staat precies wat er bij "ja" en bij "gedaan" moet gebeuren: wie het antwoord leest, begint met een lege sessie. Schrijf een punt zo dat iemand het in een paar minuten kan doen zonder iets op te zoeken.
+  nog komt, op volgorde van opbrengst, met wanneer het aan de beurt is. In `bij_ja` staat precies wat er bij "ja" en bij "gedaan" moet gebeuren: wie het antwoord leest, begint met een lege sessie. Schrijf een punt zo dat iemand het in een paar minuten kan doen zonder iets op te zoeken. Zijn het meer stappen, zet dan `\n` tussen de stappen: elke stap krijgt een eigen regel.
 - **`teksten`**: alleen wat het team deze week zelf plaatst of wat nieuw is, met de datum erachter. De rest staat op de teampagina. Welke teksten het team al volledig in de mail kreeg, staat in
   `actions` van eerdere runs; zet jouw codes er ook in, als `{"gemaild": ["<code>"]}`.
 

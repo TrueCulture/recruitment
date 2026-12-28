@@ -80,7 +80,8 @@ sollicitant dat hij wordt gebeld, terwijl niemand iets weet.
 `target` `production`, `limit` 1) en roep `create_deployment` aan met `forceNew` "1" en `requestBody` `{"name": "trueculture-werk", "project": "trueculture-werk", "deploymentId": "<nummer>",
 "target": "production", "withLatestCommit": true}`; allebei met de `teamId` uit `CLAUDE.md`. Dan staat de laatste stand van de hoofdtak live, met de sleutel erin.
 
-Schrijft het bedrijf "gedaan", maar staat `RESEND_API_KEY` er niet bij, of schrijft het dat iets niet lukt? Mail dan dezelfde ochtend welke stap er nog mist. Twee dingen gaan makkelijk mis: de code hoort in
+Schrijft het bedrijf "gedaan", maar staat `RESEND_API_KEY` er niet bij, of schrijft het dat iets niet lukt? Mail dan dezelfde ochtend welke stap er nog mist, als antwoord in het gesprek van de weekmail.
+Kan dat niet, begin het onderwerp dan met "Recruitment week <nummer>": alleen zo vindt de dagelijkse run het antwoord. Twee dingen gaan makkelijk mis: de code hoort in
 Vercel bij Value en de naam bij Key, en Resend laat een code maar één keer zien. Is hij kwijt, dan maakt het bedrijf een nieuwe.
 Lukt het met de hand niet, dan heeft Resend zelf een koppeling met Vercel die de code maakt en invult (https://resend.com/blog/vercel-integration); daar kiest het bedrijf het project `trueculture-werk`.
 Die weg is niet uitgeprobeerd en vraagt waarschijnlijk om een eigen domein.

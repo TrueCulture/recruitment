@@ -1,0 +1,64 @@
+{
+  "round": 5,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "mail:weekmail",
+      "content_hash": "-",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Klaar voor gebruik: iemand zonder kennis van techniek kan punt 1 nu stap voor stap volgen, met het juiste vak en een reden om het te doen, en wat er staat klopt met wat de agent volgens het draaiboek doet. Alleen kleine punten; neem de eerste drie het liefst mee voor 4 januari.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "Voorbeeld week 1, \"stand\", en het voorbeeld in draaiboek/wekelijks.md, stap 8 (regel 64)",
+          "problem": "\"11 zochten contact: 4 met de knop Solliciteer en 7 met een appje of een belletje\" zegt meer dan de agent weet. Hij telt tikken op een knop, niet of het appje is verstuurd of iemand echt belde (CLAUDE.md, \"Doel\"). Kwamen er maar 3 appjes binnen, dan denkt de eigenaar dat hij er 4 mist. En iets lager vraagt de mail \"Hoeveel mensen appten of belden er?\", terwijl het antwoord er al lijkt te staan. Wie dan 7 overneemt, geeft de agent zijn eigen getal terug.",
+          "fix": "\"Vorige week bekeken 84 mensen de vacature. 11 tikten op een knop voor contact: 4 op Solliciteer en 7 op appen of bellen.\" Dat zijn evenveel woorden als nu. In draaiboek/wekelijks.md: \"6 solliciteerden via het formulier en 5 tikten op appen of bellen.\""
+        },
+        {
+          "severity": "minor",
+          "where": "Voorbeeld week 1, punt 1 (\"vraag\")",
+          "problem": "De struikelblokken van ronde 4 zijn weg. Er missen nog twee kleine handelingen en een adres. Resend vraagt eerst een naam en laat dan pas de code zien. In Vercel moet je na het invullen op Save klikken: wie dat vergeet, antwoordt \"1 gedaan\" terwijl er niets is opgeslagen, en dat kost een dag. En van Resend staat het adres erbij, van Vercel niet. (De naam en Save weet ik uit mijn hoofd, want ik mocht het internet niet op: kijk ze na bij de bron.)",
+          "fix": "\"Zo komen sollicitaties meteen in jullie postvak: log op resend.com in met info@trueculture.nl, of maak daarmee een account. Kies \"API Keys\", \"Create API Key\", typ een naam en kopieer de code: je ziet hem maar één keer. Ga op vercel.com naar trueculture-werk, Settings, Environment Variables. Vul bij Key RESEND_API_KEY in, bij Value de code, en kies Save. Mail de code nooit. Antwoord \"1 gedaan\", dan test ik het morgen.\" Dat zijn precies 420 tekens en het script laat hem door. Om ruimte te maken zijn \"van de vacaturepagina\" en \"vandaag\" eruit. Nog makkelijker te volgen wordt het met elke stap op een eigen regel, want de lezer wisselt steeds tussen de mail en twee websites. Zet daarvoor in week.json een \\n tussen de stappen, en maak in scripts/weekmail.mjs, regel 83, van esc(vraag): esc(vraag).replaceAll('\\n', '<br>'). In een kopie geprobeerd: dat werkt."
+        },
+        {
+          "severity": "minor",
+          "where": "scripts/weekmail.mjs, regel 84 (de vaste alinea onder de punten)",
+          "problem": "De eigenaar kan antwoorden met ja, nee of gedaan. Wat hij doet als hij vastloopt, staat er niet. Antwoordt hij dan \"1 nee\", dan vraagt de agent het niet nog eens (draaiboek/dagelijks.md, stap 4) en blijft het formulier dicht. bij_ja rekent erop dat het bedrijf schrijft dat iets niet lukt, maar de mail vraagt daar niet om.",
+          "fix": "Zet voor \"Krijg ik geen antwoord\": \"Lukt iets niet? Schrijf dan waar je vastloopt.\" Met al mijn voorstellen samen telt de mail 276 woorden; het script staat er 280 toe."
+        },
+        {
+          "severity": "minor",
+          "where": "Voorbeeld week 1, punt 2 (\"vraag\")",
+          "problem": "\"Plaats de vacatures voor Friesland en Drenthe op Indeed\" klinkt alsof dat meteen kan. Op de teampagina staat er als eerste bij: \"Wacht tot Indeed jullie vacature voor Groningen heeft goedgekeurd. Keurt Indeed die af, plaats deze dan niet\". De mail en de teampagina zeggen dus niet hetzelfde. En waar het ja of nee over gaat (zoeken jullie daar mensen?), staat pas aan het eind van de zin.",
+          "fix": "\"Zoeken jullie ook mensen in Friesland en Drenthe? Plaats die vacatures dan op Indeed, zodra die voor Groningen daar online staat. De teksten staan klaar op de teampagina, onder Indeed.\" (184 tekens.) Weet de agent maandag al dat Groningen online staat, dan kan \"zodra die voor Groningen daar online staat\" weg."
+        },
+        {
+          "severity": "minor",
+          "where": "draaiboek/taken.md, \"Het formulier gaat aan\" (regel 83), naast draaiboek/dagelijks.md, stap 4 (regel 55)",
+          "problem": "Mist er een stap, dan mailt de agent dat dezelfde ochtend, maar onder welk onderwerp staat er niet. Stap 4 zoekt alleen in gesprekken met \"Recruitment week\", \"Vragen van kandidaten\" of \"Nieuwe vacature: promotor\" als onderwerp. Krijgt de tussenmail een ander onderwerp en stelt de eigenaar daar een vraag, dan leest niemand die. Zet hij de code alsnog goed, dan gaat er niets mis: stap 1 ziet dat de volgende ochtend zelf.",
+          "fix": "Regel 83: \"Mail dan dezelfde ochtend welke stap er nog mist, als antwoord in het gesprek van de weekmail. Kan dat niet, begin het onderwerp dan met \"Recruitment week <nummer>\": alleen zo vindt de dagelijkse run het antwoord.\""
+        }
+      ]
+    },
+    {
+      "item": "site:overzicht-zin",
+      "content_hash": "-",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Mag live zoals hij er staat. De 2 minuten en de 24 uur staan in content/feiten.md, en \"zodra we je naam en nummer hebben\" klopt in allebei de gevallen: ook bij het formulier op trueculture.nl, waar iemand zijn gegevens nog zelf moet doorsturen, gaan de 24 uur pas in als het bedrijf ze heeft.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "Pagina /werk, instelling site.index, cta_note (de regel direct onder de knop)",
+          "problem": "De zin zelf is goed. Maar direct onder de knop staat nog een keer \"We bellen je binnen 24 uur\", zonder \"zodra we je naam en nummer hebben\". Zolang het formulier op trueculture.nl niet zelf verstuurt, belooft die korte regel meer dan de zin erboven. En de 24 uur staan er zo twee keer in een paar regels.",
+          "fix": "Maak van cta_note: \"Geen cv nodig.\" De 24 uur staan al in de zin erboven. Dit houdt de zin niet tegen en kan mee met de volgende wijziging van de pagina."
+        }
+      ]
+    }
+  ],
+  "overall": "De weekmail en de zin op /werk zijn goed om te gebruiken. Het grootste risico van ronde 4 is weg: gaat punt 1 mis, dan hoort het bedrijf dat de volgende ochtend, en vergeet iemand te antwoorden, dan vindt de agent de code zelf (draaiboek/dagelijks.md, stap 1). Het grootste risico dat overblijft, is een vergeten klik op Save; de grootste kans is dat het formulier op dinsdag 5 januari open kan.",
+  "questions_for_company": [
+    "Wie van jullie kan inloggen bij Vercel, en leest die persoon ook info@trueculture.nl? Punt 1 lukt alleen als dat zo is, en in content/feiten.md staat het niet. Een los punt in de mail hoeft dit niet te worden: met \"Lukt iets niet? Schrijf dan waar je vastloopt.\" komt het vanzelf boven."
+  ]
+}

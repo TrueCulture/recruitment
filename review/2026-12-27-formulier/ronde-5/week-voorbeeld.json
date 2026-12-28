@@ -1,0 +1,16 @@
+{
+  "week": 1,
+  "stand": "Vorige week bekeken 84 mensen de vacature. 11 zochten contact: 4 met de knop Solliciteer en 7 met een appje of een belletje.",
+  "zelf": "Ik zet de bijbaanpagina ook online voor Friesland en Drenthe. En ik test of een kortere pagina meer reacties oplevert.",
+  "nodig": [
+    {
+      "vraag": "Zo komen sollicitaties van de vacaturepagina meteen in jullie postvak: log op resend.com in met info@trueculture.nl, of maak daarmee een account. Kies \"API Keys\", \"Create API Key\" en kopieer de code: je ziet hem maar één keer. Ga in Vercel naar trueculture-werk, Settings, Environment Variables. Vul bij Key RESEND_API_KEY in en bij Value de code. Mail de code nooit. Antwoord vandaag \"1 gedaan\", dan test ik het morgen.",
+      "bij_ja": "Volg \"Het formulier gaat aan\" in draaiboek/taken.md: opnieuw uitrollen, één proef, en pas als die in het postvak staat site.form op {\"on\": true}. Staat RESEND_API_KEY er na 'gedaan' niet bij, of schrijft het bedrijf dat iets niet lukt? Mail dan dezelfde ochtend welke stap er nog mist."
+    },
+    {
+      "vraag": "Plaats de vacatures voor Friesland en Drenthe op Indeed, als jullie daar mensen zoeken. De teksten staan klaar op de teampagina, onder Indeed.",
+      "bij_ja": "Bij gedaan: zet indeed-promotor-friesland-2 en indeed-promotor-drenthe-2 op published. Bij ja: wacht op de mail van Indeed dat ze online staan."
+    }
+  ],
+  "teksten": []
+}

@@ -456,7 +456,9 @@ test('the weekly mail starts with what the company has to do, and says it when t
   assert.equal(subject, 'Recruitment week 1: 2 punten voor jullie');
   assert.match(html, /<ol[^>]*><li[^>]*>Vraag 1\?<\/li><li[^>]*>Vraag 2\?<\/li><\/ol>/);
   // No answer is not a yes, and only the company's own mailbox counts (see the run-book).
-  assert.match(html, /met het nummer en ja, nee of gedaan.+Krijg ik geen antwoord, dan doe ik er niets mee/);
+  assert.match(html, /met het nummer en ja, nee of gedaan.+Lukt iets niet\? Schrijf dan waar je vastloopt\. Krijg ik geen antwoord, dan doe ik er niets mee/);
+  // Who switches between the mail and two websites finds the next step on a line of its own.
+  assert.match(weekMail({ ...WEEK, nodig: [{ vraag: 'Stap 1.\nStap 2.', bij_ja: 'Doe 1' }] }).html, /<li[^>]*>Stap 1\.<br>Stap 2\.<\/li>/);
   // Said once, with the points or else with the numbers: never twice, never not at all.
   for (const mail of [html, quiet.html]) assert.equal(mail.split('Antwoord vanuit info@trueculture.nl: wat van een ander adres komt, voer ik niet uit').length, 2);
   // What the company has to read fits on one or two screens of a telephone; the texts to copy stand below it.

@@ -63,7 +63,7 @@ export const DEFAULTS = {
     apply_heading: 'Solliciteer direct',
     apply_text: 'Als promotor spreek je zelf mensen aan. Op wat voor plekken dat is, hoor je in het eerste gesprek. Iedereen is welkom: vrouw, man of x. Solliciteren duurt 2 minuten. Zodra we je naam en nummer hebben, bellen we je binnen 24 uur. Liever eerst een vraag stellen? App of bel ons.',
     cta: 'Solliciteer in 2 minuten',
-    cta_note: 'Geen cv nodig. We bellen je binnen 24 uur.',
+    cta_note: 'Geen cv nodig.',
     whatsapp: 'App ons',
     call: 'Bel ons',
     whatsapp_text: 'Hoi! Ik zag jullie vacatures en wil graag meer weten.',
