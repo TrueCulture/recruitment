@@ -1,0 +1,79 @@
+{
+  "round": 2,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "variant:bijbaan:E",
+      "content_hash": "e92f7c0b6b8acaa691f7b9147d2a2e86",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "De twee majors uit ronde 1 zijn echt opgelost (het eerste scherm zegt nu \"spreek je mensen aan\", en kernpunt en vraag zeggen \"in de provincie Groningen\"), de taal is foutloos en in de toon van het bedrijf, elke bewering staat in content/feiten.md en de pagina voldoet aan de regels voor leeftijd, gelijke behandeling en zoekmachines; er blijven alleen minors over.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "blok 'Werken naast je studie of baan', tweede zin",
+          "problem": "\"Werken kan in principe elke dag, dus ook in het weekend, van 9.00 tot 15.00 uur.\" De tijden hangen achter de tussenzin over het weekend; bij snel lezen horen ze alleen bij het weekend. Het is de zin waar deze bezoeker voor komt.",
+          "fix": "Even lang: \"Werken kan in principe elke dag van 9.00 tot 15.00 uur, dus ook in het weekend.\" Wijzig E en F woordelijk gelijk."
+        },
+        {
+          "severity": "minor",
+          "where": "Titel in Google",
+          "problem": "\"Bijbaan in Groningen als promotor, vanaf 1 à 2 dagen\": in de titel ontbreekt 'per week', dus '1 à 2 dagen' staat er los. Met 52 tekens wordt hij niet afgekapt, en functie en plaats staan erin; de omschrijving maakt het direct goed. Lokaal gecontroleerd: de titel krijgt geen toevoeging, de canonical is de eigen pagina, er staat geen JobPosting op en 'Bijbaan · Groningen' zit in de h1.",
+          "fix": "Mag blijven. Wil je het scherper: \"Bijbaan in Groningen als promotor: 1 à 2 dagen per week\" (55 tekens). Zonder 'vanaf' klopt het nog met het formulier (1 à 2 dagen is een van de keuzes)."
+        },
+        {
+          "severity": "minor",
+          "where": "kernpunt 'Werktijden' en het blok 'Werken naast je studie of baan' (uit ronde 1, bewust niet verwerkt)",
+          "problem": "\"9.00 tot 15.00 uur, weekend kan ook\". De reden om het te laten staan klopt: het bedrijf zei 'in principe elke dag', de live pagina's van promotor zeggen hetzelfde en 'kan ook' is niet sterker dan het feit. Het blijft wel de zwakke plek van juist deze pagina: wie doordeweeks studeert of werkt, kan tussen 9.00 en 15.00 uur vooral in het weekend, en hoe vaak daar werk is, weet niemand.",
+          "fix": "Geen tekstwijziging. De vraag aan het bedrijf blijft staan; maak de tekst tot het antwoord er is niet sterker dan 'kan ook' en zet 'weekend' niet in de titel of omschrijving."
+        },
+        {
+          "severity": "minor",
+          "where": "site: vindbaarheid van /werk/bijbaan-groningen (uit ronde 1, bewust uitgesteld)",
+          "problem": "De pagina staat alleen in de sitemap; geen enkele pagina linkt ernaar, en de tekst is grotendeels gelijk aan promotor-groningen. Een losse pagina zonder links, gemaakt voor één zoekterm, is wat Google een 'doorway' noemt als het er meer worden; bij één pagina met een eigen bovenste blok is het risico vooral dat Google hem samenvoegt met promotor-groningen of traag opneemt. Uitstellen is verdedigbaar omdat de tekst van /werk apart langs een criticus moet. De test is nu in orde: hij zet 'deel-bijbaan-groningen' in site.links en eist dat health.problems leeg is (35 van 35 slagen).",
+          "fix": "Geen wijziging voor publicatie. Pak de tekstlink op /werk op in de eerstvolgende wekelijkse run (\"Zoek je een bijbaan in Groningen?\"), kijk na twee en vier weken in Search Console welke pagina Google kiest, en maak geen tweede pagina voor een zoekterm zolang deze geen link en geen eigen cijfers heeft."
+        },
+        {
+          "severity": "minor",
+          "where": "eerste scherm op de kleinste telefoon (320 x 480)",
+          "problem": "De gele knop staat in beeld, maar \"Geen cv nodig. We bellen je binnen 24 uur.\" is half afgesneden en 'App ons' en 'Bel ons' vallen onder de rand; de bovenbalk toont daar alleen 'Solliciteer'. Niet erger dan in ronde 1 en gelijk aan de live pagina's van promotor; op 390 pixels staat alles in beeld en de plakbalk toont onderweg alle drie de manieren.",
+          "fix": "Niets toevoegen boven de knop. Ruimte winnen kan nog steeds door in de intro \"Dat kan als bijbaan, \" te schrappen: \"..., op verschillende locaties in Groningen, vanaf 1 à 2 dagen per week.\""
+        }
+      ]
+    },
+    {
+      "item": "variant:bijbaan:F",
+      "content_hash": "7aa1b2f09eb592e4c610edc76c3669fe",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "F verschilt van E alleen op de vier plekken van de hypothese (grote knop, tekst op de knop, de regel eronder en het slotblok), die teksten kloppen met de feiten (geen belofte van 24 uur bij een appje met alleen een vraag) en de bovenbalk en plakbalk gaan mee; de gedeelde tekst heeft dezelfde minors als E.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "blok 'Werken naast je studie of baan', tweede zin (gelijk aan E)",
+          "problem": "\"Werken kan in principe elke dag, dus ook in het weekend, van 9.00 tot 15.00 uur.\": de tijden lijken alleen bij het weekend te horen; zie E.",
+          "fix": "\"Werken kan in principe elke dag van 9.00 tot 15.00 uur, dus ook in het weekend.\" Woordelijk gelijk aan E, anders meet de test niet meer alleen de knop."
+        },
+        {
+          "severity": "minor",
+          "where": "Titel in Google (gelijk aan E)",
+          "problem": "\"Bijbaan in Groningen als promotor, vanaf 1 à 2 dagen\" mist 'per week'; zie E.",
+          "fix": "Mag blijven; anders dezelfde titel als bij E: \"Bijbaan in Groningen als promotor: 1 à 2 dagen per week\". Titel en omschrijving horen in beide varianten gelijk te zijn."
+        },
+        {
+          "severity": "minor",
+          "where": "eerste scherm op de kleinste telefoon (320 x 480)",
+          "problem": "\"Je bericht staat al klaar. Geen cv nodig.\" is half afgesneden en 'Solliciteer' en 'Bel ons' vallen onder de rand; de bovenbalk toont alleen 'App ons'. Gelijk aan promotor F, die live staat.",
+          "fix": "Geen wijziging nodig; zie E voor de zin die korter kan."
+        }
+      ]
+    }
+  ],
+  "overall": "Beide varianten kunnen zo naar ronde 3: de punten uit ronde 1 zijn inhoudelijk opgelost en niet alleen anders opgeschreven, de taal is helder en foutloos, er staat geen woord van de lijst 'Woordkeuze' of 'Toon' in, de leeftijdsgrens heeft haar reden en 'naast je studie of baan' sluit niemand uit. Het grootste risico zit niet meer in de tekst maar eromheen: of er in het weekend genoeg werk is voor wie daar juist voor komt, en of Google een pagina zonder links die sterk op promotor-groningen lijkt als eigen pagina opneemt. De grootste kans is dat dit de eerste pagina is die zoekers op 'bijbaan Groningen' eerlijk vertelt wat het werk is voordat ze klikken. Verwerk je de zin over de werktijden of de titel, dan is dat een nieuwe hash die ronde 3 opnieuw moet goedkeuren.",
+  "questions_for_company": [
+    "Wordt er op zaterdag én op zondag gewerkt, en hoe vaak? De bijbaanpagina noemt het weekend bovenaan, afgeleid uit 'in principe elke dag'.",
+    "Hoe komt iemand zonder auto op de locaties in de provincie (rijdt het team samen, vanaf waar)? Voor een bijbaan is dit de eerste vraag; nu staat er alleen 'app of bel ons'.",
+    "Hoe vaak zijn er avonddiensten? Voor wie doordeweeks tot 15.00 uur op school of werk zit, is dat naast het weekend de enige mogelijkheid.",
+    "Bellen jullie ook op feestdagen binnen 24 uur terug? De pagina zegt 'binnen 24 uur, ook in het weekend' en gaat vlak voor oud en nieuw live; over feestdagen staat niets in de feiten."
+  ]
+}

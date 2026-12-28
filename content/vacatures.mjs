@@ -160,7 +160,7 @@ const sideJobHours = {
   type: 'text',
   heading: 'Werken naast je studie of baan',
   body: [
-    'Je kunt aan de slag vanaf 1 à 2 dagen per week, ook naast je studie of een andere baan. Werken kan in principe elke dag, dus ook in het weekend, van 9.00 tot 15.00 uur. Avonddiensten zijn eventueel ook mogelijk.',
+    'Je kunt aan de slag vanaf 1 à 2 dagen per week, ook naast je studie of een andere baan. Werken kan in principe elke dag van 9.00 tot 15.00 uur, dus ook in het weekend. Avonddiensten zijn eventueel ook mogelijk.',
     'Laat weten hoeveel dagen je kunt, dan kijken we samen wat past.',
   ],
 };
@@ -175,7 +175,7 @@ roles.push({
   card: 'Als promotor met je team op pad, vanaf 1 à 2 dagen per week. Met een vast uurloon.',
   page: (page) => {
     page.seo = {
-      title: 'Bijbaan in {stad} als promotor, vanaf 1 à 2 dagen',
+      title: 'Bijbaan in {stad} als promotor: 1 à 2 dagen per week',
       description: 'Bijbaan in {stad}, vanaf 1 à 2 dagen per week. Als promotor spreek je mensen aan en help je ze om klant te worden. Vast uurloon plus provisie.',
     };
     page.hero.eyebrow = 'Bijbaan · {stad}';
