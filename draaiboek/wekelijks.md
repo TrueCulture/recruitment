@@ -64,7 +64,7 @@ Het bedrijf krijgt één mail per week, en die is in een minuut gelezen: hooguit
   "stand": "Vorige week bekeken 84 mensen de vacature. 11 zochten contact: 6 via het formulier en 5 met een appje of een belletje.",
   "zelf": "Deze week zet ik een pagina voor wie een bijbaan in Groningen zoekt online, en test ik of een kortere pagina meer reacties oplevert.",
   "nodig": [{ "vraag": "Zet dinsdag het beeld op je WhatsApp-status. De tekst staat hieronder.",
-    "bij_ja": "Bij gedaan: zet wa-status-2 op published, met 29 december als datum. Bij ja: doe dat pas woensdagochtend." }],
+    "bij_ja": "Bij gedaan: schrijf in het logboek dat wa-status-2 op 29 december is geplaatst, en maak planned_for leeg. De status blijft ready. Bij ja: doe dat pas woensdagochtend." }],
   "teksten": ["wa-status-2@2026-12-29"]
 }
 ```

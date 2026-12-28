@@ -74,7 +74,16 @@ geen mail uit. Loop dit af en meld per punt "gelukt" of precies wat er werd gewe
 
 Het bedrijf zet de sleutel van de maildienst (`RESEND_API_KEY`) in Vercel, bij het project `trueculture-werk`, en ook bij `trueculture` als die website zelf moet
 mailen. Bekijk of kopieer die sleutel nooit. Hij werkt pas na een nieuwe uitrol. Het formulier blijft dicht tot jij hebt gezien dat een mail echt aankomt: anders denkt een
-sollicitant dat hij wordt gebeld, terwijl niemand iets weet. Zegt de zelfcontrole `"form":"klaar"`:
+sollicitant dat hij wordt gebeld, terwijl niemand iets weet.
+
+**Opnieuw uitrollen** (getest op 28-12-2026, duurt een halve minuut): neem het nummer van de nieuwste uitrol uit Vercel `list_deployments` (`projectId` `prj_nY0Se1rKztpdVeaJ0gr19uCrbxlY`,
+`target` `production`, `limit` 1) en roep `create_deployment` aan met `forceNew` "1" en `requestBody` `{"name": "trueculture-werk", "project": "trueculture-werk", "deploymentId": "<nummer>",
+"target": "production", "withLatestCommit": true}`; allebei met de `teamId` uit `CLAUDE.md`. Dan staat de laatste stand van de hoofdtak live, met de sleutel erin.
+
+Schrijft het bedrijf "gedaan", maar staat `RESEND_API_KEY` er niet bij, of schrijft het dat iets niet lukt? Mail dan dezelfde ochtend welke stap er nog mist. Twee dingen gaan makkelijk mis: de code hoort in
+Vercel bij Value en de naam bij Key, en Resend laat een code maar één keer zien. Is hij kwijt, dan maakt het bedrijf een nieuwe.
+
+Zegt de zelfcontrole `"form":"klaar"`:
 1. `https://trueculture-werk.vercel.app/werk/gezondheid?diep=1` geeft `"mail":true`. Zo niet, dan klopt de sleutel niet: meld het.
 2. Stuur één proef: `https://trueculture-werk.vercel.app/werk/gezondheid?proef=<code>`, met de code uit `recruitment.settings`, sleutel `agent.proefcode`. De site vult dan zelf het formulier in op het
    openbare adres, met de naam "Proef van de recruitment agent". Zoek de mail in het postvak: `in:inbox subject:"Nieuwe sollicitatie: Proef" newer_than:1d`, en kijk of de tijd in

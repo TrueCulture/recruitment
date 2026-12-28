@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { campaignPage, pathOf, regions, roles, settings, variantContent, variantKeys, variants } from '../content/vacatures.mjs';
+import { campaignPage, pathOf, regions, regionsOf, roles, settings, variantContent, variantKeys, variants } from '../content/vacatures.mjs';
 import { DEFAULTS, SHARE, renderIndex, selfCheck } from '../site/lib/render.js';
 import { checkPost, checkSettings, checkVariant } from '../scripts/check-content.mjs';
 import { contentHash, pgJsonbText } from '../scripts/pgjson.mjs';
@@ -289,7 +289,7 @@ test('every vacancy says that everyone is welcome', () => {
 });
 
 test('every link in a post or message leads to a page that exists', () => {
-  const pages = new Set(regions.flatMap((region) => roles.map((role) => `${role.landing_prefix}-${region.slug}`)));
+  const pages = new Set(roles.flatMap((role) => regionsOf(role).map((region) => `${role.landing_prefix}-${region.slug}`)));
   assert.ok(pages.has(campaignPage));
   for (const post of posts) {
     for (const link of [post.content.link_path, ...Object.values(post.content.links ?? {})].filter(Boolean)) {

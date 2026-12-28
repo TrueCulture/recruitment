@@ -1,0 +1,67 @@
+{
+  "round": 3,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "variant:bijbaan:E",
+      "content_hash": "586850f46ba69ae85e0089f370f44aae",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "De twee punten uit ronde 2 zijn letterlijk verwerkt (titel met 'per week', werktijden voor het weekend), de majors uit ronde 1 blijven opgelost, elke bewering staat in content/feiten.md, en op een telefoon van 390 pixels staan de grote knop, de regel eronder en appen en bellen samen op het eerste scherm; er blijven alleen minors over die publicatie niet tegenhouden.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "eerste scherm op de kleinste telefoon (320 x 480), bewust niet verwerkt",
+          "problem": "De gele knop \"Solliciteer in 2 minuten\" staat volledig in beeld, maar \"Geen cv nodig. We bellen je binnen 24 uur.\" is half afgesneden en 'App ons' en 'Bel ons' vallen onder de rand. De reden om de intro niet in te korten houdt stand: \"Dat kan als bijbaan\" is het antwoord op de zoekvraag, één keer scrollen toont de rest, de plakbalk toont onderweg alle drie de manieren, en het is gelijk aan de live pagina's van promotor.",
+          "fix": "Geen wijziging voor publicatie. Voeg nooit iets toe boven de knop. Blijkt uit de metingen dat kleine schermen minder vaak contact zoeken, dan is een rond WhatsApp- en belpictogram in de bovenbalk (zoals op /werk) een betere oplossing dan de intro inkorten; dat is een wijziging in site/ voor alle pagina's."
+        },
+        {
+          "severity": "minor",
+          "where": "kernpunt 'Werktijden' en het blok 'Werken naast je studie of baan' (uit ronde 1 en 2, bewust niet verwerkt)",
+          "problem": "\"9.00 tot 15.00 uur, weekend kan ook\" en \"dus ook in het weekend\". Niet sterker dan het feit ('in principe elke dag'), maar voor wie doordeweeks studeert of werkt is het weekend de kern van deze pagina, en hoe vaak daar werk is, is niet bekend.",
+          "fix": "Geen tekstwijziging. Houd de vraag in de backlog bovenaan; maak de tekst niet sterker en zet 'weekend' niet in titel of omschrijving tot het bedrijf antwoordt."
+        },
+        {
+          "severity": "minor",
+          "where": "'Zo ga je aan de slag' stap 2 en de vraag 'Hoe snel hoor ik iets?'",
+          "problem": "\"bellen we je binnen 24 uur, ook in het weekend\". Klopt met de feiten, maar de pagina gaat drie dagen voor oud en nieuw live en over feestdagen is niets bekend. De tekst belooft daar niets over, dus geen onjuiste bewering; wie op 31 december solliciteert, leest het wel als een toezegging.",
+          "fix": "Geen tekstwijziging (een zin over feestdagen zou verzonnen zijn). Vraag aan het bedrijf; zie questions_for_company."
+        },
+        {
+          "severity": "minor",
+          "where": "site: vindbaarheid van /werk/bijbaan-groningen (uit ronde 1 en 2, uitgesteld)",
+          "problem": "Geen enkele pagina linkt naar deze pagina; alleen de sitemap noemt hem. Google neemt hem daardoor traag op of voegt hem samen met promotor-groningen.",
+          "fix": "Niet voor publicatie. In de eerstvolgende wekelijkse run de tekstlink op /werk (\"Zoek je een bijbaan in Groningen?\") langs een criticus, en na twee en vier weken in Search Console nakijken welke pagina Google kiest."
+        }
+      ]
+    },
+    {
+      "item": "variant:bijbaan:F",
+      "content_hash": "0d34b5a4157186d702d6c23fab101254",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "F verschilt van E alleen op de vier plekken van de hypothese (grote knop, tekst op de knop, de regel eronder, het slotblok), belooft bij een appje geen 24 uur, en bovenbalk en plakbalk gaan mee; op 390 pixels staan appje, 'Solliciteer' en 'Bel ons' samen op het eerste scherm, dus de test meet zuiver de knop.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "eerste scherm op de kleinste telefoon (320 x 480)",
+          "problem": "Bovenbalk \"App ons\" en de grote knop \"Stuur ons een appje\" doen hetzelfde; \"Je bericht staat al klaar. Geen cv nodig.\" is half afgesneden en 'Solliciteer' en 'Bel ons' vallen onder de rand. Op dit scherm is dus alleen appen zichtbaar. Gelijk aan promotor F, die live staat; de plakbalk toont onderweg wel alle drie (\"App ons\", \"Solliciteer\", telefoon), zonder afsnijding.",
+          "fix": "Geen wijziging voor publicatie; zie E. Houd E en F woordelijk gelijk buiten de vier plekken van de hypothese."
+        },
+        {
+          "severity": "minor",
+          "where": "kernpunt 'Werktijden', de 24 uur rond feestdagen en de vindbaarheid (gelijk aan E)",
+          "problem": "\"weekend kan ook\", \"binnen 24 uur, ook in het weekend\" vlak voor oud en nieuw, en geen link naar de pagina; zie E.",
+          "fix": "Geen tekstwijziging; als bij E."
+        }
+      ]
+    }
+  ],
+  "overall": "Beide varianten zijn goedgekeurd zoals ze er staan: de wijzigingen sinds ronde 2 zijn precies de voorgestelde zinnen, node scripts/check-content.mjs geeft geen fouten, er staat geen woord uit de lijsten 'Woordkeuze' en 'Toon' in, en de pagina zegt op het eerste scherm dat je mensen aanspreekt, dat het loon van je resultaat afhangt en hoe je contact opneemt. Het grootste risico zit buiten de tekst: of er in het weekend en 's avonds genoeg werk is voor wie juist daarvoor komt, en of Google een pagina zonder links als eigen pagina opneemt. De grootste kans is dat een zoeker op 'bijbaan Groningen' hier in één scherm dagen, werk en drie manieren van contact ziet. Niet gecontroleerd in deze ronde: de live site en de database (de hashes zijn alleen met het pakket vergeleken, niet met content/vacatures.mjs of de database).",
+  "questions_for_company": [
+    "Wordt er op zaterdag én op zondag gewerkt, en hoe vaak? De bijbaanpagina noemt het weekend bovenaan, afgeleid uit 'in principe elke dag'.",
+    "Bellen jullie ook rond oud en nieuw en op andere feestdagen binnen 24 uur terug? De pagina zegt 'binnen 24 uur, ook in het weekend' en gaat op 28 december live.",
+    "Hoe komt iemand zonder auto op de locaties in de provincie (rijdt het team samen, vanaf waar)? Voor een bijbaan is dit de eerste vraag; nu staat er alleen 'app of bel ons'.",
+    "Hoe vaak zijn er avonddiensten? Voor wie doordeweeks tot 15.00 uur op school of werk zit, is dat naast het weekend de enige mogelijkheid."
+  ]
+}

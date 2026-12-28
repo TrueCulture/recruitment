@@ -287,7 +287,7 @@ test('the test of the agent goes through the form itself, also before the form i
   assert.deepEqual(fixtureEvents, [], 'not an application');
   // A later test hears how its own mail went, not how the first one went.
   recent.clear();
-  t.mock.method(Date.prototype, 'toLocaleTimeString', () => '23:59');
+  t.mock.method(Date.prototype, 'toLocaleTimeString', () => '99:99');
   process.env.TCW_MAIL_FAILS = '1';
   assert.equal(await prove(), false);
   delete process.env.TCW_MAIL_FAILS;
@@ -438,6 +438,22 @@ test('on a phone: a tap that lands on what has just come into view does nothing'
   assert.equal(await dialogOpen(tab), true);
   await settle(tab);
   assert.equal(context.pages().length, 1, 'no other page opened');
+  // The same with a button that a choice comes to lie over, and with one that ends up beside the form: a big telephone.
+  const main = tab.locator('main a[data-t="cta_click"]').last();
+  const chip = await tab.locator('.chips span').first().boundingBox();
+  for (const [size, top] of [[{ width: 390, height: 664 }, chip.y], [{ width: 412, height: 915 }, 120]]) {
+    await tab.keyboard.press('Escape');
+    await tab.setViewportSize(size);
+    await main.evaluate((e, y) => scrollBy({ top: e.getBoundingClientRect().top - y, behavior: 'instant' }), top);
+    const box = await main.boundingBox();
+    assert.ok(Math.abs(box.y - top) < 2, `the button is at ${box.y}`);
+    const point = [chip.x + chip.width / 2, box.y + 20];
+    await tab.touchscreen.tap(...point);
+    await tab.touchscreen.tap(...point);
+    await settle(tab);
+    assert.equal(await dialogOpen(tab), true, 'the form stays open');
+    assert.equal(await tab.locator('[name=dagen]:checked').count(), 0, 'nothing is chosen by accident');
+  }
   // An answer takes longer than a double tap. Whoever taps once more when the message comes must still get to read it.
   await context.route(/\/werk\/aanmelden$/, async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 1200));
@@ -471,6 +487,7 @@ test('with a mouse: a double click opens the form, and only a click beside it cl
   await tab.mouse.move(20, 400, { steps: 4 });
   await tab.mouse.up();
   assert.equal(await dialogOpen(tab), true, 'after selecting');
+  await settle(tab);
   await tab.mouse.click(20, 400);
   assert.equal(await dialogOpen(tab), false, 'after a click beside it');
   await context.close();

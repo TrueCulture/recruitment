@@ -98,10 +98,10 @@
       opened = link;
       show(form);
     });
-    // What has just come into view is not what the finger was aimed at: a link in the form that opened, or "Sluiten" where
-    // "Verstuur" was, also when the answer took a while. Links and buttons in it work after half a second.
+    // What has just come into view is not what the finger was aimed at: a link or a choice in the form that opened, the dark
+    // part beside it, or "Sluiten" where "Verstuur" was, also when the answer took a while. It all works after half a second.
     document.addEventListener('click', function (event) {
-      if (!fresh || !event.detail || !event.target.closest || !event.target.closest('.apply a, .apply button')) return;
+      if (!fresh || !event.detail || !event.target.closest || !event.target.closest('.apply')) return;
       event.preventDefault();
       event.stopPropagation();
     }, true);

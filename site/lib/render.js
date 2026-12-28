@@ -61,7 +61,7 @@ export const DEFAULTS = {
     intro: '*Je krijgt een vast uurloon, met provisie erbovenop. Wat je op een dag verdient, hangt af van je resultaat.* Met je team ga je op pad naar verschillende locaties in Noord-Nederland. Je voert gesprekken, maakt mensen enthousiast en helpt ze om klant te worden.',
     jump: 'Maakt de regio je niet uit? Solliciteer direct',
     apply_heading: 'Solliciteer direct',
-    apply_text: 'Als promotor spreek je zelf mensen aan. Op wat voor plekken dat is, hoor je in het eerste gesprek. Iedereen is welkom: vrouw, man of x. Solliciteren duurt 2 minuten: laat je naam en nummer achter, dan bellen we je binnen 24 uur. Liever eerst een vraag stellen? App of bel ons.',
+    apply_text: 'Als promotor spreek je zelf mensen aan. Op wat voor plekken dat is, hoor je in het eerste gesprek. Iedereen is welkom: vrouw, man of x. Solliciteren duurt 2 minuten. Zodra we je naam en nummer hebben, bellen we je binnen 24 uur. Liever eerst een vraag stellen? App of bel ons.',
     cta: 'Solliciteer in 2 minuten',
     cta_note: 'Geen cv nodig. We bellen je binnen 24 uur.',
     whatsapp: 'App ons',
@@ -346,6 +346,9 @@ function listCards(sections) {
     .join('')}</div>`;
 }
 
+/** A page for a search phrase (in_feed: false) tells about a vacancy that has a page of its own: found in Google, but no vacancy data and no tile. */
+export const isVacancyOfItsOwn = (landing) => landing.indexable !== false && landing.in_feed !== false;
+
 /** One vacancy page: a role in a city, in the variant chosen for this visitor. */
 export function renderLanding({ site, landing, role, variant, attribution, origin, preview, track, nonce }) {
   const settings = settingsOf(site);
@@ -424,8 +427,9 @@ ${section.note ? `<p class="faq-note">${linked(esc(section.note), 'faq')}</p>` :
     origin,
     vacancy: true,
     noindex: preview || landing.indexable === false,
-    // A page that is not for search engines repeats a vacancy that has its own page: no second set of vacancy data.
-    jsonLd: preview || landing.indexable === false ? [] : [jobPostingJsonLd({ settings, role, landing, content, pageUrl, origin, form: formOn(site) })],
+    // A page that is not for search engines, or not for job boards (in_feed), repeats a vacancy that has its own page: no
+    // second set of vacancy data.
+    jsonLd: preview || !isVacancyOfItsOwn(landing) ? [] : [jobPostingJsonLd({ settings, role, landing, content, pageUrl, origin, form: formOn(site) })],
   })}
 <body class="has-sticky">
 <a class="skip" href="#inhoud">Naar inhoud</a>
@@ -469,7 +473,7 @@ export function renderIndex({ site, origin, controlByRole, attribution, track, n
   const whatsapp = `https://wa.me/${settings.company.whatsapp}?text=${encodeURIComponent(index.whatsapp_text || 'Hoi! Ik zag jullie vacatures en heb een vraag.')}`;
   const talk = (options) => appButton({ whatsapp, label: index.whatsapp, ...options }) + callButton({ settings, label: index.call, ...options });
   const roles = site.roles
-    .map((role) => ({ role, landings: site.landings.filter((l) => l.role_slug === role.slug && l.indexable !== false).sort((a, b) => a.sort_order - b.sort_order) }))
+    .map((role) => ({ role, landings: site.landings.filter((l) => l.role_slug === role.slug && isVacancyOfItsOwn(l)).sort((a, b) => a.sort_order - b.sort_order) }))
     .filter((entry) => entry.landings.length && controlByRole[entry.role.slug]);
 
   const tiles = ({ role, landings }) =>
@@ -596,7 +600,10 @@ export function selfCheck({ site, origin }) {
         forward = false;
         fail(variant.key, 'de regel om de vacature door te sturen ontbreekt');
       }
-      if (landing.indexable === false) continue;
+      if (!isVacancyOfItsOwn(landing)) {
+        if (html.includes('application/ld+json')) fail(variant.key, 'deze pagina hoort geen eigen vacaturegegevens voor zoekmachines te hebben');
+        continue;
+      }
       try {
         const job = JSON.parse(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/.exec(html)[1]);
         for (const field of ['title', 'description', 'datePosted', 'hiringOrganization', 'jobLocation']) if (!job[field]) fail(variant.key, `vacaturegegevens voor zoekmachines missen ${field}`);

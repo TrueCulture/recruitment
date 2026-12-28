@@ -1,0 +1,84 @@
+{
+  "round": 1,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "variant:bijbaan:E",
+      "content_hash": "21de15494ce0538c33d1991d135c4f79",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Alle bedragen, uren, dagen en beloftes zijn terug te vinden in content/feiten.md en de pagina oogt goed op een telefoon, maar wie op 'bijbaan Groningen' zoekt leest pas na twee schermen dat hij zelf mensen aanspreekt en nergens dat 'Groningen' de provincie is. De wijziging aan de site (in_feed: false met indexable: true) is in orde: geen JobPosting, geen tegel, wel sitemap, eigen doorstuuradres, en de 35 tests in tests/site.test.mjs slagen.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "hero.intro",
+          "problem": "\"Als promotor maak je mensen enthousiast en help je ze om klant te worden, op verschillende locaties in Groningen.\" Het eerste scherm zegt niet dat je zelf op mensen af stapt. Dat staat pas in 'Over de functie', op een telefoon twee schermen verder, na het blok over dagen en uren. Deze pagina is zwakker dan de promotorpagina die al live staat (\"Je voert gesprekken, maakt mensen enthousiast\"), terwijl de bezoeker hier juist minder weet: hij zocht op 'bijbaan', niet op 'promotor', en ziet bovenaan alleen bijbaan, €300+, naast je studie en een gezellig team. Ook het blok 'Wat je doet' is op deze pagina geschrapt. Zo solliciteren mensen die afhaken zodra ze horen wat het werk is.",
+          "fix": "Even lang, dus de knop blijft op het kleinste scherm in beeld: \"Als promotor spreek je mensen aan en help je ze om klant te worden, op verschillende locaties in Groningen. Dat kan als bijbaan, vanaf 1 à 2 dagen per week.\" 'Enthousiast maken' blijft staan in 'Over de functie' en in de werkdag. Maak de intro niet langer: op 320 pixels breed staat de knop nu net boven de rand en valt de regel eronder al weg."
+        },
+        {
+          "severity": "major",
+          "where": "kernpunten 'Waar', hero.intro en de vraag 'Waar ga ik werken?'",
+          "problem": "\"Verschillende locaties in Groningen\", \"op verschillende locaties in Groningen\" (vier keer op de pagina). Wie 'bijbaan Groningen' zoekt, bedoelt de stad. Volgens content/feiten.md gaat het om plekken in de hele provincie en verschillen ze 'heel erg'; over vervoer en de plek waar het team verzamelt is niets bekend. Nergens staat het woord provincie bij Groningen; de enige aanwijzing is \"We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe\", diep in een dichtgeklapte vraag. Een scholier of student zonder auto krijgt zo het beeld van werk in de stad. Dat is een onjuiste indruk op het punt dat voor een bijbaan het zwaarst weegt.",
+          "fix": "Titel, kop en eerste zin mogen 'Groningen' houden (vindbaarheid). Kernpunt 'Waar': \"Verschillende locaties in de provincie Groningen\". Vraag 'Waar ga ik werken?', eerste zin: \"Op verschillende locaties in de provincie Groningen, bijvoorbeeld in een winkelcentrum, en altijd met je team.\" De rest van het antwoord kan blijven. Schrijf niets over vervoer of reistijd: dat staat niet in de feiten (vraag aan het bedrijf)."
+        },
+        {
+          "severity": "minor",
+          "where": "Omschrijving in Google",
+          "problem": "\"als promotor werk je vanaf 1 à 2 dagen per week, ook in het weekend\" leest als: je werkt ook in het weekend. De feiten zeggen dat het kan ('in principe elke dag'), niet dat het moet. De omschrijving zegt bovendien niet wat het werk is; dit is het eerste wat deze bezoeker van de pagina ziet.",
+          "fix": "\"Bijbaan in Groningen, vanaf 1 à 2 dagen per week. Als promotor spreek je mensen aan en help je ze om klant te worden. Vast uurloon plus provisie.\" (146 tekens, wordt niet afgekapt.)"
+        },
+        {
+          "severity": "minor",
+          "where": "kernpunten 'Werktijden' en het blok 'Werken naast je studie of baan'",
+          "problem": "\"9.00 tot 15.00 uur, weekend kan ook\" en \"dus ook in het weekend\". Het bedrijf heeft 'in principe elke dag' gezegd; het weekend is daaruit afgeleid en het woord zelf noemde het bedrijf alleen over terugbellen. Op de promotorpagina's staat hetzelfde en het is geen oprekking, maar op deze pagina is het weekend de hoofdbelofte: wie doordeweeks studeert of werkt, kan tussen 9.00 en 15.00 uur alleen dan. Is er in het weekend in de praktijk weinig werk, dan werft deze pagina mensen die niet ingepland kunnen worden.",
+          "fix": "Geen tekstwijziging nodig in deze ronde. Leg de vraag aan het bedrijf voor (zie questions_for_company) en zet het antwoord in content/feiten.md. Tot dan: maak het niet sterker dan 'kan ook'."
+        },
+        {
+          "severity": "minor",
+          "where": "site: site/lib/render.js, scripts/content.mjs, tests/site.test.mjs (commit 60ddf94)",
+          "problem": "De wijziging zelf klopt: isVacancyOfItsOwn houdt de JobPosting en de tegel weg, de pagina staat in de sitemap, heeft een eigen canonical en een eigen doorstuuradres, utm_campaign is 'bijbaan-groningen', en de zelfcontrole meldt het als er toch vacaturegegevens op staan. Drie kanttekeningen. (1) De pagina is voor het grootste deel woordelijk gelijk aan promotor-groningen, met dezelfde kop, en de titel van promotor-groningen bevat ook al 'bijbaan' (\"Vacature promotor in Groningen: bijbaan of fulltime\"). Google kan de twee samenvoegen en er zelf één kiezen; kiest het deze, dan verdwijnt de pagina mét de vacaturegegevens uit beeld. (2) Geen enkele pagina linkt naar /werk/bijbaan-groningen: alleen de sitemap noemt hem. Een pagina zonder links wordt traag of niet opgenomen. (3) De nieuwe test filtert meldingen met 'door te sturen' weg, dus hij bewijst niet dat de doorstuurregel op deze pagina werkt.",
+          "fix": "(1) Geen codewijziging: leg in de backlog vast dat je na twee en na vier weken in Search Console nakijkt welke van de twee Google als canonical kiest, en dat de pagina weer op indexable: false gaat als promotor-groningen eronder lijdt. (2) Overweeg één gewone tekstlink (geen tegel) in het slotblok van /werk, in render.js: \"Zoek je een bijbaan in Groningen?\"; dat is een wijziging in site/ en moet dus langs een criticus. (3) Zet in de test 'deel-bijbaan-groningen' in site.links en controleer dat health.problems leeg is en dat de pagina naar /deel-bijbaan-groningen verwijst."
+        },
+        {
+          "severity": "minor",
+          "where": "eerste scherm op de kleinste telefoon (320 x 480)",
+          "problem": "De gele knop staat net in beeld, maar \"Geen cv nodig. We bellen je binnen 24 uur.\" is afgesneden en 'App ons' en 'Bel ons' staan onder de rand; de bovenbalk toont alleen 'Solliciteer'. Dat is op de promotorpagina's ook zo en houdt publicatie niet tegen, maar er is geen regel ruimte over.",
+          "fix": "Niets toevoegen boven de knop. Wil je ruimte winnen: schrap in de intro \"Dat kan als bijbaan, \" en schrijf \"..., op verschillende locaties in Groningen, vanaf 1 à 2 dagen per week.\" ('Bijbaan' staat al boven de kop.)"
+        }
+      ]
+    },
+    {
+      "item": "variant:bijbaan:F",
+      "content_hash": "19e481805f8071545bf7e26d3bd442e0",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "F verschilt alleen op de vier plekken die bij de hypothese horen en die kloppen met de feiten (geen belofte van 24 uur bij een appje met alleen een vraag), maar deelt de tekst van E en dus dezelfde twee majors.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "hero.intro (gelijk aan E)",
+          "problem": "\"Als promotor maak je mensen enthousiast en help je ze om klant te worden, op verschillende locaties in Groningen.\" Het eerste scherm zegt niet dat je zelf mensen aanspreekt; zie E.",
+          "fix": "Dezelfde zin als bij E: \"Als promotor spreek je mensen aan en help je ze om klant te worden, op verschillende locaties in Groningen. Dat kan als bijbaan, vanaf 1 à 2 dagen per week.\" Wijzig E en F woordelijk gelijk, anders meet de test niet meer alleen de knop."
+        },
+        {
+          "severity": "major",
+          "where": "kernpunten 'Waar' en de vraag 'Waar ga ik werken?' (gelijk aan E)",
+          "problem": "\"Verschillende locaties in Groningen\": de zoeker bedoelt de stad, het werk is in de hele provincie; zie E.",
+          "fix": "Als bij E: \"Verschillende locaties in de provincie Groningen\" in het kernpunt en \"Op verschillende locaties in de provincie Groningen, bijvoorbeeld in een winkelcentrum, en altijd met je team.\" in het antwoord."
+        },
+        {
+          "severity": "minor",
+          "where": "Omschrijving in Google (gelijk aan E)",
+          "problem": "\"werk je vanaf 1 à 2 dagen per week, ook in het weekend\" leest als een verplichting en zegt niet wat het werk is; zie E.",
+          "fix": "Dezelfde omschrijving als bij E. De titel en omschrijving in Google horen bij beide varianten gelijk te zijn."
+        }
+      ]
+    }
+  ],
+  "overall": "De feiten kloppen: geen bedrag per uur, €320 alleen met de 4 klanten erbij, werktijden en dagen zoals het bedrijf ze gaf, de leeftijdsgrens met reden. Het grootste risico zit in wie deze pagina aantrekt: iemand die 'bijbaan Groningen' intikt, verwacht werk in de stad en weet nog niet wat een promotor doet, en precies die twee dingen staan niet op het eerste scherm. Los dat op met twee korte aanpassingen en de pagina is een eerlijke ingang voor een grote groep zoekers; houd daarna in de gaten of Google hem niet verwart met promotor-groningen.",
+  "questions_for_company": [
+    "Wordt er op zaterdag én op zondag gewerkt, en hoe vaak? De bijbaanpagina noemt het weekend bovenaan, afgeleid uit 'in principe elke dag'.",
+    "Hoe komt iemand zonder auto op de locaties in de provincie (rijdt het team samen, vanaf waar)? Voor een bijbaan is dit de eerste vraag; nu staat alleen 'app of bel ons'.",
+    "Hoe vaak zijn er avonddiensten? Voor wie doordeweeks tot 15.00 uur op school of werk zit, is dat naast het weekend de enige mogelijkheid."
+  ]
+}
