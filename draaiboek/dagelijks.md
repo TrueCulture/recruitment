@@ -19,7 +19,7 @@ controleert de kop, de plaats, de knoppen, het formulier, de vacaturegegevens en
   weer naar trueculture.nl. Meld het dezelfde dag.
   `insert into recruitment.settings (key, value) values ('site.form', '{"on": false}') on conflict (key) do update set value = excluded.value, updated_at = now();`
 - **`"form":"klaar"`**: de sleutel van de maildienst is er, maar het formulier is nog dicht. Volg "Het formulier gaat aan" in `draaiboek/taken.md`.
-- **`"form":"uit"`**: de site kent de sleutel niet. Kijk in Vercel bij de omgevingsvariabelen van `trueculture-werk` (alleen de namen, nooit de waarden) of `RESEND_API_KEY`
+- **`"form":"uit"`**: de site kent de sleutel niet. Kijk in Vercel bij de omgevingsvariabelen van `trueculture-werk` (`filter_project_envs`, nooit met `decrypt`: het gaat om de namen) of `RESEND_API_KEY`
   erbij staat. Zo ja: rol opnieuw uit (zo doe je dat: "Het formulier gaat aan" in `draaiboek/taken.md`), dan wordt het `klaar`. Zo nee: controleer of het formulier op de andere
   website opent: `curl -sS -m 20 -o /dev/null -w '%{http_code}\n' https://trueculture.nl/solliciteren` geeft 200. Zo niet, en geeft
   `https://trueculture-wheat.vercel.app/solliciteren` (dezelfde website, via `web_fetch_vercel_url`) wel de pagina, zet dan dat adres in

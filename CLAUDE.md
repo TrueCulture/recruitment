@@ -177,6 +177,9 @@ want een andere sessie kan intussen hebben gepusht:
 ```bash
 git fetch origin claude/laughing-noether-060xnj && git merge --no-edit origin/claude/laughing-noether-060xnj && git push origin HEAD:claude/laughing-noether-060xnj
 ```
+Zet code en de uitleg erover samen op de hoofdtak: het draaiboek beschrijft alleen wat daar staat. Is iets groots nog niet klaar voor bezoekers, push het dan zodra
+de criticus het heeft gezien, achter een schakelaar die dicht staat (zoals `site.form`). Wat alleen in een werkmap staat, kent geen enkele andere run: zo bleef het formulier op 27-12-2026 een nacht liggen.
+
 Mag je sessie daar niet naartoe pushen, probeer het dan niet op een andere manier: push naar de tak die je sessie wel mag gebruiken en leg die vast:
 `insert into recruitment.settings (key, value) values ('agent.werkkopie', '{"branch": "<tak>", "commit": "<hash>"}') on conflict (key) do update set value = excluded.value, updated_at = now();`
 Het vangnet zet de hoofdtak daarna gelijk. Lukt de push naar de hoofdtak terwijl `agent.werkkopie` nog een andere tak noemt, zet hem dan
