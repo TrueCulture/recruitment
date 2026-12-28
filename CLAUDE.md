@@ -121,9 +121,14 @@ Is het gebruik van het account op, dan stopt een run halverwege en ligt het werk
 | Database-opbouw | `db/*.sql` | Is al uitgevoerd. `npm run test:db` bewijst de regels op een wegwerpdatabase; draai die proeven nooit op de echte. |
 
 Er is één functie, `promotor`, met vier pagina's: `promotor-groningen`, `promotor-friesland`, `promotor-drenthe` en
-`promotor-noord-nederland` (voor posts en berichten; staat niet in Google).
+`promotor-noord-nederland` (voor posts en berichten; staat niet in Google). Daarnaast is er sinds 28-12-2026 `bijbaan-groningen`: dezelfde
+vacature voor wie op een bijbaan zoekt, in de database een eigen functie `bijbaan` met dezelfde variantletters. Die pagina staat in Google en
+in de sitemap, maar heeft geen eigen vacaturegegevens en geen tegel op `/werk` (`in_feed: false`). Een nieuwe variantletter maak je dus voor
+beide functies, elk met eigen criticus-rondes.
 
-**Het formulier.** Staat de sleutel van de maildienst (`RESEND_API_KEY`) in het Vercel-project `trueculture-werk`, dan opent elke
+**Het formulier.** Let op (28-12-2026): de code van dit formulier stond die dag nog niet op de hoofdtak (nergens `RESEND_API_KEY` of
+`site.form` in `site/`, en de zelfcontrole meldt geen `form`). Tot dat er is, geldt overal `"form":"uit"` en vraag je niet om de sleutel
+(backlog 102). Staat de code er wel, haal deze waarschuwing dan weg. Staat de sleutel van de maildienst (`RESEND_API_KEY`) in het Vercel-project `trueculture-werk`, dan opent elke
 sollicitatieknop een formulier op de pagina zelf: naam en nummer, en wie wil zijn woonplaats en dagen per week. De site mailt dat meteen naar
 het postvak en telt het. De zelfcontrole zegt dan `"form":"aan"`. Zonder die sleutel openen de knoppen het formulier op trueculture.nl,
 met de herkomst in de link; dat is ook de uitwijk voor een browser die het venster niet kan tonen. De instelling `site.form` met `{"on": false}` zet
