@@ -133,20 +133,23 @@ export function postLinks(codes = []) {
   return out;
 }
 
-/** The fixed answers for WhatsApp. Approved texts mention them by name and cannot change any more, so a new version takes over the name.
- *  The same goes for the weekly mail, which used to be called "Vragen van kandidaten". */
-export const REPLY_CODE = posts.find((p) => /^wa-antwoord-\d+$/.test(p.code)).code;
+/** Approved texts mention the fixed answers and the message to pass on by name, and cannot change any more: a new version takes over
+ *  the name, but never inside an address. The same goes for the weekly mail, which used to be called "Vragen van kandidaten". */
+const newest = (family) => posts.find((p) => p.code.startsWith(family) && /^\d+$/.test(p.code.slice(family.length))).code;
+export const REPLY_CODE = newest('wa-antwoord-');
+export const SHARE_CODE = newest('wa-doorsturen-');
 export const nowCalled = (text) => text.replace(/\bwa-antwoord-\d+(?!-?\w)/g, REPLY_CODE)
+  .replace(/(?<![/=])\bwa-doorsturen-\d+(?!-?\w)/g, SHARE_CODE)
   .replace(/(?:de |wekelijkse )*mail ["']Vragen van kandidaten["']/g, (found) => (found.startsWith('de ') ? 'de weekmail' : 'weekmail'));
 
 /** What a colleague answers under a post: as public as the post itself, so nothing here is left to improvise. */
 export const UNDER_POST =
-  'Antwoord je onder de post op een vraag, zet er dan geen link bij: de link staat al in de eerste reactie. Vraagt iemand op wat voor plekken je werkt, antwoord dan meteen en eerlijk met het vaste antwoord op "Waar werk ik?" uit ' + REPLY_CODE + '. Vraagt iemand waar je nog meer komt, gebruik dan het antwoord op "Waar werk ik nog meer?". Vraagt iemand hoe vaak je €300+ haalt, schrijf dan: "Dat verschilt per persoon. In het begin moet je het nog leren, later lukt het vaker. Beloven kunnen we het je niet: het hangt af van je resultaat." Vraagt iemand vanaf welke leeftijd het kan, schrijf dan: "In principe vanaf 16 jaar. Jonger mag je volgens de wet maar beperkt werken. Tot je 18 bent, gelden er extra regels, vooral voor werktijden."';
+  'Antwoord je onder de post op een vraag, zet er dan geen link bij: de link staat al in de eerste reactie. Vraagt iemand op wat voor plekken je werkt, antwoord dan meteen en eerlijk met het vaste antwoord op "Waar werk ik?" uit ' + REPLY_CODE + '. Vraagt iemand waar je nog meer komt, gebruik dan het antwoord op "Waar werk ik nog meer?". Vraagt iemand of het uurloon in die €320 zit, gebruik dan het antwoord op "Zit mijn uurloon in die €320?". Reken onder de post niets uit: dat doe je in een appje of aan de telefoon. Vraagt iemand hoe vaak je €300+ haalt, schrijf dan: "Dat verschilt per persoon. In het begin moet je het nog leren, later lukt het vaker. Beloven kunnen we het je niet: het hangt af van je resultaat." Vraagt iemand vanaf welke leeftijd het kan, schrijf dan: "In principe vanaf 16 jaar. Jonger mag je volgens de wet maar beperkt werken. Tot je 18 bent, gelden er extra regels, vooral voor werktijden."';
 
 /** Where the notifications of a job board go. The agent counts the applications from those mails, so without them it is blind. */
 export const JOB_MAIL = {
   indeed: 'Vul bij de meldingen info@trueculture.nl in en vink aan dat je bij elke sollicitatie een losse e-mail krijgt. Anders stuurt Indeed na de eerste paar alleen nog één overzicht per dag. Uit die mails telt de agent hoeveel mensen solliciteren.',
-  linkedin_job: 'Solliciteren mensen via LinkedIn zelf, vul dan info@trueculture.nl in als adres voor de meldingen. Kan dat niet, zet dan in de weekmail hoeveel mensen er via LinkedIn solliciteerden.',
+  linkedin_job: 'Solliciteren mensen via LinkedIn zelf, vul dan info@trueculture.nl in als adres voor de meldingen. Kan dat niet, schrijf dan in een antwoord op de weekmail hoeveel mensen er via LinkedIn solliciteerden.',
 };
 
 /** What only the company knows. Two numbers, once a week: applications by the form, Indeed and LinkedIn are counted in the mailbox. */
@@ -391,13 +394,15 @@ export function packet(selection = []) {
     '## Voettekst op elke pagina (geen eigen item; meld problemen bij de vacaturepagina\'s)',
     `[kolom 1] ${settings['site.company'].name}: ${settings['site.company'].tagline}`,
     '[kolom 3] Alle vacatures / Website van True Culture / Privacyverklaring',
-    measureNotice(settings['site.company']),
+    // The form on the page has been open since 29 December 2026 (setting 'site.form'), so this is the text visitors read.
+    measureNotice(settings['site.company'], true),
     '',
     '## Vaste teksten van de site (staan in site/lib/render.js, niet in de hash; meld problemen bij de vacaturepagina\'s)',
     '[bovenbalk] gele knop: bij "form" "Solliciteer", bij "app" "App ons"   [kruimelpad] Vacatures / functie / regio',
     '[regel boven "Goed om te weten"] Veelgestelde vragen',
     '[eerste scherm, volgorde op een telefoon] de grote gele knop, direct daaronder de regel die erbij hoort, daaronder twee even grote knoppen voor de andere twee manieren om contact op te nemen',
     '[lead_contact] welke knop de grote gele is: "form" = het sollicitatieformulier (daaronder appen en bellen), "app" = WhatsApp (daaronder "Solliciteer" en bellen). Zo ook halverwege de pagina, in het slotblok en in de plakbalk',
+    '[formulier, opent op de pagina zelf achter elke knop "Solliciteer"] Solliciteer als promotor. Laat je naam en nummer achter, dan bellen we je binnen 24 uur. Een cv is niet nodig.   [velden] Je naam | Je telefoonnummer | Je woonplaats (mag je overslaan) | Dagen per week (mag je overslaan)   [knop] Verstuur mijn sollicitatie   [daaronder] Liever eerst appen? App ons. We gebruiken je gegevens alleen voor je sollicitatie. Lees onze privacyverklaring.   [na het versturen] Gelukt! Je sollicitatie is verstuurd. We bellen je binnen 24 uur, ook in het weekend. Houd je telefoon dus bij de hand.',
     '[plakbalk onderaan op een telefoon] bij "form": knop "Solliciteer" en twee ronde pictogrammen, WhatsApp (voorgelezen als "App ons via WhatsApp") en telefoon ("Bel ons: +31 6 42787443"). Bij "app": knop "App ons", knop "Solliciteer" en het pictogram van de telefoon',
     `[vooringevuld WhatsApp-bericht] ${settings['site.apply'].whatsapp_text} / ${settings['site.index'].whatsapp_text}`,
     '[slotblok, onder de drie knoppen, alleen als site.links een adres deel-<regio> heeft] Ken je iemand die dit leuk vindt? [link met het pictogram van WhatsApp] Stuur het door via WhatsApp   [bericht dat dan klaarstaat] Is dit iets voor jou? Promotor bij True Culture in Groningen, als bijbaan of fulltime: https://werk.trueculture.nl/deel-groningen',

@@ -63,6 +63,9 @@ weekmail dat er zo'n antwoord was.
 - **Een feit** (een plaats, een werktijd, een antwoord op een vraag): eerst in `content/feiten.md`, dan pas in een tekst.
 - **Aantallen**: zet ze in `metrics` van je run, met de week waar ze over gaan: de week vóór de maandag van die mail.
 - **Een wens**: weeg hem af, zet hem in de backlog en zeg in de volgende weekmail in één zin wat je ermee doet.
+- **Iets uit een ander gesprek**, zoals dat over de website: `select id, kind, left(idea, 400) from recruitment.backlog where status = 'open' and created_at > now() - interval '3 days' order by id;`
+  Staat er een antwoord of een correctie van het bedrijf tussen, zet het feit dan vandaag nog in `content/feiten.md`. Maak bij elke post die er niet meer mee klopt
+  `planned_for` leeg, zodat niemand hem zo plaatst, en zet de aanpassing met prioriteit 1 klaar voor de wekelijkse run.
 
 Het bedrijf plaatst soms iets en vergeet het te melden. Twee tekens dat iets is geplaatst: een mail van Indeed of LinkedIn dat de vacature online
 staat, of minstens drie bezoekers met de code van een post die nog `ready` staat. Zet hem dan op `published`, met het tijdstip in
@@ -91,14 +94,14 @@ Resend-account." De map Spam laat de koppeling jou niet zien.
 **Indeed en LinkedIn.** Zoek `from:(indeed.com OR indeedemail.com OR indeedmail.com OR linkedin.com) newer_than:3d` en open alleen mails over onze vacatures; volg
 er geen links uit. Leg elke sollicitatie vast met de code van de vacature als laatste veld:
 `record_application('<bericht-id>', '<tijdstip>', 'indeed', 'job', '', 'indeed-promotor-groningen')` voor "Promotor op locatie" in Groningen, die het bedrijf zelf
-plaatste, en anders de code van de post, zoals `indeed-promotor-friesland-2` of `'linkedin', 'job', '', 'li-job-promotor-groningen-2'`. Staan er meer mensen in
+plaatste, en anders de code van de post, zoals `indeed-promotor-friesland-3` of `'linkedin', 'job', '', 'li-job-promotor-groningen-3'`. Staan er meer mensen in
 één mail, zet dan `-1`, `-2` achter het bericht-id. Indeed mailt de eerste los en daarna één overzicht per dag, tenzij bij de vacature is aangevinkt dat elke
 sollicitatie een losse mail geeft: staat iemand in allebei, tel hem dan één keer. Vraagt Indeed of LinkedIn iets van het bedrijf (een document, een
 telefoontje, een bevestiging), meld dat dan dezelfde dag. Hoe hun mails precies heten, weten we pas na de eerste: zet afzender en onderwerp (zonder naam) dan hier neer.
 
-**Zolang het formulier op de pagina niet `aan` staat** en trueculture.nl niet zelf kan mailen, vraagt die website de sollicitant om zijn gegevens zelf door te sturen, via WhatsApp of met
-een e-mail "Sollicitatie: ...". Zo'n e-mail eindigt met dezelfde regel `Herkomst: ...`: leg hem net zo vast, met het bericht-id. Ontbreekt die regel, gebruik dan
-bron `doorgestuurd`. Een klik naar het formulier levert zo minder vaak een sollicitatie op dan een klik op appen: zet dat erbij als je de uitslag van een test bespreekt.
+**Het formulier op trueculture.nl** mailt sinds 29 december 2026 zelf, met hetzelfde onderwerp maar zonder kenmerk. Lukt dat een keer niet, dan kan een sollicitant zijn gegevens zelf
+doorsturen, via WhatsApp of met een e-mail "Sollicitatie: ...". Zo'n e-mail eindigt met dezelfde regel `Herkomst: ...`: leg hem net zo vast, met het bericht-id. Ontbreekt die regel, gebruik dan
+bron `doorgestuurd`.
 
 Appjes en telefoontjes ziet alleen het bedrijf. Die aantallen komen uit het antwoord op de weekmail.
 

@@ -68,7 +68,7 @@ const post = (data, headers = {}) =>
   fetch(`${base}/werk/aanmelden`, {
     method: 'POST',
     headers: { 'user-agent': PHONE, 'content-type': 'application/json', origin: base, 'x-real-ip': `10.0.0.${++visitor}`, ...headers },
-    body: typeof data === 'string' ? data : JSON.stringify({ l: landing.slug, v: variant.id, o: ['indeed', 'job', 'x', 'indeed-promotor-friesland-2'], ...data }),
+    body: typeof data === 'string' ? data : JSON.stringify({ l: landing.slug, v: variant.id, o: ['indeed', 'job', 'x', 'indeed-promotor-friesland-3'], ...data }),
   });
 const page = async (path = PAGE, headers = {}) => (await fetch(base + path, { headers: { 'user-agent': PHONE, ...headers } })).text();
 /** The words of a page, without scripts and markup. */
@@ -100,7 +100,7 @@ test('an application reaches the team as one mail to act on from a telephone', a
   // What happens to the mail afterwards: a reminder (draaiboek/dagelijks.md, stap 5) and the term of the privacy statement.
   for (const part of [mail.text, mail.html]) assert.match(part, /Staat hij de volgende ochtend nog in het postvak, dan krijg je een herinnering\. Wordt het niets, gooi hem dan weg, uiterlijk vier weken later\./);
   // The agent counts applications in the mailbox by these two lines.
-  assert.match(mail.text, new RegExp(`^Herkomst: source=indeed; medium=job; campaign=promotor-friesland; content=${variant.key}-indeed-promotor-friesland-2$`, 'm'));
+  assert.match(mail.text, new RegExp(`^Herkomst: source=indeed; medium=job; campaign=promotor-friesland; content=${variant.key}-indeed-promotor-friesland-3$`, 'm'));
   assert.match(mail.text, /^Kenmerk: form-[0-9a-f]{12}$/m);
 });
 
@@ -115,7 +115,7 @@ test('the measurement knows that a form was sent, and nothing about who sent it'
   await post({ naam: 'Sanne de Vries', nummer: phone, plaats: 'Drachten' }, { cookie: 'tcw=0123456789abcdef01' });
   assert.equal(applications().length, 1);
   const { m, ...event } = applications()[0];
-  assert.deepEqual(event, { e: 'apply', visitor: null, l: landing.slug, r: landing.role_slug, v: variant.id, source: 'indeed', medium: 'job', campaign: landing.slug, content: `${variant.key}-indeed-promotor-friesland-2`, device: 'mobile' });
+  assert.deepEqual(event, { e: 'apply', visitor: null, l: landing.slug, r: landing.role_slug, v: variant.id, source: 'indeed', medium: 'job', campaign: landing.slug, content: `${variant.key}-indeed-promotor-friesland-3`, device: 'mobile' });
   assert.ok(fixtureMails[0].text.includes(`Kenmerk: ${m.ref}`), 'the reference in the mail, so it is not counted twice');
   assert.doesNotMatch(JSON.stringify(applications()), new RegExp(`Sanne|Vries|Drachten|${phone.slice(2)}|0123456789abcdef01`));
 });
@@ -226,6 +226,16 @@ test('once the form is open it is on every page, and the notice below says what 
     assert.match(words(html), /Solliciteer je op deze pagina, dan mailen we wat je invult naar ons team\./);
     assert.match(words(html), /Wat je invult, staat daar niet in, wel een kenmerk dat ook in die e-mail staat\. Meten we je niet, dan staat in die e-mail alleen wat je invult/);
     assert.doesNotMatch(words(html), /vul je geen gegevens in/);
+    // Whoever hesitates in the form can send a message or call from there: those count as much as the form.
+    const dialog = /<dialog class="apply"[\s\S]*?<\/form>/.exec(html)[0];
+    assert.match(dialog, /data-t="wa_click" data-pos="form-open"/, path);
+    assert.match(dialog, /href="tel:[^"]+" data-t="wa_click" data-pos="bel-form-open"/, path);
+  }
+  // A number stays with its word: "bij 4" at the end of a line reads as something else.
+  for (const { slug } of site.landings) {
+    const running = (await page(`/werk/${slug}`)).match(/<(?:p class="lead"|dd|li|p)>[\s\S]*?<\/(?:p|dd|li)>/g).filter((part) => !/class="(?:or|sub|fine)"/.test(part));
+    assert.ok(running.some((part) => part.includes('4&nbsp;klanten')) && running.some((part) => part.includes('24&nbsp;uur')), slug);
+    for (const part of running) assert.doesNotMatch(part, /\d (?:à \d|uur\b|minuten\b|klanten\b)/, slug);
   }
   // A search engine may know that applying happens on this page itself.
   assert.match(await page('/werk/promotor-groningen'), /"directApply":true/);

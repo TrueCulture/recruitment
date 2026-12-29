@@ -26,6 +26,7 @@ const PAY = [
   [(text) => /verdien\w*[^.!?]*per resultaat|per resultaat[^.!?]*verdien/i.test(text), '"verdienen per resultaat" klinkt alsof er geen vast loon is: schrijf "een vast uurloon, met provisie erbovenop"'],
   [(text) => /\d[\d.,]*\s*(euro )?(bruto |netto )?per uur/i.test(text), 'noem geen bedrag per uur: dat hangt af van de leeftijd'],
   [(text) => /leeftijd/i.test(text) && !/uurloon/i.test(text), '"leeftijd" gaat alleen over het uurloon, nooit over wie er mag solliciteren'],
+  [(text) => /je bent (bij ons )?in loondienst/i.test(text), 'schrijf "je krijgt een vast uurloon"; loondienst staat hooguit één keer, in het lijstje "Wat je krijgt"'],
 ];
 /** The one amount never stands alone: what explains it must be in the same paragraph, or right under the headline. */
 const EXPLAINS_AMOUNT = /hangt af van je resultaat|afhankelijk van je resultaat/i;
@@ -41,7 +42,7 @@ const AVOID = [
   [/deur[\s-]aan[\s-]deur|(aan|langs|bij) de deur|huis[\s-]aan[\s-]huis|aanbel|\bbelt? (je |jij )?aan\b|\bbellen (we |ze |jullie )?aan\b/i, '"deur-aan-deur" of "aanbellen": schrijf "op verschillende locaties"'],
   [/in-?store|\bevents?\b/i, '"in-store" of "events": schrijf "op locatie"'],
   [/woonwijk|winkelstra|evenement|\bbeurs\b|beurzen|\bstations?\b/i, 'geen opsomming van plekken: schrijf "op verschillende locaties in Noord-Nederland"'],
-  [/(?<!bijvoorbeeld (?:in |naar )?een )winkelcentr/i, 'een winkelcentrum is een voorbeeld: schrijf "bijvoorbeeld in een winkelcentrum"'],
+  [/winkelcentr/i, 'geen voorbeeld van een plek: schrijf alleen "op verschillende locaties"; wie ernaar vraagt, hoort het van een collega'],
   [/straatwerv|klantenwerv|\bwerv(en|er|ers|ing)\b|\bwerft?\b/i, '"werven": schrijf "in gesprek met mensen" of "mensen helpen om klant te worden"'],
   [/field ?market|face-to-face|colport/i, '"field marketing" of "face-to-face": schrijf "persoonlijk contact" of "gesprekken op locatie"'],
   [/\btargets?\b/i, '"targets": schrijf "doel" of "doelen"'],
@@ -74,6 +75,7 @@ const TONE = [
   [/eerlijk inform/i, 'schrijf "overtuigen en helpen om klant te worden"'],
   // The company leaves it open what someone will earn: no figure, promise or expectation next to the one example.
   [/realistisch/i, 'geen verwachting over wat iemand gaat verdienen'],
+  [/lekker drankje/i, 'schrijf "We sluiten de dag af met een lekkere borrel!"'],
 ];
 const SECTION_TYPES = new Set(['text', 'list', 'steps', 'faq']);
 
@@ -88,18 +90,24 @@ function strings(value, path = '') {
 const HEADLINES = /^(hero\.h1|visual\.(headline|accent)|site\.index\.h1)$/;
 /** Someone who asks straight out gets the straight answer, in plain words (content/feiten.md, "Woordkeuze"). */
 const STRAIGHT_ANSWERS = /^answers\.(Is dit |Waar werk ik)/;
-/** What the texts on Indeed name and the others do not ("Regels van Indeed" in content/feiten.md). */
+/** The kind of product is named nowhere, not on Indeed either ("Woordkeuze" in content/feiten.md). */
 const PRODUCT = /abonnement/i;
-/** "Samen is het €320" says that the wage is part of the amount, and that is not known (content/feiten.md). */
+/** The wage is part of the €320. A colleague tells that in the conversation; on a page or in a post it is not needed (content/feiten.md). */
 const ADDED_UP = /\b(uurloon|provisie)\b[^.!?]*\bsamen\b|\bsamen (kan|kun|is|zijn|levert|goed)\b/i;
+const ANSWERS = /^answers\./;
 
 /** An age limit in a vacancy comes with its reason, in the same paragraph ("Algemene regels" in content/feiten.md). */
 const AGE_LIMIT = /\b16 jaar\b/;
 const AGE_REASON = /volgens de wet/i;
 
-/** Rules that hold for every text the agent writes. Only a listing on Indeed names the kind of product. */
-function claims(value, problems, { product = false } = {}) {
+/** Notes for the team: they may name what a text for a candidate may not. */
+const NOTES = /(^|\.)(posting_notes|when_to_use\w*|pay_field|apply_method)$/;
+
+/** Rules that hold for every text the agent writes. */
+function claims(value, problems) {
+  let employed = 0;
   for (const [path, text] of strings(value)) {
+    if (!NOTES.test(path) && !ANSWERS.test(path)) employed += (text.match(/loondienst/gi) ?? []).length;
     for (const stray of text.match(/\{[^}]*\}/g) ?? []) {
       if (!/^\{(stad|provincie|functie)\}$/.test(stray)) problems.push(`${path}: onbekende invulplek ${stray}`);
     }
@@ -107,16 +115,18 @@ function claims(value, problems, { product = false } = {}) {
       for (const amount of paragraph.match(/€\s?\d+(?:[.,]\d+)*\+?/g) ?? []) {
         if (!PUBLISHED_AMOUNTS.includes(amount.replace(/\s/g, ''))) problems.push(`${path}: bedrag ${amount} staat niet op trueculture.nl`);
         else if (HEADLINES.test(path)) continue;
-        else if (ADDED_UP.test(paragraph)) problems.push(`${path}: "samen" bij ${amount} zegt dat het uurloon erin zit, en dat is niet bekend`);
+        else if (!ANSWERS.test(path) && ADDED_UP.test(paragraph)) problems.push(`${path}: "samen" bij ${amount} zegt dat het uurloon erin zit: dat vertelt een collega in het gesprek`);
         else if (!EXPLAINS_AMOUNT.test(paragraph)) problems.push(`${path}: bij ${amount} hoort in dezelfde alinea dat wat je verdient van je resultaat afhangt`);
-        // The only worked example: the amount belongs to four new customers on one day.
-        else if (/320/.test(amount) && !/4 nieuwe klanten op een dag/i.test(paragraph)) problems.push(`${path}: €320 staat alleen bij "4 nieuwe klanten op een dag"`);
+        // The only worked example: the amount belongs to four customers on one day, in the words of the company.
+        else if (/320/.test(amount) && !/4 klanten op een dag/i.test(paragraph)) problems.push(`${path}: €320 staat alleen bij "4 klanten op een dag"`);
+        // The wage is part of that amount and depends on age: for a sixteen-year-old the same day is worth less.
+        else if (/320/.test(amount) && !/leeftijd/i.test(paragraph)) problems.push(`${path}: bij €320 hoort in dezelfde alinea dat het per leeftijd kan verschillen`);
         else for (const [pattern, what] of BUILT_FROM) if (!pattern.test(paragraph)) problems.push(`${path}: bij ${amount} hoort in dezelfde alinea ${what}`);
       }
     }
     // Notes for the team may name what is unknown or must not be promised; texts for candidates may not. What stands
     // between square brackets is an instruction for whoever sends the text, so it does not reach a candidate either.
-    if (!/(^|\.)(posting_notes|when_to_use\w*|pay_field|apply_method)$/.test(path)) {
+    if (!NOTES.test(path)) {
       const read = text.replace(/\[[^\]]*\]/g, ' ');
       for (const word of UNPUBLISHED) {
         if (read.toLowerCase().includes(word)) problems.push(`${path}: "${word}" gaat over iets dat het bedrijf niet heeft gepubliceerd`);
@@ -124,12 +134,13 @@ function claims(value, problems, { product = false } = {}) {
       for (const [wrong, why] of PAY) if (wrong(read)) problems.push(`${path}: ${why}`);
       for (const [pattern, why] of OVERSTATED) if (pattern.test(read)) problems.push(`${path}: ${why}`);
       for (const [pattern, why] of TONE) if (pattern.test(read)) problems.push(`${path}: toon, ${why}`);
-      if (!product && PRODUCT.test(read)) problems.push(`${path}: het soort product staat alleen in de vacatures op Indeed`);
+      if (PRODUCT.test(read)) problems.push(`${path}: het soort product noemen we nergens: schrijf "het product" of "een product of dienst van een van onze opdrachtgevers"`);
       if (AGE_LIMIT.test(read) && !AGE_REASON.test(read)) problems.push(`${path}: bij de grens van 16 jaar hoort de reden: "jonger mag je volgens de wet maar beperkt werken"`);
       if (!STRAIGHT_ANSWERS.test(path)) for (const [pattern, why] of AVOID) if (pattern.test(read)) problems.push(`${path}: woordkeuze, ${why}`);
     }
     if (/\s{2,}|\s$|^\s/.test(text) && !text.includes('\n')) problems.push(`${path}: dubbele of losse spaties`);
   }
+  if (employed > 1) problems.push(`loondienst: staat ${employed} keer in de tekst, hooguit één keer`);
 }
 
 const tooLong = (problems, path, text, max) => {
@@ -220,12 +231,9 @@ export function checkPost(post) {
     if (/[!€]|\d|\p{Extended_Pictographic}/u.test(c.title ?? '')) problems.push('title: alleen de functienaam, zonder bedrag, cijfers, uitroeptekens of emoji');
     if (/https?:\/\/|www\.|@|\+31|06[\s-]?\d/.test(c.description ?? '')) problems.push('description: geen links, e-mailadressen of telefoonnummers in de vacaturetekst');
     for (const open of String(c.description ?? '').match(/\[[^\]]*\]/g) ?? []) problems.push(`description: onbekende invulplek ${open}`);
-    if (post.channel === 'indeed') {
-      // Indeed prescribes that the text names the product or service and the kind of places (content/feiten.md, "Regels van Indeed").
-      if (!PRODUCT.test(c.description ?? '')) problems.push('description: Indeed schrijft voor dat er staat wat je aanbiedt (abonnementen)');
-      if (!/winkelcentrum/i.test(c.description ?? '')) problems.push('description: Indeed schrijft voor dat er staat op wat voor plekken je werkt');
-      if (!PRODUCT.test(c.when_to_use ?? '')) problems.push('when_to_use: hier hoort te staan dat het team eerst nagaat of het product en de plekken nog kloppen');
-    }
+    if (/^Over True Culture/m.test(c.description ?? '')) problems.push('description: geen alinea "Over True Culture Marketing" in een vacature');
+    // The text says nothing about doors, so whoever places it first checks that this still holds (content/feiten.md, "Regels van Indeed").
+    if (post.channel === 'indeed' && !/langs de deuren/i.test(c.when_to_use ?? '')) problems.push('when_to_use: hier hoort te staan dat het team eerst nagaat of het vaker langs de deuren gaat');
   } else if (post?.kind === 'organic_post') {
     if (!/\/werk(\/|\?|$)/.test(c.link_path ?? '')) problems.push('link_path: verwijst niet naar een vacaturepagina');
     if (!String(c.link_path ?? '').includes(`utm_content=${post.code}`)) problems.push('link_path: de code van de post ontbreekt in utm_content, dan is het resultaat niet te meten');
@@ -275,7 +283,7 @@ export function checkPost(post) {
     problems.push(`onbekende soort: ${key}`);
   }
   // The code and the page of a post are in its link, so a candidate sees them too.
-  claims({ ...c, code: post?.code, landing_slug: post?.landing_slug }, problems, { product: post?.channel === 'indeed' });
+  claims({ ...c, code: post?.code, landing_slug: post?.landing_slug }, problems);
   return problems;
 }
 

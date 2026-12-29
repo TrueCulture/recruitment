@@ -14,6 +14,7 @@ h3{font-size:1.6rem;line-height:1}
 p{margin:0}
 /* No single word left over on the last line, where the browser can do that. */
 p,li,dd,.region-text{text-wrap:pretty}
+summary{text-wrap:balance}
 a{color:inherit}
 em{font-style:normal;color:var(--accent)}
 .wrap{width:100%;max-width:var(--w);margin:0 auto;padding:0 var(--pad)}

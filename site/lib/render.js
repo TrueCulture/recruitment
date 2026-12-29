@@ -28,13 +28,16 @@ const ICON = {
   phone: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.4v2.8a1.9 1.9 0 0 1-2.1 1.9A18.8 18.8 0 0 1 2.9 5.1 1.9 1.9 0 0 1 4.8 3h2.8a1.9 1.9 0 0 1 1.9 1.6c.1.9.4 1.8.7 2.6a1.9 1.9 0 0 1-.4 2L8.6 10.4a15 15 0 0 0 5 5l1.2-1.2a1.9 1.9 0 0 1 2-.4c.8.3 1.7.6 2.6.7a1.9 1.9 0 0 1 1.6 1.9Z"/></svg>',
 };
 
+/** "1 à 2 dagen" stays on one line: "vanaf 1 à" at the end of a line reads as "vanaf 1". */
+const tied = (html) => html.replace(/(\d) à (\d)/g, '$1&nbsp;à&nbsp;$2').replace(/(\d) (uur|minuten|klanten)\b/g, '$1&nbsp;$2');
+
 /** Escaped text in which *stars* mark the words to highlight. */
-const rich = (text) => esc(text).replace(/\*([^*]+)\*/g, '<em>$1</em>');
+const rich = (text) => tied(esc(text)).replace(/\*([^*]+)\*/g, '<em>$1</em>');
 
 /** Running text: a word with a short part before the hyphen ("e-mailadres", "in-store") is never broken in two. The longest
  *  word is wider than a phone that is zoomed in, so that one may break at its seam. "Vrouw, man of x." keeps its last two
  *  words together: a lone "x." on a line looks like a mistake. */
-const body = (text) => esc(text).replace(/(^|[\s(])([\p{L}\d]{1,2}-[\p{L}\d]+)/gu, '$1<span class="nb">$2</span>').replace(/doorgroei(?=mogelijkheden)/gi, '$&&shy;').replace(/ of x\b/g, ' of&nbsp;x');
+const body = (text) => tied(esc(text)).replace(/(^|[\s(])([\p{L}\d]{1,2}-[\p{L}\d]+)/gu, '$1<span class="nb">$2</span>').replace(/doorgroei(?=mogelijkheden)/gi, '$&&shy;').replace(/ of x\b/g, ' of&nbsp;x');
 
 export const DEFAULTS = {
   company: {
@@ -176,7 +179,7 @@ ${field('plaats', 'Je woonplaats', 'type="text" autocomplete="address-level2" au
 <fieldset><legend>Dagen per week <span>(mag je overslaan)</span></legend><div class="chips">${DAYS.map((days) => `<label><input type="radio" name="dagen" value="${esc(days)}"><span>${esc(days)}</span></label>`).join('')}</div></fieldset>
 <div class="extra" aria-hidden="true"><label>Laat dit leeg <input name="tc_extra" tabindex="-1" autocomplete="off"></label></div>
 <button class="btn btn-primary" type="submit" data-busy="Even geduld...">Verstuur mijn sollicitatie</button>
-<p class="or">Liever eerst appen? <a class="nb" href="${esc(whatsapp)}" target="_blank" rel="noopener" data-t="wa_click" data-pos="form-open">App ons</a>.</p>
+<p class="or">${talkLinks('Eerst een vraag? App of bel ons.', { settings, whatsapp, pos: 'form-open' })}</p>
 <p class="fine">We gebruiken je gegevens alleen voor je sollicitatie. Lees onze <a href="${esc(websiteOf(settings))}/privacy" target="_blank" rel="noopener">privacyverklaring</a>.</p>
 </form>
 <div class="sent" tabindex="-1" hidden>
@@ -449,7 +452,7 @@ ${contact('hero', 'btn-primary', '', ' data-first-cta')}
 ${blocks.join('\n')}
 <section class="cta-band"><div class="wrap">
 <h2>${esc(closing.heading || 'Zin om te beginnen?')}</h2>
-<p>${esc(closing.text || '')}</p>
+<p>${body(closing.text || '')}</p>
 <div class="actions">${lead('bottom', 'btn-dark')}${others('bottom')}</div>
 ${passOn({ site, landing, role, origin })}
 </div></section>

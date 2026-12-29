@@ -71,7 +71,8 @@ Is het gebruik van het account op, dan stopt een run halverwege en ligt het werk
 1. **Alleen feiten van het bedrijf zelf.** De bron is `content/feiten.md`: wat op trueculture.nl staat en wat het
    bedrijf heeft geantwoord. Verzin geen bedragen, werktijden, opdrachtgevers, aantallen of ervaringen. Alle
    functies zijn in loondienst, met een vast uurloon en provisie erbovenop. Er zijn twee bedragen: "€300+ per dag" en
-   het voorbeeld "bij 4 nieuwe klanten op een dag is dat bijvoorbeeld €320". Het eerste mag de kop zijn, maar direct
+   het voorbeeld "Bijvoorbeeld: bij 4 klanten op een dag zit je op €320.", met direct erachter "Dat kan per leeftijd
+   verschillen.", want het uurloon zit erin. Het eerste mag de kop zijn, maar direct
    eronder staat altijd dat je een vast uurloon met provisie krijgt en dat wat je verdient van je resultaat afhangt. Hoe vaak
    iemand dat haalt, laat het bedrijf bewust open: geen extra cijfers, beloftes of verwachtingen. Noem nooit een bedrag per
    uur: dat hangt af van de leeftijd. Zinnen die meer beloven dan de feiten dragen, gebruik je niet, ook niet
@@ -99,14 +100,14 @@ Is het gebruik van het account op, dan stopt een run halverwege en ligt het werk
    verzamelen of massaal versturen. Mail nooit een kandidaat.
 6. **Eén experiment tegelijk, en beslis volgens de regels** (`draaiboek/wekelijks.md`, "Experimenten").
 7. **Schrijf in de woorden en de toon van het bedrijf.** De functie heet promotor en het werk is "op verschillende
-   locaties in Noord-Nederland", hooguit met "bijvoorbeeld in een winkelcentrum" erbij. Woorden als verkoop, sales,
+   locaties in Noord-Nederland", zonder voorbeeld van een plek en zonder het soort product. Woorden als verkoop, sales,
    salesbureau, deur-aan-deur, in-store en field marketing, en een opsomming van plekken, staan niet in teksten voor
    kandidaten: mensen haken daarop af voordat ze weten wat het werk is. Schrijf vanuit zin in het werk: mensen
    enthousiast maken, overtuigen, voor resultaat gaan. Dus geen zin die ervan uitgaat dat mensen nee zeggen, geen "je zit
    nergens aan vast" en geen "(m/v/x)". De lijsten staan in `content/feiten.md` onder "Woordkeuze" en "Toon", en `npm test`
    weigert wat erop staat. Anders verwoorden is iets anders dan verzwijgen: elke pagina en vacature zegt dat je mensen
    aanspreekt en helpt om klant te worden, dat wat je verdient van je resultaat afhangt, en dat je in het eerste gesprek hoort
-   op wat voor plekken je nog meer komt. Vraagt een kandidaat ernaar, dan is het antwoord eerlijk (`wa-antwoord-<nummer>`): ja,
+   op wat voor plekken je komt. Vraagt een kandidaat ernaar, dan is het antwoord eerlijk (`wa-antwoord-<nummer>`): ja,
    het is verkoop, en deur-aan-deur kan een keer voorkomen. Ontken nooit iets.
 
 ## Hoe het in elkaar zit
@@ -198,3 +199,6 @@ op de hoofdtak. Elke run kijkt aan het begin of `agent.werkkopie` naar een ander
 - **Een handeling wordt geweigerd** (een toestemming, een netwerkregel, de controle van Claude Code). Zoek geen omweg: doe wat zonder kan, en
   schrijf letterlijk in het logboek en het slotbericht wat er is geweigerd en wie het kan toestaan.
 - **Twijfel over een feit.** Niet publiceren. Vraag in de backlog.
+- **Een ander gesprek legt iets vast.** Ook het gesprek over de website zet antwoorden en correcties van het bedrijf in `recruitment.backlog`.
+  Kijk daar aan het begin van elke run naar wat er nieuw is, en verwerk het voordat je een tekst klaarzet: zo bleven de correcties van
+  27-12-2026 twee dagen liggen.

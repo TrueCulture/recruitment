@@ -41,7 +41,7 @@ is niet te herstellen.
    verdiensten, contract, uren, werkplek, opdrachtgevers, doorgroeien en cijfers over het team. "€300+ per
    dag" staat nooit zonder uitleg: in dezelfde of de eerstvolgende zinnen staat dat je een vast uurloon met
    provisie krijgt en dat wat je verdient van je resultaat afhangt. Het enige andere bedrag is het voorbeeld uit
-   `content/feiten.md`: €320 bij 4 nieuwe klanten op een dag. Er staat geen bedrag per uur. Het bedrijf laat bewust
+   `content/feiten.md`: €320 bij 4 klanten op een dag. Er staat geen bedrag per uur. Het bedrijf laat bewust
    open hoe vaak iemand dat haalt: een tekst wekt daar ook geen verwachting over. Een verzonnen of
    opgerekte bewering is altijd een blocker, hoe goed hij ook klinkt.
 2. **Eerlijk beeld van het werk.** Dit is verkoopwerk: je spreekt de hele dag op locatie mensen aan, maakt ze

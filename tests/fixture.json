@@ -50,26 +50,24 @@
       "friesland": "/werk/promotor-friesland",
       "drenthe": "/werk/promotor-drenthe",
       "noord-nederland": "/werk/promotor-noord-nederland",
-      "li-job-promotor-groningen-2": "/werk/promotor-groningen?utm_source=linkedin&utm_medium=job&utm_content=li-job-promotor-groningen-2",
-      "li-profiel-3": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=social&utm_content=li-profiel-3",
-      "li-post-09-start": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=social&utm_content=li-post-09-start",
-      "li-post-10-werkdag": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=social&utm_content=li-post-10-werkdag",
-      "li-post-11-overtuigen": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=social&utm_content=li-post-11-overtuigen",
-      "li-post-12-bijbaan": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=social&utm_content=li-post-12-bijbaan",
-      "li-bericht-3": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=bericht&utm_content=li-bericht-3",
-      "wa-antwoord-3": "/werk/promotor-noord-nederland?utm_source=whatsapp&utm_medium=bericht&utm_content=wa-antwoord-3",
-      "wa-antwoord-3-groningen": "/werk/promotor-groningen?utm_source=whatsapp&utm_medium=bericht&utm_content=wa-antwoord-3",
-      "wa-antwoord-3-friesland": "/werk/promotor-friesland?utm_source=whatsapp&utm_medium=bericht&utm_content=wa-antwoord-3",
-      "wa-antwoord-3-drenthe": "/werk/promotor-drenthe?utm_source=whatsapp&utm_medium=bericht&utm_content=wa-antwoord-3",
+      "li-job-promotor-groningen-3": "/werk/promotor-groningen?utm_source=linkedin&utm_medium=job&utm_content=li-job-promotor-groningen-3",
+      "li-profiel-4": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=social&utm_content=li-profiel-4",
+      "li-post-13-start": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=social&utm_content=li-post-13-start",
+      "li-post-14-werkdag": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=social&utm_content=li-post-14-werkdag",
+      "li-post-15-overtuigen": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=social&utm_content=li-post-15-overtuigen",
+      "li-post-16-bijbaan": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=social&utm_content=li-post-16-bijbaan",
+      "li-bericht-4": "/werk/promotor-noord-nederland?utm_source=linkedin&utm_medium=bericht&utm_content=li-bericht-4",
+      "wa-antwoord-4": "/werk/promotor-noord-nederland?utm_source=whatsapp&utm_medium=bericht&utm_content=wa-antwoord-4",
+      "wa-antwoord-4-groningen": "/werk/promotor-groningen?utm_source=whatsapp&utm_medium=bericht&utm_content=wa-antwoord-4",
+      "wa-antwoord-4-friesland": "/werk/promotor-friesland?utm_source=whatsapp&utm_medium=bericht&utm_content=wa-antwoord-4",
+      "wa-antwoord-4-drenthe": "/werk/promotor-drenthe?utm_source=whatsapp&utm_medium=bericht&utm_content=wa-antwoord-4",
       "wa-automatisch-1": "/werk/promotor-noord-nederland?utm_source=whatsapp&utm_medium=automatisch&utm_content=wa-automatisch-1",
       "wa-status-2": "/werk/promotor-noord-nederland?utm_source=whatsapp&utm_medium=status&utm_content=wa-status-2",
       "wa-status-2-instagram-story": "/werk/promotor-noord-nederland?utm_source=instagram&utm_medium=story&utm_content=wa-status-2",
       "wa-bijbaan-1": "/werk/promotor-noord-nederland?utm_source=whatsapp&utm_medium=status&utm_content=wa-bijbaan-1",
       "wa-bijbaan-1-instagram-story": "/werk/promotor-noord-nederland?utm_source=instagram&utm_medium=story&utm_content=wa-bijbaan-1",
-      "wa-werkdag-1": "/werk/promotor-noord-nederland?utm_source=whatsapp&utm_medium=status&utm_content=wa-werkdag-1",
-      "wa-werkdag-1-instagram-story": "/werk/promotor-noord-nederland?utm_source=instagram&utm_medium=story&utm_content=wa-werkdag-1",
-      "wa-doorsturen-2": "/werk/promotor-noord-nederland?utm_source=whatsapp&utm_medium=vrienden&utm_content=wa-doorsturen-2",
-      "fb-groep-2": "/werk/promotor-noord-nederland?utm_source=facebook&utm_medium=groep&utm_content=fb-groep-2",
+      "wa-doorsturen-3": "/werk/promotor-noord-nederland?utm_source=whatsapp&utm_medium=vrienden&utm_content=wa-doorsturen-3",
+      "fb-groep-3": "/werk/promotor-noord-nederland?utm_source=facebook&utm_medium=groep&utm_content=fb-groep-3",
       "poster-2": "/werk/promotor-noord-nederland?utm_source=poster&utm_medium=print&utm_content=poster-2",
       "deel-groningen": "/werk/promotor-groningen?utm_source=whatsapp&utm_medium=doorgestuurd&utm_content=deelknop",
       "deel-friesland": "/werk/promotor-friesland?utm_source=whatsapp&utm_medium=doorgestuurd&utm_content=deelknop",
@@ -166,9 +164,9 @@
   ],
   "variants": [
     {
-      "id": "35cd4d05-9e6b-4b37-882c-3708e0a35333",
+      "id": "c1c4f30d-29d0-4c44-832e-1c4e6b8c81fe",
       "role_slug": "promotor",
-      "key": "E",
+      "key": "G",
       "is_control": true,
       "weight": 1,
       "status": "live",
@@ -220,9 +218,9 @@
             "type": "text",
             "heading": "Over de functie",
             "body": [
-              "Als promotor ga je met je team op pad naar verschillende locaties, bijvoorbeeld een winkelcentrum. Je spreekt mensen aan, maakt ze enthousiast voor een product of dienst van een van onze opdrachtgevers en helpt ze om klant te worden.",
+              "Als promotor ga je met je team op pad naar verschillende locaties. Je stapt zelf op mensen af en begint een gesprek. Je maakt ze enthousiast voor een product of dienst van een van onze opdrachtgevers en helpt ze om klant te worden.",
               "Vind je het leuk om mensen te overtuigen en ga je voor resultaat? Dan zit je hier goed. Je krijgt gratis training en coaching, en je werkt nooit alleen.",
-              "We zijn een marketingbureau uit Groningen. In het eerste telefoongesprek vertellen we je op wat voor plekken je nog meer komt en welke projecten er nu lopen. Iedereen is welkom: vrouw, man of x."
+              "We zijn een marketingbureau uit Groningen. In het eerste telefoongesprek vertellen we je op wat voor plekken je komt en welke projecten er nu lopen. Iedereen is welkom: vrouw, man of x."
             ]
           },
           {
@@ -230,7 +228,7 @@
             "style": "box",
             "heading": "Wat je verdient",
             "body": [
-              "Je bent in loondienst en krijgt een vast uurloon, met provisie erbovenop. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat bijvoorbeeld €320.",
+              "Je krijgt een vast uurloon, met provisie erbovenop. Wat je verdient, hangt af van je resultaat. Bijvoorbeeld: bij 4 klanten op een dag zit je op €320.",
               "Je vaste uurloon krijg je ook op een dag waarop je niks verkoopt. Worden er via jou mensen klant, dan krijg je daar provisie voor. Haal je je doel, dan komt er een bonus bij.",
               "Je uurloon hangt af van je leeftijd. Bel of app ons, dan vertellen we wat het voor jou is."
             ]
@@ -252,9 +250,8 @@
             "heading": "Wat je doet",
             "items": [
               "Met je team op pad naar verschillende locaties",
-              "Mensen aanspreken en enthousiast maken",
-              "Vertellen over het aanbod van een van onze opdrachtgevers en vragen beantwoorden",
-              "Mensen overtuigen en helpen om klant te worden"
+              "Mensen aanspreken",
+              "Vertellen over het aanbod van een van onze opdrachtgevers"
             ]
           },
           {
@@ -284,7 +281,7 @@
               },
               {
                 "title": "Samen afsluiten",
-                "text": "Aan het eind kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend? En natuurlijk een lekker drankje!"
+                "text": "Aan het eind kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend? We sluiten de dag af met een lekkere borrel!"
               }
             ]
           },
@@ -325,7 +322,7 @@
               },
               {
                 "q": "Waar ga ik werken?",
-                "a": "Op verschillende locaties in {stad}, bijvoorbeeld in een winkelcentrum, en altijd met je team. Het is dus geen online marketing. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je nog meer komt en waar je team verzamelt, vertellen we je in het eerste gesprek. Wil je het nu al weten? App of bel ons."
+                "a": "Op verschillende locaties in {stad}, en altijd met je team. Het is dus geen online marketing. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je komt en waar je team verzamelt, vertellen we je in het eerste gesprek. Wil je het nu al weten? App of bel ons."
               },
               {
                 "q": "Op welke dagen en tijden werk ik?",
@@ -362,9 +359,9 @@
       }
     },
     {
-      "id": "f57abdc4-4b67-4da0-8c5b-3caed48dd79b",
+      "id": "716fa772-04f4-4bcb-8094-c21ab16b3807",
       "role_slug": "promotor",
-      "key": "F",
+      "key": "H",
       "is_control": false,
       "weight": 1,
       "status": "live",
@@ -416,9 +413,9 @@
             "type": "text",
             "heading": "Over de functie",
             "body": [
-              "Als promotor ga je met je team op pad naar verschillende locaties, bijvoorbeeld een winkelcentrum. Je spreekt mensen aan, maakt ze enthousiast voor een product of dienst van een van onze opdrachtgevers en helpt ze om klant te worden.",
+              "Als promotor ga je met je team op pad naar verschillende locaties. Je stapt zelf op mensen af en begint een gesprek. Je maakt ze enthousiast voor een product of dienst van een van onze opdrachtgevers en helpt ze om klant te worden.",
               "Vind je het leuk om mensen te overtuigen en ga je voor resultaat? Dan zit je hier goed. Je krijgt gratis training en coaching, en je werkt nooit alleen.",
-              "We zijn een marketingbureau uit Groningen. In het eerste telefoongesprek vertellen we je op wat voor plekken je nog meer komt en welke projecten er nu lopen. Iedereen is welkom: vrouw, man of x."
+              "We zijn een marketingbureau uit Groningen. In het eerste telefoongesprek vertellen we je op wat voor plekken je komt en welke projecten er nu lopen. Iedereen is welkom: vrouw, man of x."
             ]
           },
           {
@@ -426,7 +423,7 @@
             "style": "box",
             "heading": "Wat je verdient",
             "body": [
-              "Je bent in loondienst en krijgt een vast uurloon, met provisie erbovenop. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat bijvoorbeeld €320.",
+              "Je krijgt een vast uurloon, met provisie erbovenop. Wat je verdient, hangt af van je resultaat. Bijvoorbeeld: bij 4 klanten op een dag zit je op €320.",
               "Je vaste uurloon krijg je ook op een dag waarop je niks verkoopt. Worden er via jou mensen klant, dan krijg je daar provisie voor. Haal je je doel, dan komt er een bonus bij.",
               "Je uurloon hangt af van je leeftijd. Bel of app ons, dan vertellen we wat het voor jou is."
             ]
@@ -448,9 +445,8 @@
             "heading": "Wat je doet",
             "items": [
               "Met je team op pad naar verschillende locaties",
-              "Mensen aanspreken en enthousiast maken",
-              "Vertellen over het aanbod van een van onze opdrachtgevers en vragen beantwoorden",
-              "Mensen overtuigen en helpen om klant te worden"
+              "Mensen aanspreken",
+              "Vertellen over het aanbod van een van onze opdrachtgevers"
             ]
           },
           {
@@ -480,7 +476,7 @@
               },
               {
                 "title": "Samen afsluiten",
-                "text": "Aan het eind kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend? En natuurlijk een lekker drankje!"
+                "text": "Aan het eind kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend? We sluiten de dag af met een lekkere borrel!"
               }
             ]
           },
@@ -521,7 +517,7 @@
               },
               {
                 "q": "Waar ga ik werken?",
-                "a": "Op verschillende locaties in {stad}, bijvoorbeeld in een winkelcentrum, en altijd met je team. Het is dus geen online marketing. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je nog meer komt en waar je team verzamelt, vertellen we je in het eerste gesprek. Wil je het nu al weten? App of bel ons."
+                "a": "Op verschillende locaties in {stad}, en altijd met je team. Het is dus geen online marketing. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je komt en waar je team verzamelt, vertellen we je in het eerste gesprek. Wil je het nu al weten? App of bel ons."
               },
               {
                 "q": "Op welke dagen en tijden werk ik?",
@@ -558,9 +554,9 @@
       }
     },
     {
-      "id": "7955df0c-8fcd-4a0f-8f74-244d7da09272",
+      "id": "2da3ad2f-00de-42f8-8084-affc663b336d",
       "role_slug": "bijbaan",
-      "key": "E",
+      "key": "G",
       "is_control": true,
       "weight": 1,
       "status": "live",
@@ -620,9 +616,9 @@
             "type": "text",
             "heading": "Over de functie",
             "body": [
-              "Als promotor ga je met je team op pad naar verschillende locaties, bijvoorbeeld een winkelcentrum. Je spreekt mensen aan, maakt ze enthousiast voor een product of dienst van een van onze opdrachtgevers en helpt ze om klant te worden.",
+              "Als promotor ga je met je team op pad naar verschillende locaties. Je stapt zelf op mensen af en begint een gesprek. Je maakt ze enthousiast voor een product of dienst van een van onze opdrachtgevers en helpt ze om klant te worden.",
               "Vind je het leuk om mensen te overtuigen en ga je voor resultaat? Dan zit je hier goed. Je krijgt gratis training en coaching, en je werkt nooit alleen.",
-              "We zijn een marketingbureau uit Groningen. In het eerste telefoongesprek vertellen we je op wat voor plekken je nog meer komt en welke projecten er nu lopen. Iedereen is welkom: vrouw, man of x."
+              "We zijn een marketingbureau uit Groningen. In het eerste telefoongesprek vertellen we je op wat voor plekken je komt en welke projecten er nu lopen. Iedereen is welkom: vrouw, man of x."
             ]
           },
           {
@@ -630,7 +626,7 @@
             "style": "box",
             "heading": "Wat je verdient",
             "body": [
-              "Je bent in loondienst en krijgt een vast uurloon, met provisie erbovenop. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat bijvoorbeeld €320.",
+              "Je krijgt een vast uurloon, met provisie erbovenop. Wat je verdient, hangt af van je resultaat. Bijvoorbeeld: bij 4 klanten op een dag zit je op €320.",
               "Je vaste uurloon krijg je ook op een dag waarop je niks verkoopt. Worden er via jou mensen klant, dan krijg je daar provisie voor. Haal je je doel, dan komt er een bonus bij.",
               "Je uurloon hangt af van je leeftijd. Bel of app ons, dan vertellen we wat het voor jou is."
             ]
@@ -674,7 +670,7 @@
               },
               {
                 "title": "Samen afsluiten",
-                "text": "Aan het eind kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend? En natuurlijk een lekker drankje!"
+                "text": "Aan het eind kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend? We sluiten de dag af met een lekkere borrel!"
               }
             ]
           },
@@ -715,7 +711,7 @@
               },
               {
                 "q": "Waar ga ik werken?",
-                "a": "Op verschillende locaties in de provincie {provincie}, bijvoorbeeld in een winkelcentrum, en altijd met je team. Het is dus geen online marketing. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je nog meer komt en waar je team verzamelt, vertellen we je in het eerste gesprek. Wil je het nu al weten? App of bel ons."
+                "a": "Op verschillende locaties in de provincie {provincie}, en altijd met je team. Het is dus geen online marketing. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je komt en waar je team verzamelt, vertellen we je in het eerste gesprek. Wil je het nu al weten? App of bel ons."
               },
               {
                 "q": "Verdien ik elke dag hetzelfde?",
@@ -744,9 +740,9 @@
       }
     },
     {
-      "id": "95c7dcb1-fbf4-4311-8c0d-e90c65948a02",
+      "id": "0bf6392c-4b2e-466f-8ddb-33f3c6c85d8a",
       "role_slug": "bijbaan",
-      "key": "F",
+      "key": "H",
       "is_control": false,
       "weight": 1,
       "status": "live",
@@ -806,9 +802,9 @@
             "type": "text",
             "heading": "Over de functie",
             "body": [
-              "Als promotor ga je met je team op pad naar verschillende locaties, bijvoorbeeld een winkelcentrum. Je spreekt mensen aan, maakt ze enthousiast voor een product of dienst van een van onze opdrachtgevers en helpt ze om klant te worden.",
+              "Als promotor ga je met je team op pad naar verschillende locaties. Je stapt zelf op mensen af en begint een gesprek. Je maakt ze enthousiast voor een product of dienst van een van onze opdrachtgevers en helpt ze om klant te worden.",
               "Vind je het leuk om mensen te overtuigen en ga je voor resultaat? Dan zit je hier goed. Je krijgt gratis training en coaching, en je werkt nooit alleen.",
-              "We zijn een marketingbureau uit Groningen. In het eerste telefoongesprek vertellen we je op wat voor plekken je nog meer komt en welke projecten er nu lopen. Iedereen is welkom: vrouw, man of x."
+              "We zijn een marketingbureau uit Groningen. In het eerste telefoongesprek vertellen we je op wat voor plekken je komt en welke projecten er nu lopen. Iedereen is welkom: vrouw, man of x."
             ]
           },
           {
@@ -816,7 +812,7 @@
             "style": "box",
             "heading": "Wat je verdient",
             "body": [
-              "Je bent in loondienst en krijgt een vast uurloon, met provisie erbovenop. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat bijvoorbeeld €320.",
+              "Je krijgt een vast uurloon, met provisie erbovenop. Wat je verdient, hangt af van je resultaat. Bijvoorbeeld: bij 4 klanten op een dag zit je op €320.",
               "Je vaste uurloon krijg je ook op een dag waarop je niks verkoopt. Worden er via jou mensen klant, dan krijg je daar provisie voor. Haal je je doel, dan komt er een bonus bij.",
               "Je uurloon hangt af van je leeftijd. Bel of app ons, dan vertellen we wat het voor jou is."
             ]
@@ -860,7 +856,7 @@
               },
               {
                 "title": "Samen afsluiten",
-                "text": "Aan het eind kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend? En natuurlijk een lekker drankje!"
+                "text": "Aan het eind kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend? We sluiten de dag af met een lekkere borrel!"
               }
             ]
           },
@@ -901,7 +897,7 @@
               },
               {
                 "q": "Waar ga ik werken?",
-                "a": "Op verschillende locaties in de provincie {provincie}, bijvoorbeeld in een winkelcentrum, en altijd met je team. Het is dus geen online marketing. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je nog meer komt en waar je team verzamelt, vertellen we je in het eerste gesprek. Wil je het nu al weten? App of bel ons."
+                "a": "Op verschillende locaties in de provincie {provincie}, en altijd met je team. Het is dus geen online marketing. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je komt en waar je team verzamelt, vertellen we je in het eerste gesprek. Wil je het nu al weten? App of bel ons."
               },
               {
                 "q": "Verdien ik elke dag hetzelfde?",

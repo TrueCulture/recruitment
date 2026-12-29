@@ -4,7 +4,7 @@ Een leidraad voor de collega die een sollicitant ontvangt. Het is een voorstel: 
 bepalen jullie zelf. De berichten die hier worden genoemd, zoals `wa-welkom-1`, staan onder die naam in
 `klaar-om-te-plaatsen.md`.
 
-**In het kort:** je vertelt eerlijk hoe een dag gaat, stelt iedereen dezelfde drie vragen en oefent samen een gesprekje.
+**In het kort:** je vertelt eerlijk hoe een dag gaat, stelt iedereen dezelfde vier vragen en oefent samen een gesprekje.
 Daarna beantwoord je vragen. Binnen twee dagen bel je met een ja of een nee.
 
 **Leg klaar:**
@@ -47,6 +47,8 @@ van school, sport of thuis is net zo goed: ervaring is niet nodig.
   dat?"
 - **Kan iemand overtuigen?** "Vertel eens over een keer dat iemand eerst niet wilde, en jij diegene toch enthousiast kreeg.
   Hoe deed je dat?"
+- **Gaat iemand voor resultaat?** "Vertel eens over iets wat je per se wilde winnen of halen, en wat niet meteen lukte. Wat deed
+  je toen?" Vroeg je dit al aan de telefoon? Vraag dan om een ander voorbeeld.
 - **Wil iemand leren?** "Wat vond je eerst lastig en kun je nu wel? Hoe heb je dat geleerd?"
 
 Of iemand goed genoeg Nederlands spreekt, hoor je vanzelf. Let erop of jullie elkaar begrijpen, niet op een accent.
@@ -60,8 +62,9 @@ Zeg van tevoren dat niemand dit in één keer goed hoeft te doen, en dat jij ook
 
 Geef daarna één tip, bijvoorbeeld: "Begin met een vraag aan mij." Doe het dan nog een keer, en zeg halverwege: "Ik weet het
 nog niet." Kijk niet of het meteen goed gaat, maar wat iemand met je tip doet en wat er gebeurt als jij twijfelt. Vraagt
-iemand vriendelijk door, of komt er een nieuw voorbeeld? Dan zit het goed. Aandringen hoeft niet: vriendelijk afronden is
-ook goed. De rest leert diegene in de training.
+iemand vriendelijk door, of komt er een nieuw voorbeeld? Dan zit het goed: zo krijg je iemand mee die eerst twijfelt. Rondt
+iemand meteen af, vraag dan: "Hoe zou je me toch nog enthousiast krijgen?" Doorgaan mag, zolang het vriendelijk blijft.
+De rest leert diegene in de training.
 
 ## 5. Vragen beantwoorden
 
@@ -85,8 +88,8 @@ hetzelfde.
 Schrijf direct na het gesprek op wat iemand zei of deed, bij elke vraag en bij het oefenen. Geen gevoel, en niets over hoe
 iemand eruitziet of klinkt. Schrijf het zo op dat diegene het zelf mag lezen. Kijk dan pas naar het geheel.
 
-- **Ja**, als iemand mensen durft aan te spreken, vriendelijk doorgaat als jij twijfelt, iets met je tip doet en goed genoeg
-  Nederlands spreekt om een gesprek te voeren, en er plek is op de dagen dat diegene kan. Perfect hoeft niet: daar is de
+- **Ja**, als iemand mensen durft aan te spreken, vriendelijk doorgaat als jij twijfelt, graag een doel haalt, iets met je tip
+  doet en goed genoeg Nederlands spreekt om een gesprek te voeren, en er plek is op de dagen dat diegene kan. Perfect hoeft niet: daar is de
   training voor.
 - **Twijfel je?** Laat dezelfde dag een collega je aantekeningen lezen, en zeg pas daarna wat je zelf vindt.
 - **Nee**, alleen om een van de punten hierboven, of omdat er geen plek is op de dagen dat iemand kan. Zeg dan ook dat dat

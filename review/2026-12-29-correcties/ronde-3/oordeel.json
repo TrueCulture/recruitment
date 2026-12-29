@@ -1,0 +1,246 @@
+{
+  "round": 3,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "variant:promotor:G",
+      "content_hash": "31e2b237f7f5ca9a107bc6529dcd4e28",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd zoals hij er staat. Beide punten uit ronde 2 zijn opgelost: bij de €320 staat dat het per leeftijd kan verschillen, en \"in heel Groningen\" is duidelijk de provincie. Op een telefoon van 390 breed staan loon, werk en alle drie de knoppen op het eerste scherm. Twee kleine punten voor een volgende versie.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "hero.intro (en dezelfde zin in de intro van /werk)",
+          "problem": "\"Je voert gesprekken\" is het vaagste stukje van het eerste scherm. Dat je zelf op mensen af stapt, leest iemand pas onder \"Over de functie\", op een telefoon bijna twee schermen lager. De bijbaanpagina, Indeed en LinkedIn zeggen het wel meteen: \"spreek je mensen aan\".",
+          "fix": "\"Met je team ga je op pad naar verschillende locaties in {stad}. Je spreekt mensen aan, maakt ze enthousiast en helpt ze om klant te worden.\" Even lang en concreter. Getest in een kopie: de zelfcontrole keurt het goed en de grote knop blijft op zes telefoonmaten in beeld zonder scrollen. Pas G, H en /werk tegelijk aan."
+        },
+        {
+          "severity": "minor",
+          "where": "sections, het lijstje \"Wat je doet\"",
+          "problem": "Op een telefoon leest iemand vier keer hetzelfde: in de intro, onder \"Over de functie\", in \"Wat je doet\" en bij \"In gesprek\". \"Verschillende locaties\" staat vijf keer op de pagina. Het lijstje zegt niets nieuws, en op de bijbaanpagina staat het er al niet.",
+          "fix": "Laat \"Wat je doet\" op de promotorpagina weg, in G en H tegelijk. Dat scheelt bijna een half telefoonscherm. In de vacatures op Indeed en LinkedIn blijft het lijstje staan."
+        }
+      ]
+    },
+    {
+      "item": "variant:promotor:H",
+      "content_hash": "045421c1268fe2b5e1f614ee8310fae7",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Zelfde tekst als G; alleen de knop en de zinnen daarbij verschillen. \"Stuur ons een appje\" met \"Je bericht staat al klaar\" eronder is meteen duidelijk, en Solliciteer en Bel ons staan er even groot onder.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "hero.cta_note",
+          "problem": "Onder de grote knop van G staat \"We bellen je binnen 24 uur\". Bij H staat niet wat er na het appje gebeurt of hoe snel je iets hoort. Dat kan nu ook niet, want hoe snel het team antwoordt, is niet bekend. Wint G, dan weet je dus niet of dat door het formulier komt of door die belofte.",
+          "fix": "Vul niets in. Leg vraag 2 onderaan voor aan het bedrijf. Is er een antwoord, dan kan een volgende versie zeggen: \"Je bericht staat al klaar. We antwoorden [wat het bedrijf zegt].\" Noem dit verschil ook als je de uitslag van de test opschrijft."
+        },
+        {
+          "severity": "minor",
+          "where": "hero.intro en het lijstje \"Wat je doet\"",
+          "problem": "Dezelfde twee punten als bij variant:promotor:G.",
+          "fix": "Pas G en H tegelijk en op dezelfde manier aan, anders meet de test meer dan de knop."
+        }
+      ]
+    },
+    {
+      "item": "variant:bijbaan:G",
+      "content_hash": "5fe17bde2dd9cb64cd17dec622037afd",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Goedgekeurd zoals hij er staat. Het eerste scherm zegt in gewone taal wat je doet, wat je krijgt en dat het vanaf 1 à 2 dagen kan. De €320 heeft de leeftijd erbij, en \"1 à 2\" breekt op geen van de zes telefoonmaten meer over twee regels.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "sections[0] (Werken naast je studie of baan)",
+          "problem": "Dit blok staat op een telefoon direct onder de kernpunten en herhaalt ze: \"vanaf 1 à 2 dagen per week\" (dan voor de derde keer), \"9.00 tot 15.00 uur\" en \"weekend\". Nieuw zijn alleen de avonddiensten en \"dan kijken we samen wat past\".",
+          "fix": "Eén alinea in plaats van twee: \"In principe kun je elke dag werken, ook in het weekend. Laat weten hoeveel dagen je kunt, dan kijken we samen wat past. Avonddiensten zijn eventueel ook mogelijk.\" Getest in een kopie: de zelfcontrole keurt het goed. Kan mee in een volgende versie, in G en H tegelijk."
+        }
+      ]
+    },
+    {
+      "item": "variant:bijbaan:H",
+      "content_hash": "c51527c594a01aa5ca201300eb87852a",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Zelfde tekst als bijbaan G, met alleen de knop en de zinnen daarbij anders. Goedgekeurd zoals hij er staat.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "sections[0] (Werken naast je studie of baan) en hero.cta_note",
+          "problem": "Het blok herhaalt de kernpunten die er direct boven staan, zoals bij variant:bijbaan:G. En net als bij variant:promotor:H staat er niet hoe snel je na een appje iets hoort.",
+          "fix": "Neem de alinea over die bij variant:bijbaan:G staat, in G en H tegelijk. Voor het appje: eerst het antwoord van het bedrijf op vraag 2, en tot dan niets invullen."
+        }
+      ]
+    },
+    {
+      "item": "post:indeed-promotor-friesland-3",
+      "content_hash": "af54b4a8fa1345a4ebd1bfbe786640b0",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "De tekst is goedgekeurd: de €320 heeft de leeftijd erbij, de dubbele zinnen zijn weg en \"Fulltime of als bijbaan\" leest goed. Dit is geen akkoord om te plaatsen. Volgens feiten.md schrijft Indeed voor dat de soort plek en het product in de vacature staan, en die staan er niet in. Dat besluit is aan het bedrijf.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "when_to_use, eerste en tweede alinea",
+          "problem": "\"Plaats hem pas als jullie daar ja op hebben gezegd\": de vraag waar \"daar\" op slaat, is geschrapt, dus het is niet duidelijk waarop het bedrijf ja moet zeggen. En de aanwijzing begint met \"Plaats deze vacature als jullie nu mensen zoeken in Friesland\". Wie snel leest, plaatst hem dus al. Dat de vraag pas na de goedkeuring naar het bedrijf gaat, vind ik goed.",
+          "fix": "De tekst hoeft nu niet te veranderen. Zet hem pas op `ready` als het bedrijf ja heeft gezegd: tot die tijd staat hij niet op de teampagina en kan niemand hem te vroeg plaatsen. Voor een volgende versie: \"De agent heeft gevraagd of jullie dat risico nemen. Plaats hem pas als het antwoord ja is.\" (Getest in een kopie: de zelfcontrole keurt het goed.)"
+        }
+      ]
+    },
+    {
+      "item": "post:indeed-promotor-drenthe-3",
+      "content_hash": "e5d4aded6a3ad8e8fd4ff7196aa4f54f",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "De tekst is goedgekeurd: de €320 heeft de leeftijd erbij, de dubbele zinnen zijn weg en \"Fulltime of als bijbaan\" leest goed. Dit is geen akkoord om te plaatsen. Volgens feiten.md schrijft Indeed voor dat de soort plek en het product in de vacature staan, en die staan er niet in. Dat besluit is aan het bedrijf. Gelijk aan Friesland op de provincie na.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "when_to_use, eerste en tweede alinea",
+          "problem": "\"Plaats hem pas als jullie daar ja op hebben gezegd\": de vraag waar \"daar\" op slaat, is geschrapt, dus het is niet duidelijk waarop het bedrijf ja moet zeggen. En de aanwijzing begint met \"Plaats deze vacature als jullie nu mensen zoeken in Drenthe\". Wie snel leest, plaatst hem dus al. Dat de vraag pas na de goedkeuring naar het bedrijf gaat, vind ik goed.",
+          "fix": "De tekst hoeft nu niet te veranderen. Zet hem pas op `ready` als het bedrijf ja heeft gezegd: tot die tijd staat hij niet op de teampagina en kan niemand hem te vroeg plaatsen. Voor een volgende versie: \"De agent heeft gevraagd of jullie dat risico nemen. Plaats hem pas als het antwoord ja is.\" (Getest in een kopie: de zelfcontrole keurt het goed.)"
+        }
+      ]
+    },
+    {
+      "item": "post:li-job-promotor-groningen-3",
+      "content_hash": "e26203adad95c21d87362ef79785f6b1",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "De drie punten uit ronde 2 zijn opgelost: de leeftijd bij de €320, minder herhaling, en een aanwijzing over plaatsen die een collega begrijpt. Solliciteren, appen en bellen staan er alle drie in. Geen bevindingen.",
+      "findings": []
+    },
+    {
+      "item": "post:li-profiel-4",
+      "content_hash": "304eeb39e4a02487bf731b7c83cafdd7",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "De zin met twee keer \"binnen\" is goed hersteld. Kort, compleet en eerlijk over het loon; de slogan past in het veld. Geen bevindingen.",
+      "findings": []
+    },
+    {
+      "item": "post:li-post-13-start",
+      "content_hash": "04087e9f61112d3fcdc3326693cb74db",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "De eerste regel houdt iemand vast, en vast uurloon, provisie en resultaat staan er direct onder, ook op het beeld. De leeftijd bij de €320 staat er nu bij. Bellen, appen en solliciteren krijgen alle drie een plek. Geen bevindingen.",
+      "findings": []
+    },
+    {
+      "item": "post:li-post-14-werkdag",
+      "content_hash": "c0cab937b9d30992f95b8fab4df791f6",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Laat in drie stappen zien wat je doet, met kloppende tijden en een eerlijke zin over het loon. De taalfout in het slot is weg. Geen bevindingen.",
+      "findings": []
+    },
+    {
+      "item": "post:li-post-15-overtuigen",
+      "content_hash": "9d26c935389474f6b4c6e827be19058d",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "De beste opening van de vier: een vraag die ook iemand leest die geen werk zocht, met direct het antwoord. Geen bevindingen.",
+      "findings": []
+    },
+    {
+      "item": "post:li-post-16-bijbaan",
+      "content_hash": "8f4bfb9da8d393bfda72c692b9a82da3",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Vier vragen die iemand met een bijbaan heeft, elk met een kort antwoord. De leeftijd bij de €320 staat er nu bij. Geen bevindingen.",
+      "findings": []
+    },
+    {
+      "item": "post:li-bericht-4",
+      "content_hash": "c5bcb594b3b94096599eea0055f5c45d",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Niet veranderd sinds ronde 2 en nog steeds goed: persoonlijk, eerlijk over werk en loon, en zonder aandringen. Geen bevindingen.",
+      "findings": []
+    },
+    {
+      "item": "post:wa-antwoord-4",
+      "content_hash": "ed410b97d85b983d5ed5c11b566f167f",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Beide punten uit ronde 2 zijn opgelost. \"Je vaste uurloon over die dag en je provisie bij elkaar\" klopt nu, en het appje van het nieuwe formulier wordt herkend, ook als woonplaats of dagen ontbreken. Geen bevindingen; over een appje van wie een verkeerd nummer invulde, zie het belscript.",
+      "findings": []
+    },
+    {
+      "item": "post:wa-doorsturen-3",
+      "content_hash": "dac682d6e9ba906c73ad6f23ea8303b3",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "De aanwijzing leest nu gewoon, ook op de teampagina, en bij de €320 in het antwoord staat de leeftijd. Geen bevindingen.",
+      "findings": []
+    },
+    {
+      "item": "post:fb-groep-3",
+      "content_hash": "95e585726dc3bb6d1044a9be2e729232",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "De eerste twee regels zeggen wat het is en voor wie, en appen, bellen en de link staan er alle drie in. Alle punten uit ronde 2 zijn opgelost. Eens met jullie keuze: \"en reken niets uit\" is genoeg, want wie hier plaatst, kent de uurlonen niet. Geen bevindingen.",
+      "findings": []
+    }
+  ],
+  "team": [
+    {
+      "item": "belscript",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "De vier punten uit ronde 2 zijn opgelost. De zin over 1 januari zegt eerlijk wat een sollicitant verwacht, zonder iets te verzinnen: eens met jullie keuze. Eén klein punt over het nieuwe formulier.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "bovenaan, onder \"Bel binnen 24 uur\"",
+          "problem": "Na het versturen staat op de vacaturepagina: \"Klopt je nummer niet? Of heb je na 24 uur nog niets gehoord? App ons\". Dan komt er een appje met \"Hoi! Ik ben [naam] en heb op jullie vacaturepagina gesolliciteerd als promotor in Groningen. Kunnen jullie me op dit nummer bellen?\" Nergens staat dat je dan het nummer van dat appje belt. Wie het nummer uit de mail pakt, belt misschien een vreemde, en de sollicitant hoort niets.",
+          "fix": "\"Vraagt iemand die al solliciteerde in een appje of je op dit nummer belt? Bel dan het nummer van dat appje, niet het nummer uit de mail: dat kan verkeerd zijn. Wacht diegene al langer dan 24 uur, zeg dan eerst sorry.\""
+        }
+      ]
+    },
+    {
+      "item": "kennismaking",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Niet veranderd sinds ronde 2. Geen bevindingen.",
+      "findings": []
+    },
+    {
+      "item": "teampagina",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "De vier punten uit ronde 2 zijn opgelost: de rekenhulp, de aanwijzing onder een post, de naam van de keuze bij een sollicitatie en de zinnen over de weekmail kloppen nu. Geen bevindingen.",
+      "findings": []
+    },
+    {
+      "item": "site",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "De vaste spaties werken: op zes telefoonmaten, vijf pagina's en beide versies breekt \"1 à 2\" nergens meer, en de titel voor Google en de vacaturegegevens blijven schoon. Alle 125 tests slagen. Twee kleine verbeteringen kunnen er direct bij, zonder dat een tekst of hash verandert.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "site/lib/render.js (tied, en regel 455) en site/assets/styles.css",
+          "problem": "Hetzelfde lelijke afbreken gebeurt nog bij andere getallen: \"bij 4 / klanten\" op 360 en 412 breed, juist in het rekenvoorbeeld; \"binnen 24 / uur\" in het gele slotblok op 412 en 430 breed; \"in 2 / minuten\" in het slotblok van H op 360 en op /werk op 390 breed. En bij de vraag \"Voor welke opdrachtgevers werk ik?\" staat \"ik?\" op 360 breed alleen op de tweede regel.",
+          "fix": "Regel 32: const tied = (html) => html.replace(/(\\d) à (\\d)/g, '$1&nbsp;à&nbsp;$2').replace(/(\\d) (uur|minuten|klanten)\\b/g, '$1&nbsp;$2');  Regel 455: <p>${body(closing.text || '')}</p>  In styles.css, onder regel 16: summary{text-wrap:balance}  Zet \"dagen\" en \"jaar\" er niet bij: dan mislukt de test over de voettekst. Precies zo getest in een kopie: de gebroken regels zijn weg en alle 125 tests slagen."
+        },
+        {
+          "severity": "minor",
+          "where": "site/lib/render.js, regel 182 (het geopende formulier)",
+          "problem": "Onder de knop \"Verstuur mijn sollicitatie\" staat alleen \"Liever eerst appen? App ons.\" Bellen staat er niet, terwijl appen, bellen en het formulier even zwaar tellen. Wie in het formulier twijfelt en liever belt, moet het eerst sluiten.",
+          "fix": "<p class=\"or\">${talkLinks('Eerst een vraag? App of bel ons.', { settings, whatsapp, pos: 'form-open' })}</p>  Dit gebruikt dezelfde functie als de andere zinnen met \"App of bel ons\", dus de klik op bellen telt mee als bel-form-open. Precies zo getest in een kopie: het formulier past op een telefoon van 390 breed nog steeds op één scherm en alle 125 tests slagen."
+        }
+      ]
+    }
+  ],
+  "overall": "Alle zestien teksten zijn goedgekeurd zoals ze er staan. Er is geen blocker en geen major meer, en de oplossingen uit ronde 2 geven geen nieuw groot probleem. Wie op zijn telefoon scrolt, ziet op het eerste scherm wat het werk is, wat het oplevert en wat hij moet doen. Het grootste risico ligt niet in de teksten maar in twee beloftes: Friesland en Drenthe mogen pas op Indeed na een ja van het bedrijf, en \"binnen 24 uur\" geldt ook op 1 januari. De grootste kans is vertrouwen: boven aan de pagina staat €300+ per dag, maar nergens staat een foto of de voornaam van een collega, en ook niet hoe snel je antwoord krijgt op een appje. Over jullie vier keuzes: met alle vier ben ik het eens, bij de tweede op voorwaarde dat de vacatures van de teampagina blijven tot het bedrijf ja zegt.",
+  "questions_for_company": [
+    "Mogen Friesland en Drenthe zo op Indeed, zonder de soort plek en het soort product? Indeed schrijft die twee voor en kan de vacatures verbergen, misschien ook die van Groningen. 1 = ja, zo plaatsen. 2 = nee, eerst een zin erbij die jullie goedkeuren.",
+    "Hoe snel antwoorden jullie op een appje, en op welke tijden nemen jullie de telefoon op? (Open sinds 27 december.) Dit telt nu zwaarder: bij versie H is het appje de grote knop, en daar staat nog niet hoe snel iemand iets hoort.",
+    "Bellen jullie op 1 januari sollicitanten terug? De pagina belooft een belletje binnen 24 uur, zonder uitzondering. Graag een antwoord voor 31 december.",
+    "Voor welke leeftijd geldt \"bij 4 klanten op een dag zit je op €320\"? (Backlog 87.) \"Dat kan per leeftijd verschillen\" klopt altijd, maar met een leeftijd erbij weet een lezer meteen of het voor hem geldt.",
+    "Is er een teamfoto, en mag de voornaam van degene die belt op de pagina? (Open sinds de eerste rondes.) Bij een bedrag als €300+ per dag wil iemand zien dat er echte mensen achter zitten."
+  ]
+}

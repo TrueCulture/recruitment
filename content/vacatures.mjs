@@ -87,11 +87,12 @@ const workday = {
   items: [
     { title: 'Samen van start', text: 'Je begint de dag met je team. Je hoort waar jullie naartoe gaan en wat het plan is.' },
     { title: 'In gesprek', text: 'Je spreekt mensen aan en maakt een praatje. Je vertelt over het aanbod, maakt ze enthousiast en helpt ze om klant te worden.' },
-    { title: 'Samen afsluiten', text: 'Aan het eind kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend? En natuurlijk een lekker drankje!' },
+    { title: 'Samen afsluiten', text: 'Aan het eind kijk je met je team terug: wat ging goed, wat kan beter en wat heb je verdiend? We sluiten de dag af met een lekkere borrel!' },
   ],
 };
 
 // What you get. How the wage and the commission work stands in its own block ("Wat je verdient"), right above this list.
+// The one place where a page says "loondienst": elsewhere it is "je krijgt een vast uurloon" ("Toon" in content/feiten.md).
 export const offer = [
   'Een baan in loondienst, als bijbaan of fulltime',
   'Een vast uurloon, met provisie erbovenop',
@@ -103,9 +104,10 @@ export const offer = [
 
 // What you earn is shown in full view, not behind a question: it is the first thing a candidate wants to
 // know. The fixed wage comes first, and the amount never stands without the sentence that it depends on results.
-// The sentence with €320 is the company's own. Whether the wage is part of it is not known, so no text adds the two up.
+// The sentence with €320 is the company's own. The wage is part of that amount; the team tells that in the conversation. The wage
+// depends on age, so the amount can as well: that stands right behind it.
 export const payText = [
-  'Je bent in loondienst en krijgt een vast uurloon, met provisie erbovenop. Wat je verdient, hangt af van je resultaat: bij 4 nieuwe klanten op een dag is dat bijvoorbeeld €320.',
+  'Je krijgt een vast uurloon, met provisie erbovenop. Wat je verdient, hangt af van je resultaat. Bijvoorbeeld: bij 4 klanten op een dag zit je op €320. Dat kan per leeftijd verschillen.',
   'Je vaste uurloon krijg je ook op een dag waarop je niks verkoopt. Worden er via jou mensen klant, dan krijg je daar provisie voor. Haal je je doel, dan komt er een bonus bij.',
   'Je uurloon hangt af van je leeftijd. Bel of app ons, dan vertellen we wat het voor jou is.',
 ];
@@ -116,7 +118,7 @@ const questions = {
   good: { q: 'Hoe word ik hier goed in?', a: "Je krijgt gratis training en coaching van ervaren collega's. Je leert hoe je mensen enthousiast maakt en overtuigt, ook als ze eerst twijfelen. En je team houdt je scherp en gemotiveerd." },
   where: {
     q: 'Waar ga ik werken?',
-    a: 'Op verschillende locaties in {stad}, bijvoorbeeld in een winkelcentrum, en altijd met je team. Het is dus geen online marketing. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je nog meer komt en waar je team verzamelt, vertellen we je in het eerste gesprek. Wil je het nu al weten? App of bel ons.',
+    a: 'Op verschillende locaties in heel {stad}, en altijd met je team. Het is dus geen online marketing. We zijn gevestigd in Groningen en werken in de provincies Groningen, Friesland en Drenthe. Op wat voor plekken je komt en waar je team verzamelt, vertellen we je in het eerste gesprek. Wil je het nu al weten? App of bel ons.',
   },
   when: { q: 'Op welke dagen en tijden werk ik?', a: 'In principe kun je elke dag werken, dus ook in het weekend, van 9.00 tot 15.00 uur. Avonddiensten zijn eventueel ook mogelijk. Laat ons weten hoeveel dagen per week je beschikbaar bent, dan kijken we samen wat past.' },
   sideJob: { q: 'Kan ik dit als bijbaan doen?', a: 'Ja, ook naast je studie of een andere baan. Het kan vanaf 1 à 2 dagen per week.' },
@@ -138,15 +140,14 @@ export const roles = [
     sort_order: 1,
     card: 'Met je team op pad naar verschillende locaties. Bijbaan of fulltime, met een vast uurloon.',
     about: [
-      'Als promotor ga je met je team op pad naar verschillende locaties, bijvoorbeeld een winkelcentrum. Je spreekt mensen aan, maakt ze enthousiast voor een product of dienst van een van onze opdrachtgevers en helpt ze om klant te worden.',
+      'Als promotor ga je met je team op pad naar verschillende locaties. Je stapt zelf op mensen af en begint een gesprek. Je maakt ze enthousiast voor een product of dienst van een van onze opdrachtgevers en helpt ze om klant te worden.',
       'Vind je het leuk om mensen te overtuigen en ga je voor resultaat? Dan zit je hier goed. Je krijgt gratis training en coaching, en je werkt nooit alleen.',
-      'We zijn een marketingbureau uit Groningen. In het eerste telefoongesprek vertellen we je op wat voor plekken je nog meer komt en welke projecten er nu lopen. Iedereen is welkom: vrouw, man of x.',
+      'We zijn een marketingbureau uit Groningen. In het eerste telefoongesprek vertellen we je op wat voor plekken je komt en welke projecten er nu lopen. Iedereen is welkom: vrouw, man of x.',
     ],
     tasks: [
       'Met je team op pad naar verschillende locaties',
-      'Mensen aanspreken en enthousiast maken',
-      'Vertellen over het aanbod van een van onze opdrachtgevers en vragen beantwoorden',
-      'Mensen overtuigen en helpen om klant te worden',
+      'Mensen aanspreken',
+      'Vertellen over het aanbod van een van onze opdrachtgevers',
     ],
     requirements: ['Energie, een open houding en zin om te leren', 'Je durft mensen aan te spreken en vindt het leuk om ze te overtuigen', 'Je gaat voor resultaat', 'Je spreekt goed Nederlands', 'In principe ben je 16 jaar of ouder: jonger mag je volgens de wet maar beperkt werken', 'Geen ervaring of cv nodig'],
   },
@@ -160,7 +161,7 @@ const sideJobHours = {
   type: 'text',
   heading: 'Werken naast je studie of baan',
   body: [
-    'Je kunt aan de slag vanaf 1 à 2 dagen per week, ook naast je studie of een andere baan. Werken kan in principe elke dag van 9.00 tot 15.00 uur, dus ook in het weekend. Avonddiensten zijn eventueel ook mogelijk.',
+    'Je kunt aan de slag vanaf 1 à 2 dagen per week. Werken kan in principe elke dag van 9.00 tot 15.00 uur, dus ook in het weekend. Avonddiensten zijn eventueel ook mogelijk.',
     'Laat weten hoeveel dagen je kunt, dan kijken we samen wat past.',
   ],
 };
@@ -195,7 +196,7 @@ roles.push({
     const faq = page.sections.find((section) => section.type === 'faq');
     faq.items = faq.items
       .filter((item) => item !== questions.sideJob && item !== questions.when)
-      .map((item) => (item === questions.where ? { ...item, a: item.a.replace('locaties in {stad},', 'locaties in de provincie {provincie},') } : item));
+      .map((item) => (item === questions.where ? { ...item, a: item.a.replace('locaties in heel {stad},', 'locaties in de provincie {provincie},') } : item));
   },
 });
 
@@ -225,7 +226,7 @@ function basePage(role) {
       call: 'Bel ons',
     },
     facts: [
-      { label: 'Waar', value: 'Verschillende locaties in {stad}' },
+      { label: 'Waar', value: 'Verschillende locaties in heel {stad}' },
       { label: 'Werktijden', value: '9.00 tot 15.00 uur, weekend kan ook' },
       { label: 'Dagen per week', value: '1 à 2, 3 à 4 of fulltime' },
       { label: 'Verdienen', value: 'Vast uurloon plus provisie' },
@@ -262,21 +263,21 @@ function basePage(role) {
  *
  * The company chose the headline "€300+ per dag" (27 December 2026), so every variant opens with it.
  *
- * The test (grote-knop-appen-vs-formulier-3): the goal of a page is contact, and the form, a message and a call
- * count the same. Which of them should be the large yellow button? E: the form, with messaging and calling
- * directly under it. F: messaging, with the form and calling directly under it. The rest of the page is the
- * same. (A to D were the same test on earlier texts. On 27 December 2026, before there was a visitor, E and F took
- * their place: the tone the company asked for, shorter, and with the working hours and the minimum age on the page.)
+ * The test (grote-knop-appen-vs-formulier-4): the goal of a page is contact, and the form, a message and a call
+ * count the same. Which of them should be the large yellow button? G: the form, with messaging and calling
+ * directly under it. H: messaging, with the form and calling directly under it. The rest of the page is the
+ * same. (A to F were the same test on earlier texts. On 29 December 2026, before the test had a visitor, G and H took
+ * the place of E and F, with the last corrections of the company in the text.)
  */
 export const variants = {
-  E: {
+  G: {
     control: true,
-    experiment: 'grote-knop-appen-vs-formulier-3',
+    experiment: 'grote-knop-appen-vs-formulier-4',
     hypothesis: 'Controle: de grote gele knop opent het sollicitatieformulier; appen en bellen staan er direct onder.',
     changes: () => ({}),
   },
-  F: {
-    experiment: 'grote-knop-appen-vs-formulier-3',
+  H: {
+    experiment: 'grote-knop-appen-vs-formulier-4',
     hypothesis: 'Als de grote gele knop een appje start in plaats van het formulier te openen, nemen meer bezoekers contact op (formulier, appen of bellen), omdat een appje minder moeite kost dan een formulier. De gele knop in de bovenbalk en de tekst bij de knoppen gaan mee. Het formulier en bellen staan er steeds direct onder.',
     changes: () => ({
       lead_contact: 'app',
@@ -307,9 +308,9 @@ export const variantKeys = Object.keys(variants);
 export const hypothesisOf = (key) => variants[key].hypothesis;
 
 export const experiment = {
-  slug: 'grote-knop-appen-vs-formulier-3',
-  name: 'De grote knop: het formulier (E) tegenover een appje (F)',
-  hypothesis: variants.F.hypothesis,
+  slug: 'grote-knop-appen-vs-formulier-4',
+  name: 'De grote knop: het formulier (G) tegenover een appje (H)',
+  hypothesis: variants.H.hypothesis,
   // Applying, a message and a call count the same (content/feiten.md, "Contact").
   metric: 'contact_rate',
 };

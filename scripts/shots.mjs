@@ -24,7 +24,10 @@ const DESKTOP = { width: 1280, height: 800 };
 
 const fixture = join(mkdtempSync(join(tmpdir(), 'tcw-shots-')), 'fixture.json');
 process.env.TCW_FIXTURE = fixture;
+// With the form on the page, as visitors have seen it since 29 December 2026. Nothing is sent: the key is not a real one.
+process.env.RESEND_API_KEY ??= 're_test';
 const site = buildSite();
+site.settings['site.form'] = { on: true };
 /** Makes one variant letter the only live one, so pages show it without the preview banner. */
 const only = (key) => writeFileSync(fixture, JSON.stringify({ ...site, variants: site.variants.filter((v) => v.key === key).map((v) => ({ ...v, is_control: true })) }));
 only(site.variants[0].key);

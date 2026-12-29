@@ -1,0 +1,381 @@
+{
+  "round": 2,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "variant:promotor:G",
+      "content_hash": "399b6ae691884175ca59a65402c37c9e",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Goed Nederlands, en \"Over de functie\" zegt nu dat je zelf op mensen af stapt: dat punt uit ronde 1 is opgelost, ook in de ingekorte vorm. Er is één groot punt: bij het voorbeeld van €320 staat niet dat het per leeftijd kan verschillen.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "sections[1].body[0] (Wat je verdient)",
+          "problem": "\"Bij 4 klanten op een dag zit je op €320\" staat er voor iedereen vanaf 16 jaar. Volgens feiten.md zit het vaste uurloon in dat bedrag en hangt het uurloon af van de leeftijd. Het kan dus niet voor iedereen kloppen, tenzij jongeren meer provisie per klant krijgen. Jullie houden daar zelf al rekening mee: wa-antwoord-4 zegt \"bij jou kan het bedrag anders zijn\", en het belscript en de rekenhulp zeggen wat je doet als zo'n dag onder de €300 uitkomt. Op de pagina staat het niet. Een lezer kan het er ook niet uit halen, want nergens staat dat het uurloon in die €320 zit. Iemand van 16 beslist dus op een bedrag dat aan de telefoon lager kan blijken. Ik ben het ermee eens dat jullie geen leeftijd invullen, maar niet dat dit op het antwoord van het bedrijf moet wachten: na goedkeuring ligt de tekst vast, en dan kost dat antwoord voor elke tekst drie nieuwe rondes.",
+          "fix": "Laat de zin van het bedrijf staan en zet er één zin achter, zonder nieuw feit: \"Bijvoorbeeld: bij 4 klanten op een dag zit je op €320. Dat kan per leeftijd verschillen.\" Dat blijft kloppen, wat het bedrijf ook antwoordt. Het voorbeeld staat op één plek in content/vacatures.mjs (regel 109) en op één plek in content/posts.mjs (regel 43), dus alle teksten gaan mee, en alleen teksten uit dit pakket. Getest in een kopie: de zelfcontrole keurt het goed."
+        },
+        {
+          "severity": "minor",
+          "where": "facts[0] (Waar) en de vraag \"Waar ga ik werken?\"",
+          "problem": "\"Verschillende locaties in Groningen\" kan de stad of de provincie zijn. Wie in Winschoten of Stadskanaal woont, kan denken dat het alleen in de stad is. In het antwoord staat drie keer \"Groningen\", met twee betekenissen. De bijbaanpagina zegt het wel duidelijk: \"in de provincie Groningen\".",
+          "fix": "Kernpunt: \"Verschillende locaties in heel {stad}\". Antwoord: \"Op verschillende locaties in heel {stad}, en altijd met je team.\" Dat klopt op alle vier de pagina's, want het bedrijf werkt in heel Noord-Nederland. Let op: de bijbaanpagina vervangt de woorden \"locaties in {stad},\" (content/vacatures.mjs, regel 198). Pas die zoekwoorden dan mee aan."
+        }
+      ]
+    },
+    {
+      "item": "variant:promotor:H",
+      "content_hash": "1dc9097c09f597401ecaf2c2075e3347",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Zelfde tekst als G: alleen de knop en de zinnen daarbij verschillen, dus de test blijft zuiver. De twee punten van G gelden ook hier.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "sections[1].body[0] (Wat je verdient)",
+          "problem": "Zelfde punt als bij variant G: het voorbeeld van €320 staat er voor iedereen vanaf 16 jaar, terwijl het bedrag van de leeftijd kan afhangen.",
+          "fix": "Achter het voorbeeld: \"Dat kan per leeftijd verschillen.\" Pas G en H tegelijk en op dezelfde manier aan, anders meet de test meer dan de knop."
+        },
+        {
+          "severity": "minor",
+          "where": "facts[0] (Waar) en de vraag \"Waar ga ik werken?\"",
+          "problem": "Zelfde punt als bij variant G: \"in Groningen\" kan de stad of de provincie zijn.",
+          "fix": "Dezelfde zinnen als bij G: \"Verschillende locaties in heel {stad}\" en \"Op verschillende locaties in heel {stad}, en altijd met je team.\""
+        }
+      ]
+    },
+    {
+      "item": "variant:bijbaan:G",
+      "content_hash": "5d9751eada4b3e054297590375437555",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Duidelijk en eerlijk vanaf de eerste zin, en het punt over op mensen af stappen is opgelost. Juist op deze pagina, met de jongste lezers, hoort bij de €320 dat het per leeftijd kan verschillen.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "sections[2].body[0] (Wat je verdient) en sections[0].body[0] (Werken naast je studie of baan)",
+          "problem": "Zelfde punt als bij variant:promotor:G, en hier weegt het zwaarder, omdat deze pagina de jongste lezers trekt. De pagina zit op 699 woorden en H op 700, dus voor een zin erbij moet er iets weg.",
+          "fix": "Achter het voorbeeld: \"Dat kan per leeftijd verschillen.\" Ruimte maak je in de eerste alinea: daar staat \"ook naast je studie of een andere baan\" direct onder het kopje \"Werken naast je studie of baan\", en dat is dubbel. Nieuwe tekst: \"Je kunt aan de slag vanaf 1 à 2 dagen per week. Werken kan in principe elke dag van 9.00 tot 15.00 uur, dus ook in het weekend. Avonddiensten zijn eventueel ook mogelijk.\" Dan komt G op 696 en H op 697 woorden (getest)."
+        },
+        {
+          "severity": "minor",
+          "where": "hero.intro, op een telefoon van 390 breed",
+          "problem": "\"vanaf 1 à\" staat aan het eind van een regel en \"2 dagen per week\" op de volgende. Dat leest even als \"vanaf 1\", op de plek die iedereen als eerste ziet.",
+          "fix": "Zet in site/lib/render.js vaste spaties in \"1 à 2\" en \"3 à 4\" (1&nbsp;à&nbsp;2). De tekst en de hash veranderen daar niet van."
+        }
+      ]
+    },
+    {
+      "item": "variant:bijbaan:H",
+      "content_hash": "5c30fa23137dc0f573d1154ba24a37fd",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Zelfde tekst als bijbaan G, met alleen de knop en de zinnen daarbij anders. Dezelfde twee punten.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "sections[2].body[0] (Wat je verdient) en sections[0].body[0] (Werken naast je studie of baan)",
+          "problem": "Zelfde punt als bij variant:bijbaan:G: het voorbeeld van €320 zonder de leeftijd erbij, op de pagina met de jongste lezers.",
+          "fix": "Achter het voorbeeld: \"Dat kan per leeftijd verschillen.\" En kort de eerste alinea in zoals bij variant:bijbaan:G. Pas G en H tegelijk en op dezelfde manier aan."
+        },
+        {
+          "severity": "minor",
+          "where": "hero.intro, op een telefoon van 390 breed",
+          "problem": "De intro is gelijk aan die van G, dus ook hier kan \"1 à 2\" over twee regels breken.",
+          "fix": "Dezelfde vaste spaties in site/lib/render.js lossen het voor beide varianten op."
+        }
+      ]
+    },
+    {
+      "item": "post:indeed-promotor-friesland-3",
+      "content_hash": "218585e832b45324ed77bd5a77cba879",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "De blocker uit ronde 1 is opgelost: wie plaatst, leest nu eerst wat Indeed voorschrijft en wat het risico is. De tekst wijkt nog steeds af van die regel, dus plaatsen blijft een besluit van het bedrijf. Het grote punt is hetzelfde als op de pagina's: de €320.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "description, \"Wat je verdient\"",
+          "problem": "Zelfde punt als bij variant:promotor:G. Het valt hier extra op, want dezelfde tekst vraagt mensen van \"16 jaar of ouder\" en zegt dat het uurloon van de leeftijd afhangt.",
+          "fix": "Achter het voorbeeld: \"Dat kan per leeftijd verschillen.\""
+        },
+        {
+          "severity": "minor",
+          "where": "when_to_use, tweede alinea",
+          "problem": "De waarschuwing staat er en is op de teampagina meteen te zien. Het antwoord van het bedrijf is er nog niet, en dat mag: eerst de tekst af en dan de vraag is een logische volgorde. Maar \"Vinden jullie dat goed? Plaats hem dan zo\" laat een collega plaatsen terwijl die vraag nog openstaat.",
+          "fix": "\"Plaats hem pas als jullie ja hebben gezegd op de vraag van de agent hierover. Twijfel je? Meld het dan eerst.\" Zet het antwoord daarna met de datum in feiten.md."
+        },
+        {
+          "severity": "minor",
+          "where": "description, eerste alinea en \"Over de functie\"",
+          "problem": "Er staat veel dubbel. In de hele tekst staan \"verschillende locaties\" en \"op pad\" drie keer, en mensen aanspreken vijf keer. De zin \"Je spreekt mensen aan op verschillende locaties\" zegt niets nieuws. En \"Bijbaan of fulltime, ook naast je studie of een andere baan\" leest alsof fulltime naast een studie kan.",
+          "fix": "Eerste alinea: \"Fulltime of als bijbaan, ook naast je studie of een andere baan.\" Over de functie, eerste alinea: \"Je werkt nooit alleen, en je krijgt coaching.\" Tweede alinea: \"Op wat voor plekken je komt, waar je team verzamelt en welke projecten er nu lopen, vertellen we je in het eerste gesprek.\" Getest in een kopie: de zelfcontrole keurt het goed."
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes, over arbeidsvoorwaarden",
+          "problem": "\"Geen reiskosten, pensioen of flexibele uren: daarover is niets bekend.\" Wie dit leest, werkt bij het bedrijf en weet het vaak wel. Zo blijft er iets weg waar kandidaten op letten.",
+          "fix": "\"Krijgen jullie promotors reiskosten of pensioen? Vink dat dan ook aan en meld het aan de agent, dan kan het ook in de teksten. Weet je het niet zeker, laat het dan leeg.\""
+        }
+      ]
+    },
+    {
+      "item": "post:indeed-promotor-drenthe-3",
+      "content_hash": "6d7a11c665d87968f3acf6de3dc0f8d2",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Gelijk aan Friesland op de provincie na. De blocker uit ronde 1 is ook hier opgelost, en dezelfde punten blijven over.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "description, \"Wat je verdient\"",
+          "problem": "Zelfde punt als bij Friesland: het voorbeeld van €320 staat er voor iedereen vanaf 16 jaar, terwijl het bedrag van de leeftijd kan afhangen.",
+          "fix": "Achter het voorbeeld: \"Dat kan per leeftijd verschillen.\""
+        },
+        {
+          "severity": "minor",
+          "where": "when_to_use, description en posting_notes",
+          "problem": "Dezelfde drie kleine punten als bij Friesland: plaatsen kan voordat het bedrijf ja heeft gezegd, er staat veel dubbel in de eerste alinea's, en \"daarover is niets bekend\" klopt niet voor wie bij het bedrijf werkt.",
+          "fix": "Neem de zinnen over die bij Friesland staan, zodat de twee vacatures gelijk blijven."
+        }
+      ]
+    },
+    {
+      "item": "post:li-job-promotor-groningen-3",
+      "content_hash": "b2e607be85b370199a6c830dede9398f",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Compleet en eerlijk, en de toon van het bedrijf is terug in \"Over de functie\" en \"Wat we vragen\". Naast de €320 zijn er twee kleine taalpunten.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "description, \"Wat je verdient\"",
+          "problem": "Zelfde punt als bij variant:promotor:G: het voorbeeld van €320 staat er voor iedereen vanaf 16 jaar.",
+          "fix": "Achter het voorbeeld: \"Dat kan per leeftijd verschillen.\""
+        },
+        {
+          "severity": "minor",
+          "where": "description, eerste alinea en \"Over de functie\"",
+          "problem": "Er staat veel dubbel. In de hele tekst staan \"verschillende locaties\" en \"op pad\" drie keer, en mensen aanspreken vijf keer. De zin \"Je spreekt mensen aan op verschillende locaties\" zegt niets nieuws. En \"Bijbaan of fulltime, ook naast je studie of een andere baan\" leest alsof fulltime naast een studie kan.",
+          "fix": "Eerste alinea: \"Fulltime of als bijbaan, ook naast je studie of een andere baan.\" Over de functie, eerste alinea: \"Je werkt nooit alleen, en je krijgt coaching.\" Tweede alinea: \"Op wat voor plekken je komt, waar je team verzamelt en welke projecten er nu lopen, vertellen we je in het eerste gesprek.\" Getest in een kopie: de zelfcontrole keurt het goed."
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes, over plaatsen met de hand",
+          "problem": "\"Plaats de tekst met de hand: een tekst die een koppeling zelf maakt, gaat eerst langs de criticus.\" Dit staat op de teampagina, en een collega weet niet wat een koppeling of de criticus is. Het is een afspraak voor de agent.",
+          "fix": "\"Plaats precies deze tekst, met de hand. Stelt LinkedIn zelf een tekst voor, gebruik die dan niet.\""
+        }
+      ]
+    },
+    {
+      "item": "post:li-profiel-4",
+      "content_hash": "0017c8dd53fa78d0b4e7a6ac35a2bffd",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Kort, compleet en goed Nederlands; het loon en het werk staan er helder in. Geen eigen bevindingen. Alleen de zin met twee keer \"binnen\" staat ook hier: zie li-post-13-start.",
+      "findings": []
+    },
+    {
+      "item": "post:li-post-13-start",
+      "content_hash": "01dd493033872326b6d7d2f3e2dc4cb1",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Sterke eerste regel met de uitleg er direct onder, en de uitleg van provisie staat nu vóór het voorbeeld, zoals ronde 1 vroeg. Alleen bij de €320 ontbreekt nog iets.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "text, tweede regel",
+          "problem": "Zelfde punt als bij variant:promotor:G. Hier weegt mee dat de post met \"€300+ per dag\" opent: voor een jongere kan de dag uit het voorbeeld daar onder uitkomen.",
+          "fix": "Achter het voorbeeld: \"Dat kan per leeftijd verschillen.\""
+        },
+        {
+          "severity": "minor",
+          "where": "text, voorlaatste alinea",
+          "problem": "\"Is je sollicitatie bij ons binnen, dan bellen we je binnen 24 uur\": twee keer \"binnen\" in één zin, met twee betekenissen.",
+          "fix": "\"Zodra we je gegevens hebben, bellen we je binnen 24 uur.\" Zo staat het ook op de pagina's en in de LinkedIn-vacature. De zin staat in het vaste slot van alle vier de posts en in li-profiel-4. Die moeten allemaal nog door ronde 3, dus nu kost het niets extra."
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-14-werkdag",
+      "content_hash": "30b0d4b06cf5cd1466fecbc1960bcf9b",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "De werktijden kloppen nu met wat het bedrijf zelf schrijft, met \"meestal\" en de avonddiensten erbij: het punt uit ronde 1 is opgelost. Geen eigen bevindingen; over \"binnen ... binnen\" in het slot, zie li-post-13-start.",
+      "findings": []
+    },
+    {
+      "item": "post:li-post-15-overtuigen",
+      "content_hash": "bbd6df0581823f7e7dbbc70e8e3c4217",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Nog steeds de beste opening van de vier, met een eerlijk antwoord en gewone taal. Geen eigen bevindingen; over \"binnen ... binnen\" in het slot, zie li-post-13-start.",
+      "findings": []
+    },
+    {
+      "item": "post:li-post-16-bijbaan",
+      "content_hash": "0240a2ee0630b912b59fd538bd98bee9",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Beantwoordt in korte blokken wat iemand met een bijbaan wil weten. De aanwijzing over de €320 staat nu bij alle posts, zoals ronde 1 vroeg, maar in de tekst zelf ontbreekt de leeftijd nog.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "text, \"Wat verdien je?\"",
+          "problem": "Zelfde punt als bij variant:bijbaan:G: deze post trekt jongeren, en juist voor hen kan het voorbeeld van €320 te hoog zijn.",
+          "fix": "Achter het voorbeeld: \"Dat kan per leeftijd verschillen.\""
+        }
+      ]
+    },
+    {
+      "item": "post:li-bericht-4",
+      "content_hash": "c5bcb594b3b94096599eea0055f5c45d",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Persoonlijk, eerlijk over werk en loon, met de hand verstuurd en zonder aandringen. Alle verwijzingen kloppen. Geen bevindingen.",
+      "findings": []
+    },
+    {
+      "item": "post:wa-antwoord-4",
+      "content_hash": "94410eb57b5ed1eb905b618d27a370bb",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "De major uit ronde 1 is opgelost: het antwoord over de €320 zegt nu eerlijk dat het bedrag bij jou anders kan zijn. Jullie keuze voor \"bij elkaar\" en voor geen €300 in de aanwijzing is goed. Twee kleine punten.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "when_to_use_bericht_na_doorgestuurde_sollicitatie",
+          "problem": "Hier staat dat zo'n appje begint met 'Hoi! Ik wil graag solliciteren.' en dat de gegevens eronder staan. Dat is het appje van trueculture.nl. Sinds 29 december staat het formulier op de vacaturepagina zelf. Lukt versturen daar niet, dan begint het appje met 'Hoi! Ik wil graag aan de slag als promotor in Groningen. Mijn naam is ...', in één doorlopende tekst. Woonplaats en dagen kunnen ontbreken, want die mag je overslaan. Wie dat appje niet herkent, vraagt opnieuw om wat de kandidaat net stuurde.",
+          "fix": "\"Als iemand zijn sollicitatie doorstuurt vanaf de website. Zo'n appje begint met 'Hoi! Ik wil graag solliciteren.' of met 'Hoi! Ik wil graag aan de slag als promotor', en de gegevens staan erbij. Of als iemand je zijn naam, woonplaats en dagen appt. Ontbreken de woonplaats of de dagen? Vraag die dan aan de telefoon.\""
+        },
+        {
+          "severity": "minor",
+          "where": "answers.Zit mijn uurloon in die €320?",
+          "problem": "\"Dat is je vaste uurloon en je provisie bij elkaar\": een uurloon is een bedrag per uur, dus letterlijk klopt de optelling niet.",
+          "fix": "\"Dat is je vaste uurloon over die dag en je provisie bij elkaar.\" De extra zin over leeftijd komt vanzelf ook in \"Wat verdien ik?\" en \"Is dit wel echt?\": daar past hij goed."
+        }
+      ]
+    },
+    {
+      "item": "post:wa-doorsturen-3",
+      "content_hash": "f2e34c26e31c732e1c467cc25104cf89",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Opgelost: er staat nu waarvan iemand klant wordt, en dat je je uurloon ook krijgt op een dag waarop je niks verkoopt. Eén klein taalpunt in de aanwijzing.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "when_to_use, laatste zin",
+          "problem": "\"Vul bij de tweede haken in je eigen woorden in waarom je aan diegene denkt\" loopt niet. Op de teampagina staat er zelfs drie keer \"in\": \"Vul in het tweede vakje in je eigen woorden in\".",
+          "fix": "\"Schrijf bij de tweede haken zelf waarom je aan diegene denkt, zonder iets te beloven.\" Pas dan ook de vervanging in scripts/teampagina.mjs (onPage) aan: \"Schrijf in het tweede vakje zelf\"."
+        }
+      ]
+    },
+    {
+      "item": "post:fb-groep-3",
+      "content_hash": "457643e8264b52c35f367ce43289afe8",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "Eerlijke post van een collega, met goede afspraken over groepsregels, beheerders en privéberichten. Naast de €320 zijn er twee kleine punten in de aanwijzingen.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "text, derde alinea",
+          "problem": "Zelfde punt als bij variant:promotor:G: het voorbeeld van €320 staat er zonder dat het per leeftijd kan verschillen. Onder een post in een groep komt die vraag snel, en openbaar.",
+          "fix": "Achter het voorbeeld: \"Dat kan per leeftijd verschillen.\""
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes, tweede alinea",
+          "problem": "\"Hoe vaak je zo'n dag haalt\": een dag haal je niet. En de aanwijzing bij het vaste antwoord over de €320 zegt dat je iemands dag uitrekent als je de leeftijd weet. Onder een openbare post moet dat juist niet.",
+          "fix": "\"Vraagt iemand of het uurloon al in dat voorbeeld zit, hoe vaak zo'n dag lukt, (...)? Antwoord dan meteen, met het vaste antwoord uit wa-antwoord-4. Reken onder de post niets uit: dat doe je in een appje of aan de telefoon.\""
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes, laatste alinea",
+          "problem": "\"Zet in de weekmail in welke groepen de post staat\": de weekmail komt van de agent, dus een collega kan er niets in zetten. Hij antwoordt erop.",
+          "fix": "\"Schrijf in je antwoord op de weekmail in welke groepen de post staat en sinds welke dag: alle groepen delen één code.\""
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "item": "belscript",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Alle vier de punten uit ronde 1 zijn opgelost, en de vraag over winnen staat nu op de goede plek: na de uitleg van het werk. Vier kleine punten, over taal, het nieuwe formulier en nieuwjaar.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "stap 2, \"Vulde iemand het formulier niet in\"",
+          "problem": "Dit past niet meer bij het formulier op de vacaturepagina. Daar mag je woonplaats en dagen overslaan, en in de mail staat dan \"niet ingevuld\". Voor die sollicitant staat er geen goede vraag.",
+          "fix": "\"Staat er 'niet ingevuld' bij de woonplaats of de dagen, of belde of appte iemand zelf? Vraag dan: waar woon je, en hoeveel dagen per week wil je werken?\""
+        },
+        {
+          "severity": "minor",
+          "where": "stap 3, \"Wat deed je daarvoor?\"",
+          "problem": "Aan de telefoon klinkt dit als: wat deed je vóór die tijd?",
+          "fix": "\"En vertel eens over iets wat je per se wilde winnen of halen. Hoe pakte je dat aan?\""
+        },
+        {
+          "severity": "minor",
+          "where": "stap 4, onder het voorbeeld",
+          "problem": "\"Zeg dan dat dit het voorbeeld daarbij is\": onduidelijk waar \"dit\" en \"daarbij\" op slaan. En \"Zet dat dan in de weekmail\": die mail komt van de agent, het team antwoordt erop.",
+          "fix": "\"Zag iemand €300+ per dag op de pagina of in een post? Zeg dan dat die €320 daar het voorbeeld van is.\" En: \"Komt er iets anders uit dan €320? Schrijf dat dan in je antwoord op de weekmail, met de leeftijd en zonder naam.\""
+        },
+        {
+          "severity": "minor",
+          "where": "bovenaan, \"Bel binnen 24 uur\", en content/feiten.md",
+          "problem": "De pagina's beloven 24 uur, zonder uitzondering. Volgens de opdracht weet het bedrijf sinds 29 december dat dit ook rond de jaarwisseling geldt. Hier staat dat niet, en feiten.md zegt nog \"Feestdagen zijn niet genoemd\". Wie op 31 december solliciteert, rekent op een belletje op 1 januari.",
+          "fix": "\"Bel binnen 24 uur nadat iemand zijn nummer heeft achtergelaten, ook in het weekend en op feestdagen, zoals 1 januari.\" Zet in feiten.md wat het bedrijf hierover liet weten, met de datum. Heeft het bedrijf alleen de mail gekregen en nog niets gezegd, schrijf dat er dan eerlijk bij."
+        }
+      ]
+    },
+    {
+      "item": "kennismaking",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "De zin over een ander voorbeeld lost het punt uit ronde 1 op. De regels over leeftijd, privacy en wat je niet vraagt kloppen met feiten.md. Geen bevindingen.",
+      "findings": []
+    },
+    {
+      "item": "teampagina",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "\"4 klanten\" klopt nu overal, oude codes gaan naar de nieuwste versie zonder dat adressen veranderen (getest), en de waarschuwing over Indeed staat bovenaan de kaart. Vier kleine resten.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "scripts/teampagina.html, rekenhulp",
+          "problem": "\"Dit is minder dan de €300+ uit de vacature\": in de vacatures op Indeed en LinkedIn staat geen €300+. In het belscript is dit na ronde 1 aangepast, hier niet.",
+          "fix": "\"Dit is minder dan €300. Zeg dat er ook bij, zeker als iemand €300+ per dag op de pagina of in een post zag.\""
+        },
+        {
+          "severity": "minor",
+          "where": "scripts/content.mjs, UNDER_POST",
+          "problem": "Bij het antwoord op \"Zit mijn uurloon in die €320?\" hoort de aanwijzing om iemands dag uit te rekenen als je de leeftijd weet. Onder een LinkedIn-post leest iedereen dat bedrag mee.",
+          "fix": "Zet achter die zin: \"Reken onder de post niets uit: dat doe je in een appje of aan de telefoon.\""
+        },
+        {
+          "severity": "minor",
+          "where": "scripts/teampagina.html, keuze \"Naam, woonplaats en dagen\"",
+          "problem": "Zie wa-antwoord-4: bij het appje van het nieuwe formulier kunnen woonplaats en dagen ontbreken. Een collega kiest dan \"Alleen dat iemand wil solliciteren\" en vraagt opnieuw om alles.",
+          "fix": "Noem de keuze \"Een sollicitatie, met naam en gegevens\"."
+        },
+        {
+          "severity": "minor",
+          "where": "rekenhulp, en JOB_MAIL.linkedin_job in scripts/content.mjs",
+          "problem": "\"Zet in de weekmail\": de weekmail komt van de agent. Bovenaan de teampagina staat het wel goed: \"in een antwoord op de laatste weekmail\".",
+          "fix": "\"Schrijf in je antwoord op de weekmail bij welke leeftijd dat was, zonder naam.\" En: \"Kan dat niet, schrijf dan in je antwoord op de weekmail hoeveel mensen er via LinkedIn solliciteerden.\""
+        }
+      ]
+    }
+  ],
+  "overall": "De taal is gewoon, goed Nederlands. De leeftijdsgrens heeft overal een reden, iedereen is welkom en alle punten uit ronde 1 zijn opgelost, op twee vragen aan het bedrijf na. Er is geen blocker meer en één groot punt, dat in tien teksten terugkomt: het voorbeeld van €320 kan niet voor elke leeftijd kloppen, en dat staat er niet bij. Met vijf woorden (\"Dat kan per leeftijd verschillen.\") is het nu al eerlijk, zonder op het bedrijf te wachten. Over jullie vijf keuzes: met 1, 3 en 4 ben ik het eens. Bij 2 hoeft het wachten niet, en 5 staat nog niet in feiten.md. De grootste kans is minder herhaling in de drie vacatures, zodat iemand sneller leest wat hij gaat doen.",
+  "questions_for_company": [
+    "Voor welke leeftijd geldt \"bij 4 klanten op een dag zit je op €320\", en blijft dat zo als het minimumloon op 1 januari verandert? Is het uurloon vanaf een bepaalde leeftijd voor iedereen gelijk? Dan kan er staan tot welke leeftijd het uurloon verschilt, en dat is duidelijker voor wie ouder is.",
+    "Mogen Friesland en Drenthe zo op Indeed, zonder de soort plek en het soort product? Indeed schrijft die twee voor en kan de vacatures verbergen, misschien ook die van Groningen. 1 = ja, zo plaatsen. 2 = nee, eerst een zin erbij die jullie goedkeuren.",
+    "Krijgt iemand tijdens de training het vaste uurloon? Zo ja, dan mag er \"betaalde training\" staan, en dat zegt meer dan \"gratis\". (Uit algemene kennis, niet nagekeken: training die nodig is voor het werk telt volgens artikel 7:611a van het Burgerlijk Wetboek als werktijd.)"
+  ]
+}

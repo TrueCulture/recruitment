@@ -11,10 +11,10 @@ hypothese zegt.
    nieuwe letter, `experiment`, `hypothesis` en `changes: (role) => ({ 'hero.h1': '...', 'sections[4].items': [...] })`.
 2. `npm test`. De inhoudsregels (lengtes, alleen gepubliceerde feiten, sollicitatieknop in beeld op een
    telefoon, in elke variant) moeten slagen.
-3. Zet hem als concept in de database: voer de uitvoer van `node scripts/content.mjs variant-sql <letter>` uit
-   en controleer dat `content_hash` gelijk is aan `node scripts/content.mjs hashes`.
-4. Criticus, minstens drie rondes (zie onder). Na elke aanpassing: opnieuw stap 2 en 3. Een concept mag je
-   overschrijven; de hash verandert dan mee.
+3. Criticus, minstens drie rondes (zie onder). Na elke aanpassing: opnieuw stap 2.
+4. Zet de goedgekeurde tekst als concept in de database: voer de uitvoer van `node scripts/content.mjs variant-sql <letter>` uit
+   en controleer dat `content_hash` gelijk is aan `node scripts/content.mjs hashes`. Leg daarna alle rondes vast. Eerder hoeft
+   niet: elk oordeel draagt zelf de hash van de tekst die toen is gelezen, en zo gaat een lange tekst maar één keer door de koppeling.
 5. Live: `update recruitment.variants set status = 'live' where key = '<letter>';` De database weigert als de
    rondes ontbreken. Start daarna het experiment.
 6. Bekijk het resultaat op de site: de zelfcontrole moet de nieuwe letter bij elke pagina tonen.
@@ -50,8 +50,8 @@ profielteksten en berichtsjablonen. Elke post heeft een `code`; die code staat o
 (`utm_content`), zodat je per post ziet wat hij oplevert. Links staan als pad (`/werk/...`); wie plaatst of verstuurt,
 krijgt het korte adres (opdracht `links` of `handout`).
 
-1. Schrijf de post, `npm test`, zet hem in de database met `post-sql <code>` en vergelijk de hash.
-2. Criticus, minstens drie rondes. Dan `update recruitment.posts set status = 'ready', planned_for = '<datum>' where code = '<code>';`
+1. Schrijf de post en draai `npm test`.
+2. Criticus, minstens drie rondes. Zet daarna de goedgekeurde tekst in de database met `post-sql <code>`, vergelijk de hash en leg de rondes vast. Dan `update recruitment.posts set status = 'ready', planned_for = '<datum>' where code = '<code>';`
 3. Plaatsen (als je toegang hebt): plaats de tekst precies zoals goedgekeurd, en dan
    `update recruitment.posts set status = 'published', published_url = '<link>' where code = '<code>';`
    Plaatst of verstuurt het team zelf, geef het dan `content/klaar-om-te-plaatsen.md` (opdracht `handout`):
@@ -81,8 +81,8 @@ als een deel genoeg zegt). Is een tekst na vijf rondes nog niet goedgekeurd, laa
    intussen doorwerken, geef elke criticus dan een eigen kopie van de repository in de tijdelijke map, laat hem daar
    werken en zet zijn oordeel daarna in `review/`. Geef hem een eigen map voor proefbestanden: een criticus heeft
    eens per ongeluk een werkmap van de agent overschreven.
-3. Leg de ronde vast: voer de uitvoer van `node scripts/content.mjs review-sql review/.../ronde-<n>/oordeel.json`
-   uit. Ook als het oordeel `revise` of `reject` is. Neem de SQL
+3. Leg elke ronde vast: voer de uitvoer van `node scripts/content.mjs review-sql review/.../ronde-<n>/oordeel.json`
+   uit, ook als het oordeel `revise` of `reject` is. Dat mag voor alle rondes tegelijk als de tekst in de database staat. Neem de SQL
    letterlijk over en controleer daarna het aantal rijen van die ronde in `recruitment.critic_reviews`.
 4. Verwerk de bevindingen. Ben je het met een bevinding oneens, schrijf dan in je logboek waarom, en laat de
    volgende ronde erover oordelen. Feiten gaan altijd voor: een bevinding over een niet-gepubliceerde bewering

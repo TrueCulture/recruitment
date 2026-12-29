@@ -1,0 +1,341 @@
+{
+  "round": 1,
+  "reviewer": "criticus",
+  "items": [
+    {
+      "item": "variant:promotor:G",
+      "content_hash": "84aa3b50562fea56a11bc39cb077bc41",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Klopt met de feiten en alle correcties staan erin. Een kandidaat weet na het lezen dat hij mensen aanspreekt, ze helpt om klant te worden en waar zijn inkomen van afhangt. Twee kleine punten.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "sections[0].body[0] (Over de functie)",
+          "problem": "Nu het voorbeeld van een plek weg is, zegt deze alinea bijna hetzelfde als de intro erboven: \"op pad naar verschillende locaties\", \"maakt ze enthousiast\", \"helpt ze om klant te worden\". Juist hier wil de lezer weten hoe zo'n gesprek begint, en dat hij zelf de eerste stap zet.",
+          "fix": "Als promotor ga je met je team op pad naar verschillende locaties. Daar stap je zelf op mensen af en maak je een praatje. Je maakt ze enthousiast voor een product of dienst van een van onze opdrachtgevers, beantwoordt hun vragen en helpt ze om klant te worden."
+        },
+        {
+          "severity": "minor",
+          "where": "sections[1].body[0] (Wat je verdient)",
+          "problem": "\"Bij 4 klanten op een dag zit je op €320\" staat er voor iedereen vanaf 16 jaar. Volgens feiten.md zit het vaste uurloon in die €320 en hangt het uurloon af van de leeftijd. Krijgt iedereen dezelfde provisie, dan kan het bedrag niet voor elke leeftijd kloppen. Voor welke leeftijd het wel geldt, staat nergens.",
+          "fix": "Niets zelf invullen: leg vraag 1 onderaan voor aan het bedrijf. Is het bedrag voor jongeren lager, zet er dan achter: \"Dat geldt vanaf [leeftijd] jaar. Ben je jonger, dan is je uurloon lager.\""
+        }
+      ]
+    },
+    {
+      "item": "variant:promotor:H",
+      "content_hash": "0a96cddbbe2039362cafb1d1bf7dfd9e",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Zelfde tekst als G. Alleen de knop en de zinnen daarbij verschillen, dus de test blijft zuiver. De twee kleine punten van G gelden ook hier.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "sections[0].body[0] en sections[1].body[0]",
+          "problem": "Dezelfde twee punten als bij variant G: de alinea \"Over de functie\" herhaalt de intro, en bij het voorbeeld van €320 staat niet voor welke leeftijd het geldt.",
+          "fix": "Pas G en H tegelijk en op dezelfde manier aan. Verandert er maar één, dan meet de test meer dan de knop."
+        }
+      ]
+    },
+    {
+      "item": "variant:bijbaan:G",
+      "content_hash": "c374988690e008d68d1b35bac868e6a2",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Duidelijk vanaf de eerste zinnen: een bijbaan, mensen aanspreken en ze helpen om klant te worden, vanaf 1 à 2 dagen per week. De correcties staan er goed in.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "sections[2].body[0] (Wat je verdient)",
+          "problem": "Deze pagina trekt de jongste lezers. Juist voor hen is onzeker of \"bij 4 klanten op een dag zit je op €320\" klopt: het uurloon zit in dat bedrag en hangt af van de leeftijd.",
+          "fix": "Zie variant:promotor:G: eerst vraag 1 aan het bedrijf stellen, en zo nodig erbij zetten vanaf welke leeftijd het voorbeeld geldt."
+        },
+        {
+          "severity": "minor",
+          "where": "sections[1].body[0] (Over de functie)",
+          "problem": "Zelfde alinea als op de promotorpagina: hoe een gesprek begint en dat je zelf op mensen af stapt, staat er niet.",
+          "fix": "Neem de zin over die bij variant:promotor:G staat, zodat de twee pagina's hetzelfde blijven vertellen."
+        }
+      ]
+    },
+    {
+      "item": "variant:bijbaan:H",
+      "content_hash": "0aca81690f9663ec3bafd2684b21dcc7",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Zelfde tekst als bijbaan G, met alleen de knop en de zinnen daarbij anders. Dezelfde twee kleine punten.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "sections[1].body[0] en sections[2].body[0]",
+          "problem": "Dezelfde twee punten als bij variant:bijbaan:G.",
+          "fix": "Pas G en H tegelijk en op dezelfde manier aan."
+        }
+      ]
+    },
+    {
+      "item": "post:indeed-promotor-friesland-3",
+      "content_hash": "ba5ee05a3c105038db7028908c4a330e",
+      "score": 6,
+      "verdict": "revise",
+      "summary": "Een duidelijke en eerlijke tekst in de woorden van het bedrijf. Maar hij mist twee dingen die Indeed voorschrijft, en de aanwijzing die daarvoor waarschuwde is in deze versie weggehaald.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "description (Over de functie, tweede alinea) en when_to_use",
+          "problem": "Volgens feiten.md, \"Regels van Indeed\", moet bij werk met provisie in de vacature staan in wat voor omgeving iemand werkt en welk product of welke dienst hij promoot. Deze tekst zegt zelf dat hij dat weglaat: \"Op wat voor plekken dat is, waar je team verzamelt en welke projecten er nu lopen, vertellen we je in het eerste gesprek.\" In de vorige versie las degene die plaatst nog \"Indeed schrijft voor dat allebei in de tekst staat\"; die zin is geschrapt. Dat Groningen online staat, bewijst alleen dat de controle bij het plaatsen hem doorliet. Indeed kan een vacature ook later verbergen, en twee bijna gelijke vacatures erbij kunnen ook de aandacht op Groningen vestigen. Het bedrijf koos zelf voor deze woorden, maar in feiten.md staat niet dat het de regel kent en het risico neemt. (De pagina van Indeed zelf kon ik niet openen; ik ga af op feiten.md.)",
+          "fix": "Vul geen plek of product in: dit is een keuze van het bedrijf. Zet in when_to_use terug wat er speelt: \"Lees dit voor je plaatst. Indeed schrijft bij werk met provisie voor dat in de vacature staat in wat voor omgeving je werkt en om welk product of welke dienst het gaat. Dat staat er niet in, omdat jullie dat zo willen, net als bij Groningen. Indeed kan de vacature daarom later nog verbergen, en dan misschien ook die van Groningen. Vinden jullie dat goed? Plaats hem dan zo. Twijfel je? Meld het dan eerst aan de agent.\" Zet het antwoord van het bedrijf met de datum in feiten.md. Dan is dit punt voor mij opgelost."
+        },
+        {
+          "severity": "minor",
+          "where": "description (Over de functie, eerste alinea, en Wat we vragen)",
+          "problem": "Nergens staat nog dat je mensen enthousiast maakt, en bij \"Wat we vragen\" niet meer dat je mensen durft aan te spreken. \"Heeft iemand interesse, dan help je diegene om klant te worden\" klinkt alsof klanten vanzelf komen. In het belletje let het team juist op durven, overtuigen en willen winnen. Volgens feiten.md weet iemand na het lezen van elke vacature dat hij mensen enthousiast maakt.",
+          "fix": "\"Je maakt een praatje, maakt mensen enthousiast voor het product van een van onze opdrachtgevers en beantwoordt vragen.\" En bij Wat we vragen, in plaats van \"Je vindt het leuk om met mensen in gesprek te gaan\": \"Je durft mensen aan te spreken en vindt het leuk om ze te overtuigen\"."
+        }
+      ]
+    },
+    {
+      "item": "post:indeed-promotor-drenthe-3",
+      "content_hash": "93cb69649adc9f038e7859ee8c1493f6",
+      "score": 6,
+      "verdict": "revise",
+      "summary": "Gelijk aan Friesland op de provincie na, dus met hetzelfde probleem: twee dingen die Indeed voorschrijft ontbreken, en wie plaatst leest dat nergens meer.",
+      "findings": [
+        {
+          "severity": "blocker",
+          "where": "description (Over de functie, tweede alinea) en when_to_use",
+          "problem": "Zelfde als bij Friesland. De omgeving en het product of de dienst staan er niet in, terwijl Indeed dat volgens feiten.md voorschrijft bij werk met provisie. De waarschuwing daarover is uit when_to_use verdwenen, en in feiten.md staat niet dat het bedrijf het risico kent en neemt.",
+          "fix": "Zet dezelfde alinea als bij Friesland in when_to_use, en leg het antwoord van het bedrijf vast in feiten.md. Vul zelf geen plek of product in."
+        },
+        {
+          "severity": "minor",
+          "where": "description (Over de functie, eerste alinea, en Wat we vragen)",
+          "problem": "Zelfde als bij Friesland: \"enthousiast maken\" en \"durven aanspreken\" zijn weg, waardoor het werk rustiger klinkt dan het is.",
+          "fix": "Neem de twee zinnen over die bij Friesland staan."
+        }
+      ]
+    },
+    {
+      "item": "post:li-job-promotor-groningen-3",
+      "content_hash": "e56e8fe23611759c8548c9f54f920246",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Compleet, eerlijk en goed te scannen. De andere alinea voor solliciteren via LinkedIn past, ook op de teampagina. Eén klein punt over de toon.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "description (Over de functie, eerste alinea, en Wat we vragen)",
+          "problem": "\"Maakt ze enthousiast\", \"vind je het leuk om mensen te overtuigen\", \"je durft mensen aan te spreken\" en \"je gaat voor resultaat\" zijn alle vier weg. Wat overblijft (\"Heeft iemand interesse, dan help je diegene\") klinkt rustiger dan het werk is, en mist de toon die het bedrijf wil.",
+          "fix": "\"Je maakt een praatje, maakt mensen enthousiast voor het product van een van onze opdrachtgevers en beantwoordt vragen.\" En bij Wat we vragen: \"Je durft mensen aan te spreken en vindt het leuk om ze te overtuigen\"."
+        }
+      ]
+    },
+    {
+      "item": "post:li-profiel-4",
+      "content_hash": "0017c8dd53fa78d0b4e7a6ac35a2bffd",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "Kort en compleet. Het werk, het vaste uurloon en de provisie staan er helder in, loondienst staat er één keer, en de knop klopt met de tekst. Geen bevindingen.",
+      "findings": []
+    },
+    {
+      "item": "post:li-post-13-start",
+      "content_hash": "38ae7e0181d0f5e9396b761c2f253a59",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Sterke eerste regel met de uitleg er direct onder, en het aantal van 10 is goed begrensd tot 26 januari. Twee kleine punten.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text, tweede regel",
+          "problem": "\"Bij 4 klanten op een dag zit je op €320\" staat hier voordat iemand weet wat het werk is. Zonder \"nieuwe\" kun je het lezen als vier klanten helpen, en dat klinkt te mooi om waar te zijn. In de andere teksten komt de uitleg van het werk eerst.",
+          "fix": "Zet de eigen uitleg van het bedrijf ertussen: \"Vast uurloon, met provisie erbovenop: extra geld dat afhangt van hoeveel mensen er via jou klant worden. Wat je verdient, hangt af van je resultaat. Bijvoorbeeld: bij 4 klanten op een dag zit je op €320.\""
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes",
+          "problem": "Er is nu een vast antwoord op \"Zit mijn uurloon in die €320?\", maar wie plaatst leest nergens dat het er is. Onder een post met dat bedrag is dit een voor de hand liggende vraag, en feiten.md zegt dat het antwoord dan meteen komt.",
+          "fix": "\"Vraagt iemand of het uurloon in die €320 zit? Antwoord dan meteen, met het vaste antwoord uit wa-antwoord-4.\" Dat kan in UNDER_POST (scripts/content.mjs): dan geldt het voor alle LinkedIn-posts en verandert de tekst van de post niet."
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-14-werkdag",
+      "content_hash": "0b44f99f91d8f704207652c46bc880da",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Geeft een eerlijk en concreet beeld van een dag, met de borrel in de woorden van het bedrijf. Alleen de werktijden zijn te stellig.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text, alinea onder stap 3",
+          "problem": "\"Je werkt van 9.00 tot 15.00 uur\" staat er zonder uitzondering, en over avonddiensten staat er niets. Het bedrijf schrijft zelf \"meestal\" en \"soms zijn er ook avonddiensten\". Juist in een post over de werkdag hoort dat erbij.",
+          "fix": "\"Je werkt meestal van 9.00 tot 15.00 uur, vanaf 1 à 2 dagen per week. In principe kan dat elke dag, ook in het weekend. Soms zijn er ook avonddiensten.\""
+        }
+      ]
+    },
+    {
+      "item": "post:li-post-15-overtuigen",
+      "content_hash": "bbd6df0581823f7e7dbbc70e8e3c4217",
+      "score": 9,
+      "verdict": "approve",
+      "summary": "De beste opening van de vier: een vraag die iemand vasthoudt, met een eerlijk antwoord over training, vast uurloon en resultaat. Geen bevindingen.",
+      "findings": []
+    },
+    {
+      "item": "post:li-post-16-bijbaan",
+      "content_hash": "0240a2ee0630b912b59fd538bd98bee9",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Beantwoordt in vier korte blokken precies wat iemand met een bijbaan in gedachten wil weten, ook over avonddiensten. Eén klein punt in de aanwijzingen.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "posting_notes",
+          "problem": "De post noemt €320, maar wie plaatst leest niet dat er een vast antwoord is op de vraag of het uurloon daarin zit.",
+          "fix": "Zie li-post-13-start: één zin in UNDER_POST (scripts/content.mjs) lost het voor beide posts op."
+        }
+      ]
+    },
+    {
+      "item": "post:li-bericht-4",
+      "content_hash": "c5bcb594b3b94096599eea0055f5c45d",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Persoonlijk, eerlijk over het werk en het loon, en zonder aandringen. De aanwijzingen kloppen met de nieuwe codes. Geen bevindingen.",
+      "findings": []
+    },
+    {
+      "item": "post:wa-antwoord-4",
+      "content_hash": "93592a176d2ea2947a86abf01c02c0fb",
+      "score": 7,
+      "verdict": "revise",
+      "summary": "De antwoorden op deur-aan-deur, verkoop en plekken zijn eerlijk en kloppen met de feiten. Het nieuwe antwoord over de €320 maakt het verschil per leeftijd kleiner dan iemand mag beweren.",
+      "findings": [
+        {
+          "severity": "major",
+          "where": "answers.Zit mijn uurloon in die €320?",
+          "problem": "\"Je uurloon hangt af van je leeftijd, dus bij jou kan het iets anders uitkomen.\" Hoe groot het verschil is, staat niet in feiten.md, dus \"iets\" is niet onderbouwd. Voor iemand van 16 kan het flink schelen: het wettelijk minimumloon is op die leeftijd ongeveer een derde van dat van een volwassene. Jullie eigen rekenhulp en belscript houden er al rekening mee dat zo'n dag onder de €300 uitkomt. Wie dit antwoord zwart op wit krijgt en aan de telefoon een veel lager bedrag hoort, voelt zich misleid.",
+          "fix": "\"Ja. Bij 4 klanten op een dag zit je op €320, en daar zit je vaste uurloon al in. Je uurloon hangt af van je leeftijd, dus bij jou kan het bedrag anders zijn. En wat je verdient, hangt af van je resultaat. [Appt iemand en weet je de leeftijd? Reken het dan uit met de rekenhulp en noem wat eruit komt, ook als dat minder is dan €300.]\""
+        },
+        {
+          "severity": "minor",
+          "where": "answers.Ik wil graag meer weten",
+          "problem": "\"Je krijgt een vast uurloon. Daarbovenop krijg je provisie\" mist wat volgens feiten.md altijd blijft staan: dat je het uurloon ook krijgt op een dag waarop je niks verkoopt. Dit is het antwoord dat de meeste mensen als eerste krijgen.",
+          "fix": "\"Je krijgt een vast uurloon, ook op een dag waarop je niks verkoopt. Daarbovenop krijg je provisie, en die hangt af van je resultaat.\""
+        },
+        {
+          "severity": "minor",
+          "where": "posting_notes",
+          "problem": "Hier staat nog de oude naam van de weekmail: \"de mail 'Vragen van kandidaten'\". De teampagina vervangt dat, maar dit is een nieuwe versie, dus het kan nu in de tekst zelf goed. Ook fb-groep-3 heeft de oude naam nog.",
+          "fix": "\"Beantwoord daarom elke week de weekmail: hoeveel mensen er appten en belden, (...)\""
+        }
+      ]
+    },
+    {
+      "item": "post:wa-doorsturen-3",
+      "content_hash": "5f6ea00593e276bd269750b652891c19",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Persoonlijk, kort genoeg om door te sturen en eerlijk over het werk. Eén alinea is na het schrappen wat kaal geworden.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "text, tweede alinea",
+          "problem": "Met het voorbeeld en \"in loondienst\" weg staat er alleen nog \"helpt ze om klant te worden\" (klant waarvan?) en \"Je krijgt een vast uurloon\". Dat je dat uurloon ook krijgt op een dag waarop je niks verkoopt, hoort volgens feiten.md altijd te blijven staan.",
+          "fix": "\"Je spreekt mensen aan, maakt ze enthousiast voor een product of dienst van een van onze opdrachtgevers en helpt ze om klant te worden. Je krijgt een vast uurloon, ook op een dag waarop je niks verkoopt. Daarbovenop krijg je provisie, en die hangt af van je resultaat.\""
+        }
+      ]
+    },
+    {
+      "item": "post:fb-groep-3",
+      "content_hash": "d3a1cf6630596ef87b6b903e3c073dd0",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "Eerlijke post van een collega, met goede aanwijzingen voor de groepsregels, de beheerder en privéberichten. Eén klein punt in de aanwijzingen.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "posting_notes, tweede alinea",
+          "problem": "De post noemt €320 en geen €300+. De aanwijzing zegt wel wat je doet als iemand vraagt hoe vaak je €300+ haalt, maar niet als iemand vraagt of het uurloon in die €320 zit.",
+          "fix": "\"Vraagt iemand of het uurloon in die €320 zit, hoe vaak je zo'n dag haalt, op wat voor plekken we werken, of het deur-aan-deur is of verkoop, of vanaf welke leeftijd het kan? Antwoord dan meteen, met het vaste antwoord uit wa-antwoord-4.\""
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "item": "belscript",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "De wijzigingen kloppen met de feiten: het uurloon zit in de €320, en er zijn vier punten om op te letten. Vier kleine punten.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "stap 4, \"In de vacature staat €300+ per dag\"",
+          "problem": "Dat klopt niet voor wie via Indeed (Friesland, Drenthe) of de LinkedIn-vacature komt: daar staat alleen het voorbeeld van €320. De collega noemt dan een bedrag dat de kandidaat niet heeft gelezen.",
+          "fix": "\"In de vacature staat een voorbeeld: bij 4 klanten op een dag zit je op €320. Daar zit je vaste uurloon al in. Voor jou is zo'n dag [bedrag]. Hoe vaak dat lukt, verschilt per persoon. In het begin moet je het nog leren, later lukt het vaker.\" En eronder: \"Zag iemand €300+ per dag op de pagina of in een post? Zeg dan dat dit het voorbeeld daarbij is.\""
+        },
+        {
+          "severity": "minor",
+          "where": "stap 4, \"Komt er iets anders uit dan €320, meld het dan in het team\"",
+          "problem": "Het uurloon hangt af van de leeftijd en zit in de €320, dus dit gaat vaak gebeuren. Met een melding in het team hoort de agent nooit dat het voorbeeld in de vacature niet voor iedereen klopt.",
+          "fix": "\"Komt er iets anders uit dan €320? Zet dat dan in de weekmail, met de leeftijd en zonder naam. Dan vraagt de agent of het voorbeeld moet worden aangepast.\""
+        },
+        {
+          "severity": "minor",
+          "where": "stap 2, de nieuwe vraag",
+          "problem": "\"Wat lijkt je leuk aan mensen overtuigen?\" komt voordat de collega in stap 3 vertelt wat het werk echt is. De pagina belooft een belletje waarin je hoort hoe het werk eruitziet, niet meteen een vraag over winnen. Bij de kennismaking komt bijna dezelfde vraag nog een keer.",
+          "fix": "Zet de vraag onder stap 3, na \"Hoe lijkt je dat?\". Dan geeft iemand antwoord op het echte werk."
+        },
+        {
+          "severity": "minor",
+          "where": "stap 4, eerste citaat",
+          "problem": "\"Je bent bij ons in loondienst, met een vast uurloon\" is de zin die het bedrijf uit de teksten schrapte. De leidraad is geen tekst voor kandidaten, maar de collega zegt hem wel zo.",
+          "fix": "\"Je krijgt een vast uurloon. Hoe hoog dat is, hangt af van je leeftijd. Mag ik vragen hoe oud je bent? Dan vertel ik wat het voor jou is.\" Loondienst komt vanzelf bij het contract, in stap 5."
+        }
+      ]
+    },
+    {
+      "item": "kennismaking",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "De nieuwe vraag past bij waar het bedrijf op let, het aantal van vier vragen klopt overal, en doorgaan blijft vriendelijk. Eén klein punt.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "stap 3, \"Gaat iemand voor resultaat?\"",
+          "problem": "\"Vertel eens over iets wat je per se wilde winnen of halen\" is bijna woord voor woord de vraag uit het belletje. De kandidaat vertelt dan twee keer hetzelfde, en jullie horen niets nieuws.",
+          "fix": "Zet erachter: \"Vroeg je dit al aan de telefoon? Vraag dan om een ander voorbeeld.\""
+        }
+      ]
+    },
+    {
+      "item": "teampagina",
+      "score": 8,
+      "verdict": "approve",
+      "summary": "De tekst over delen en over Groningen op Indeed klopt met de feiten, en de vacature voor LinkedIn wordt ook zonder het oude slotkopje goed samengesteld. Twee kleine resten.",
+      "findings": [
+        {
+          "severity": "minor",
+          "where": "scripts/teampagina.html, rekenhulp",
+          "problem": "De rekenhulp zegt nog: \"In de vacature staat €320 bij 4 nieuwe klanten.\" In de vacatures staat nu \"4 klanten\". En \"meld het in het team\" loopt dood, net als in het belscript.",
+          "fix": "\"In de vacature staat €320 bij 4 klanten op een dag. Voor deze kandidaat komt er iets anders uit: noem het bedrag van hierboven, en zet in de weekmail bij welke leeftijd dat was, zonder naam.\""
+        },
+        {
+          "severity": "minor",
+          "where": "scripts/content.mjs, nowCalled",
+          "problem": "wa-status-2 en wa-bijbaan-1 verwijzen naar wa-doorsturen-2. Op de teampagina opent dat de goede kaart, maar in klaar-om-te-plaatsen.md blijft de oude code staan, terwijl daar straks alleen wa-doorsturen-3 is.",
+          "fix": "Laat nowCalled naast wa-antwoord-<nummer> ook wa-doorsturen-<nummer> omzetten naar de nieuwste versie."
+        }
+      ]
+    }
+  ],
+  "overall": "Ja, een kandidaat weet na elke tekst nog wat voor werk het is en waar zijn inkomen van afhangt, ook zonder voorbeeld van een plek of product, en de correcties van het bedrijf staan in alle teksten voor kandidaten. Het grootste risico zit op Indeed: die teksten laten weg wat Indeed voorschrijft, en wie plaatst leest dat nergens meer. Daarna komt het voorbeeld van €320, dat niet voor elke leeftijd kan kloppen als iedereen dezelfde provisie krijgt. De grootste kans is de alinea \"Over de functie\": vertel daar hoe een gesprek begint, dan wordt het werk concreet zonder een plek te noemen. Nog uitzoeken, want ik kon het hier niet nagaan: of er per 1 januari 2027 regels voor loontransparantie gaan gelden, waardoor iemand het uurloon al vóór het sollicitatiegesprek moet weten.",
+  "questions_for_company": [
+    "Voor welke leeftijd geldt \"bij 4 klanten op een dag zit je op €320\", en klopt het nog na 1 januari, als het minimumloon verandert? Het uurloon zit in dat bedrag en hangt af van de leeftijd, en de vacature staat open vanaf 16 jaar. Is het voor een 16-jarige minder dan €300, dan moet dat bij het voorbeeld komen te staan.",
+    "Indeed schrijft bij werk met provisie voor dat in de vacature staat in wat voor omgeving je werkt en om welk product of welke dienst het gaat. Jullie laten dat weg, zoals bij Groningen. Plaatsen we Friesland en Drenthe ook zo, met het risico dat Indeed ze verbergt en ook naar Groningen kijkt? 1 = ja, zo plaatsen. 2 = nee, dan komt er alleen op Indeed een zin bij die jullie eerst goedkeuren.",
+    "Bellen jullie ook op nieuwjaarsdag binnen 24 uur terug? Alle teksten beloven een belletje binnen 24 uur, en over feestdagen is niets bekend."
+  ]
+}

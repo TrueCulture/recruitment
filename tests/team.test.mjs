@@ -137,10 +137,10 @@ test('the page says which answer belongs where, in whole sentences', options, as
 });
 
 test('the page has its own order, and refuses what it cannot show', () => {
-  const given = ['li-bericht-3', 'wa-afspraak-2', REPLY_CODE, 'li-profiel-3', 'wa-geen-gehoor-2'];
+  const given = ['li-bericht-4', 'wa-afspraak-2', REPLY_CODE, 'li-profiel-4', 'wa-geen-gehoor-2'];
   const html = teamPage(given, '2026-12-27');
   const { items } = JSON.parse(html.match(/<script type="application\/json" id="data">(.*?)<\/script>/s)[1]);
-  assert.deepEqual(items.map((x) => x.code), ['wa-geen-gehoor-2', 'wa-afspraak-2', 'li-profiel-3', 'li-bericht-3']);
+  assert.deepEqual(items.map((x) => x.code), ['wa-geen-gehoor-2', 'wa-afspraak-2', 'li-profiel-4', 'li-bericht-4']);
   assert.doesNotMatch(html, /href=\\"#wa-herinnering-1/, 'the call guide names a message that is not on the page, but does not link to it');
   assert.throws(() => teamPage(['wa-geen-gehoor-2'], '2026-12-27'), /vaste antwoorden/);
 });
@@ -472,7 +472,7 @@ test('the page says from which account a post goes, also when the card about the
   const intro = page.locator('#linkedin h2 + p');
   assert.match(await intro.textContent(), /hoe je die maakt, staat hieronder/);
   const later = join(mkdtempSync(join(tmpdir(), 'tcw-team-')), 'index.html');
-  writeFileSync(later, teamPage([REPLY_CODE, 'li-post-09-start@2027-01-07'], '2027-01-05'));
+  writeFileSync(later, teamPage([REPLY_CODE, 'li-post-13-start@2027-01-07'], '2027-01-05'));
   await page.goto(`file://${later}`);
   assert.doesNotMatch(await intro.textContent(), /staat hieronder/);
   assert.match(await intro.textContent(), /Posts plaats je vanaf de bedrijfspagina, niet vanaf je eigen profiel/);
@@ -496,8 +496,8 @@ test('the page says what the weekly mail asks, and from which address an answer 
 
 test('copying works in a frame that refuses the clipboard', options, async () => {
   const { page, copied, close } = await open({ clipboard: false });
-  await copy(page.locator('#li-post-10-werkdag-t0'));
-  assert.equal(await copied(), posts.find((p) => p.code === 'li-post-10-werkdag').content.text);
+  await copy(page.locator('#li-post-14-werkdag-t0'));
+  assert.equal(await copied(), posts.find((p) => p.code === 'li-post-14-werkdag').content.text);
   const [name, path] = Object.entries(reply.links)[0];
   await page.locator('#links').getByRole('button', { name }).tap();
   await page.locator('#linksay').getByText(/^Gekopieerd/).waitFor();
@@ -510,15 +510,15 @@ test('the calculator shows a day without a sale first, and only the numbers the 
   const rows = async () => (await page.locator('#som div').allTextContents()).map((row) => row.replace(/\s+/g, ' '));
   // Made-up numbers: the real ones are the company's, and stand nowhere on this page.
   for (const [id, value] of [['r-uren', '6'], ['r-loon', '10'], ['r-prov', '65']]) await page.locator(`#${id}`).fill(value);
-  assert.deepEqual((await rows()).map((row) => row.replace(/€.*/, '')), ['Een dag waarop je niks verkoopt', 'Een dag met 4 nieuwe klanten']);
+  assert.deepEqual((await rows()).map((row) => row.replace(/€.*/, '')), ['Een dag waarop je niks verkoopt', 'Een dag met 4 klanten']);
   assert.match((await rows())[0], /60/);
   assert.match((await rows())[1], /320/);
   await page.locator('#r-klant').fill('2');
-  assert.match((await rows())[2], /^Een dag met 2 nieuwe klanten.+190/);
+  assert.match((await rows())[2], /^Een dag met 2 klanten.+190/);
   await page.locator('#r-klant').fill('1');
-  assert.match((await rows())[2], /^Een dag met 1 nieuwe klant€|^Een dag met 1 nieuwe klant\D/);
+  assert.match((await rows())[2], /^Een dag met 1 klant€|^Een dag met 1 klant\D/);
   // No line may say how often such a day comes: that differs per person, and the company leaves it open.
   assert.doesNotMatch(await page.locator('#reken').textContent(), /gewone dag|realistisch|gemiddeld/);
-  assert.match(await page.locator('#reken').textContent(), /Beloof niet hoe vaak een dag met 4 nieuwe klanten lukt/);
+  assert.match(await page.locator('#reken').textContent(), /Beloof niet hoe vaak een dag met 4 klanten lukt/);
   await close();
 });

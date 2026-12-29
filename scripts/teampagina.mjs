@@ -26,7 +26,7 @@ const TITLES = [
   [/^wa-niet-gekomen/, 'Iemand is niet gekomen'], [/^wa-welkom/, 'Ja: de eerste training'], [/^wa-eerste-dag/, 'Herinnering, de dag voor de eerste dag'], [/^wa-afwijzing/, 'Nee: jullie gaan niet verder'],
   [/^wa-automatisch/, 'Automatisch antwoord en voicemail'],
   [/^wa-bijbaan/, 'Status of story: bijbaan'], [/^wa-werkdag/, 'Status of story: een werkdag'],
-  [/^wa-status/, 'Je WhatsApp-status of Instagram-story'], [/^wa-doorsturen/, 'Doorsturen aan iemand die je kent'], [/^fb-groep/, 'Post in een Facebook-groep'], [/^poster/, 'Poster ophangen'],
+  [/^wa-status/, 'Status of story: promotor worden'], [/^wa-doorsturen/, 'Doorsturen aan iemand die je kent'], [/^fb-groep/, 'Post in een Facebook-groep'], [/^poster/, 'Poster ophangen'],
   [/^li-profiel/, 'De bedrijfspagina'], [/^li-job/, 'Vacature op LinkedIn'], [/^li-uitnodiging/, 'Uitnodiging aan iemand die werk zoekt'], [/^li-bericht/, 'Bericht nadat iemand je uitnodiging accepteert'],
   [/^indeed-promotor-([a-z])([a-z]*)(?:-\d+)?$/, (_, a, b) => `Vacature ${a.toUpperCase()}${b}`],
 ];
@@ -78,8 +78,8 @@ export function guideHtml(markdown, codes, opening = 'Voor je belt') {
 
 /** The page gives whole messages and fields, where the texts speak of another opening, another paragraph or brackets. */
 const onPage = (text) => text?.replace('gebruik dan de andere openingszin', 'kopieer dan het tweede bericht hieronder')
-  .replace('vervang dan alles tussen de kopjes "Solliciteren" en "Over True Culture Marketing" door de andere alinea hieronder', 'kopieer dan de laatste tekst hieronder')
-  .replace('Vul bij de tweede haken in je eigen woorden in', 'Vul in het tweede vakje in je eigen woorden in')
+  .replace('vervang dan alles onder het kopje "Solliciteren" door de andere alinea hieronder', 'kopieer dan de laatste tekst hieronder')
+  .replace('Schrijf bij de tweede haken zelf', 'Schrijf in het tweede vakje zelf')
   .replace('stuur dan het antwoord dat hierboven staat', 'stuur dan het antwoord dat hieronder staat, bij "Antwoorden op vragen"')
   // The page has every message in both forms: with an introduction and without.
   .replace(" Heb je al geantwoord, haal dan '[naam] van True Culture hier.' uit het volgende bericht.", '')
@@ -114,7 +114,7 @@ export function entry(code, date) {
   } else if (post.kind === 'job_listing') {
     add('Titel', c.title); add('Tekst van de vacature', c.description);
     if (link) add('Link naar de vacature', link);
-    add('Dezelfde tekst, als mensen via LinkedIn zelf solliciteren', c.solliciteren_via_linkedin && c.description.replace(/(?<=\nSolliciteren\n)[\s\S]+?(?=\n\nOver True Culture Marketing\n)/, () => c.solliciteren_via_linkedin), { when: c.when_to_use_solliciteren_via_linkedin });
+    add('Dezelfde tekst, als mensen via LinkedIn zelf solliciteren', c.solliciteren_via_linkedin && c.description.replace(/(?<=\nSolliciteren\n)[\s\S]+$/, () => c.solliciteren_via_linkedin), { when: c.when_to_use_solliciteren_via_linkedin });
   }
   const facts = post.kind === 'job_listing'
     ? [['Plaats', c.location], ['Dienstverband', c.job_type], ['Werkplek', c.workplace], ['Loon', c.pay_field], ['Solliciteren', onPage(c.apply_method)], ['Meldingen', JOB_MAIL[post.channel]]].filter(([, v]) => v)

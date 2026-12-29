@@ -63,9 +63,9 @@ Het bedrijf krijgt één mail per week, en die is in een minuut gelezen: hooguit
   "week": 53,
   "stand": "Vorige week bekeken 84 mensen de vacature. 6 solliciteerden via het formulier en 5 tikten op appen of bellen.",
   "zelf": "Deze week zet ik een pagina voor wie een bijbaan in Groningen zoekt online, en test ik of een kortere pagina meer reacties oplevert.",
-  "nodig": [{ "vraag": "Zet dinsdag het beeld op je WhatsApp-status. De tekst staat hieronder.",
-    "bij_ja": "Bij gedaan: schrijf in het logboek dat wa-status-2 op 29 december is geplaatst, en maak planned_for leeg. De status blijft ready. Bij ja: doe dat pas woensdagochtend." }],
-  "teksten": ["wa-status-2@2026-12-29"]
+  "nodig": [{ "vraag": "Zet donderdag de vacature voor Friesland op Indeed. De tekst staat hieronder.",
+    "bij_ja": "Bij gedaan: zet indeed-promotor-friesland-3 op published. Bij ja: doe dat pas als Indeed mailt dat hij online staat." }],
+  "teksten": ["indeed-promotor-friesland-3@2026-12-31"]
 }
 ```
 `node scripts/weekmail.mjs week.json <adres van de teampagina>` (het adres staat in `recruitment.settings`, sleutel `agent.teampagina`) geeft het onderwerp, de mail en de SQL
@@ -112,9 +112,9 @@ Twee uitzonderingen op "niets doen":
   trueculture.nl kan zelf mailen, of de knoppen veranderen), start de klok dan opnieuw en schrijf op waarom:
   `update recruitment.experiments set started_at = now() where slug = '<slug>' and status = 'running';`
   Doe dat nooit omdat de uitslag tegenvalt of omdat het lang duurt.
-- Zolang trueculture.nl niet zelf kan mailen (toegangsverzoek `e-mail-website` staat open), wijs je het formulier niet
-  aan als winnaar van "formulier of appje": een klik naar het formulier is dan nog geen sollicitatie. Laat de test
-  doorlopen en leg het uit in het weekrapport.
+- Het formulier op de vacaturepagina en dat op trueculture.nl mailen een sollicitatie sinds 29 december 2026 allebei zelf. Viel de maildienst
+  tijdens de test een tijd uit, wijs het formulier dan niet aan als winnaar: een klik naar het formulier was toen geen sollicitatie. Laat
+  de test doorlopen en leg het uit in het weekrapport.
 
 Na het afsluiten: verwerk de winnaar in `content/vacatures.mjs` (de tekst van de winnaar wordt `basePage`, de
 winnaar krijgt `control: true` en lege `changes`, de verliezer verdwijnt uit `variants`) en controleer dat de
